@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ca" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller de Relacions Digitals Responsables - 1r ESO | IES Benigasló</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Supabase JS CDN (Per a connexió al núvol) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Estils propis -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-blue-600 selection:text-white">
+
+    <!-- Barra de navegació principal -->
+    <header id="navbar-container" class="sticky top-0 z-40 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80"></header>
+
+    <!-- Contingut principal dinàmic -->
+    <main id="main-content" class="flex-1"></main>
+
+    <!-- Contenidor per a Modals -->
+    <div id="modal-container"></div>
+
+    <!-- Peu de pàgina -->
+    <footer class="border-t border-slate-900 bg-slate-950/90 py-6 mt-12 text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-4">
+            <p><strong>Taller de Relacions Digitals Responsables (1r d'ESO)</strong> • IES Benigasló</p>
+            <p class="text-[11px] text-slate-600 mt-1">Plataforma educativa interactiva gamificada • Desenvolupada amb tecnologia web moderna</p>
+        </div>
+    </footer>
+
+    <!-- Codi principal de l'aplicació (Execució directa compatible amb file:// i http://) -->
+    <script src="js/bundle.js"></script>
+</body>
+</html>
