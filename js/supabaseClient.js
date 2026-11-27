@@ -96,6 +96,7 @@ export class SupabaseManager {
                         avatar: d.avatar || 'robot-1',
                         onboardingCompletat: !!d.onboarding_completat,
                         punts: d.punts_totals || 0,
+                        puntsAules: d.punts_aules || 0,
                         mecaStats: d.meca_stats || { maxLevel: 0, records: {} }
                     }));
                 }
@@ -121,6 +122,7 @@ export class SupabaseManager {
                     avatar: alumne.avatar || 'robot-1',
                     onboarding_completat: !!alumne.onboardingCompletat,
                     punts_totals: alumne.punts || 0,
+                    punts_aules: alumne.puntsAules || 0,
                     meca_stats: alumne.mecaStats || { maxLevel: 0, records: {} }
                 };
                 if (alumne.id && !alumne.id.startsWith('s-')) {
@@ -168,7 +170,7 @@ export class SupabaseManager {
                         completat: completat,
                         respostes: respostes,
                         actualitzat_el: new Date().toISOString()
-                    });
+                    }, { onConflict: 'alumne_id, repte_id' });
             } catch(e) {
                 console.warn('Error guardant progrés a Supabase', e);
             }

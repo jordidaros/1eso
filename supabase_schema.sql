@@ -48,6 +48,7 @@ CREATE TABLE IF NOT EXISTS alumnes (
     avatar TEXT DEFAULT 'robot-1',
     onboarding_completat BOOLEAN DEFAULT FALSE, -- Cert quan l'alumne ha triat el seu àlies i avatar
     punts_totals INTEGER DEFAULT 0,
+    punts_aules INTEGER DEFAULT 0, -- Punts sumats des d'Aules (Bloc 1, tasques especials, kahoots)
     meca_stats JSONB DEFAULT '{}'::jsonb,
     creat_el TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
 );
@@ -59,6 +60,7 @@ ALTER TABLE alumnes ADD COLUMN IF NOT EXISTS nia TEXT;
 ALTER TABLE alumnes ADD COLUMN IF NOT EXISTS password TEXT DEFAULT 'ies2026';
 ALTER TABLE alumnes ADD COLUMN IF NOT EXISTS pin TEXT;
 ALTER TABLE alumnes ADD COLUMN IF NOT EXISTS onboarding_completat BOOLEAN DEFAULT FALSE;
+ALTER TABLE alumnes ADD COLUMN IF NOT EXISTS punts_aules INTEGER DEFAULT 0;
 ALTER TABLE alumnes ADD COLUMN IF NOT EXISTS meca_stats JSONB DEFAULT '{}'::jsonb;
 CREATE UNIQUE INDEX IF NOT EXISTS uq_alumnes_nia ON alumnes(nia);
 
