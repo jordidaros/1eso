@@ -2,7 +2,7 @@
 import { DEFAULT_TEACHERS, DEFAULT_CLASSES, DEFAULT_GRUPS, DEFAULT_STUDENTS } from './data/defaultStudents.js';
 import { supabaseManager } from './supabaseClient.js';
 import { sound } from './audio.js';
-import { getLevelForXP } from './data/gamificacio.js';
+import { getLevelForXP, INSIGNIES } from './data/gamificacio.js';
 
 class AppState {
     constructor() {
@@ -11,6 +11,8 @@ class AppState {
         this.currentStudent = null;
         this.currentTeacher = null;
         this.isTeacherMode = false;
+        this.previewStudent = null;
+        this.savedTeacher = null;
         
         // Professors, Classes i grups
         this.teachers = DEFAULT_TEACHERS;
@@ -479,6 +481,8 @@ class AppState {
     exitTeacherMode() {
         this.currentTeacher = null;
         this.isTeacherMode = false;
+        this.previewStudent = null;
+        this.savedTeacher = null;
         localStorage.removeItem('rdr_session_teacher');
         sound.playClick();
         this.setView('dashboard');
@@ -499,8 +503,218 @@ class AppState {
         return this.classes.map(c => c.id);
     }
 
+    // Retorna el desglossament de punts (Aules, Web, Total) per a un alumne
+    getStudentPoints(student) {
+        if (!student) return { aules: 0, web: 0, total: 0 };
+        const aules = (typeof student.punts_aules === 'number')
+            ? student.punts_aules
+            : ((typeof student.puntsAules === 'number') ? student.puntsAules : (student.punts || 0));
+        const total = student.punts || 0;
+        const web = Math.max(0, total - aules);
+        return { aules, web, total };
+    }
+
+    // Actualitzar manualment els punts d'Aules d'un alumne
+    updateStudentPuntsAules(studentId, newPuntsAules) {
+        const student = this.students.find(s => s.id === studentId);
+        if (!student) return false;
+        const pts = this.getStudentPoints(student);
+        const val = Math.max(0, parseInt(newPuntsAules, 10) || 0);
+        student.punts_aules = val;
+        student.puntsAules = val;
+        student.punts = pts.web + val;
+        this.saveStudents();
+        if (this.currentStudent && this.currentStudent.id === student.id) {
+            this.currentStudent.punts = student.punts;
+            this.currentStudent.punts_aules = val;
+            this.currentStudent.puntsAules = val;
+            localStorage.setItem('rdr_session_student', JSON.stringify(this.currentStudent));
+        }
+        supabaseManager.saveAlumne(student);
+        this.notify();
+        return true;
+    }
+
+    // Importació massiva o actualització de punts d'Aules (CSV / llista)
+    importPuntsAules(list) {
+        let updated = 0;
+        let notFound = 0;
+        list.forEach(item => {
+            const cleanNia = (item.nia || '').toString().trim().toLowerCase();
+            const pts = Math.max(0, parseInt(item.puntsAules, 10) || 0);
+            let student = null;
+            if (cleanNia) {
+                student = this.students.find(s => (s.nia || '').toString().toLowerCase() === cleanNia);
+            }
+            if (!student && item.nomReal) {
+                const nomClean = item.nomReal.toString().trim().toLowerCase();
+                student = this.students.find(s => (s.nomReal || '').toLowerCase().includes(nomClean));
+            }
+            if (student) {
+                const currentPts = this.getStudentPoints(student);
+                student.punts_aules = pts;
+                student.puntsAules = pts;
+                student.punts = currentPts.web + pts;
+                supabaseManager.saveAlumne(student);
+                updated++;
+            } else {
+                notFound++;
+            }
+        });
+        this.saveStudents();
+        this.notify();
+        return { updated, notFound };
+    }
+
+    // Assignació d'insígnia manual (Especials, Kahoot o Convivència)
+    assignManualBadge(studentId, badgeId) {
+        const student = this.students.find(s => s.id === studentId);
+        if (!student) return { ok: false, error: 'Alumne no trobat' };
+        const badge = INSIGNIES.find(b => b.id === badgeId);
+        if (!badge) return { ok: false, error: 'Insígnia no trobada al catàleg' };
+
+        student.insignies = student.insignies || [];
+        if (student.insignies.includes(badgeId)) {
+            return { ok: false, error: 'L\'alumne ja té aquesta insígnia assignada' };
+        }
+
+        student.insignies.push(badgeId);
+        const puntsChange = badge.punts || 0;
+        student.punts = Math.max(0, (student.punts || 0) + puntsChange);
+
+        this.saveStudents();
+        if (this.currentStudent && this.currentStudent.id === student.id) {
+            this.currentStudent.insignies = [...student.insignies];
+            this.currentStudent.punts = student.punts;
+            localStorage.setItem('rdr_session_student', JSON.stringify(this.currentStudent));
+        }
+        supabaseManager.saveAlumne(student);
+        this.notify();
+        return { ok: true, student, badge };
+    }
+
+    // Retirar insígnia manual
+    revokeManualBadge(studentId, badgeId) {
+        const student = this.students.find(s => s.id === studentId);
+        if (!student) return { ok: false, error: 'Alumne no trobat' };
+        const badge = INSIGNIES.find(b => b.id === badgeId);
+        if (!badge) return { ok: false, error: 'Insígnia no trobada al catàleg' };
+
+        student.insignies = (student.insignies || []).filter(id => id !== badgeId);
+        if (student.insigniaDestacada === badgeId) {
+            student.insigniaDestacada = null;
+        }
+        const puntsChange = badge.punts || 0;
+        student.punts = Math.max(0, (student.punts || 0) - puntsChange);
+
+        this.saveStudents();
+        if (this.currentStudent && this.currentStudent.id === student.id) {
+            this.currentStudent.insignies = [...student.insignies];
+            this.currentStudent.insigniaDestacada = student.insigniaDestacada;
+            this.currentStudent.punts = student.punts;
+            localStorage.setItem('rdr_session_student', JSON.stringify(this.currentStudent));
+        }
+        supabaseManager.saveAlumne(student);
+        this.notify();
+        return { ok: true, student, badge };
+    }
+
+    // Assignació d'insígnia a una llista concreta d'alumnes seleccionats
+    assignBadgeToSelectedStudents(badgeId, studentIds, isRevoke = false) {
+        const badge = INSIGNIES.find(b => b.id === badgeId);
+        if (!badge) return { ok: false, error: 'Insígnia no trobada al catàleg' };
+        if (!Array.isArray(studentIds) || studentIds.length === 0) {
+            return { ok: false, error: 'Has de seleccionar com a mínim un alumne.' };
+        }
+
+        let count = 0;
+        const puntsChange = badge.punts || 0;
+
+        studentIds.forEach(sId => {
+            const student = this.students.find(s => s.id === sId);
+            if (!student) return;
+
+            student.insignies = student.insignies || [];
+            const hasBadge = student.insignies.includes(badgeId);
+
+            if (!isRevoke && !hasBadge) {
+                student.insignies.push(badgeId);
+                student.punts = Math.max(0, (student.punts || 0) + puntsChange);
+                supabaseManager.saveAlumne(student);
+                count++;
+            } else if (isRevoke && hasBadge) {
+                student.insignies = student.insignies.filter(id => id !== badgeId);
+                if (student.insigniaDestacada === badgeId) {
+                    student.insigniaDestacada = null;
+                }
+                student.punts = Math.max(0, (student.punts || 0) - puntsChange);
+                supabaseManager.saveAlumne(student);
+                count++;
+            }
+        });
+
+        this.saveStudents();
+        if (this.currentStudent) {
+            const updatedCur = this.students.find(s => s.id === this.currentStudent.id);
+            if (updatedCur) {
+                this.currentStudent = { ...updatedCur };
+                localStorage.setItem('rdr_session_student', JSON.stringify(this.currentStudent));
+            }
+        }
+        this.notify();
+        return { ok: true, updated: count, totalTargeted: studentIds.length, badge };
+    }
+
+    // Assignació d'insígnia en bloc (per exemple: a tots els alumnes, o per classe/grup)
+    assignBadgeInBulk(badgeId, targetType = 'ALL', targetId = null, isRevoke = false) {
+        const teacherClassIds = this.getTeacherClassIds();
+        let targetStudents = this.students.filter(s => teacherClassIds.includes(s.classeId));
+
+        if (targetType === 'CLASSE' && targetId) {
+            targetStudents = targetStudents.filter(s => s.classeId === targetId);
+        } else if (targetType === 'GRUP' && targetId) {
+            targetStudents = targetStudents.filter(s => s.grupId === targetId);
+        }
+
+        return this.assignBadgeToSelectedStudents(badgeId, targetStudents.map(s => s.id), isRevoke);
+    }
+
+    // Mode Previsualitzar com a alumne
+    startPreviewMode(studentId) {
+        const student = this.students.find(s => s.id === studentId);
+        if (!student) return false;
+        this.previewStudent = student;
+        this.savedTeacher = this.currentTeacher;
+        this.currentStudent = student;
+        this.isTeacherMode = false;
+        sound.playClick();
+        this.setView('dashboard');
+        setTimeout(() => {
+            window.dispatchEvent(new CustomEvent('check-student-news', { detail: { student } }));
+        }, 400);
+        return true;
+    }
+
+    exitPreviewMode() {
+        this.previewStudent = null;
+        if (this.savedTeacher) {
+            this.currentTeacher = this.savedTeacher;
+            this.isTeacherMode = true;
+        }
+        const sess = localStorage.getItem('rdr_session_student');
+        this.currentStudent = sess ? JSON.parse(sess) : null;
+        sound.playClick();
+        this.setView('admin');
+    }
+
     // Comprovar si un repte està obert per a l'alumne actual
     isRepteUnlocked(repteId) {
+        if (this.previewStudent) {
+            const classeId = this.previewStudent.classeId || 'BCE';
+            const config = this.classConfig[classeId];
+            if (!config) return repteId === 'B2_R1';
+            return config.reptesOberts.includes(repteId);
+        }
         if (this.isTeacherMode) return true;
         const classeId = this.currentStudent ? this.currentStudent.classeId : 'BCE';
         const config = this.classConfig[classeId];

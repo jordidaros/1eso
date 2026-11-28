@@ -1,7 +1,7 @@
 // Aplicació principal i router de la plataforma
 import { state } from './state.js';
 import { renderNavbar } from './components/navbar.js';
-import { setupModals } from './components/authModal.js';
+import { setupModals, checkAndShowStudentNewsModal } from './components/authModal.js';
 import { renderDashboard } from './components/dashboard.js';
 import { renderRepteEngine } from './components/repteEngine.js';
 import { renderMecanografia } from './components/mecanografia.js';
@@ -20,6 +20,11 @@ function initApp() {
     state.subscribe(() => {
         renderCurrentState();
     });
+
+    // Comprovar si hi ha novetats o pujades de nivell per a l'alumne en sessió activa
+    if (state.currentStudent && !state.isTeacherMode && !state.previewStudent) {
+        setTimeout(() => checkAndShowStudentNewsModal(state.currentStudent), 600);
+    }
 }
 
 function renderCurrentState() {

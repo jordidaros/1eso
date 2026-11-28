@@ -1,4 +1,4 @@
-// Dades i continguts didàctics per a Taller de Relacions Digitals Responsables (1r ESO)
+﻿// Dades i continguts didàctics per a Taller de Relacions Digitals Responsables (1r ESO)
 // Basat directament en el currículum del DOGV i els materials de classe de l'IES Benigasló
 
 export const BLOCS = [
@@ -412,7 +412,7 @@ export const BLOCS = [
             }
         ]
     },
-    {
+        {
         id: 'B3',
         numero: 3,
         titol: 'Buscadors i Internet',
@@ -421,33 +421,95 @@ export const BLOCS = [
         color: 'from-emerald-600 to-teal-700',
         reptes: [
             {
-                id: 'B3_R1',
+                id: 'B3_P1',
                 numero: 1,
-                titol: 'Tipus de Buscadors i Cerca Eficaç',
-                descripcio: 'Diferencia entre cerca en pàgina, buscadors especialitzats, directoris i buscadors genèrics.',
-                punts: 120,
+                titol: 'Pràctica 1: Com Buscar',
+                descripcio: 'Buscadors avançats, filtres i operadors de cerca per a trobar informació precisa.',
+                punts: 25,
+                aulesPunts: 100,
+                puntsTotals: 125,
                 teoria: {
                     tipus: [
-                        { nom: '1. Cerca en pàgina coneguda', desc: 'Utilitzar la combinació de tecles Ctrl + F (o menú Editar-Buscar) per trobar ràpidament una dada dins d\'un lloc web.' },
-                        { nom: '2. Buscadors especialitzats o temàtics', desc: 'Buscadors dedicats a una disciplina (ex: PubMed en ciència o Google Acadèmic).' },
-                        { nom: '3. Directoris web', desc: 'Llistats classificats i organitzats per categories i temes per persones humanes (ex: Curlie.org).' },
-                        { nom: '4. Buscadors genèrics', desc: 'Motors de cerca automatitzats que rastregen tota la xarxa (ex: Google, DuckDuckGo, Bing).' }
-                    ],
-                    trucsOperadors: [
-                        'Cometes "frase exacta": busca exactament eixes paraules en eixe mateix ordre.',
-                        'Signe menys -paraula: exclou resultats que continguen eixa paraula.',
-                        'site:iesbenigaslo.es : limita la cerca només a eixe lloc web.',
-                        'filetype:pdf : cerca únicament documents en format PDF.'
+                        { nom: '1. Cerca en pàgina coneguda', desc: 'Ctrl + F per trobar ràpidament una dada dins d\'un lloc web.' },
+                        { nom: '2. Buscadors especialitzats', desc: 'Buscadors temàtics (PubMed, Google Acadèmic).' },
+                        { nom: '3. Operadors de cerca', desc: 'Cometes "frase exacta", filetype:pdf, site:domini.' }
                     ]
                 },
                 activitats: [
                     {
                         tipus: 'quiz',
-                        pregunta: 'Si vols trobar un document oficial en format PDF sobre la Vall d\'Uixó, quin operador de cerca has d\'usar a Google?',
+                        pregunta: 'Quin operador s\'utilitza per a buscar un tipus concret de fitxer (com un PDF)?',
                         opcions: [
-                            { text: 'filetype:pdf "la Vall d\'Uixó"', correcta: true, explicacio: 'Perfecte! L\'operador filetype: filtra només els fitxers d\'eixe format.' },
-                            { text: 'cerca_document_pdf()', correcta: false },
-                            { text: 'site:pdf.com', correcta: false }
+                            { text: 'filetype:pdf', correcta: true, explicacio: 'Molt bé! filetype: filtra pel format desitjat.' },
+                            { text: 'cerca:pdf', correcta: false },
+                            { text: 'download:pdf', correcta: false }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'B3_P2',
+                numero: 2,
+                titol: 'Pràctica 2: Disney',
+                descripcio: 'Cerca guiada de fonts d\'informació i contrast de dades a Internet.',
+                punts: 25,
+                aulesPunts: 100,
+                puntsTotals: 125,
+                teoria: {
+                    resum: 'Verifica sempre l\'origen de les pàgines web i comprova que la informació estiga confirmada per diverses fonts independents.'
+                },
+                activitats: [
+                    {
+                        tipus: 'quiz',
+                        pregunta: 'Per a verificar si una notícia o dada d\'Internet és certa, què és el més recomanable?',
+                        opcions: [
+                            { text: 'Contrastar la informació en diverses fonts independents i fiables.', correcta: true, explicacio: 'Exacte! Mai hem de confiar en un sol enllaç sense verificar.' },
+                            { text: 'Creure-la directament si té molts m\'agrada.', correcta: false },
+                            { text: 'Compartir-la de seguida.', correcta: false }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'B3_P3',
+                numero: 3,
+                titol: 'Pràctica 3: 1945',
+                descripcio: 'Verificació històrica, cerca avançada i fiabilitat de les dades digitals.',
+                punts: 25,
+                aulesPunts: 100,
+                puntsTotals: 125,
+                teoria: {
+                    resum: 'Aprendre a utilitzar dates, arxius digitals i cercadors per a investigar esdeveniments històrics.'
+                },
+                activitats: [
+                    {
+                        tipus: 'quiz',
+                        pregunta: 'Com pots buscar informació sobre un fet històric acotant els resultats a un any concret?',
+                        opcions: [
+                            { text: 'Afegint l\'any i cometes per a la frase exacta, com "1945".', correcta: true, explicacio: 'Molt bé! Les cometes asseguren que el motor cerque exactament eixa data.' },
+                            { text: 'Escriure només paraules soltes.', correcta: false }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'B3_P4',
+                numero: 4,
+                titol: 'Pràctica 4: Coneix La Vall',
+                descripcio: 'Recerca local, extracció de dades fiables i síntesi de continguts de la Vall d\'Uixó.',
+                punts: 25,
+                aulesPunts: 100,
+                puntsTotals: 125,
+                teoria: {
+                    resum: 'Aplicar totes les tècniques de cerca aprenent sobre el patrimoni i la història de la Vall d\'Uixó.'
+                },
+                activitats: [
+                    {
+                        tipus: 'quiz',
+                        pregunta: 'Si cerquem informació oficial sobre la Vall d\'Uixó, quina font és la més recomanada?',
+                        opcions: [
+                            { text: 'El portal municipal oficial (lavallduixo.es) o publicacions institucionals contrastades.', correcta: true, explicacio: 'Perfecte! Les fonts institucionals i arxius històrics són les més rigoroses.' },
+                            { text: 'Un blog anònim sense autor conegut.', correcta: false }
                         ]
                     }
                 ]
@@ -463,17 +525,18 @@ export const BLOCS = [
         color: 'from-purple-600 to-violet-800',
         reptes: [
             {
-                id: 'B4_R1',
+                id: 'B4_P1',
                 numero: 1,
-                titol: 'Bones Pràctiques i Drets d\'Autor',
-                descripcio: 'Aprén a dissenyar diapositives clares i a respectar les llicències Creative Commons.',
-                punts: 100,
+                titol: 'Tasca 1: Presentació Meravelles',
+                descripcio: 'Bones pràctiques de disseny, ús responsable d\'imatges i llicències Creative Commons.',
+                punts: 25,
+                aulesPunts: 100,
+                puntsTotals: 125,
                 teoria: {
                     reglesOr: [
-                        'Poc text i lletra gran i clara (evita parrafades llargues que ningú llig).',
-                        'Contrast alt entre el fons i les lletres per a facilitar la lectura.',
-                        'Imatges de qualitat sense distorsionar i respectant els drets d\'autor.',
-                        'Utilitza bancs d\'imatges lliures com Pixabay, Unsplash o Wikimedia Commons.'
+                        'Poc text i lletra gran i clara.',
+                        'Contrast alt entre el fons i les lletres.',
+                        'Imatges de qualitat sense distorsionar i respectant drets d\'autor.'
                     ]
                 },
                 activitats: [
@@ -482,8 +545,29 @@ export const BLOCS = [
                         pregunta: 'Què significa que una imatge tinga una llicència Creative Commons (CC BY)?',
                         opcions: [
                             { text: 'Que podem utilitzar-la lliurement sempre que citem i reconeguem a l\'autor original.', correcta: true, explicacio: 'Molt bé! "BY" significa atribució (donar crèdit a l\'autor).' },
-                            { text: 'Que està prohibit usar-la sota qualsevol concepte.', correcta: false },
-                            { text: 'Que hem de pagar una subscripció mensual per a veure-la.', correcta: false }
+                            { text: 'Que està prohibit usar-la sota qualsevol concepte.', correcta: false }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'B4_P2',
+                numero: 2,
+                titol: 'Tasca 2: Presentació Pròpia',
+                descripcio: 'Creació de presentació i exposició oral de tema lliure propi amb disseny responsable.',
+                punts: 25,
+                aulesPunts: 300,
+                puntsTotals: 325,
+                teoria: {
+                    resum: 'Estructurar una presentació pròpia: portada atractiva, índex, desenvolupament visual i conclusió clara.'
+                },
+                activitats: [
+                    {
+                        tipus: 'quiz',
+                        pregunta: 'Quina és la regla principal per a una bona exposició oral amb diapositives?',
+                        opcions: [
+                            { text: 'Utilitzar les diapositives com a suport visual i no llegir literalment parrafades llargues.', correcta: true, explicacio: 'Exacte! L\'atenció ha d\'estar en l\'explicació de l\'orador.' },
+                            { text: 'Omplir tota la pantalla de text de dalt a baix.', correcta: false }
                         ]
                     }
                 ]
@@ -499,22 +583,23 @@ export const BLOCS = [
         color: 'from-pink-600 to-rose-700',
         reptes: [
             {
-                id: 'B5_R1',
+                id: 'B5_P1',
                 numero: 1,
-                titol: 'Lògica Secuencial i Bucles',
-                descripcio: 'Pensa com un programador: pas a pas, repeticions i resolució de problemes.',
-                punts: 100,
+                titol: 'Projecte: Programació Code.org',
+                descripcio: 'Pensament computacional: algorismes, bucles, condicionals i resolució de reptes.',
+                punts: 25,
+                aulesPunts: 300,
+                puntsTotals: 325,
                 teoria: {
-                    resum: 'Un ALGORITME és una seqüència ordenada i finita d\'instruccions que resol un problema. Els ordinadors necessiten que les instruccions siguen precises i sense ambigüitats.'
+                    resum: 'Un algorisme és una seqüència ordenada i finita d\'instruccions que resol un problema. Els bucles permeten automatitzar repeticions eficaçment.'
                 },
                 activitats: [
                     {
                         tipus: 'quiz',
-                        pregunta: 'En programació, per a què serveix un BUCLE (o loop)?',
+                        pregunta: 'En programació, per a què serveix un BUCLE (loop)?',
                         opcions: [
-                            { text: 'Per a apagar l\'ordinador quan s\'acaba el programa.', correcta: false },
-                            { text: 'Per a repetir un conjunt d\'instruccions diverses vegades sense haver de reescriure-les.', correcta: true, explicacio: 'Exacte! Un bucle com "repetir 5 vegades" estalvia codi i fa el programa eficient.' },
-                            { text: 'Per a canviar el color de la pantalla.', correcta: false }
+                            { text: 'Per a repetir un conjunt d\'instruccions sense haver de reescriure-les.', correcta: true, explicacio: 'Exacte! Els bucles fan el codi eficient i net.' },
+                            { text: 'Per a apagar l\'equip.', correcta: false }
                         ]
                     }
                 ]

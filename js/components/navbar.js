@@ -78,12 +78,15 @@ export function renderNavbar() {
         const teacher = state.currentTeacher || { nom: 'Professorat', classes: [] };
         userSection = `
             <div class="flex items-center gap-2 bg-purple-900/40 border border-purple-500/50 px-3 py-1.5 rounded-2xl">
-                <span class="text-xl">👨‍🏫</span>
-                <div class="flex flex-col text-left">
-                    <span class="text-xs font-bold text-purple-200">${teacher.nom}</span>
+                <span class="text-xl cursor-pointer" id="btn-user-admin-icon" title="Anar al Panell Docent">👨‍🏫</span>
+                <div class="flex flex-col text-left cursor-pointer" id="btn-user-admin-text" title="Anar al Panell Docent">
+                    <span class="text-xs font-bold text-purple-200 hover:text-white transition">${teacher.nom}</span>
                     <span class="text-[10px] text-purple-300 font-medium">${teacher.classes ? `Classes: ${teacher.classes.join(', ')}` : 'Docent'}</span>
                 </div>
-                <button id="btn-exit-teacher" class="text-xs bg-purple-800 hover:bg-purple-700 text-purple-100 px-2 py-1 rounded-lg ml-2 transition">
+                <button id="btn-nav-go-admin" class="text-xs bg-purple-700 hover:bg-purple-600 text-white font-black px-2.5 py-1 rounded-xl shadow transition hover:scale-105 ml-1 flex items-center gap-1">
+                    <span>🎛️</span> Panell
+                </button>
+                <button id="btn-exit-teacher" title="Tancar la sessió docent" class="text-[11px] text-purple-400 hover:text-rose-400 px-1.5 py-1 rounded-lg hover:bg-purple-950/60 transition ml-0.5">
                     Eixir
                 </button>
             </div>
@@ -96,7 +99,22 @@ export function renderNavbar() {
         `;
     }
 
+    const previewBannerHtml = state.previewStudent ? `
+        <div class="bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 text-white text-xs font-bold py-2 px-4 shadow-md border-b border-amber-400/40">
+            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="text-base">👁️</span>
+                    <span><strong>Mode Previsualització d'Alumne:</strong> Estàs explorant la plataforma com a <u class="font-black text-amber-100">${state.previewStudent.nomReal || state.previewStudent.alies}</u> (Classe <strong>${state.previewStudent.classeId}</strong> • Grup <strong>${state.previewStudent.grupId}</strong> • NIA <code>${state.previewStudent.nia}</code>)</span>
+                </div>
+                <button id="btn-exit-preview" class="bg-slate-950/80 hover:bg-slate-900 text-amber-300 hover:text-white px-3 py-1 rounded-xl text-xs font-black border border-amber-400/50 shadow transition flex items-center gap-1.5 whitespace-nowrap">
+                    <span>✕</span> Eixir de la Previsualització
+                </button>
+            </div>
+        </div>
+    ` : '';
+
     nav.innerHTML = `
+        ${previewBannerHtml}
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <!-- Logotip i títol -->
@@ -128,6 +146,11 @@ export function renderNavbar() {
                     <button id="nav-btn-vitrina" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${activeView === 'vitrina' ? 'bg-purple-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
                         🏅 Vitrina
                     </button>
+                    ${isTeacher ? `
+                        <button id="nav-btn-admin" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeView === 'admin' ? 'bg-purple-600 text-white shadow-md' : 'text-purple-300 hover:text-white hover:bg-purple-900/60'}">
+                            👨‍🏫 Panell Docent
+                        </button>
+                    ` : ''}
                 </div>
 
                 <!-- Secció d'usuari i controls extres -->
@@ -168,11 +191,22 @@ export function renderNavbar() {
 
     document.getElementById('btn-logout')?.addEventListener('click', () => state.logout());
 
+    document.getElementById('nav-btn-admin')?.addEventListener('click', () => state.setView('admin'));
+    document.getElementById('btn-nav-go-admin')?.addEventListener('click', () => state.setView('admin'));
+    document.getElementById('btn-user-admin-icon')?.addEventListener('click', () => state.setView('admin'));
+    document.getElementById('btn-user-admin-text')?.addEventListener('click', () => state.setView('admin'));
+
     document.getElementById('btn-open-teacher-login')?.addEventListener('click', () => {
-        window.dispatchEvent(new CustomEvent('open-teacher-modal'));
+        if (state.currentTeacher) {
+            state.isTeacherMode = true;
+            state.setView('admin');
+        } else {
+            window.dispatchEvent(new CustomEvent('open-teacher-modal'));
+        }
     });
 
     document.getElementById('btn-exit-teacher')?.addEventListener('click', () => state.exitTeacherMode());
+    document.getElementById('btn-exit-preview')?.addEventListener('click', () => state.exitPreviewMode());
 
     document.getElementById('btn-change-avatar')?.addEventListener('click', () => {
         window.dispatchEvent(new CustomEvent('open-avatar-modal'));

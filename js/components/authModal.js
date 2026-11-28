@@ -1,6 +1,9 @@
 // Modals d'autenticació, selecció d'avatar, onboarding i gestió d'alumnat
 import { state } from '../state.js';
 import { AVATARS } from '../data/defaultStudents.js';
+import { getLevelForXP, INSIGNIES, NIVELLS } from '../data/gamificacio.js';
+import { sound } from '../audio.js';
+import { supabaseManager } from '../supabase.js';
 
 export function setupModals() {
     // Escolta d'esdeveniments personalitzats
@@ -9,6 +12,7 @@ export function setupModals() {
     window.addEventListener('open-avatar-modal', () => showAvatarModal());
     window.addEventListener('open-add-student-modal', (e) => showAddStudentModal(e.detail?.classeId));
     window.addEventListener('open-bulk-import-modal', (e) => showBulkImportModal(e.detail?.classeId));
+    window.addEventListener('check-student-news', (e) => checkAndShowStudentNewsModal(e.detail?.student));
 }
 
 export function showLoginModal() {
@@ -98,12 +102,14 @@ export function showLoginModal() {
         if (res.ok) {
             closeModal();
             state.setView('vitrina');
+            setTimeout(() => checkAndShowStudentNewsModal(res.student), 300);
         }
     });
 
     document.getElementById('btn-quick-access')?.addEventListener('click', () => {
         closeModal();
         state.setView('dashboard');
+        setTimeout(() => checkAndShowStudentNewsModal(state.currentStudent), 300);
     });
 
     document.getElementById('form-student-login')?.addEventListener('submit', (e) => {
@@ -126,6 +132,7 @@ export function showLoginModal() {
             // Accés directe
             closeModal();
             state.setView('dashboard');
+            setTimeout(() => checkAndShowStudentNewsModal(res.student), 300);
         }
     });
 }
@@ -195,6 +202,7 @@ export function showOnboardingModal(student) {
         if (res.ok) {
             closeModal();
             state.setView('dashboard');
+            setTimeout(() => checkAndShowStudentNewsModal(state.currentStudent), 300);
         } else {
             const err = document.getElementById('onboarding-error');
             err.textContent = res.error;
@@ -509,4 +517,225 @@ export function showAvatarModal() {
 function closeModal() {
     const container = document.getElementById('modal-container');
     if (container) container.innerHTML = '';
+}
+
+/**
+ * Comprova si des de l'última sessió l'alumne ha rebut noves insígnies o ha pujat de nivell
+ */
+export function checkStudentLoginNews(student) {
+    if (!student) return null;
+    const pts = state.getStudentPoints(student);
+    const curLevelObj = getLevelForXP(pts.total);
+    const curLevel = curLevelObj.nivell;
+
+    // 1. Comprovació de pujada de nivell
+    let levelUp = null;
+    if (typeof student.ultimNivellNotificat === 'number') {
+        if (curLevel > student.ultimNivellNotificat) {
+            levelUp = {
+                oldLevel: student.ultimNivellNotificat,
+                newLevel: curLevel,
+                levelObj: curLevelObj
+            };
+        }
+    } else {
+        student.ultimNivellNotificat = curLevel;
+    }
+
+    // 2. Comprovació de noves insígnies
+    const currentBadges = student.insignies || [];
+    const notifiedBadges = Array.isArray(student.insigniesNotificades) ? student.insigniesNotificades : null;
+
+    let newBadgeIds = [];
+    if (notifiedBadges === null) {
+        newBadgeIds = [...currentBadges];
+    } else {
+        newBadgeIds = currentBadges.filter(id => !notifiedBadges.includes(id));
+    }
+
+    const allCatalog = [
+        ...INSIGNIES,
+        ...NIVELLS.map(n => ({ id: n.codi, nom: `Rang Nivell ${n.nivell}: ${n.nom}`, imatge: n.imatge, punts: 0, descripcio: n.descripcio, categoria: 'RANG' }))
+    ];
+
+    const newBadges = newBadgeIds
+        .map(id => allCatalog.find(b => b.id === id))
+        .filter(b => !!b);
+
+    if (!levelUp && newBadges.length === 0) {
+        return null;
+    }
+
+    return {
+        student,
+        levelUp,
+        newBadges,
+        curLevelObj
+    };
+}
+
+/**
+ * Mostra un pop-up interactiu de celebració amb les insígnies guanyades o la pujada de nivell
+ */
+export function showStudentNewsModal(newsData) {
+    if (!newsData) return;
+    const container = document.getElementById('modal-container');
+    if (!container) return;
+
+    const { student, levelUp, newBadges } = newsData;
+
+    let levelUpHtml = '';
+    if (levelUp) {
+        levelUpHtml = `
+            <div class="p-4 rounded-2xl bg-gradient-to-r from-amber-950/80 via-purple-950/70 to-indigo-950/80 border-2 border-amber-400/90 shadow-xl flex items-center gap-4 mb-4">
+                <div class="relative flex-shrink-0">
+                    <img src="${levelUp.levelObj.imatge}" alt="${levelUp.levelObj.nom}" class="w-16 h-16 rounded-2xl object-cover border-2 border-amber-400 shadow-md" />
+                    <span class="absolute -bottom-1 -right-1 text-xs px-1.5 py-0.5 rounded bg-slate-950 font-black text-amber-300 border border-amber-500">N${levelUp.newLevel}</span>
+                </div>
+                <div>
+                    <span class="text-[10px] font-black uppercase tracking-wider text-amber-300 flex items-center gap-1">
+                        <span>👑</span> PUJADA DE NIVELL ASSOLIDA!
+                    </span>
+                    <h3 class="text-base sm:text-lg font-black text-white leading-snug">
+                        Has assolit el Nivell ${levelUp.newLevel}: <span class="text-amber-300">${levelUp.levelObj.nom}</span>!
+                    </h3>
+                    <p class="text-xs text-slate-300 mt-0.5">${levelUp.levelObj.descripcio || ''}</p>
+                    <span class="text-[11px] font-bold text-amber-400 mt-1 inline-block">⚡ ${student.punts || 0} XP Acumulats</span>
+                </div>
+            </div>
+        `;
+    }
+
+    let badgesHtml = '';
+    if (newBadges.length > 0) {
+        const positiveBadges = newBadges.filter(b => b.categoria !== 'PENALITZACIO');
+        const penaltyBadges = newBadges.filter(b => b.categoria === 'PENALITZACIO');
+
+        badgesHtml = `
+            <div class="space-y-3 mb-5">
+                ${positiveBadges.length > 0 ? `
+                    <div>
+                        <span class="text-xs font-black uppercase tracking-wider text-purple-300 mb-2 flex items-center gap-1.5">
+                            <span>🏅</span> ${positiveBadges.length === 1 ? 'Nova Insígnia Aconseguida:' : 'Noves Insígnies Aconseguides:'}
+                        </span>
+                        <div class="space-y-2">
+                            ${positiveBadges.map(b => `
+                                <div class="flex items-center gap-3 p-3 rounded-2xl bg-purple-950/40 border border-purple-500/50 shadow-sm">
+                                    <img src="${b.imatge}" alt="${b.nom}" class="w-12 h-12 rounded-xl object-contain bg-slate-950 border border-amber-400/80 shadow flex-shrink-0" />
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-xs sm:text-sm font-black text-white truncate">${b.nom}</span>
+                                            <span class="text-[10px] font-black px-1.5 py-0.2 rounded-full bg-amber-950 text-amber-300 border border-amber-600 flex-shrink-0">
+                                                ${b.punts > 0 ? `+${b.punts} XP` : '0 XP'}
+                                            </span>
+                                        </div>
+                                        <p class="text-[11px] text-purple-200/80 mt-0.5 line-clamp-2">${b.criteri || b.descripcio || 'Medalla atorgada pel professor'}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+
+                ${penaltyBadges.length > 0 ? `
+                    <div class="mt-3">
+                        <span class="text-xs font-black uppercase tracking-wider text-rose-300 mb-2 flex items-center gap-1.5">
+                            <span>⚠️</span> Incidències de Convivència Registrades:
+                        </span>
+                        <div class="space-y-2">
+                            ${penaltyBadges.map(b => `
+                                <div class="flex items-center gap-3 p-3 rounded-2xl bg-rose-950/40 border border-rose-700/60 shadow-sm">
+                                    <img src="${b.imatge}" alt="${b.nom}" class="w-12 h-12 rounded-xl object-contain bg-slate-950 border border-rose-500 shadow flex-shrink-0" />
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-xs sm:text-sm font-black text-rose-200 truncate">${b.nom}</span>
+                                            <span class="text-[10px] font-black px-1.5 py-0.2 rounded-full bg-rose-950 text-rose-300 border border-rose-600 flex-shrink-0">
+                                                ${b.punts} XP
+                                            </span>
+                                        </div>
+                                        <p class="text-[11px] text-rose-300/80 mt-0.5 line-clamp-2">${b.descripcio || ''}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+            </div>
+        `;
+    }
+
+    container.innerHTML = `
+        <div id="modal-news-backdrop" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md animate-fade-in">
+            <div class="bg-slate-900 border border-amber-500/60 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative text-slate-100 max-h-[90vh] flex flex-col" onclick="event.stopPropagation()">
+                <button id="modal-close-news" type="button" class="absolute top-5 right-5 text-slate-400 hover:text-white text-xl z-10 p-1 cursor-pointer">✕</button>
+
+                <div class="text-center mb-5">
+                    <div class="w-16 h-16 mx-auto mb-2 bg-gradient-to-tr from-amber-500 via-purple-600 to-indigo-600 rounded-2xl flex items-center justify-center text-3xl shadow-lg shadow-purple-500/40 animate-pulse">
+                        🎉
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-black text-white">Enhorabona, ${student.alies || student.nomReal}!</h2>
+                    <p class="text-xs text-purple-200/80 mt-1">Tens novetats i recompenses des de la teua última connexió:</p>
+                </div>
+
+                <div class="overflow-y-auto pr-1 flex-1">
+                    ${levelUpHtml}
+                    ${badgesHtml}
+                </div>
+
+                <div class="pt-4 mt-2 border-t border-slate-800">
+                    <button id="btn-ack-news" type="button" class="w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-extrabold text-xs sm:text-sm py-3.5 rounded-2xl shadow-xl hover:scale-[1.02] transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <span>🚀</span> Fantàstic, anar a la Missió!
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+
+    const markAsNotified = () => {
+        container.innerHTML = '';
+        try { sound.playClick?.(); } catch(e) {}
+
+        // No persistir canvis si és una simulació del professor
+        if (state.previewStudent) return;
+
+        try {
+            const pts = state.getStudentPoints(student);
+            const curLevel = getLevelForXP(pts.total).nivell;
+
+            student.ultimNivellNotificat = curLevel;
+            student.insigniesNotificades = [...(student.insignies || [])];
+            state.saveStudents();
+
+            if (state.currentStudent && state.currentStudent.id === student.id) {
+                state.currentStudent.ultimNivellNotificat = student.ultimNivellNotificat;
+                state.currentStudent.insigniesNotificades = [...student.insigniesNotificades];
+                localStorage.setItem('rdr_session_student', JSON.stringify(state.currentStudent));
+            }
+            supabaseManager.saveAlumne(student);
+        } catch(err) {
+            console.warn('Error actualitzant estat notificat:', err);
+        }
+    };
+
+    // Enllaçar esdeveniments de tancament immediatament
+    document.getElementById('modal-close-news')?.addEventListener('click', markAsNotified);
+    document.getElementById('btn-ack-news')?.addEventListener('click', markAsNotified);
+    document.getElementById('modal-news-backdrop')?.addEventListener('click', (e) => {
+        if (e.target.id === 'modal-news-backdrop') markAsNotified();
+    });
+
+    // So de celebració protegit
+    try {
+        sound.playBadge();
+    } catch(e) {
+        console.warn('SoundFX error:', e);
+    }
+}
+
+export function checkAndShowStudentNewsModal(student) {
+    if (!student) return;
+    const news = checkStudentLoginNews(student);
+    if (news) {
+        showStudentNewsModal(news);
+    }
 }

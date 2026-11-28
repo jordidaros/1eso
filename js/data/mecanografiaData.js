@@ -1,4 +1,4 @@
-// Lliçons progressives de mecanografia per a l'alumnat de 1r d'ESO
+﻿// Lliçons progressives de mecanografia per a l'alumnat de 1r d'ESO
 // Seqüència pedagògica: Tecles base -> Ampliació per files -> Paraules -> Accents/Símbols/Nombres -> Textos llargs
 export const MECANOGRAFIA_LESSONS = [
     {
@@ -11,7 +11,7 @@ export const MECANOGRAFIA_LESSONS = [
             'fjdk dkfj fff jjj ddd kkk',
             'fk dj kf jd fjdk kdjf'
         ],
-        puntsPerSuperacio: 40
+        puntsPerSuperacio: 25
     },
     {
         id: 'mec-2',
@@ -24,7 +24,7 @@ export const MECANOGRAFIA_LESSONS = [
             'fa da sa la fada sala falda',
             'la fada de la sala fa la falda'
         ],
-        puntsPerSuperacio: 50
+        puntsPerSuperacio: 25
     },
     {
         id: 'mec-3',
@@ -37,7 +37,7 @@ export const MECANOGRAFIA_LESSONS = [
             'la salsa del fada ha fallat',
             'agafa la faldeta a la sala dalt'
         ],
-        puntsPerSuperacio: 50
+        puntsPerSuperacio: 25
     },
     {
         id: 'mec-4',
@@ -50,7 +50,7 @@ export const MECANOGRAFIA_LESSONS = [
             'el rei te un riu de seda freda',
             'la fada feia un regal al rei'
         ],
-        puntsPerSuperacio: 60
+        puntsPerSuperacio: 25
     },
     {
         id: 'mec-5',
@@ -63,7 +63,7 @@ export const MECANOGRAFIA_LESSONS = [
             'el gat petit puja al teulat que regalima',
             'tot el poble porta pa que crema a la taula'
         ],
-        puntsPerSuperacio: 60
+        puntsPerSuperacio: 25
     },
     {
         id: 'mec-6',
@@ -76,7 +76,7 @@ export const MECANOGRAFIA_LESSONS = [
             'el ninot menja pa amb vi i ametles',
             'bona nit a tots des de la vora del mar'
         ],
-        puntsPerSuperacio: 70
+        puntsPerSuperacio: 25
     },
     {
         id: 'mec-7',
@@ -89,7 +89,7 @@ export const MECANOGRAFIA_LESSONS = [
             'el cavall corre per la zona del bosc mixt',
             'va fer un examen de dibuix amb el pinzell blau'
         ],
-        puntsPerSuperacio: 70
+        puntsPerSuperacio: 25
     },
     {
         id: 'mec-8',
@@ -102,7 +102,7 @@ export const MECANOGRAFIA_LESSONS = [
             'la barca blanca sura sobre les ones blaves del mar',
             'cada mati fem esport al gran parc verd del poble'
         ],
-        puntsPerSuperacio: 80
+        puntsPerSuperacio: 25
     },
     {
         id: 'mec-9',
@@ -115,7 +115,7 @@ export const MECANOGRAFIA_LESSONS = [
             'El Nil i la Paula van visitar el riu Segura',
             'IES Benigaslo es un institut ple d energia positiva'
         ],
-        puntsPerSuperacio: 80
+        puntsPerSuperacio: 25
     },
     {
         id: 'mec-10',
@@ -128,7 +128,7 @@ export const MECANOGRAFIA_LESSONS = [
             'demà cafè cantó camió país químic ciència memòria',
             'la lliçó de ciències parla de la col·lecció de fòssils a la plaça'
         ],
-        puntsPerSuperacio: 90
+        puntsPerSuperacio: 25
     },
     {
         id: 'mec-11',
@@ -141,7 +141,7 @@ export const MECANOGRAFIA_LESSONS = [
             'atencio: quin dia es hui? hui es dilluns!',
             'recorda sempre: "la practica fa el mestre", com deia la mestra.'
         ],
-        puntsPerSuperacio: 90
+        puntsPerSuperacio: 50
     },
     {
         id: 'mec-12',
@@ -154,7 +154,7 @@ export const MECANOGRAFIA_LESSONS = [
             'l ordinador te 16 gb de ram i 512 gb de disc ssd',
             'el grup de 1r d eso te 25 alumnes i 10 ordinadors portatils'
         ],
-        puntsPerSuperacio: 100
+        puntsPerSuperacio: 50
     },
     {
         id: 'mec-13',
@@ -167,7 +167,7 @@ export const MECANOGRAFIA_LESSONS = [
             'connexió fibra òptica pantalles resolució pixels targeta',
             'el microprocessador i la memòria ram coordinen el funcionament de l equip'
         ],
-        puntsPerSuperacio: 110
+        puntsPerSuperacio: 50
     },
     {
         id: 'mec-14',
@@ -180,7 +180,7 @@ export const MECANOGRAFIA_LESSONS = [
             'mai no reveles les teues dades personals en webs desconegudes',
             'una bona clau combina lletres majuscules minuscules numeros i simbols'
         ],
-        puntsPerSuperacio: 120
+        puntsPerSuperacio: 50
     },
     {
         id: 'mec-15',
@@ -191,6 +191,6 @@ export const MECANOGRAFIA_LESSONS = [
             'La informàtica és la ciència que estudia el tractament automàtic de la informació mitjançant ordinadors. Saber escriure al teclat amb soltesa i agilitat ens permet expressar les nostres idees ràpidament i treballar millor en qualsevol projecte digital.',
             'Navegar per la xarxa ens obri un món immens d oportunitats per a aprendre, comunicar-nos i crear contingut de valor. Recorda protegir la teua identitat digital, respectar tothom en les teues relacions en línia i cuidar la teua salut postural davant de la pantalla. Felicitats per completar tot l entrenament de mecanografia!'
         ],
-        puntsPerSuperacio: 150
+        puntsPerSuperacio: 50
     }
 ];

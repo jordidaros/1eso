@@ -1,4 +1,4 @@
-// Tauler principal de l'alumnat (Mapa de la Missió) amb disseny per Pestanyes (Estil PIAR)
+﻿// Tauler principal de l'alumnat (Mapa de la Missió) amb disseny per Pestanyes (Estil PIAR)
 import { state } from '../state.js';
 import { BLOCS } from '../data/continguts.js';
 import { sound } from '../audio.js';
@@ -93,7 +93,7 @@ export function renderDashboard() {
 
                 <div class="mt-auto pt-3 border-t border-slate-800/80 flex items-center justify-between">
                     <span class="text-xs font-black text-amber-400 flex items-center gap-1">
-                        🏆 +${(repte.id && repte.id.startsWith('B2_')) ? 75 : (repte.punts || 50)} XP
+                        🏆 +${repte.puntsTotals || (repte.id && repte.id.startsWith('B2_') ? 75 : (repte.id && repte.id.startsWith('B3_') ? 125 : (repte.id === 'B4_P2' ? 325 : (repte.id === 'B4_P1' ? 125 : (repte.id && repte.id.startsWith('B5_') ? 325 : (repte.punts || 50))))))} XP
                     </span>
                     ${isUnlocked ? `
                         <button data-repte-id="${repte.id}" class="btn-start-repte px-4 py-2 rounded-xl text-xs font-extrabold transition-all shadow-md ${isCompleted ? 'bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-700/50' : 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-blue-500/20 hover:scale-105'}">
@@ -294,3 +294,4 @@ export function renderDashboard() {
         state.setView('vitrina');
     });
 }
+

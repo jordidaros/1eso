@@ -1,4 +1,4 @@
-// Sistema de Gamificació: Nivells (1 a 12), Insígnies i Càlcul de Progrés XP
+﻿// Sistema de Gamificació: Nivells (1 a 12), Insígnies i Càlcul de Progrés XP
 // Taller de Relacions Digitals Responsables (1r ESO) - IES Benigasló
 
 /**
@@ -47,7 +47,7 @@ export const NIVELLS = [
         codi: 'N4',
         nom: 'Explorador de carpetes',
         minXP: 600,
-        nextXP: 800,
+        nextXP: 900,
         imatge: 'assets/insignies/Ins_Nivell_04_ExploradorCarpetes.jpg',
         emblema: '📁',
         color: 'text-blue-400',
@@ -58,8 +58,8 @@ export const NIVELLS = [
         nivell: 5,
         codi: 'N5',
         nom: 'Programeta',
-        minXP: 800,
-        nextXP: 1000,
+        minXP: 900,
+        nextXP: 1200,
         imatge: 'assets/insignies/Ins_Nivell_05_Programeta.jpg',
         emblema: '💻',
         color: 'text-cyan-400',
@@ -70,8 +70,8 @@ export const NIVELLS = [
         nivell: 6,
         codi: 'N6',
         nom: 'Admin Local',
-        minXP: 1000,
-        nextXP: 1250,
+        minXP: 1200,
+        nextXP: 1550,
         imatge: 'assets/insignies/Ins_Nivell_06_AdminLocal.jpg',
         emblema: '🛡️',
         color: 'text-indigo-400',
@@ -82,8 +82,8 @@ export const NIVELLS = [
         nivell: 7,
         codi: 'N7',
         nom: 'Superusuari',
-        minXP: 1250,
-        nextXP: 1500,
+        minXP: 1550,
+        nextXP: 1900,
         imatge: 'assets/insignies/Ins_Nivell_07_Superusuari.jpg',
         emblema: '⚡',
         color: 'text-purple-400',
@@ -93,9 +93,9 @@ export const NIVELLS = [
     {
         nivell: 8,
         codi: 'N8',
-        nom: 'Hacker Ètic',
-        minXP: 1500,
-        nextXP: 1750,
+        nom: 'Hacker ètic',
+        minXP: 1900,
+        nextXP: 2250,
         imatge: 'assets/insignies/Ins_Nivell_08_HackerEtic.jpg',
         emblema: '🕵️',
         color: 'text-pink-400',
@@ -106,8 +106,8 @@ export const NIVELLS = [
         nivell: 9,
         codi: 'N9',
         nom: 'Mestre del Codi',
-        minXP: 1750,
-        nextXP: 2000,
+        minXP: 2250,
+        nextXP: 2600,
         imatge: 'assets/insignies/Ins_Nivell_09_MestreDelCodi.jpg',
         emblema: '👑',
         color: 'text-amber-400',
@@ -118,8 +118,8 @@ export const NIVELLS = [
         nivell: 10,
         codi: 'N10',
         nom: 'Arquitecte de Sistemes',
-        minXP: 2000,
-        nextXP: 2250,
+        minXP: 2600,
+        nextXP: 2950,
         imatge: 'assets/insignies/Ins_Nivell_09_MestreDelCodi.jpg',
         emblema: '🏛️',
         color: 'text-teal-400',
@@ -130,8 +130,8 @@ export const NIVELLS = [
         nivell: 11,
         codi: 'N11',
         nom: 'Ciberguardià Digital',
-        minXP: 2250,
-        nextXP: 2500,
+        minXP: 2950,
+        nextXP: 3300,
         imatge: 'assets/insignies/Ins_Nivell_09_MestreDelCodi.jpg',
         emblema: '🛡️✨',
         color: 'text-violet-400',
@@ -142,7 +142,7 @@ export const NIVELLS = [
         nivell: 12,
         codi: 'N12',
         nom: 'Llegenda Digital',
-        minXP: 2500,
+        minXP: 3300,
         nextXP: null,
         imatge: 'assets/insignies/Ins_Nivell_09_MestreDelCodi.jpg',
         emblema: '🌌',
@@ -232,20 +232,28 @@ export const INSIGNIES = [
     { id: 'B1_A11', nom: 'Influencer Responsable', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_Act_11_Influencer.jpg', descripcio: 'Anàlisi crítica dels missatges dels creadors.' },
     { id: 'B1_A12', nom: 'Test B1 Superat', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_Act_12_TestSuperat.jpg', descripcio: 'Avaluació oficial del Bloc 1 superada.' },
 
-    // Bloc 2: Reptes Plataforma Web
-    { id: 'B2_R1', nom: 'Repte 1 - Estructura Bàsica', categoria: 'ACTIVITAT', punts: 25, imatge: 'assets/insignies/Ins_B2R1.png', descripcio: 'Informàtica, ordinador i dispositius digitals.' },
-    { id: 'B2_R2', nom: 'Repte 2 - Hardware', categoria: 'ACTIVITAT', punts: 25, imatge: 'assets/insignies/Ins_B2R2.png', descripcio: 'Components interns i perifèrics d\'un ordinador.' },
-    { id: 'B2_R3', nom: 'Repte 3 - Software', categoria: 'ACTIVITAT', punts: 25, imatge: 'assets/insignies/Ins_B2R3.png', descripcio: 'Sistemes operatius, fitxers i aplicacions.' },
-    { id: 'B2_R4', nom: 'Repte 4 - Xarxes', categoria: 'ACTIVITAT', punts: 25, imatge: 'assets/insignies/Ins_B2R4.png', descripcio: 'Internet, routers, adreces IP i connexions.' },
-    { id: 'B2_R5', nom: 'Repte 5 - Societat Digital', categoria: 'ACTIVITAT', punts: 25, imatge: 'assets/insignies/Ins_B2R5.png', descripcio: 'Obsolescència programada i petjada ecològica.' },
-    { id: 'B2_R6', nom: 'Repte 6 - Info Extra', categoria: 'ACTIVITAT', punts: 25, imatge: 'assets/insignies/Ins_B2R6.png', descripcio: 'Curiositats i avanços tecnològics.' },
-    { id: 'B2_R7', nom: 'Repte 7 - Comentari Personal', categoria: 'ACTIVITAT', punts: 25, imatge: 'assets/insignies/Ins_B2R7.png', descripcio: 'Reflexió sobre el futur de la tecnologia.' },
+    // Bloc 2: Tasques i Reptes d'Aules (Word / Pràctica)
+    { id: 'B2_R1', nom: 'Repte 1 - Estructura Bàsica', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_B2R1.png', descripcio: 'Informàtica, ordinador i dispositius digitals.' },
+    { id: 'B2_R2', nom: 'Repte 2 - Hardware', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_B2R2.png', descripcio: 'Components interns i perifèrics d\'un ordinador.' },
+    { id: 'B2_R3', nom: 'Repte 3 - Software', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_B2R3.png', descripcio: 'Sistemes operatius, fitxers i aplicacions.' },
+    { id: 'B2_R4', nom: 'Repte 4 - Xarxes', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_B2R4.png', descripcio: 'Internet, routers, adreces IP i connexions.' },
+    { id: 'B2_R5', nom: 'Repte 5 - Societat Digital', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_B2R5.png', descripcio: 'Obsolescència programada i petjada ecològica.' },
+    { id: 'B2_R6', nom: 'Repte 6 - Info Extra', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_B2R6.png', descripcio: 'Curiositats i avanços tecnològics.' },
+    { id: 'B2_R7', nom: 'Repte 7 - Comentari Personal', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_B2R7.png', descripcio: 'Reflexió sobre el futur de la tecnologia.' },
 
-    // Bloc 3: Pràctiques de Cerca
-    { id: 'B3_P1', nom: 'Com Buscar a la Web', categoria: 'ACTIVITAT', punts: 25, imatge: 'assets/insignies/Ins_B3_P1.jpg', descripcio: 'Buscadors avançats i filtres de cerca.' },
-    { id: 'B3_P2', nom: 'Pràctica Disney', categoria: 'ACTIVITAT', punts: 25, imatge: 'assets/insignies/Ins_B3_P2.jpg', descripcio: 'Cerca guiada de fonts d\'informació.' },
-    { id: 'B3_P3', nom: 'Pràctica 1945', categoria: 'ACTIVITAT', punts: 25, imatge: 'assets/insignies/Ins_B3_P3.jpg', descripcio: 'Verificació històrica i fiabilitat de dades.' },
-    { id: 'B3_P4', nom: 'Coneix La Vall', categoria: 'ACTIVITAT', punts: 25, imatge: 'assets/insignies/Ins_B3_P4.jpg', descripcio: 'Recerca local i síntesi de continguts.' },
+    // Bloc 3: Pràctiques de Cerca a Aules
+    { id: 'B3_P1', nom: 'Com Buscar', categoria: 'ACTIVITAT', punts: 100, imatge: 'assets/insignies/Ins_B3_P1.jpg', descripcio: 'Buscadors avançats i filtres de cerca.' },
+    { id: 'B3_P2', nom: 'Disney', categoria: 'ACTIVITAT', punts: 100, imatge: 'assets/insignies/Ins_B3_P2.jpg', descripcio: 'Cerca guiada de fonts d\'informació.' },
+    { id: 'B3_P3', nom: '1945', categoria: 'ACTIVITAT', punts: 100, imatge: 'assets/insignies/Ins_B3_P3.jpg', descripcio: 'Verificació històrica i fiabilitat de dades.' },
+    { id: 'B3_P4', nom: 'Coneix La Vall', categoria: 'ACTIVITAT', punts: 100, imatge: 'assets/insignies/Ins_B3_P4.jpg', descripcio: 'Recerca local i síntesi de continguts.' },
+
+    // Bloc 4: Tasques de Presentacions Digitals a Aules
+    { id: 'B4_P1', nom: 'Presentació Meravelles', categoria: 'ACTIVITAT', punts: 100, imatge: 'assets/insignies/Ins_B4_PresentacionsDigitals.jpg', descripcio: 'Disseny responsable i exposició de les meravelles del món.' },
+    { id: 'B4_P2', nom: 'Presentació Pròpia', categoria: 'ACTIVITAT', punts: 300, imatge: 'assets/insignies/Ins_B4_PresentacionsDigitals.jpg', descripcio: 'Creació de presentació i exposició de tema lliure propi.' },
+
+    // Bloc 5: Tasques de Pensament Computacional i Programació a Aules
+    { id: 'B5', nom: 'Code.org', categoria: 'ACTIVITAT', punts: 300, imatge: 'assets/insignies/Ins_B5A_Programacio.jpg', descripcio: 'Resolució dels reptes de pensament computacional a Code.org.' },
+    { id: 'B5_P1', nom: 'Code.org', categoria: 'ACTIVITAT', punts: 300, imatge: 'assets/insignies/Ins_B5A_Programacio.jpg', descripcio: 'Resolució dels reptes de pensament computacional a Code.org.' },
 
     // Insígnies de Superació de Blocs (OK = Verd, PRO = Daurat)
     { id: 'B1_OK', nom: 'Bloc 1 Superat', categoria: 'SUPERAT', punts: 0, imatge: 'assets/insignies/Ins_B1A_IdentitatDigital.jpg', descripcio: 'Identitat Digital completada amb èxit.' },
@@ -343,3 +351,4 @@ export function getBadgeCategoryStyle(categoria) {
 export function getBadgeById(id) {
     return INSIGNIES.find(b => b.id === id) || null;
 }
+
