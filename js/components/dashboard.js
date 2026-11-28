@@ -1,7 +1,8 @@
-// Tauler principal de l'alumnat (Mapa de la Missió)
+// Tauler principal de l'alumnat (Mapa de la Missió) amb disseny per Pestanyes (Estil PIAR)
 import { state } from '../state.js';
 import { BLOCS } from '../data/continguts.js';
 import { sound } from '../audio.js';
+import { getLevelForXP } from '../data/gamificacio.js';
 
 export function renderDashboard() {
     const main = document.getElementById('main-content');
@@ -9,110 +10,100 @@ export function renderDashboard() {
 
     const student = state.currentStudent;
     const progress = student ? (state.progress[student.id] || {}) : {};
+    const lvl = getLevelForXP(student ? student.punts : 0);
 
-    // Càlcul d'estadístiques
+    // Pestanya activa de blocs (per defecte Bloc 2 - Dispositius Digitals)
+    if (!state.activeBlocTab) {
+        state.activeBlocTab = 'B2';
+    }
+    const currentBlocTab = state.activeBlocTab;
+
+    // Càlcul d'estadístiques globals
     let totalReptesCompletats = 0;
     Object.values(progress).forEach(p => {
         if (p.completat) totalReptesCompletats++;
     });
 
-    // Construcció de la vista de blocs
-    const blocsHtml = BLOCS.map(bloc => {
-        const hasUnlocked = bloc.reptes.some(r => state.isRepteUnlocked(r.id));
-        const reptesHtml = bloc.reptes.map(repte => {
-            const isUnlocked = state.isRepteUnlocked(repte.id);
-            const userProg = progress[repte.id];
-            const isCompleted = userProg && userProg.completat;
-            const puntsGuanyats = userProg ? userProg.punts : 0;
+    // Detectar el repte actiu de hui (estil PIAR / Gerard)
+    // Busquem el primer repte desbloquejat no completat del Bloc 2 (o el primer desbloquejat)
+    const bloc2 = BLOCS.find(b => b.id === 'B2');
+    let activeRepteHui = null;
+    if (bloc2 && bloc2.reptes) {
+        activeRepteHui = bloc2.reptes.find(r => state.isRepteUnlocked(r.id) && !(progress[r.id] && progress[r.id].completat));
+        if (!activeRepteHui) {
+            // Si ja els ha completat tots o no n'hi ha cap pendent, agafar el Repte 1
+            activeRepteHui = bloc2.reptes[0];
+        }
+    }
+    const isRepteHuiCompleted = activeRepteHui && progress[activeRepteHui.id] && progress[activeRepteHui.id].completat;
 
-            let badgeHtml = '';
-            let cardClass = '';
+    // Obtenir el bloc seleccionat per la pestanya
+    const activeBloc = BLOCS.find(b => b.id === currentBlocTab) || BLOCS[1]; // fallback a Bloc 2
 
-            if (isCompleted) {
-                badgeHtml = `
-                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-600/50 shadow-sm">
-                        ✓ Superat (+${puntsGuanyats} XP)
-                    </span>
-                `;
-                cardClass = 'border-emerald-600/40 bg-slate-900/90 hover:border-emerald-500/80 hover:shadow-emerald-950/30';
-            } else if (isUnlocked) {
-                badgeHtml = `
-                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-blue-950/80 text-blue-300 border border-blue-600/50">
-                        ⚡ Disponible (+${repte.punts} XP)
-                    </span>
-                `;
-                cardClass = 'border-blue-600/40 bg-slate-900/90 hover:border-blue-500 hover:shadow-blue-950/50';
-            } else {
-                badgeHtml = `
-                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-400 border border-slate-700">
-                        🔒 Pendent d'obrir pel professor
-                    </span>
-                `;
-                cardClass = 'border-slate-800 bg-slate-900/40 opacity-70 cursor-not-allowed';
-            }
+    // Renderitzar els reptes del bloc seleccionat
+    const hasUnlockedInBloc = activeBloc.reptes.some(r => state.isRepteUnlocked(r.id));
+    const reptesHtml = activeBloc.reptes.map(repte => {
+        const isUnlocked = state.isRepteUnlocked(repte.id);
+        const userProg = progress[repte.id];
+        const isCompleted = userProg && userProg.completat;
+        const puntsGuanyats = userProg ? userProg.punts : 0;
 
-            return `
-                <div class="repte-card relative p-5 rounded-2xl border transition-all duration-200 shadow-lg flex flex-col justify-between ${cardClass}">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="text-xs font-black uppercase tracking-wider text-slate-400">
-                                Repte ${repte.numero || ''}
-                            </span>
-                            ${badgeHtml}
-                        </div>
-                        <h4 class="text-base sm:text-lg font-bold text-white mb-1.5 flex items-center gap-2">
-                            ${repte.titol}
-                        </h4>
-                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
-                            ${repte.descripcio}
-                        </p>
-                    </div>
+        let badgeHtml = '';
+        let cardClass = '';
 
-                    <div class="mt-auto pt-3 border-t border-slate-800/80 flex items-center justify-between">
-                        <span class="text-xs font-bold text-amber-400 flex items-center gap-1">
-                            🏆 ${repte.punts} punts en joc
-                        </span>
-                        ${isUnlocked ? `
-                            <button data-repte-id="${repte.id}" class="btn-start-repte px-4 py-2 rounded-xl text-xs font-extrabold transition-all shadow-md ${isCompleted ? 'bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-700/50' : 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-blue-500/20 hover:scale-105'}">
-                                ${isCompleted ? 'Revisar / Repetir' : 'Començar Repte 🚀'}
-                            </button>
-                        ` : `
-                            <button disabled class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-500 cursor-not-allowed">
-                                Bloquejat
-                            </button>
-                        `}
-                    </div>
-                </div>
+        if (isCompleted) {
+            badgeHtml = `
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-600/50 shadow-sm">
+                    ✓ Superat (+${puntsGuanyats} XP)
+                </span>
             `;
-        }).join('');
+            cardClass = 'border-emerald-600/40 bg-slate-900/90 hover:border-emerald-500/80 hover:shadow-emerald-950/30';
+        } else if (isUnlocked) {
+            badgeHtml = `
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-blue-950/80 text-blue-300 border border-blue-600/50">
+                    ⚡ Disponible (+${repte.punts} XP)
+                </span>
+            `;
+            cardClass = 'border-blue-600/40 bg-slate-900/90 hover:border-blue-500 hover:shadow-blue-950/50';
+        } else {
+            badgeHtml = `
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-400 border border-slate-700">
+                    🔒 Pendent d'obrir pel professor
+                </span>
+            `;
+            cardClass = 'border-slate-800 bg-slate-900/40 opacity-70 cursor-not-allowed';
+        }
 
         return `
-            <div class="mb-12">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-800">
-                    <div class="flex items-center gap-3">
-                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr ${bloc.color} flex items-center justify-center text-2xl shadow-lg">
-                            ${bloc.icon}
-                        </div>
-                        <div>
-                            <div class="flex items-center gap-2">
-                                <span class="text-xs font-extrabold uppercase tracking-widest text-slate-400">
-                                    Bloc ${bloc.numero}
-                                </span>
-                                ${bloc.numero === 2 ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-900/60 text-blue-300 border border-blue-600/40">⭐ Tema Actual (Repte 1 Actiu)</span>' : ''}
-                                ${!hasUnlocked ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700">🔒 Bloc provisionalment tancat</span>' : ''}
-                            </div>
-                            <h3 class="text-xl sm:text-2xl font-black text-white">
-                                ${bloc.titol}
-                            </h3>
-                        </div>
+            <div class="repte-card relative p-5 rounded-2xl border transition-all duration-200 shadow-lg flex flex-col justify-between ${cardClass}">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="text-xs font-black uppercase tracking-wider text-slate-400">
+                            Repte ${repte.numero || ''}
+                        </span>
+                        ${badgeHtml}
                     </div>
-                    <p class="text-xs sm:text-sm text-slate-400 max-w-md">
-                        ${bloc.subtitol}
+                    <h4 class="text-base sm:text-lg font-bold text-white mb-1.5 flex items-center gap-2">
+                        ${repte.titol}
+                    </h4>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
+                        ${repte.descripcio}
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-                    ${reptesHtml}
+                <div class="mt-auto pt-3 border-t border-slate-800/80 flex items-center justify-between">
+                    <span class="text-xs font-bold text-amber-400 flex items-center gap-1">
+                        🏆 ${repte.punts} punts en joc
+                    </span>
+                    ${isUnlocked ? `
+                        <button data-repte-id="${repte.id}" class="btn-start-repte px-4 py-2 rounded-xl text-xs font-extrabold transition-all shadow-md ${isCompleted ? 'bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-700/50' : 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-blue-500/20 hover:scale-105'}">
+                            ${isCompleted ? 'Revisar / Repetir' : 'Començar Repte 🚀'}
+                        </button>
+                    ` : `
+                        <button disabled class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-500 cursor-not-allowed">
+                            Bloquejat
+                        </button>
+                    `}
                 </div>
             </div>
         `;
@@ -122,7 +113,7 @@ export function renderDashboard() {
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in">
             <!-- Capçalera Hero -->
             <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 border border-slate-800 p-6 sm:p-10 mb-8 shadow-2xl">
-                <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
                     <div>
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-900/50 border border-blue-500/40 text-blue-300 text-xs font-bold mb-3">
                             <span>🎮</span> Plataforma Interactiva de 1r d'ESO
@@ -135,44 +126,69 @@ export function renderDashboard() {
                         </p>
                     </div>
 
-                    <!-- Estadístiques de progrés ràpid -->
-                    <div class="flex items-center gap-4 bg-slate-900/80 border border-slate-800 p-4 rounded-2xl shadow-inner">
-                        <div class="text-center px-3 border-r border-slate-800">
-                            <span class="text-2xl sm:text-3xl font-black text-amber-400">
-                                ${student ? student.punts : 0}
-                            </span>
-                            <span class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mt-0.5">
-                                Punts XP
+                    <!-- Targeta destacada de Rang i Nivell d'XP -->
+                    <div class="flex items-center gap-4 bg-slate-900/90 border border-slate-800 p-4 rounded-2xl shadow-inner w-full lg:w-auto min-w-[300px]">
+                        <div class="relative flex-shrink-0">
+                            <img src="${lvl.imatge}" alt="${lvl.nom}" class="w-14 h-14 rounded-2xl object-cover border-2 border-slate-700 shadow-md" />
+                            <span class="absolute -bottom-1 -right-1 text-[10px] font-black px-1.5 py-0.2 rounded-full ${lvl.colorBadge} border border-slate-700 shadow-sm">
+                                ${lvl.codi}
                             </span>
                         </div>
-                        <div class="text-center px-3 border-r border-slate-800">
-                            <span class="text-2xl sm:text-3xl font-black text-emerald-400">
-                                ${totalReptesCompletats}
-                            </span>
-                            <span class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mt-0.5">
-                                Reptes Fets
-                            </span>
-                        </div>
-                        <div class="text-center px-3">
-                            <span class="text-2xl sm:text-3xl font-black text-cyan-400">
-                                ${student ? (student.grupId || student.classeId) : '1r ESO'}
-                            </span>
-                            <span class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mt-0.5">
-                                Grup
+                        <div class="flex flex-col flex-1 text-left min-w-0">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-black uppercase tracking-wider text-slate-400">Nivell Actual</span>
+                                <span class="text-xs font-extrabold text-amber-400">⚡ ${student ? student.punts : 0} XP</span>
+                            </div>
+                            <span class="text-sm sm:text-base font-black text-white truncate">${lvl.nom}</span>
+                            
+                            <!-- Barra de càrrega d'XP cap al següent nivell -->
+                            <div class="w-full bg-slate-950 rounded-full h-2 mt-1.5 border border-slate-800 overflow-hidden">
+                                <div class="bg-gradient-to-r from-blue-500 via-indigo-400 to-emerald-400 h-2 rounded-full transition-all duration-500" style="width: ${lvl.percentatgeProgres}%"></div>
+                            </div>
+                            <span class="text-[10px] text-slate-400 mt-1 font-semibold truncate">
+                                ${lvl.missatgeProgres}
                             </span>
                         </div>
                     </div>
                 </div>
 
+                <!-- Banner Acció Immediata Hero (Estil PIAR / Gerard) -->
+                ${activeRepteHui ? `
+                    <div class="mt-6 pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-gradient-to-r from-blue-900/40 via-indigo-900/30 to-cyan-950/40 border border-blue-500/30 p-4 sm:p-5 rounded-2xl shadow-lg">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-600/30 border border-blue-400/40 flex items-center justify-center text-2xl shadow-inner flex-shrink-0">
+                                🎯
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-500/40">
+                                        Repte Actiu a l'Aula
+                                    </span>
+                                    <span class="text-xs text-slate-400 font-semibold">Bloc 2: Dispositius Digitals</span>
+                                </div>
+                                <h3 class="text-base sm:text-lg font-black text-white mt-0.5">
+                                    Repte ${activeRepteHui.numero}: ${activeRepteHui.titol}
+                                </h3>
+                                <p class="text-xs text-slate-300 mt-0.5">
+                                    ${isRepteHuiCompleted ? '✓ Ja l\'has completat! Pots revisar les teues respostes o practicar mecanografia.' : 'El teu document de treball oficial a OneDrive i conceptes clau.'}
+                                </p>
+                            </div>
+                        </div>
+                        <button data-repte-id="${activeRepteHui.id}" class="btn-start-repte w-full sm:w-auto px-6 py-3 bg-gradient-to-r from-blue-500 via-indigo-500 to-cyan-500 hover:from-blue-400 hover:to-cyan-400 text-white font-black text-sm rounded-xl shadow-lg shadow-blue-500/30 hover:scale-105 transition-all whitespace-nowrap flex items-center justify-center gap-2">
+                            <span>${isRepteHuiCompleted ? 'Revisar Repte ➔' : 'Començar el Repte de hui 🚀'}</span>
+                        </button>
+                    </div>
+                ` : ''}
+
                 <!-- Banner Fast-Finisher: Mecanografia -->
-                <div class="mt-6 pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-amber-950/20 border border-amber-900/30 p-4 rounded-2xl">
+                <div class="mt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-amber-950/20 border border-amber-900/30 p-3 sm:p-4 rounded-2xl">
                     <div class="flex items-center gap-3">
-                        <span class="text-3xl">⌨️</span>
+                        <span class="text-2xl">⌨️</span>
                         <div>
-                            <h4 class="text-sm font-black text-amber-200">
+                            <h4 class="text-xs sm:text-sm font-black text-amber-200">
                                 Has acabat prompte la tasca de hui a classe?
                             </h4>
-                            <p class="text-xs text-amber-300/70">
+                            <p class="text-[11px] sm:text-xs text-amber-300/70">
                                 Entra al <strong>Gimnàs de Mecanografia</strong> per a practicar la velocitat amb els dits i sumar punts extra per al rànquing.
                             </p>
                         </div>
@@ -183,10 +199,73 @@ export function renderDashboard() {
                 </div>
             </div>
 
-            <!-- Mapa de Continguts i Reptes -->
-            ${blocsHtml}
+            <!-- Navegador de Pestanyes per Blocs (Evita l'scroll infinit) -->
+            <div class="mb-6">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+                        <span>🗺️</span> Temari i Blocs Didàctics
+                    </h2>
+                    <span class="text-xs text-slate-400 hidden sm:inline">Fes clic per a canviar de Bloc</span>
+                </div>
+
+                <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-thin">
+                    ${BLOCS.map(b => {
+                        const isActive = b.id === currentBlocTab;
+                        const isCurrentActiveBlock = b.id === 'B2';
+                        return `
+                            <button data-bloc-tab-id="${b.id}" class="btn-bloc-tab flex items-center gap-2.5 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap border ${isActive ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white border-blue-400 shadow-lg shadow-blue-500/30 scale-105' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200 hover:bg-slate-800/60'}">
+                                <span class="text-base">${b.icon}</span>
+                                <span>Bloc ${b.numero}: ${b.titol}</span>
+                                ${isCurrentActiveBlock ? '<span class="text-[9px] px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-black">⭐ EN CURS</span>' : ''}
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            </div>
+
+            <!-- Contingut del Bloc seleccionat -->
+            <div class="mb-12 bg-slate-950/60 border border-slate-850 p-6 rounded-3xl shadow-xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-800">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr ${activeBloc.color} flex items-center justify-center text-2xl shadow-lg flex-shrink-0">
+                            ${activeBloc.icon}
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-extrabold uppercase tracking-widest text-slate-400">
+                                    Bloc ${activeBloc.numero}
+                                </span>
+                                ${activeBloc.numero === 2 ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-900/60 text-blue-300 border border-blue-600/40">⭐ Tema Actual (Reptes Oberts)</span>' : ''}
+                                ${!hasUnlockedInBloc ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700">🔒 Bloc provisionalment tancat</span>' : ''}
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-black text-white">
+                                ${activeBloc.titol}
+                            </h3>
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-400 max-w-md">
+                        ${activeBloc.subtitol}
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                    ${reptesHtml}
+                </div>
+            </div>
         </div>
     `;
+
+    // Connectar esdeveniments dels botons de pestanyes
+    document.querySelectorAll('.btn-bloc-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const blocId = btn.getAttribute('data-bloc-tab-id');
+            if (blocId && blocId !== state.activeBlocTab) {
+                sound.playClick();
+                state.activeBlocTab = blocId;
+                renderDashboard();
+            }
+        });
+    });
 
     // Connectar esdeveniments dels botons de reptes
     document.querySelectorAll('.btn-start-repte').forEach(btn => {

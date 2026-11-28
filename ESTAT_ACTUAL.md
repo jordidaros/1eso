@@ -3,7 +3,7 @@
 **Projecte:** Plataforma Web Educativa - *Taller de Relacions Digitals Responsables (1r ESO)*  
 **Centre:** IES Benigasló (Curs 2026-2027)  
 **Professors:** Jordi Daròs i Alfonso  
-**Data d'actualització:** 27 de novembre de 2026 (23:55)
+**Data d'actualització:** 28 de novembre de 2026 (11:20)
 
 ---
 
@@ -62,6 +62,29 @@
     - Comptador o eina d'exportació que indique quants punts cal sumar a Aules a partir de les activitats fetes a la web.
   - **Panell de l'Alumne:**
     - Targeta clara al seu perfil que desglosse el seu Total XP: punts del Bloc 1 (Aules) + punts de la Plataforma Web.
+
+### 5. Redisseny del Tauler de l'Alumnat (Enfocament Híbrid estil Gerard/PIAR)
+- **Objectiu:** Reduir la fricció en arribar a classe, evitant scroll innecessari i guiant directament al treball actiu.
+- **Accions:**
+  - **Botó d'acció ràpida al Hero:** Banner gran i directe (*«🚀 Continuar el Repte de hui: B2_R1 ➔»*) perquè l'alumnat comence amb 1 sol clic.
+  - **Selector de Blocs per Pestanyes (*Tabs*):** Organitzar els blocs en pestanyes visuals. El **Bloc 2 (Dispositius Digitals)** es mostrarà obert per defecte, mantenint el Bloc 1 a l'històric accessible sense omplir la pantalla de scroll.
+
+### 6. Mode «Previsualitzar com a alumne» al Panell Docent
+- **Objectiu:** Permetre al professorat verificar exactament com veu la plataforma un alumne de cada classe (BCE, FG o AD) sense haver de tancar sessió ni crear comptes ficticis.
+- **Acció:** Afegir un botó/selector al panell de control docent per a navegar simulant un grup concret amb els seus reptes bloquejats o desbloquejats en temps real.
+
+### 7. Sistema de Gamificació: Punts, Nivells i Insígnies
+- **Punts en joc per Repte:**
+  - 50 punts per l'entrega principal del document en Word (corregit manualment a Aules pel docent).
+  - 25 punts addicionals automàtics a la plataforma per fer correctament les tasques de diagnòstic i el qüestionari de resum.
+- **Calibració de Nivells:**
+  - **Nivells 1 a 4 (BLINDATS):** Es mantenen intactes (N1: 0-99, N2: 100-299, N3: 300-599, N4: 600-899) perquè cap alumne perda el seu nivell actual.
+  - **Nivells superiors (Ajust/Ampliació):** Valorar ampliar els llindars a partir del Nivell 5 o afegir nous nivells superiors (Nivell 10, 11, etc.) per a absorbir els nous punts totals de final de curs (fins a 2.500-2.800 XP).
+- **Indicador Visual del Nivell:**
+  - Mostrar el màxim nivell assolit (N1..N9+) de manera ben visible al costat del nom i l'avatar de l'alumne a la barra de navegació i al perfil.
+- **Pendent de valorar:**
+  - Opció perquè cada alumne puga triar una **insígnia destacada** per a lluir-la públicament al costat del seu avatar.
+  - Revisar les imatges d'insígnies que es depositen a `assets/insignies` per a decidir si s'utilitzen tal qual o s'adapten al format de la plataforma.
 
 ---
 

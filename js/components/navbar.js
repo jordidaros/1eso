@@ -1,6 +1,7 @@
 // Barra de navegació principal
 import { state } from '../state.js';
 import { AVATARS } from '../data/defaultStudents.js';
+import { getLevelForXP } from '../data/gamificacio.js';
 
 export function renderNavbar() {
     const nav = document.getElementById('navbar-container');
@@ -13,23 +14,52 @@ export function renderNavbar() {
     let userSection = '';
     if (student) {
         const avatarObj = AVATARS.find(a => a.id === student.avatar) || AVATARS[0];
+        const lvl = getLevelForXP(student.punts || 0);
+
         userSection = `
-            <div class="flex items-center gap-3 bg-slate-800/80 border border-slate-700/80 px-3 py-1.5 rounded-2xl shadow-inner">
+            <div class="flex items-center gap-3 bg-slate-900/90 border border-slate-800 px-3 py-1.5 rounded-2xl shadow-inner">
+                <!-- Avatar de l'alumne -->
                 <button id="btn-change-avatar" title="Canvia el teu avatar" class="text-2xl hover:scale-125 transition-transform">
                     ${avatarObj.icon}
                 </button>
-                <div class="flex flex-col text-left">
-                    <span class="text-sm font-bold text-slate-100 flex items-center gap-1.5">
-                        ${student.alies}
-                        <span class="text-xs px-2 py-0.5 rounded-full bg-blue-900/60 text-blue-300 border border-blue-700/50">
-                            ${student.grupId || student.classeId}
-                        </span>
-                    </span>
-                    <span class="text-xs font-black text-amber-400 flex items-center gap-1">
-                        ⚡ ${student.punts || 0} XP
+
+                <!-- Insígnia del Nivell actual -->
+                <div class="relative group cursor-pointer" title="${lvl.nom} (${lvl.puntsActuals} XP)">
+                    <img src="${lvl.imatge}" alt="${lvl.nom}" class="w-8 h-8 rounded-xl object-cover border border-slate-700 shadow-sm transition-transform group-hover:scale-110" />
+                    <span class="absolute -bottom-1 -right-1 text-[9px] font-black px-1 rounded bg-slate-950/90 text-amber-400 border border-slate-700">
+                        ${lvl.codi}
                     </span>
                 </div>
-                <button id="btn-logout" title="Eixir de la sessió" class="ml-2 text-slate-400 hover:text-rose-400 text-xs px-2 py-1 rounded-lg hover:bg-slate-700/50 transition-colors">
+
+                <!-- Dades de l'alumne i barra de nivell -->
+                <div class="flex flex-col text-left min-w-[120px]">
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-xs sm:text-sm font-black text-slate-100 truncate max-w-[100px]">
+                            ${student.alies}
+                        </span>
+                        <span class="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-blue-900/60 text-blue-300 border border-blue-700/50">
+                            ${student.grupId || student.classeId}
+                        </span>
+                    </div>
+
+                    <!-- Punts XP i text de progrés -->
+                    <div class="flex items-center justify-between text-[11px] font-black text-amber-400">
+                        <span>⚡ ${student.punts || 0} XP</span>
+                        <span class="text-[9px] text-slate-400 font-semibold truncate max-w-[140px] hidden lg:inline ml-1">
+                            ${lvl.esMaximNivell ? '👑 Màxim' : `Falten ${lvl.puntsFalten} per a ${lvl.seguentNivell?.nom}`}
+                        </span>
+                    </div>
+
+                    <!-- Mini barra de progrés -->
+                    ${!lvl.esMaximNivell ? `
+                        <div class="w-full bg-slate-950 rounded-full h-1 mt-0.5 border border-slate-800 overflow-hidden">
+                            <div class="bg-gradient-to-r from-blue-500 via-indigo-400 to-emerald-400 h-1 rounded-full transition-all duration-300" style="width: ${lvl.percentatgeProgres}%"></div>
+                        </div>
+                    ` : ''}
+                </div>
+
+                <!-- Botó d'eixir -->
+                <button id="btn-logout" title="Eixir de la sessió" class="ml-1 text-slate-400 hover:text-rose-400 text-xs px-2 py-1 rounded-lg hover:bg-slate-800 transition-colors">
                     Eixir
                 </button>
             </div>
