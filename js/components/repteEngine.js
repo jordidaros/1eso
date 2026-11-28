@@ -240,9 +240,14 @@ export function renderRepteEngine() {
                     ← Tornar al Mapa
                 </button>
                 <div class="flex items-center gap-2">
-                    <span class="text-xs font-black text-amber-400 bg-amber-950/60 border border-amber-700/50 px-3 py-1.5 rounded-xl">
-                        ⚡ +${currentRepte.punts} XP
-                    </span>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-xs font-black text-amber-400 bg-amber-950/60 border border-amber-700/50 px-3 py-1.5 rounded-xl shadow-sm" title="Puntuació Total del Repte">
+                            🏆 75 XP Totals
+                        </span>
+                        <span class="text-[11px] font-bold text-blue-300 bg-blue-950/60 border border-blue-800/50 px-2.5 py-1.5 rounded-xl hidden sm:inline-block" title="25 XP del qüestionari web + 50 XP per l'entrega del document en Word a Aules">
+                            💻 25 XP Web + 📄 50 XP Aules
+                        </span>
+                    </div>
                     ${isCompleted ? `
                         <span class="text-xs font-extrabold text-emerald-300 bg-emerald-950/60 border border-emerald-700/50 px-3 py-1.5 rounded-xl">
                             ✓ Completat
@@ -275,8 +280,9 @@ export function renderRepteEngine() {
 
             <!-- Botó per a Finalitzar i Guardar Punts -->
             <div class="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <span class="text-xs text-slate-400 text-center sm:text-left">
-                    Completa la guia i el test final per a registrar la teua nota i els punts d'experiència.
+                <span class="text-xs text-slate-400 text-center sm:text-left leading-relaxed">
+                    Completa la guia i el test per a sumar <strong>+25 XP Web</strong>.<br/>
+                    <span class="text-blue-300 text-[11px]">Recorda que en entregar el teu Word a Aules el professor sumarà els <strong>+50 XP restants</strong> (75 XP totals).</span>
                 </span>
                 <button id="btn-submit-repte" class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 text-white font-extrabold text-sm rounded-2xl shadow-xl shadow-emerald-950/50 hover:scale-105 transition-all">
                     Registrar el Repte i Sumar XP 🚀
@@ -610,8 +616,9 @@ function handleSubmitRepte(blocId, repteId, puntsMax) {
                         <span class="text-xs text-slate-400 block mb-0.5">La teua Nota al Test Final:</span>
                         <span class="text-2xl font-black text-emerald-400">${nota} / 10</span>
                     </div>
-                    <p class="text-xs text-slate-300 mb-5">
-                        Has aconseguit <strong class="text-amber-400">+${puntsAconseguits} punts XP</strong> per al teu rànquing.
+                    <p class="text-xs text-slate-300 mb-5 leading-relaxed">
+                        Has aconseguit <strong class="text-amber-400">+${puntsAconseguits} XP Web</strong> per al teu rànquing.<br/>
+                        <span class="text-[11px] text-blue-300 mt-1.5 block">Recorda entregar el teu Word a Aules per a aconseguir els <strong>+50 XP restants</strong> (75 XP en total)!</span>
                     </p>
                     <button id="modal-celebrate-close" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs py-3.5 rounded-xl shadow-lg transition">
                         Continuar la Missió ➔

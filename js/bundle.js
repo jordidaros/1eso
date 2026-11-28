@@ -58,6 +58,14 @@
     ];
 
     const DEFAULT_STUDENTS = [
+        // Alumne de Prova per a test i revisió del professor
+        { 
+            id: 's-test-01', nomReal: 'Usuari de Prova', nia: '10829999', password: 'ies1234', pin: '1234', alies: 'TesterPro', classeId: 'BCE', grupId: '1B', avatar: 'robot-1', onboardingCompletat: true, 
+            punts: 825, punts_aules: 550,
+            insignies: ['B1_OK', 'B1_PRO', 'ESP_01', 'ESP_02', 'ESP_03', 'ESP_13'],
+            insigniaDestacada: 'ESP_13',
+            mecaStats: { maxLevel: 5, records: { 'mec-1': { maxPpm: 42, bestPrecisio: 98, completions: 3 } } }
+        },
         // Classe BCE (Professor: Jordi Daròs)
         { 
             id: 's-b-01', nomReal: 'Àlex Martínez Soler', nia: '10821001', password: 'ies1234', pin: '1234', alies: 'CiberÀlex', classeId: 'BCE', grupId: '1B', avatar: 'robot-1', onboardingCompletat: true, punts: 450,
@@ -512,7 +520,7 @@
                     numero: 1,
                     titol: 'Estructura Bàsica i Introducció',
                     descripcio: 'Descobrix què és un dispositiu digital, un ordinador i la ciència de la informàtica, i arranca el teu document oficial de treball a OneDrive.',
-                    punts: 100,
+                    punts: 25,
 
                     // 1. Escalfament / Activitat inicial de diagnòstic abans d'obrir el Word
                     activitatInicial: {
@@ -656,7 +664,7 @@
                     numero: 2,
                     titol: 'Hardware (Maquinari)',
                     descripcio: 'Obrim la caixa de l\'ordinador: la Unitat Central, els perifèrics i l\'emmagatzematge.',
-                    punts: 150,
+                    punts: 25,
                     teoria: {
                         partsPrincipals: [
                             { nom: 'Placa Base (Motherboard)', desc: 'La gran placa de circuits on es connecten tots els components de l\'ordinador.' },
@@ -706,7 +714,7 @@
                     numero: 3,
                     titol: 'Software (Programari)',
                     descripcio: 'L\'ànima de l\'ordinador: Sistemes Operatius, aplicacions i programari lliure.',
-                    punts: 120,
+                    punts: 25,
                     teoria: {
                         resum: 'El Programari és la part lògica i intangible de l\'ordinador. El Sistema Operatiu (com LliureX o Windows) gestiona la màquina i permet executar aplicacions d\'usuari.'
                     },
@@ -736,7 +744,7 @@
                     numero: 4,
                     titol: 'Xarxes d\'Ordinadors i Internet',
                     descripcio: 'Com es connecten els equips, tipus de xarxes i què és una Adreça IP.',
-                    punts: 120,
+                    punts: 25,
                     teoria: {
                         resum: 'Una xarxa d\'àrea local (LAN) connecta els equips de l\'aula. El Router connecta la nostra xarxa a Internet (WAN). Cada dispositiu s\'identifica amb una Adreça IP única.'
                     },
@@ -766,7 +774,7 @@
                     numero: 5,
                     titol: 'Societat Digital: Bretxa i Obsolescència',
                     descripcio: 'L\'impacte de la tecnologia en les persones i el medi ambient.',
-                    punts: 120,
+                    punts: 25,
                     teoria: {
                         resum: 'L\'obsolescència programada planifica la fi útil d\'un producte per a forçar el consum. Genera Residus d\'Aparells Elèctrics i Electrònics (RAEE). Reparar i reutilitzar és clau.'
                     },
@@ -787,7 +795,7 @@
                     numero: 6,
                     titol: 'Ergonomia i Unitats de Mesura',
                     descripcio: 'Salut física davant la pantalla i escala de mesura de la informació (Bytes).',
-                    punts: 140,
+                    punts: 25,
                     teoria: {
                         resum: 'Postura correcta: esquena recta recolzada, ulls a l\'altura de la vora superior del monitor i peus plans a terra. 1 Byte = 8 bits. 1 Kilobyte = 1.024 Bytes. 1 Megabyte = 1.024 KB. 1 Gigabyte = 1.024 MB.'
                     },
@@ -817,7 +825,7 @@
                     numero: 7,
                     titol: 'Comentari Personal i l\'Ordinador del Futur',
                     descripcio: 'Expressa la teua opinió del treball i imagina els ordinadors de l\'any 2050.',
-                    punts: 150,
+                    punts: 25,
                     teoria: {
                         resum: 'En este repte final, respon les preguntes de reflexió personal. El que escrigues es guardarà directament en el panell del professor per a ser avaluat.'
                     },
@@ -1482,6 +1490,57 @@
             this.notify();
             return { ok: true };
         }
+
+        getStudentBadges(studentId) {
+            const student = this.students.find(s => s.id === studentId) || this.currentStudent;
+            if (!student) return [];
+
+            const manualBadges = Array.isArray(student.insignies) ? student.insignies : [];
+
+            const sProg = this.progress[student.id] || {};
+            const repteBadges = [];
+            Object.keys(sProg).forEach(rId => {
+                if (sProg[rId] && sProg[rId].completat) {
+                    repteBadges.push(rId);
+                }
+            });
+
+            const lvl = getLevelForXP(student.punts || 0);
+            const levelBadges = [];
+            for (let i = 1; i <= lvl.nivell; i++) {
+                levelBadges.push(`N${i}`);
+            }
+
+            const aulesBadges = [];
+            const puntsAules = student.punts_aules || student.punts || 0;
+            const numAules = Math.min(12, Math.floor(puntsAules / 50));
+            for (let i = 1; i <= numAules; i++) {
+                aulesBadges.push(`B1_A${i}`);
+            }
+
+            return Array.from(new Set([...manualBadges, ...repteBadges, ...levelBadges, ...aulesBadges]));
+        }
+
+        setInsigniaDestacada(badgeId) {
+            if (!this.currentStudent) return false;
+            if (this.currentStudent.insigniaDestacada === badgeId) {
+                this.currentStudent.insigniaDestacada = null;
+            } else {
+                this.currentStudent.insigniaDestacada = badgeId;
+            }
+
+            const idx = this.students.findIndex(s => s.id === this.currentStudent.id);
+            if (idx >= 0) {
+                this.students[idx] = { ...this.currentStudent };
+            }
+
+            this.saveStudents();
+            localStorage.setItem('rdr_session_student', JSON.stringify(this.currentStudent));
+            supabaseManager.saveAlumne(this.currentStudent);
+            this.notify();
+            return true;
+        }
+
         addStudent(nomReal, nia, classeId, grupId, password) {
             const cleanNia = (nia || '').toString().trim();
             const cleanPass = (password || 'ies2026').toString().trim();
@@ -1780,6 +1839,73 @@
         };
     }
 
+    const CATEGORIES_INSIGNIA = {
+        PRO: { nom: 'Superació PRO', colorVora: 'border-amber-400', glow: 'hover:shadow-[0_0_15px_rgba(251,191,36,0.6)]', badgePill: 'bg-amber-950/80 border-amber-500/60 text-amber-300', icon: '🥇' },
+        SUPERAT: { nom: 'Bloc Superat', colorVora: 'border-emerald-500', glow: 'hover:shadow-[0_0_15px_rgba(16,185,129,0.5)]', badgePill: 'bg-emerald-950/80 border-emerald-500/60 text-emerald-300', icon: '🟢' },
+        ACTIVITAT: { nom: 'Activitat / Repte Curricular', colorVora: 'border-blue-500', glow: 'hover:shadow-[0_0_15px_rgba(59,130,246,0.5)]', badgePill: 'bg-blue-950/80 border-blue-500/60 text-blue-300', icon: '🔵' },
+        ESPECIAL: { nom: 'Insígnia Especial', colorVora: 'border-purple-500', glow: 'hover:shadow-[0_0_15px_rgba(168,85,247,0.5)]', badgePill: 'bg-purple-950/80 border-purple-500/60 text-purple-300', icon: '🟣' },
+        KAHOOT_1: { nom: '1r Podi Kahoot (Or)', colorVora: 'border-yellow-400', glow: 'hover:shadow-[0_0_15px_rgba(250,204,21,0.7)]', badgePill: 'bg-yellow-950/80 border-yellow-400/80 text-yellow-300', icon: '🏆' },
+        KAHOOT_2: { nom: '2n Podi Kahoot (Plata)', colorVora: 'border-slate-300', glow: 'hover:shadow-[0_0_15px_rgba(203,213,225,0.6)]', badgePill: 'bg-slate-800/80 border-slate-400/60 text-slate-200', icon: '🥈' },
+        KAHOOT_3: { nom: '3r Podi Kahoot (Bronze)', colorVora: 'border-amber-700', glow: 'hover:shadow-[0_0_15px_rgba(180,83,9,0.5)]', badgePill: 'bg-amber-950/90 border-amber-700/60 text-amber-400', icon: '🥉' },
+        PENALITZACIO: { nom: 'Atenció / Incidència', colorVora: 'border-rose-600', glow: 'hover:shadow-[0_0_15px_rgba(225,29,72,0.6)]', badgePill: 'bg-rose-950/80 border-rose-600/70 text-rose-300', icon: '🔴' }
+    };
+
+    const INSIGNIES = [
+        { id: 'B1_A1', nom: 'Envia Imatge', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_Act_01_Mailer.jpg', descripcio: 'Enviament d\'imatges per correu d\'estudiant.' },
+        { id: 'B1_A2', nom: 'Penja Imatge', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_Act_02_Auler.jpg', descripcio: 'Pujada de tasques multimèdia a Aules.' },
+        { id: 'B1_A3', nom: 'Canvia Perfil', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_Act_03_Perfilat.jpg', descripcio: 'Configuració inicial del perfil d\'usuari.' },
+        { id: 'B1_A4', nom: 'Carpetes OneDrive', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_Act_04_OneDriver.jpg', descripcio: 'Estructuració ordenada de carpetes al núvol.' },
+        { id: 'B1_A5', nom: 'Horari Digital', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_Act_05_HorariDigital.jpg', descripcio: 'Creació de taules d\'horari escolar a Word.' },
+        { id: 'B1_A6', nom: 'Connecta Aules-Microsoft', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_Act_06_Connectat.jpg', descripcio: 'Enllaç del compte educatiu GVA amb Aules.' },
+        { id: 'B1_A7', nom: 'Avatar Creat', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_Act_07_AvatarCreat.jpg', descripcio: 'Disseny d\'un avatar representatiu i segur.' },
+        { id: 'B1_A8', nom: 'Conceptes Identitat', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_Act_08_Investigador.jpg', descripcio: 'Diferenciació d\'empremta i reputació digital.' },
+        { id: 'B1_A9', nom: 'Cibersegur (Vídeo Virgínia)', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_Act_09_Cibersegur.jpg', descripcio: 'Prevenció de fraus i privadesa a xarxes.' },
+        { id: 'B1_A10', nom: 'Netiquetat', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_Act_10_Netiquetat.jpg', descripcio: 'Bones normes de convivència a la xarxa.' },
+        { id: 'B1_A11', nom: 'Influencer Responsable', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_Act_11_Influencer.jpg', descripcio: 'Anàlisi crítica dels missatges dels creadors.' },
+        { id: 'B1_A12', nom: 'Test B1 Superat', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_Act_12_TestSuperat.jpg', descripcio: 'Avaluació oficial del Bloc 1 superada.' },
+        { id: 'B2_R1', nom: 'Repte 1 - Estructura Bàsica', categoria: 'ACTIVITAT', punts: 25, imatge: 'assets/insignies/Ins_B2R1.png', descripcio: 'Informàtica, ordinador i dispositius digitals.' },
+        { id: 'B2_R2', nom: 'Repte 2 - Hardware', categoria: 'ACTIVITAT', punts: 25, imatge: 'assets/insignies/Ins_B2R2.png', descripcio: 'Components interns i perifèrics d\'un ordinador.' },
+        { id: 'B2_R3', nom: 'Repte 3 - Software', categoria: 'ACTIVITAT', punts: 25, imatge: 'assets/insignies/Ins_B2R3.png', descripcio: 'Sistemes operatius, fitxers i aplicacions.' },
+        { id: 'B2_R4', nom: 'Repte 4 - Xarxes', categoria: 'ACTIVITAT', punts: 25, imatge: 'assets/insignies/Ins_B2R4.png', descripcio: 'Internet, routers, adreces IP i connexions.' },
+        { id: 'B2_R5', nom: 'Repte 5 - Societat Digital', categoria: 'ACTIVITAT', punts: 25, imatge: 'assets/insignies/Ins_B2R5.png', descripcio: 'Obsolescència programada i petjada ecològica.' },
+        { id: 'B2_R6', nom: 'Repte 6 - Info Extra', categoria: 'ACTIVITAT', punts: 25, imatge: 'assets/insignies/Ins_B2R6.png', descripcio: 'Curiositats i avanços tecnològics.' },
+        { id: 'B2_R7', nom: 'Repte 7 - Comentari Personal', categoria: 'ACTIVITAT', punts: 25, imatge: 'assets/insignies/Ins_B2R7.png', descripcio: 'Reflexió sobre el futur de la tecnologia.' },
+        { id: 'B3_P1', nom: 'Com Buscar a la Web', categoria: 'ACTIVITAT', punts: 25, imatge: 'assets/insignies/Ins_B3_P1.jpg', descripcio: 'Buscadors avançats i filtres de cerca.' },
+        { id: 'B3_P2', nom: 'Pràctica Disney', categoria: 'ACTIVITAT', punts: 25, imatge: 'assets/insignies/Ins_B3_P2.jpg', descripcio: 'Cerca guiada de fonts d\'informació.' },
+        { id: 'B3_P3', nom: 'Pràctica 1945', categoria: 'ACTIVITAT', punts: 25, imatge: 'assets/insignies/Ins_B3_P3.jpg', descripcio: 'Verificació històrica i fiabilitat de dades.' },
+        { id: 'B3_P4', nom: 'Coneix La Vall', categoria: 'ACTIVITAT', punts: 25, imatge: 'assets/insignies/Ins_B3_P4.jpg', descripcio: 'Recerca local i síntesi de continguts.' },
+        { id: 'B1_OK', nom: 'Bloc 1 Superat', categoria: 'SUPERAT', punts: 0, imatge: 'assets/insignies/Ins_B1A_IdentitatDigital.jpg', descripcio: 'Identitat Digital completada amb èxit.' },
+        { id: 'B1_PRO', nom: 'Bloc 1 PRO (Excel·lència)', categoria: 'PRO', punts: 0, imatge: 'assets/insignies/Ins_B1B_IdentitatDigitalPRO.jpg', descripcio: 'Nota excel·lent (>= 9) al Bloc 1.' },
+        { id: 'B2_OK', nom: 'Bloc 2 Superat', categoria: 'SUPERAT', punts: 0, imatge: 'assets/insignies/Ins_B2A_DispositiusDigitals.jpg', descripcio: 'Dispositius Digitals completat amb èxit.' },
+        { id: 'B2_PRO', nom: 'Bloc 2 PRO (Excel·lència)', categoria: 'PRO', punts: 0, imatge: 'assets/insignies/Ins_B2B_DispositiusDigitalsPRO.jpg', descripcio: 'Nota excel·lent (>= 9) al Bloc 2.' },
+        { id: 'B3_OK', nom: 'Bloc 3 Superat', categoria: 'SUPERAT', punts: 0, imatge: 'assets/insignies/Ins_B3A_BuscadorsWeb.jpg', descripcio: 'Buscadors Web completat amb èxit.' },
+        { id: 'B3_PRO', nom: 'Bloc 3 PRO (Excel·lència)', categoria: 'PRO', punts: 0, imatge: 'assets/insignies/Ins_B3B_BuscadorsWebPRO.jpg', descripcio: 'Nota excel·lent (>= 9) al Bloc 3.' },
+        { id: 'B4_OK', nom: 'Bloc 4 Superat', categoria: 'SUPERAT', punts: 0, imatge: 'assets/insignies/Ins_B4_PresentacionsDigitals.jpg', descripcio: 'Presentacions Digitals completat amb èxit.' },
+        { id: 'B4_PRO', nom: 'Bloc 4 PRO (Excel·lència)', categoria: 'PRO', punts: 0, imatge: 'assets/insignies/Ins_B4B_PresentacionsDigitalsPRO.jpg', descripcio: 'Nota excel·lent (>= 9) al Bloc 4.' },
+        { id: 'B5_OK', nom: 'Bloc 5 Superat', categoria: 'SUPERAT', punts: 0, imatge: 'assets/insignies/Ins_B5A_Programacio.jpg', descripcio: 'Programació completada amb èxit.' },
+        { id: 'B5_PRO', nom: 'Bloc 5 PRO (Excel·lència)', categoria: 'PRO', punts: 0, imatge: 'assets/insignies/Ins_B5B_ProgramacioPRO.jpg', descripcio: 'Nota excel·lent (>= 9) al Bloc 5.' },
+        { id: 'ESP_01', nom: 'Benvingut', categoria: 'ESPECIAL', punts: 0, imatge: 'assets/insignies/Ins_Esp_01_Benvingut.jpg', descripcio: 'Primera presa de contacte amb el curs.' },
+        { id: 'ESP_02', nom: 'Mentor Digital', categoria: 'ESPECIAL', punts: 50, imatge: 'assets/insignies/Ins_Esp_02_MentorDigital.jpg', descripcio: 'Ajuda desinteressada a un company a l\'aula.' },
+        { id: 'ESP_03', nom: 'Velocista Digital', categoria: 'ESPECIAL', punts: 50, imatge: 'assets/insignies/Ins_Esp_03_VelocistaDigital.jpg', descripcio: 'Ràpida resolució amb qualitat.' },
+        { id: 'ESP_04', nom: 'Explorador de Recursos', categoria: 'ESPECIAL', punts: 50, imatge: 'assets/insignies/Ins_Esp_04_ExploradorRecursos.jpg', descripcio: 'Aprofitament de materials complementaris.' },
+        { id: 'ESP_05', nom: 'Debugger', categoria: 'ESPECIAL', punts: 50, imatge: 'assets/insignies/Ins_Esp_05_Debugger.jpg', descripcio: 'Localització i correcció d\'errors a l\'ordinador.' },
+        { id: 'ESP_06', nom: 'Guardonat en Equip', categoria: 'ESPECIAL', punts: 50, imatge: 'assets/insignies/Ins_Esp_06_GuardonatEquip.jpg', descripcio: 'Treball cooperatiu exemplar.' },
+        { id: 'ESP_07', nom: 'Superador', categoria: 'ESPECIAL', punts: 50, imatge: 'assets/insignies/Ins_Esp_07_Superador.jpg', descripcio: 'Constància davant una tasca complexa.' },
+        { id: 'ESP_08', nom: 'Visitant TIC', categoria: 'ESPECIAL', punts: 50, imatge: 'assets/insignies/Ins_Esp_08_VisitantTIC.jpg', descripcio: 'Participació activa a les sessions pràctiques.' },
+        { id: 'ESP_09', nom: 'Scratcher', categoria: 'ESPECIAL', punts: 50, imatge: 'assets/insignies/Ins_Esp_09_Scratcher.jpg', descripcio: 'Bona lògica en blocs de programació.' },
+        { id: 'ESP_10', nom: 'Investigador Expert', categoria: 'ESPECIAL', punts: 50, imatge: 'assets/insignies/Ins_Esp_10_InvestigadorExpert.jpg', descripcio: 'Comprovació rigorosa de la veracitat a internet.' },
+        { id: 'ESP_11', nom: 'Presentador', categoria: 'ESPECIAL', punts: 50, imatge: 'assets/insignies/Ins_Esp_11_Presentador.jpg', descripcio: 'Bona exposició oral del projecte.' },
+        { id: 'ESP_12', nom: 'Busca-Paraules', categoria: 'ESPECIAL', punts: 50, imatge: 'assets/insignies/Ins_Esp_12_BuscaParaules.png', descripcio: 'Habilitat amb paraules clau i operadors booleans.' },
+        { id: 'ESP_13', nom: 'Guanyador Kahoot (1r)', categoria: 'KAHOOT_1', punts: 100, imatge: 'assets/insignies/ins_kahoot_1.jpg', descripcio: 'Primer lloc al repàs competitiu de Kahoot.' },
+        { id: 'ESP_14', nom: 'Segon al Kahoot (2n)', categoria: 'KAHOOT_2', punts: 50, imatge: 'assets/insignies/ins_kahoot_2.jpg', descripcio: 'Segon lloc al repàs competitiu de Kahoot.' },
+        { id: 'ESP_15', nom: 'Tercer al Kahoot (3r)', categoria: 'KAHOOT_3', punts: 25, imatge: 'assets/insignies/ins_kahoot_3.jpg', descripcio: 'Tercer lloc al repàs competitiu de Kahoot.' },
+        { id: 'EN_01', nom: 'Absent', categoria: 'PENALITZACIO', punts: -50, imatge: 'assets/insignies/Ins_Neg_05_Absent.jpg', descripcio: 'Falta injustificada o no aprofitament de la sessió.' },
+        { id: 'EN_02', nom: 'El Pessat', categoria: 'PENALITZACIO', punts: -50, imatge: 'assets/insignies/Ins_Neg_02_ElPessatl.jpg', descripcio: 'Distracció reiterada als companys de classe.' },
+        { id: 'EN_03', nom: 'El Troll', categoria: 'PENALITZACIO', punts: -100, imatge: 'assets/insignies/Ins_Neg_01_ElTroll.jpg', descripcio: 'Conducta inadequada o comentaris nocius a la xarxa.' },
+        { id: 'EN_04', nom: 'Escapista', categoria: 'PENALITZACIO', punts: -50, imatge: 'assets/insignies/Ins_Neg_04_Escapista.jpg', descripcio: 'Obertura de jocs o continguts fora de la tasca encomanada.' },
+        { id: 'EN_05', nom: 'Mòbilmaníac', categoria: 'PENALITZACIO', punts: -50, imatge: 'assets/insignies/Ins_Neg_03_Mòbilmaníac.jpg', descripcio: 'Ús indegut del dispositiu mòbil a l\'aula.' }
+    ];
+
     // -------------------------------------------------------------
     // 7. RENDERERS DELS COMPONENTS
     // -------------------------------------------------------------
@@ -1796,18 +1922,26 @@
         if (student) {
             const avatarObj = AVATARS.find(a => a.id === student.avatar) || AVATARS[0];
             const lvl = getLevelForXP(student.punts || 0);
+            const allBadgesCatalog = [...INSIGNIES, ...NIVELLS.map(n => ({ id: n.codi, nom: n.nom, imatge: n.imatge }))];
+            const destacadaBadge = student.insigniaDestacada ? allBadgesCatalog.find(b => b.id === student.insigniaDestacada) : null;
 
             userSection = `
                 <div class="flex items-center gap-3 bg-slate-900/90 border border-slate-800 px-3 py-1.5 rounded-2xl shadow-inner">
                     <button id="btn-change-avatar" title="Canvia el teu avatar" class="text-2xl hover:scale-125 transition-transform">
                         ${avatarObj.icon}
                     </button>
-                    <div class="relative group cursor-pointer" title="${lvl.nom} (${lvl.puntsActuals} XP)">
+                    <button id="btn-nav-level-badge" class="relative group cursor-pointer" title="Veure la teua Vitrina d'Insígnies • ${lvl.nom} (${lvl.puntsActuals} XP)">
                         <img src="${lvl.imatge}" alt="${lvl.nom}" class="w-8 h-8 rounded-xl object-cover border border-slate-700 shadow-sm transition-transform group-hover:scale-110" />
                         <span class="absolute -bottom-1 -right-1 text-[9px] font-black px-1 rounded bg-slate-950/90 text-amber-400 border border-slate-700">
                             ${lvl.codi}
                         </span>
-                    </div>
+                    </button>
+                    ${destacadaBadge ? `
+                        <button id="btn-nav-destacada" class="relative group cursor-pointer" title="Insígnia Destacada: ${destacadaBadge.nom} • Clica per anar a la Vitrina">
+                            <img src="${destacadaBadge.imatge}" alt="${destacadaBadge.nom}" class="w-8 h-8 rounded-xl object-contain border border-amber-400/60 shadow-md bg-slate-900 transition-transform group-hover:scale-110" />
+                            <span class="absolute -top-1 -right-1 text-[9px] drop-shadow">⭐</span>
+                        </button>
+                    ` : ''}
                     <div class="flex flex-col text-left min-w-[120px]">
                         <div class="flex items-center gap-1.5">
                             <span class="text-xs sm:text-sm font-black text-slate-100 truncate max-w-[100px]">
@@ -1883,6 +2017,9 @@
                         <button id="nav-btn-ranquing" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${activeView === 'ranquing' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
                             🏆 Rànquing
                         </button>
+                        <button id="nav-btn-vitrina" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${activeView === 'vitrina' ? 'bg-purple-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
+                            🏅 Vitrina
+                        </button>
                     </div>
 
                     <div class="flex items-center gap-3">
@@ -1904,6 +2041,9 @@
         document.getElementById('nav-btn-dashboard')?.addEventListener('click', () => state.setView('dashboard'));
         document.getElementById('nav-btn-mecanografia')?.addEventListener('click', () => state.setView('mecanografia'));
         document.getElementById('nav-btn-ranquing')?.addEventListener('click', () => state.setView('ranquing'));
+        document.getElementById('nav-btn-vitrina')?.addEventListener('click', () => state.setView('vitrina'));
+        document.getElementById('btn-nav-level-badge')?.addEventListener('click', () => state.setView('vitrina'));
+        document.getElementById('btn-nav-destacada')?.addEventListener('click', () => state.setView('vitrina'));
         document.getElementById('btn-toggle-sound')?.addEventListener('click', () => state.toggleSound());
         document.getElementById('btn-open-login')?.addEventListener('click', () => showLoginModal());
         document.getElementById('btn-logout')?.addEventListener('click', () => state.logout());
@@ -1971,7 +2111,7 @@
                         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">${repte.descripcio}</p>
                     </div>
                     <div class="mt-auto pt-3 border-t border-slate-800/80 flex items-center justify-between">
-                        <span class="text-xs font-bold text-amber-400">🏆 ${repte.punts} punts en joc</span>
+                        <span class="text-xs font-black text-amber-400">🏆 +${(repte.id && repte.id.startsWith('B2_')) ? 75 : (repte.punts || 50)} XP</span>
                         ${isUnlocked ? `
                             <button data-repte-id="${repte.id}" class="btn-start-repte px-4 py-2 rounded-xl text-xs font-extrabold transition-all shadow-md ${isCompleted ? 'bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-700/50' : 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-blue-500/20 hover:scale-105'}">
                                 ${isCompleted ? 'Revisar / Repetir' : 'Començar Repte 🚀'}
@@ -2022,6 +2162,9 @@
                                 <span class="text-[10px] text-slate-400 mt-1 font-semibold truncate">
                                     ${lvl.missatgeProgres}
                                 </span>
+                                <button id="btn-hero-vitrina" class="mt-2 text-[11px] font-extrabold text-cyan-300 hover:text-cyan-100 flex items-center gap-1 transition">
+                                    <span>🏅</span> Veure la teua Vitrina d'Insígnies ➔
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -2069,24 +2212,29 @@
                     </div>
                 </div>
 
-                <!-- Navegador de Pestanyes per Blocs (Evita l'scroll infinit) -->
+                <!-- Navegador de Pestanyes per Blocs (Compacte i sense scroll) -->
                 <div class="mb-6">
-                    <div class="flex items-center justify-between mb-3">
-                        <h2 class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h2 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
                             <span>🗺️</span> Temari i Blocs Didàctics
                         </h2>
-                        <span class="text-xs text-slate-400 hidden sm:inline">Fes clic per a canviar de Bloc</span>
+                        <span class="text-[11px] text-slate-400 hidden sm:inline">Tria un bloc per a veure els seus reptes</span>
                     </div>
 
-                    <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-thin">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
                         ${BLOCS.map(b => {
                             const isActive = b.id === currentBlocTab;
                             const isCurrentActiveBlock = b.id === 'B2';
                             return `
-                                <button data-bloc-tab-id="${b.id}" class="btn-bloc-tab flex items-center gap-2.5 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap border ${isActive ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white border-blue-400 shadow-lg shadow-blue-500/30 scale-105' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200 hover:bg-slate-800/60'}">
-                                    <span class="text-base">${b.icon}</span>
-                                    <span>Bloc ${b.numero}: ${b.titol}</span>
-                                    ${isCurrentActiveBlock ? '<span class="text-[9px] px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-black">⭐ EN CURS</span>' : ''}
+                                <button data-bloc-tab-id="${b.id}" class="btn-bloc-tab relative flex items-center gap-2 p-2 sm:p-2.5 rounded-xl text-left transition-all border ${isActive ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white border-blue-400 shadow-md shadow-blue-500/25 ring-2 ring-blue-500/40' : 'bg-slate-900/90 text-slate-400 border-slate-800 hover:text-white hover:bg-slate-800/80 hover:border-slate-700'}">
+                                    <span class="text-xl sm:text-2xl flex-shrink-0">${b.icon}</span>
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex items-center gap-1">
+                                            <span class="text-[10px] font-black uppercase tracking-wider ${isActive ? 'text-blue-100' : 'text-slate-400'}">Bloc ${b.numero}</span>
+                                            ${isCurrentActiveBlock ? '<span class="text-[8px] px-1 rounded bg-amber-500/30 text-amber-300 border border-amber-500/40 font-black">ACTIU</span>' : ''}
+                                        </div>
+                                        <span class="text-xs font-bold block truncate ${isActive ? 'text-white' : 'text-slate-300'}">${b.titol}</span>
+                                    </div>
                                 </button>
                             `;
                         }).join('')}
@@ -2138,6 +2286,466 @@
         document.getElementById('btn-hero-mecanografia')?.addEventListener('click', () => {
             sound.playClick();
             state.setView('mecanografia');
+        });
+
+        document.getElementById('btn-hero-vitrina')?.addEventListener('click', () => {
+            sound.playClick();
+            state.setView('vitrina');
+        });
+    }
+
+    // 7.2.5 VITRINA D'INSÍGNIES
+    let vitrinaFilter = 'totes';
+    let vitrinaShowPenaltiesGuide = false;
+
+    function renderVitrina() {
+        const main = document.getElementById('main-content');
+        if (!main) return;
+        const student = state.currentStudent;
+        const isTeacher = state.isTeacherMode;
+
+        if (!student && !isTeacher) {
+            main.innerHTML = `
+                <div class="max-w-4xl mx-auto px-4 py-16 text-center animate-fade-in">
+                    <div class="w-20 h-20 mx-auto rounded-3xl bg-slate-900 border border-slate-800 flex items-center justify-center text-4xl mb-4 shadow-xl">
+                        🔒
+                    </div>
+                    <h2 class="text-2xl font-black text-white mb-2">Inicia sessió per a veure la teua Vitrina</h2>
+                    <p class="text-sm text-slate-400 mb-6 max-w-md mx-auto">
+                        Identifica't amb el teu NIA per a consultar la teua col·lecció de medalles, reptes completats i el teu progrés de rang.
+                    </p>
+                    <button id="btn-vitrina-login" class="px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-extrabold text-sm rounded-xl shadow-lg shadow-blue-500/20 hover:scale-105 transition-all">
+                        🚀 Entra amb el teu NIA
+                    </button>
+                </div>
+            `;
+            document.getElementById('btn-vitrina-login')?.addEventListener('click', () => showLoginModal());
+            return;
+        }
+
+        const studentId = student ? student.id : 'demo';
+        const unlockedIds = state.getStudentBadges(studentId);
+        const destacadaId = student ? student.insigniaDestacada : null;
+
+        // 1. Llista exclusiva de fites i medalles positives (Col·leccionables)
+        // Les insígnies negatives no sumen ni compten en este total
+        const collectibleBadges = [
+            ...NIVELLS.map(n => ({
+                id: n.codi,
+                nom: `Nivell ${n.nivell}: ${n.nom}`,
+                categoria: 'NIVELL',
+                punts: 0,
+                minXP: n.minXP,
+                imatge: n.imatge,
+                descripcio: `Assolit automàticament en arribar a ${n.minXP} punts XP acumulats.`,
+                esNivell: true,
+                nivellNum: n.nivell
+            })),
+            ...INSIGNIES.filter(ins => ins.categoria !== 'PENALITZACIO').map(ins => ({ ...ins, esNivell: false }))
+        ];
+
+        const totalBadgesCount = collectibleBadges.length; // 60 positius
+        const unlockedCollectibleIds = collectibleBadges.filter(b => unlockedIds.includes(b.id)).map(b => b.id);
+        const unlockedCount = unlockedCollectibleIds.length;
+        const pctUnlocked = totalBadgesCount > 0 ? Math.round((unlockedCount / totalBadgesCount) * 100) : 0;
+
+        const filteredBadges = collectibleBadges.filter(b => {
+            const isUnlocked = unlockedIds.includes(b.id);
+            if (vitrinaFilter === 'desbloquejades') return isUnlocked;
+            if (vitrinaFilter === 'nivells') return b.categoria === 'NIVELL';
+            if (vitrinaFilter === 'pro') return b.categoria === 'PRO' || b.categoria === 'SUPERAT';
+            if (vitrinaFilter === 'activitats') return b.categoria === 'ACTIVITAT';
+            if (vitrinaFilter === 'especials') return b.categoria === 'ESPECIAL';
+            if (vitrinaFilter === 'kahoots') return b.categoria && b.categoria.startsWith('KAHOOT');
+            return true;
+        });
+
+        const badgesCardsHtml = filteredBadges.map(b => {
+            const isUnlocked = unlockedIds.includes(b.id);
+            const isDestacada = destacadaId === b.id;
+            const isLevel = b.categoria === 'NIVELL';
+
+            let catStyle = CATEGORIES_INSIGNIA[b.categoria] || CATEGORIES_INSIGNIA.ACTIVITAT;
+            let cardBg = isUnlocked ? 'bg-slate-900/90' : 'bg-slate-950/40 opacity-50';
+            let cardBorder = isUnlocked ? catStyle.colorVora : 'border-slate-800/80';
+            let auraEffect = isUnlocked ? catStyle.glow : '';
+            let badgePill = catStyle.badgePill;
+            let badgeIcon = catStyle.icon;
+
+            if (isLevel) {
+                badgeIcon = '👑';
+                badgePill = 'bg-indigo-950/90 text-indigo-200 border-indigo-400/60';
+                if (isUnlocked) {
+                    cardBg = 'bg-gradient-to-b from-indigo-950/70 via-slate-900 to-slate-950';
+                    cardBorder = 'border-indigo-400/90';
+                    auraEffect = 'hover:shadow-[0_0_20px_rgba(99,102,241,0.6)]';
+                }
+            }
+
+            return `
+                <div data-badge-click="${b.id}" class="card-insignia cursor-pointer relative p-3 sm:p-4 rounded-2xl border transition-all duration-300 flex flex-col justify-between hover:scale-[1.03] shadow-lg ${cardBg} ${cardBorder} ${auraEffect}">
+                    ${isDestacada ? `
+                        <div class="absolute -top-2.5 -right-2 px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-black text-[9px] shadow-md flex items-center gap-1 z-10 animate-pulse">
+                            <span>⭐</span> Destacada
+                        </div>
+                    ` : ''}
+
+                    ${isLevel ? `
+                        <div class="mb-2 flex items-center justify-between">
+                            <span class="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-900/80 text-indigo-300 border border-indigo-500/40">
+                                👑 RANG N${b.nivellNum}
+                            </span>
+                            <span class="text-[10px] font-extrabold text-indigo-300">
+                                ${b.minXP} XP
+                            </span>
+                        </div>
+                    ` : ''}
+
+                    <div>
+                        <div class="relative w-full aspect-square max-w-[110px] sm:max-w-[125px] mx-auto mb-2 flex items-center justify-center">
+                            <img src="${b.imatge}" alt="${b.nom}" class="w-full h-full object-contain transition-transform duration-300 hover:scale-105 ${!isUnlocked ? 'grayscale contrast-75' : ''}" style="${isUnlocked ? (isLevel ? 'filter: drop-shadow(0 0 10px rgba(99,102,241,0.7));' : 'filter: drop-shadow(0 0 8px rgba(0,0,0,0.5));') : ''}" loading="lazy" />
+                            ${!isUnlocked ? `
+                                <div class="absolute inset-0 rounded-2xl flex items-center justify-center bg-slate-950/50 backdrop-blur-[1px]">
+                                    <span class="text-2xl filter drop-shadow">🔒</span>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <div class="flex items-center justify-between gap-1 mb-1">
+                            <span class="text-[9px] font-black uppercase px-2 py-0.5 rounded-full ${badgePill} border truncate">
+                                ${badgeIcon} ${isLevel ? 'RANG' : b.categoria}
+                            </span>
+                            ${isLevel ? `
+                                <span class="text-[10px] font-black text-indigo-300 whitespace-nowrap">
+                                    ${b.minXP != null ? `${b.minXP} XP` : '0 XP'}
+                                </span>
+                            ` : (b.punts !== 0 ? `
+                                <span class="text-[10px] font-black ${b.punts > 0 ? 'text-amber-400' : 'text-rose-400'} whitespace-nowrap">
+                                    +${b.punts} XP
+                                </span>
+                            ` : '')}
+                        </div>
+
+                        <h4 class="text-xs sm:text-sm font-black text-white leading-snug mb-1 truncate text-center" title="${b.nom}">
+                            ${b.nom}
+                        </h4>
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-1 mt-auto">
+                        ${isUnlocked ? `
+                            <span class="text-[10px] font-bold text-emerald-400 flex items-center gap-0.5">
+                                ✓ Assolida
+                            </span>
+                            ${student ? `
+                                <button data-badge-id="${b.id}" class="btn-destacar-insignia text-[10px] px-2.5 py-1 rounded-lg transition-all font-black ${isDestacada ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50' : 'bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white'}" title="${isDestacada ? 'Ja és la teua insígnia destacada al perfil i rànquing' : 'Fes clic per a destacar esta insígnia al teu perfil i al rànquing'}">
+                                    ${isDestacada ? 'Destacada ⭐' : 'Destacar'}
+                                </button>
+                            ` : ''}
+                        ` : `
+                            <span class="text-[10px] font-bold text-slate-500 flex items-center gap-0.5">
+                                🔒 Bloquejada
+                            </span>
+                            <span class="text-[9px] text-slate-600 font-semibold">Detalls</span>
+                        `}
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        // 3. Secció d'Incidències / Penalitzacions
+        const negativeBadgesList = INSIGNIES.filter(i => i.categoria === 'PENALITZACIO');
+        const studentPenalties = negativeBadgesList.filter(b => unlockedIds.includes(b.id));
+        const totalPuntsRestats = studentPenalties.reduce((sum, b) => sum + Math.abs(b.punts), 0);
+
+        let conductSectionHtml = '';
+        if (studentPenalties.length === 0) {
+            conductSectionHtml = `
+                <div class="p-6 rounded-3xl bg-slate-900/60 border border-emerald-500/30 backdrop-blur-sm shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-2xl bg-emerald-950/80 border border-emerald-500/50 flex items-center justify-center text-3xl shadow-lg shadow-emerald-950/50 flex-shrink-0">
+                            🛡️
+                        </div>
+                        <div>
+                            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-300 text-[10px] font-black uppercase mb-1">
+                                ✓ Conducta Impecable
+                            </div>
+                            <h3 class="text-base font-black text-white">Expedient d'Aula Net (0 Incidències)</h3>
+                            <p class="text-xs text-slate-400 max-w-xl">
+                                ${student ? `<strong class="text-slate-300">${student.nomReal || student.alies}</strong>` : 'L\'alumne/a'} no té cap advertència ni falta registrada a les sessions d'aula d'informàtica. Continua respectant la netiqueta i el treball en equip!
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 w-full md:w-auto justify-end">
+                        <span class="px-3.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-black">
+                            0 XP restats
+                        </span>
+                        <button id="btn-toggle-penalties-guide" class="text-xs text-slate-400 hover:text-slate-200 underline font-medium">
+                            ${vitrinaShowPenaltiesGuide ? 'Amagar Reglament' : 'Veure Reglament ℹ️'}
+                        </button>
+                    </div>
+                </div>
+            `;
+        } else {
+            conductSectionHtml = `
+                <div class="p-6 rounded-3xl bg-rose-950/30 border border-rose-500/40 backdrop-blur-sm shadow-xl">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4 pb-4 border-b border-rose-900/50">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-rose-900/60 border border-rose-500/50 flex items-center justify-center text-2xl flex-shrink-0">
+                                ⚠️
+                            </div>
+                            <div>
+                                <h3 class="text-base font-black text-rose-200">Avisos d'Actitud Registrats (${studentPenalties.length})</h3>
+                                <p class="text-xs text-rose-300/80">
+                                    Estes insígnies són assignades pel professorat quan no es respecten les normes de l'aula i resten punts XP.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="px-3.5 py-1.5 rounded-xl bg-rose-900/80 border border-rose-500/50 text-rose-200 text-xs font-black">
+                                -${totalPuntsRestats} XP totals
+                            </span>
+                            <button id="btn-toggle-penalties-guide" class="text-xs text-rose-300 hover:text-white underline font-medium">
+                                ${vitrinaShowPenaltiesGuide ? 'Amagar' : 'Reglament ℹ️'}
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        ${studentPenalties.map(p => `
+                            <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-rose-500/40 flex items-center gap-3 shadow-md">
+                                <img src="${p.imatge}" alt="${p.nom}" class="w-12 h-12 object-contain rounded-xl border border-rose-500/30 bg-rose-950/40" />
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center justify-between gap-1">
+                                        <h5 class="text-xs font-black text-rose-300 truncate">${p.nom}</h5>
+                                        <span class="text-[10px] font-black text-rose-400 bg-rose-950 px-2 py-0.5 rounded-full border border-rose-800">${p.punts} XP</span>
+                                    </div>
+                                    <p class="text-[10px] text-slate-400 line-clamp-2 mt-0.5">${p.descripcio}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        const penaltiesGuideHtml = vitrinaShowPenaltiesGuide ? `
+            <div class="mt-4 p-5 rounded-2xl bg-slate-900/95 border border-slate-800 shadow-2xl animate-fade-in">
+                <h4 class="text-xs font-black text-slate-300 uppercase tracking-wider mb-3 flex items-center gap-2">
+                    <span>📋</span> Reglament Oficial de Conducta i Penalitzacions (IES Benigasló):
+                </h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                    ${negativeBadgesList.map(neg => `
+                        <div class="p-3 rounded-xl bg-slate-950/80 border border-rose-900/30 flex flex-col justify-between">
+                            <div class="flex items-center gap-2 mb-2">
+                                <img src="${neg.imatge}" alt="${neg.nom}" class="w-10 h-10 object-contain rounded-lg" />
+                                <div>
+                                    <span class="text-xs font-bold text-white block leading-tight">${neg.nom}</span>
+                                    <span class="text-[10px] font-black text-rose-400">${neg.punts} XP</span>
+                                </div>
+                            </div>
+                            <p class="text-[10px] text-slate-400 leading-snug">${neg.descripcio}</p>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        ` : '';
+
+        main.innerHTML = `
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in">
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-950 via-slate-900 to-blue-950 border border-slate-800 p-6 sm:p-8 mb-8 shadow-2xl">
+                    <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-900/50 border border-indigo-500/40 text-indigo-300 text-xs font-bold mb-3">
+                                <span>🏅</span> Vitrina d'Insígnies i Medalles
+                            </div>
+                            <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                                ${student ? `La Col·lecció de <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-300">${student.alies}</span> 🏆` : 'Catàleg Oficial d\'Insígnies 🏆'}
+                            </h1>
+                            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-xl leading-relaxed">
+                                Completa reptes a l'aula, aconsegueix bones qualificacions i destaca en mecanografia per a col·leccionar totes les medalles del curs!
+                            </p>
+                        </div>
+
+                        <div class="flex items-center gap-4 bg-slate-900/90 border border-slate-800 p-4 rounded-2xl shadow-inner w-full md:w-auto min-w-[260px]">
+                            <div class="relative flex-shrink-0">
+                                <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center text-2xl shadow-lg">
+                                    🎖️
+                                </div>
+                            </div>
+                            <div class="flex flex-col flex-1 text-left min-w-0">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs font-black uppercase tracking-wider text-slate-400">Col·lecció d'Èxits</span>
+                                    <span class="text-xs font-black text-amber-400">${unlockedCount} / ${totalBadgesCount}</span>
+                                </div>
+                                <span class="text-sm font-black text-white">${pctUnlocked}% Completat</span>
+                                <div class="w-full bg-slate-950 rounded-full h-2 mt-1.5 border border-slate-800 overflow-hidden">
+                                    <div class="bg-gradient-to-r from-amber-500 to-emerald-400 h-2 rounded-full transition-all duration-500" style="width: ${pctUnlocked}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                        <button id="btn-vitrina-tornar" class="text-xs font-bold text-slate-400 hover:text-white flex items-center gap-1.5 transition">
+                            <span>⬅️</span> Tornar al Mapa de la Missió
+                        </button>
+                        ${student && student.insigniaDestacada ? `
+                            <div class="text-xs text-amber-300 font-bold flex items-center gap-1.5">
+                                <span>⭐</span> Lluint al teu perfil: <strong>${[...INSIGNIES, ...NIVELLS.map(n => ({ id: n.codi, nom: n.nom }))].find(i => i.id === student.insigniaDestacada)?.nom || 'Insígnia'}</strong>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 scrollbar-thin">
+                    <button data-vit-filter="totes" class="btn-vit-filter px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${vitrinaFilter === 'totes' ? 'bg-blue-600 text-white border-blue-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">Totes (${totalBadgesCount})</button>
+                    <button data-vit-filter="desbloquejades" class="btn-vit-filter px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${vitrinaFilter === 'desbloquejades' ? 'bg-emerald-600 text-white border-emerald-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">✓ Meues (${unlockedCount})</button>
+                    <button data-vit-filter="nivells" class="btn-vit-filter px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${vitrinaFilter === 'nivells' ? 'bg-indigo-600 text-white border-indigo-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">🛡️ Nivells (12)</button>
+                    <button data-vit-filter="pro" class="btn-vit-filter px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${vitrinaFilter === 'pro' ? 'bg-amber-600 text-white border-amber-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">🥇 PRO i Blocs (10)</button>
+                    <button data-vit-filter="activitats" class="btn-vit-filter px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${vitrinaFilter === 'activitats' ? 'bg-cyan-600 text-white border-cyan-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">🔵 Reptes Curriculars (23)</button>
+                    <button data-vit-filter="especials" class="btn-vit-filter px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${vitrinaFilter === 'especials' ? 'bg-purple-600 text-white border-purple-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">🟣 Especials (12)</button>
+                    <button data-vit-filter="kahoots" class="btn-vit-filter px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${vitrinaFilter === 'kahoots' ? 'bg-yellow-600 text-white border-yellow-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">🏆 Podi Kahoot (3)</button>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4">
+                    ${badgesCardsHtml}
+                </div>
+
+                <!-- Secció de Convivència i Incidències -->
+                <div class="mt-12 pt-8 border-t border-slate-800">
+                    <div class="mb-4">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Convivència i Responsabilitat Digital</span>
+                        <h2 class="text-xl font-black text-white">Registre de Conducta a l'Aula Informàtica</h2>
+                    </div>
+                    ${conductSectionHtml}
+                    ${penaltiesGuideHtml}
+                </div>
+            </div>
+        `;
+
+        document.getElementById('btn-vitrina-tornar')?.addEventListener('click', () => {
+            sound.playClick();
+            state.setView('dashboard');
+        });
+
+        document.getElementById('btn-toggle-penalties-guide')?.addEventListener('click', () => {
+            sound.playClick();
+            vitrinaShowPenaltiesGuide = !vitrinaShowPenaltiesGuide;
+            renderVitrina();
+        });
+
+        document.querySelectorAll('.btn-vit-filter').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const f = btn.getAttribute('data-vit-filter');
+                if (f) {
+                    sound.playClick();
+                    vitrinaFilter = f;
+                    renderVitrina();
+                }
+            });
+        });
+
+        document.querySelectorAll('.btn-destacar-insignia').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const bId = btn.getAttribute('data-badge-id');
+                if (bId && student) {
+                    sound.playClick();
+                    state.setInsigniaDestacada(bId);
+                    renderVitrina();
+                }
+            });
+        });
+
+        document.querySelectorAll('.card-insignia').forEach(card => {
+            card.addEventListener('click', () => {
+                const bId = card.getAttribute('data-badge-click');
+                const b = collectibleBadges.find(item => item.id === bId);
+                if (b) {
+                    sound.playClick();
+                    showBadgeDetailModal(b, unlockedIds.includes(b.id), destacadaId === b.id);
+                }
+            });
+        });
+    }
+
+    function showBadgeDetailModal(badge, isUnlocked, isDestacada) {
+        const container = document.getElementById('modal-container');
+        if (!container) return;
+
+        const isLevel = badge.categoria === 'NIVELL';
+        let catStyle = CATEGORIES_INSIGNIA[badge.categoria] || CATEGORIES_INSIGNIA.ACTIVITAT;
+        let badgePill = catStyle.badgePill;
+        let badgeIcon = catStyle.icon;
+
+        if (isLevel) {
+            badgeIcon = '👑';
+            badgePill = 'bg-indigo-950/90 text-indigo-200 border-indigo-400/60';
+        }
+
+        container.innerHTML = `
+            <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in">
+                <div class="bg-slate-900 border ${isLevel ? 'border-indigo-400/80' : catStyle.colorVora} rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative text-slate-100">
+                    <button id="modal-close-badge" class="absolute top-5 right-5 text-slate-400 hover:text-white text-xl">✕</button>
+
+                    <div class="text-center">
+                        <div class="relative w-36 h-36 mx-auto mb-4 flex items-center justify-center">
+                            <img src="${badge.imatge}" alt="${badge.nom}" class="w-full h-full object-contain ${!isUnlocked ? 'grayscale contrast-75' : ''}" style="${isUnlocked ? (isLevel ? 'filter: drop-shadow(0 0 16px rgba(99,102,241,0.8));' : 'filter: drop-shadow(0 0 12px rgba(0,0,0,0.6));') : ''}" />
+                            ${!isUnlocked ? `
+                                <div class="absolute inset-0 bg-slate-950/60 rounded-2xl flex items-center justify-center backdrop-blur-[1px]">
+                                    <span class="text-4xl filter drop-shadow">🔒</span>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full ${badgePill} border text-[10px] font-black uppercase mb-2">
+                            <span>${badgeIcon}</span> ${isLevel ? `RANG DE NIVELL (N${badge.nivellNum})` : badge.categoria}
+                        </div>
+
+                        <h3 class="text-xl font-black text-white mb-1">${badge.nom}</h3>
+                        
+                        <div class="flex items-center justify-center gap-3 text-xs font-bold mb-4">
+                            ${isLevel ? `
+                                <span class="text-indigo-300 font-black">👑 Requereix ${badge.minXP != null ? badge.minXP : 0} XP Acumulats</span>
+                            ` : (badge.punts !== 0 ? `
+                                <span class="${badge.punts > 0 ? 'text-amber-400' : 'text-rose-400'}">
+                                    ${badge.punts > 0 ? `+${badge.punts} XP Recompensa` : `${badge.punts} XP`}
+                                </span>
+                            ` : '<span class="text-slate-400">Reconeixement de Fita (0 XP)</span>')}
+                            <span class="text-slate-600">•</span>
+                            <span class="${isUnlocked ? 'text-emerald-400' : 'text-slate-500'}">
+                                ${isUnlocked ? '✓ Aconseguida' : '🔒 Pendent d\'aconseguir'}
+                            </span>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800/80 text-left mb-6">
+                            <h5 class="text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1.5">Descripció i Criteris d'Aules:</h5>
+                            <p class="text-xs text-slate-300 leading-relaxed">${badge.descripcio || 'Sense descripció disponible.'}</p>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            ${isUnlocked && state.currentStudent ? `
+                                <button id="btn-modal-destacar" class="flex-1 py-2.5 px-4 rounded-xl font-black text-xs transition ${isDestacada ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50' : 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:scale-[1.02] shadow-md'}">
+                                    ${isDestacada ? '⭐ Destacada al Perfil i Rànquing' : '⭐ Destacar al Perfil i Rànquing'}
+                                </button>
+                            ` : ''}
+                            <button id="btn-modal-tancar" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs transition">
+                                Tancar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        const closeBadgeModal = () => { container.innerHTML = ''; };
+        document.getElementById('modal-close-badge')?.addEventListener('click', closeBadgeModal);
+        document.getElementById('btn-modal-tancar')?.addEventListener('click', closeBadgeModal);
+        document.getElementById('btn-modal-destacar')?.addEventListener('click', () => {
+            state.setInsigniaDestacada(badge.id);
+            closeBadgeModal();
+            renderVitrina();
+            renderNavbar();
         });
     }
 
@@ -2379,9 +2987,14 @@
                         ← Tornar al Mapa
                     </button>
                     <div class="flex items-center gap-2">
-                        <span class="text-xs font-black text-amber-400 bg-amber-950/60 border border-amber-700/50 px-3 py-1.5 rounded-xl">
-                            ⚡ +${currentRepte.punts} XP
-                        </span>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-xs font-black text-amber-400 bg-amber-950/60 border border-amber-700/50 px-3 py-1.5 rounded-xl shadow-sm" title="Puntuació Total del Repte">
+                                🏆 75 XP Totals
+                            </span>
+                            <span class="text-[11px] font-bold text-blue-300 bg-blue-950/60 border border-blue-800/50 px-2.5 py-1.5 rounded-xl hidden sm:inline-block" title="25 XP del qüestionari web + 50 XP per l'entrega del document en Word a Aules">
+                                💻 25 XP Web + 📄 50 XP Aules
+                            </span>
+                        </div>
                         ${isCompleted ? `
                             <span class="text-xs font-extrabold text-emerald-300 bg-emerald-950/60 border border-emerald-700/50 px-3 py-1.5 rounded-xl">
                                 ✓ Completat
@@ -2414,8 +3027,9 @@
 
                 <!-- Botó per a Finalitzar i Guardar Punts -->
                 <div class="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <span class="text-xs text-slate-400 text-center sm:text-left">
-                        Completa la guia i el test final per a registrar la teua nota i els punts d'experiència.
+                    <span class="text-xs text-slate-400 text-center sm:text-left leading-relaxed">
+                        Completa la guia i el test per a sumar <strong>+25 XP Web</strong>.<br/>
+                        <span class="text-blue-300 text-[11px]">Recorda que en entregar el teu Word a Aules el professor sumarà els <strong>+50 XP restants</strong> (75 XP totals).</span>
                     </span>
                     <button id="btn-submit-repte" class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 text-white font-extrabold text-sm rounded-2xl shadow-xl shadow-emerald-950/50 hover:scale-105 transition-all">
                         Registrar el Repte i Sumar XP 🚀
@@ -2749,8 +3363,9 @@
                             <span class="text-xs text-slate-400 block mb-0.5">La teua Nota al Test Final:</span>
                             <span class="text-2xl font-black text-emerald-400">${nota} / 10</span>
                         </div>
-                        <p class="text-xs text-slate-300 mb-5">
-                            Has aconseguit <strong class="text-amber-400">+${puntsAconseguits} punts XP</strong> per al teu rànquing.
+                        <p class="text-xs text-slate-300 mb-5 leading-relaxed">
+                            Has aconseguit <strong class="text-amber-400">+${puntsAconseguits} XP Web</strong> per al teu rànquing.<br/>
+                            <span class="text-[11px] text-blue-300 mt-1.5 block">Recorda entregar el teu Word a Aules per a aconseguir els <strong>+50 XP restants</strong> (75 XP en total)!</span>
                         </p>
                         <button id="modal-celebrate-close" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs py-3.5 rounded-xl shadow-lg transition">
                             Continuar la Missió ➔
@@ -3441,6 +4056,10 @@
             const isCurrent = student && s.id === student.id;
             const avatarObj = AVATARS.find(a => a.id === s.avatar) || AVATARS[0];
             const pos = idx + 1;
+            const sLvl = getLevelForXP(s.punts || 0);
+            const allBadgesCatalog = [...INSIGNIES, ...NIVELLS.map(n => ({ id: n.codi, nom: n.nom, imatge: n.imatge }))];
+            const sDestacada = s.insigniaDestacada ? allBadgesCatalog.find(b => b.id === s.insigniaDestacada) : null;
+
             let medal = `#${pos}`;
             if (pos === 1) medal = '🥇'; else if (pos === 2) medal = '🥈'; else if (pos === 3) medal = '🥉';
 
@@ -3450,10 +4069,20 @@
                     <td class="px-4 py-3.5 flex items-center gap-2.5">
                         <span class="text-2xl">${avatarObj.icon}</span>
                         <div class="flex flex-col">
-                            <span class="text-sm font-bold text-white flex items-center gap-1.5">
-                                ${s.alies}
-                                ${isCurrent ? '<span class="text-[10px] bg-blue-600 text-white px-2 py-0.5 rounded-full">Tu</span>' : ''}
-                            </span>
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="text-sm font-bold text-white">${s.alies}</span>
+                                ${isCurrent ? '<span class="text-[9px] bg-blue-600 text-white px-1.5 py-0.2 rounded-full font-black">Tu</span>' : ''}
+                                <span class="text-[9px] font-black px-1.5 py-0.2 rounded ${sLvl.colorBadge} border border-slate-700" title="Nivell ${sLvl.nivell}: ${sLvl.nom}">
+                                    ${sLvl.codi}
+                                </span>
+                                ${sDestacada ? `
+                                    <span class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-amber-950/60 border border-amber-500/40 text-amber-300 text-[10px] font-black" title="Insígnia destacada: ${sDestacada.nom}">
+                                        <img src="${sDestacada.imatge}" alt="${sDestacada.nom}" class="w-4 h-4 object-contain rounded" />
+                                        <span class="hidden sm:inline">${sDestacada.nom}</span>
+                                        <span>⭐</span>
+                                    </span>
+                                ` : ''}
+                            </div>
                             <span class="text-[10px] text-slate-400 sm:hidden">${s.grupId || s.classeId}</span>
                         </div>
                     </td>
@@ -4191,11 +4820,29 @@
                             Començar la Missió ⚡
                         </button>
                     </form>
+
+                    <div class="mt-5 pt-4 border-t border-slate-800 text-center">
+                        <p class="text-[11px] font-bold text-slate-400 mb-2 flex items-center justify-center gap-1.5">
+                            <span>🧪</span> Accés Ràpid de Proves (Professor / Tester):
+                        </p>
+                        <button type="button" id="btn-login-tester" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-purple-950/70 to-indigo-950/70 border border-purple-500/40 hover:border-purple-400 text-purple-200 text-xs font-bold transition flex items-center justify-center gap-2 hover:scale-[1.01] shadow-md">
+                            <span>⚡</span> Entrar com a "Usuari de Prova" (TesterPro • Nivell 5)
+                        </button>
+                        <span class="text-[10px] text-slate-500 block mt-1">NIA: 10829999 • Clau: ies1234 (825 XP, 6 insígnies actives)</span>
+                    </div>
                 </div>
             </div>
         `;
     
         document.getElementById('modal-close')?.addEventListener('click', closeModal);
+
+        document.getElementById('btn-login-tester')?.addEventListener('click', () => {
+            const res = state.loginStudent('10829999', 'ies1234');
+            if (res.ok) {
+                closeModal();
+                state.setView('vitrina');
+            }
+        });
     
         document.getElementById('btn-quick-access')?.addEventListener('click', () => {
             closeModal();
@@ -4618,6 +5265,7 @@
             case 'mecanografia': renderMecanografia(); break;
             case 'ranquing': renderRanquing(); break;
             case 'admin': renderAdmin(); break;
+            case 'vitrina': renderVitrina(); break;
             default: renderDashboard(); break;
         }
     }

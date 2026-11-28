@@ -92,8 +92,8 @@ export function renderDashboard() {
                 </div>
 
                 <div class="mt-auto pt-3 border-t border-slate-800/80 flex items-center justify-between">
-                    <span class="text-xs font-bold text-amber-400 flex items-center gap-1">
-                        🏆 ${repte.punts} punts en joc
+                    <span class="text-xs font-black text-amber-400 flex items-center gap-1">
+                        🏆 +${(repte.id && repte.id.startsWith('B2_')) ? 75 : (repte.punts || 50)} XP
                     </span>
                     ${isUnlocked ? `
                         <button data-repte-id="${repte.id}" class="btn-start-repte px-4 py-2 rounded-xl text-xs font-extrabold transition-all shadow-md ${isCompleted ? 'bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-700/50' : 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-blue-500/20 hover:scale-105'}">
@@ -148,6 +148,9 @@ export function renderDashboard() {
                             <span class="text-[10px] text-slate-400 mt-1 font-semibold truncate">
                                 ${lvl.missatgeProgres}
                             </span>
+                            <button id="btn-hero-vitrina" class="mt-2 text-[11px] font-extrabold text-cyan-300 hover:text-cyan-100 flex items-center gap-1 transition">
+                                <span>🏅</span> Veure la teua Vitrina d'Insígnies ➔
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -199,24 +202,29 @@ export function renderDashboard() {
                 </div>
             </div>
 
-            <!-- Navegador de Pestanyes per Blocs (Evita l'scroll infinit) -->
+            <!-- Navegador de Pestanyes per Blocs (Compacte i sense scroll) -->
             <div class="mb-6">
-                <div class="flex items-center justify-between mb-3">
-                    <h2 class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+                <div class="flex items-center justify-between mb-2.5">
+                    <h2 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
                         <span>🗺️</span> Temari i Blocs Didàctics
                     </h2>
-                    <span class="text-xs text-slate-400 hidden sm:inline">Fes clic per a canviar de Bloc</span>
+                    <span class="text-[11px] text-slate-400 hidden sm:inline">Tria un bloc per a veure els seus reptes</span>
                 </div>
 
-                <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-thin">
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
                     ${BLOCS.map(b => {
                         const isActive = b.id === currentBlocTab;
                         const isCurrentActiveBlock = b.id === 'B2';
                         return `
-                            <button data-bloc-tab-id="${b.id}" class="btn-bloc-tab flex items-center gap-2.5 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold transition-all whitespace-nowrap border ${isActive ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white border-blue-400 shadow-lg shadow-blue-500/30 scale-105' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200 hover:bg-slate-800/60'}">
-                                <span class="text-base">${b.icon}</span>
-                                <span>Bloc ${b.numero}: ${b.titol}</span>
-                                ${isCurrentActiveBlock ? '<span class="text-[9px] px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-black">⭐ EN CURS</span>' : ''}
+                            <button data-bloc-tab-id="${b.id}" class="btn-bloc-tab relative flex items-center gap-2 p-2 sm:p-2.5 rounded-xl text-left transition-all border ${isActive ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white border-blue-400 shadow-md shadow-blue-500/25 ring-2 ring-blue-500/40' : 'bg-slate-900/90 text-slate-400 border-slate-800 hover:text-white hover:bg-slate-800/80 hover:border-slate-700'}">
+                                <span class="text-xl sm:text-2xl flex-shrink-0">${b.icon}</span>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center gap-1">
+                                        <span class="text-[10px] font-black uppercase tracking-wider ${isActive ? 'text-blue-100' : 'text-slate-400'}">Bloc ${b.numero}</span>
+                                        ${isCurrentActiveBlock ? '<span class="text-[8px] px-1 rounded bg-amber-500/30 text-amber-300 border border-amber-500/40 font-black">ACTIU</span>' : ''}
+                                    </div>
+                                    <span class="text-xs font-bold block truncate ${isActive ? 'text-white' : 'text-slate-300'}">${b.titol}</span>
+                                </div>
                             </button>
                         `;
                     }).join('')}
@@ -279,5 +287,10 @@ export function renderDashboard() {
     document.getElementById('btn-hero-mecanografia')?.addEventListener('click', () => {
         sound.playClick();
         state.setView('mecanografia');
+    });
+
+    document.getElementById('btn-hero-vitrina')?.addEventListener('click', () => {
+        sound.playClick();
+        state.setView('vitrina');
     });
 }

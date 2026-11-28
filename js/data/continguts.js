@@ -60,7 +60,7 @@ export const BLOCS = [
                 numero: 1,
                 titol: 'Estructura Bàsica i Introducció',
                 descripcio: 'Descobrix què és un dispositiu digital, un ordinador i la ciència de la informàtica, i arranca el teu document oficial de treball a OneDrive.',
-                punts: 100,
+                punts: 25,
 
                 // 1. Escalfament / Activitat inicial de diagnòstic abans d'obrir el Word
                 activitatInicial: {
@@ -204,7 +204,7 @@ export const BLOCS = [
                 numero: 2,
                 titol: 'Hardware (Maquinari)',
                 descripcio: 'Obrim la caixa de l\'ordinador: la Unitat Central, els perifèrics i l\'emmagatzematge.',
-                punts: 150,
+                punts: 25,
                 teoria: {
                     partsPrincipals: [
                         { nom: 'Placa Base (Motherboard)', desc: 'La gran placa de circuits on es connecten tots els components de l\'ordinador.' },
@@ -257,7 +257,7 @@ export const BLOCS = [
                 numero: 3,
                 titol: 'Software (Programari)',
                 descripcio: 'L\'ànima de l\'ordinador: Sistemes Operatius, aplicacions i programari lliure.',
-                punts: 120,
+                punts: 25,
                 teoria: {
                     resum: 'El Programari (Software) és la part lògica i intangible de l\'ordinador (instruccions, programes, dades). Sense programari, el maquinari és només metall i plàstic inútil.',
                     tipus: [
@@ -293,7 +293,7 @@ export const BLOCS = [
                 numero: 4,
                 titol: 'Xarxes d\'Ordinadors i Internet',
                 descripcio: 'Com es connecten els dispositius, tipus de xarxes i què és una Adreça IP.',
-                punts: 120,
+                punts: 25,
                 teoria: {
                     tipusXarxes: [
                         { nom: 'LAN (Local Area Network)', desc: 'Xarxa d\'àrea local (ex: la xarxa de l\'aula d\'informàtica o la de ta casa).' },
@@ -328,7 +328,7 @@ export const BLOCS = [
                 numero: 5,
                 titol: 'Societat Digital: Bretxa i Obsolescència',
                 descripcio: 'L\'impacte de la tecnologia en les persones i en el medi ambient.',
-                punts: 120,
+                punts: 25,
                 teoria: {
                     bretxa: 'La BRETXA DIGITAL és la desigualtat entre les persones que tenen accés i habilitats per utilitzar les tecnologies digitals i les que no (per motius econòmics, d\'edat o territorials).',
                     obsolescencia: 'L\'OBSOLESCÈNCIA PROGRAMADA és la planificació per part dels fabricants perquè un aparell deixe de funcionar o es quede desfasat després d\'un temps, obligant a comprar-ne un de nou. Genera tones de Residus d\'Aparells Elèctrics i Electrònics (RAEE).'
@@ -351,7 +351,7 @@ export const BLOCS = [
                 numero: 6,
                 titol: 'Ergonomia i Unitats de Mesura',
                 descripcio: 'Com protegir la teua esquena i vista, i com es mesura la informació digital.',
-                punts: 140,
+                punts: 25,
                 teoria: {
                     ergonomia: [
                         'Distància a la pantalla: entre 40 i 70 cm (a la llargària del teu braç).',
@@ -393,7 +393,7 @@ export const BLOCS = [
                 numero: 7,
                 titol: 'Comentari Personal i l\'Ordinador del Futur',
                 descripcio: 'Expressa la teua opinió del treball i imagina com seran els ordinadors del demà.',
-                punts: 150,
+                punts: 25,
                 teoria: {
                     instruccions: 'En este repte final del Bloc 2, compartiràs les teues conclusions. La teua reflexió quedarà registrada perquè el teu professor puga valorar el teu esforç i la teua creativitat.'
                 },

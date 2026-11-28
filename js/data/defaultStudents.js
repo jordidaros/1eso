@@ -55,6 +55,14 @@ export const AVATARS = [
 ];
 
 export const DEFAULT_STUDENTS = [
+    // Alumne de Prova per a test i revisió del sistema
+    { 
+        id: 's-test-01', nomReal: 'Usuari de Prova', nia: '10829999', password: 'ies1234', pin: '1234', alies: 'TesterPro', classeId: 'BCE', grupId: '1B', avatar: 'robot-1', onboardingCompletat: true, 
+        punts: 825, punts_aules: 550,
+        insignies: ['B1_OK', 'B1_PRO', 'ESP_01', 'ESP_02', 'ESP_03', 'ESP_13'],
+        insigniaDestacada: 'ESP_13',
+        mecaStats: { maxLevel: 5, records: { 'mec-1': { maxPpm: 42, bestPrecisio: 98, completions: 3 } } }
+    },
     // Classe BCE (Professor: Jordi Daròs)
     { 
         id: 's-b-01', nomReal: 'Àlex Martínez Soler', nia: '10821001', password: 'ies1234', pin: '1234', alies: 'CiberÀlex', classeId: 'BCE', grupId: '1B', avatar: 'robot-1', onboardingCompletat: true, punts: 450,

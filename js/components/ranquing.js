@@ -1,6 +1,7 @@
 // Classificació i Rànquing de l'alumnat
 import { state } from '../state.js';
 import { AVATARS } from '../data/defaultStudents.js';
+import { getLevelForXP, INSIGNIES, NIVELLS } from '../data/gamificacio.js';
 import { sound } from '../audio.js';
 
 let activeFilter = 'global'; // 'global', 'classe', 'grup'
@@ -41,6 +42,9 @@ export function renderRanquing() {
         const isCurrent = student && s.id === student.id;
         const avatarObj = AVATARS.find(a => a.id === s.avatar) || AVATARS[0];
         const pos = idx + 1;
+        const sLvl = getLevelForXP(s.punts || 0);
+        const allBadgesCatalog = [...INSIGNIES, ...NIVELLS.map(n => ({ id: n.codi, nom: n.nom, imatge: n.imatge }))];
+        const sDestacada = s.insigniaDestacada ? allBadgesCatalog.find(b => b.id === s.insigniaDestacada) : null;
 
         let medal = `#${pos}`;
         if (pos === 1) medal = '🥇';
@@ -55,10 +59,20 @@ export function renderRanquing() {
                 <td class="px-4 py-3.5 flex items-center gap-2.5">
                     <span class="text-2xl">${avatarObj.icon}</span>
                     <div class="flex flex-col">
-                        <span class="text-sm font-bold text-white flex items-center gap-1.5">
-                            ${s.alies}
-                            ${isCurrent ? '<span class="text-[10px] bg-blue-600 text-white px-2 py-0.5 rounded-full">Tu</span>' : ''}
-                        </span>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="text-sm font-bold text-white">${s.alies}</span>
+                            ${isCurrent ? '<span class="text-[9px] bg-blue-600 text-white px-1.5 py-0.2 rounded-full font-black">Tu</span>' : ''}
+                            <span class="text-[9px] font-black px-1.5 py-0.2 rounded ${sLvl.colorBadge} border border-slate-700" title="Nivell ${sLvl.nivell}: ${sLvl.nom}">
+                                ${sLvl.codi}
+                            </span>
+                            ${sDestacada ? `
+                                <span class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-amber-950/60 border border-amber-500/40 text-amber-300 text-[10px] font-black" title="Insígnia destacada: ${sDestacada.nom}">
+                                    <img src="${sDestacada.imatge}" alt="${sDestacada.nom}" class="w-4 h-4 object-contain rounded" />
+                                    <span class="hidden sm:inline">${sDestacada.nom}</span>
+                                    <span>⭐</span>
+                                </span>
+                            ` : ''}
+                        </div>
                         <span class="text-[10px] text-slate-400 sm:hidden">
                             ${s.grupId || s.classeId}
                         </span>

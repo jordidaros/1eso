@@ -1,7 +1,7 @@
 // Barra de navegació principal
 import { state } from '../state.js';
 import { AVATARS } from '../data/defaultStudents.js';
-import { getLevelForXP } from '../data/gamificacio.js';
+import { getLevelForXP, INSIGNIES, NIVELLS } from '../data/gamificacio.js';
 
 export function renderNavbar() {
     const nav = document.getElementById('navbar-container');
@@ -15,6 +15,8 @@ export function renderNavbar() {
     if (student) {
         const avatarObj = AVATARS.find(a => a.id === student.avatar) || AVATARS[0];
         const lvl = getLevelForXP(student.punts || 0);
+        const allBadgesCatalog = [...INSIGNIES, ...NIVELLS.map(n => ({ id: n.codi, nom: n.nom, imatge: n.imatge }))];
+        const destacadaBadge = student.insigniaDestacada ? allBadgesCatalog.find(b => b.id === student.insigniaDestacada) : null;
 
         userSection = `
             <div class="flex items-center gap-3 bg-slate-900/90 border border-slate-800 px-3 py-1.5 rounded-2xl shadow-inner">
@@ -24,12 +26,20 @@ export function renderNavbar() {
                 </button>
 
                 <!-- Insígnia del Nivell actual -->
-                <div class="relative group cursor-pointer" title="${lvl.nom} (${lvl.puntsActuals} XP)">
+                <button id="btn-nav-level-badge" class="relative group cursor-pointer" title="Veure la teua Vitrina d'Insígnies • ${lvl.nom} (${lvl.puntsActuals} XP)">
                     <img src="${lvl.imatge}" alt="${lvl.nom}" class="w-8 h-8 rounded-xl object-cover border border-slate-700 shadow-sm transition-transform group-hover:scale-110" />
                     <span class="absolute -bottom-1 -right-1 text-[9px] font-black px-1 rounded bg-slate-950/90 text-amber-400 border border-slate-700">
                         ${lvl.codi}
                     </span>
-                </div>
+                </button>
+
+                <!-- Insígnia Destacada (Visible públicament) -->
+                ${destacadaBadge ? `
+                    <button id="btn-nav-destacada" class="relative group cursor-pointer" title="Insígnia Destacada: ${destacadaBadge.nom} • Clica per anar a la Vitrina">
+                        <img src="${destacadaBadge.imatge}" alt="${destacadaBadge.nom}" class="w-8 h-8 rounded-xl object-contain border border-amber-400/60 shadow-md bg-slate-900 transition-transform group-hover:scale-110" />
+                        <span class="absolute -top-1 -right-1 text-[9px] drop-shadow">⭐</span>
+                    </button>
+                ` : ''}
 
                 <!-- Dades de l'alumne i barra de nivell -->
                 <div class="flex flex-col text-left min-w-[120px]">
@@ -115,6 +125,9 @@ export function renderNavbar() {
                     <button id="nav-btn-ranquing" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${activeView === 'ranquing' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
                         🏆 Rànquing
                     </button>
+                    <button id="nav-btn-vitrina" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${activeView === 'vitrina' ? 'bg-purple-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
+                        🏅 Vitrina
+                    </button>
                 </div>
 
                 <!-- Secció d'usuari i controls extres -->
@@ -143,6 +156,9 @@ export function renderNavbar() {
     document.getElementById('nav-btn-dashboard')?.addEventListener('click', () => state.setView('dashboard'));
     document.getElementById('nav-btn-mecanografia')?.addEventListener('click', () => state.setView('mecanografia'));
     document.getElementById('nav-btn-ranquing')?.addEventListener('click', () => state.setView('ranquing'));
+    document.getElementById('nav-btn-vitrina')?.addEventListener('click', () => state.setView('vitrina'));
+    document.getElementById('btn-nav-level-badge')?.addEventListener('click', () => state.setView('vitrina'));
+    document.getElementById('btn-nav-destacada')?.addEventListener('click', () => state.setView('vitrina'));
 
     document.getElementById('btn-toggle-sound')?.addEventListener('click', () => state.toggleSound());
 

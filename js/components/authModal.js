@@ -77,11 +77,29 @@ export function showLoginModal() {
                         Començar la Missió ⚡
                     </button>
                 </form>
+
+                <div class="mt-5 pt-4 border-t border-slate-800 text-center">
+                    <p class="text-[11px] font-bold text-slate-400 mb-2 flex items-center justify-center gap-1.5">
+                        <span>🧪</span> Accés Ràpid de Proves (Professor / Tester):
+                    </p>
+                    <button type="button" id="btn-login-tester" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-purple-950/70 to-indigo-950/70 border border-purple-500/40 hover:border-purple-400 text-purple-200 text-xs font-bold transition flex items-center justify-center gap-2 hover:scale-[1.01] shadow-md">
+                        <span>⚡</span> Entrar com a "Usuari de Prova" (TesterPro • Nivell 5)
+                    </button>
+                    <span class="text-[10px] text-slate-500 block mt-1">NIA: 10829999 • Clau: ies1234 (825 XP, 6 insígnies actives)</span>
+                </div>
             </div>
         </div>
     `;
 
     document.getElementById('modal-close')?.addEventListener('click', closeModal);
+
+    document.getElementById('btn-login-tester')?.addEventListener('click', () => {
+        const res = state.loginStudent('10829999', 'ies1234');
+        if (res.ok) {
+            closeModal();
+            state.setView('vitrina');
+        }
+    });
 
     document.getElementById('btn-quick-access')?.addEventListener('click', () => {
         closeModal();

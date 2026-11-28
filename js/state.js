@@ -2,6 +2,7 @@
 import { DEFAULT_TEACHERS, DEFAULT_CLASSES, DEFAULT_GRUPS, DEFAULT_STUDENTS } from './data/defaultStudents.js';
 import { supabaseManager } from './supabaseClient.js';
 import { sound } from './audio.js';
+import { getLevelForXP } from './data/gamificacio.js';
 
 class AppState {
     constructor() {
@@ -280,6 +281,61 @@ class AppState {
         sound.playSuccess();
         this.notify();
         return { ok: true };
+    }
+
+    // Obtenir la llista d'insígnies que té un alumne (automàtiques + manuals)
+    getStudentBadges(studentId) {
+        const student = this.students.find(s => s.id === studentId) || this.currentStudent;
+        if (!student) return [];
+
+        const manualBadges = Array.isArray(student.insignies) ? student.insignies : [];
+
+        // Automàtiques per reptes completats
+        const sProg = this.progress[student.id] || {};
+        const repteBadges = [];
+        Object.keys(sProg).forEach(rId => {
+            if (sProg[rId] && sProg[rId].completat) {
+                repteBadges.push(rId);
+            }
+        });
+
+        // Automàtiques per nivells aconseguits
+        const lvl = getLevelForXP(student.punts || 0);
+        const levelBadges = [];
+        for (let i = 1; i <= lvl.nivell; i++) {
+            levelBadges.push(`N${i}`);
+        }
+
+        // Activitats del Bloc 1 (Aules) segons punts d'Aules o punts totals
+        const aulesBadges = [];
+        const puntsAules = student.punts_aules || student.punts || 0;
+        const numAules = Math.min(12, Math.floor(puntsAules / 50));
+        for (let i = 1; i <= numAules; i++) {
+            aulesBadges.push(`B1_A${i}`);
+        }
+
+        return Array.from(new Set([...manualBadges, ...repteBadges, ...levelBadges, ...aulesBadges]));
+    }
+
+    // Destacar una insígnia per a mostrar-la al perfil i navbar
+    setInsigniaDestacada(badgeId) {
+        if (!this.currentStudent) return false;
+        if (this.currentStudent.insigniaDestacada === badgeId) {
+            this.currentStudent.insigniaDestacada = null; // desmarcar si es torna a prémer
+        } else {
+            this.currentStudent.insigniaDestacada = badgeId;
+        }
+
+        const idx = this.students.findIndex(s => s.id === this.currentStudent.id);
+        if (idx >= 0) {
+            this.students[idx] = { ...this.currentStudent };
+        }
+
+        this.saveStudents();
+        localStorage.setItem('rdr_session_student', JSON.stringify(this.currentStudent));
+        supabaseManager.saveAlumne(this.currentStudent);
+        this.notify();
+        return true;
     }
 
     // Gestió d'alumnes per part del professorat amb NIA i contrasenya alfanumèrica

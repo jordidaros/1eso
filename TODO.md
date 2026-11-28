@@ -39,8 +39,8 @@
 
 ## 🎮 4. Gamificació: Punts, 12 Nivells i Insígnies
 - [x] **4.1. Calibració de Punts per Repte:**
-  - 50 punts per l'entrega del document en Word (corregit manualment a Aules).
-  - 25 punts addicionals automàtics a la plataforma per fer correctament el diagnòstic i el qüestionari de resum.
+  - Targeta del tauler: visualització directa del total de punts en joc (`🏆 +75 XP`).
+  - Desglòs pedagògic dins del repte: 50 punts per l'entrega del document en Word (corregit manualment a Aules) + 25 punts addicionals automàtics a la plataforma pel qüestionari de resum.
 - [x] **4.2. Escala adaptable de 12 Nivells (Ajustada a 2.500 XP realistes):**
   - Nivells 1 a 4 blindats (N1: Apagat, N2: Encés, N3: Usuari, N4: Explorador de carpetes).
   - Nivells 5 a 12 configurats al fitxer `js/data/gamificacio.js` (permetent modificar llindars i noms fàcilment).
@@ -53,10 +53,21 @@
   - 🔴 **Roig:** Insígnies d'atenció / negatives (El Troll, Mòbilmaníac, etc.).
 - [ ] **4.4. Disseny específic dels Emblemes de Nivell:**
   - Dissenyar els nivells amb forma d'emblema de rang/gemma/ales perquè es distingisquen a primer colp d'ull dels escuts d'activitat.
-- [ ] **4.5. Vitrina d'Insígnies al Perfil de l'Alumne:**
-  - Àlbum visual on l'alumnat pot veure totes les medalles que ha aconseguit i les que li queden per desbloquejar.
-- [ ] **4.6. Insígnia destacada (A valorar):**
-  - Permetre a l'alumnat triar una insígnia de la seua vitrina per a mostrar-la al costat del seu avatar.
+- [x] **4.5. Vitrina d'Insígnies al Perfil de l'Alumne:**
+  - Àlbum visual interactiu on l'alumnat pot veure totes les medalles que ha aconseguit (amb resplendor de categoria) i les pendents (cadenat i escala de grisos).
+  - Càlcul precís de la col·lecció: exclusivament sobre fites positives (60 medalles col·leccionables).
+  - Filtres dinàmics per categories: Totes, Meues, Nivells (1-12), Blocs i PRO, Reptes Curriculars, Especials i Podi Kahoot.
+  - Modal interactiu de detall per a cada insígnia (nom, categoria, imatge ampliada, punts XP i criteris d'assoliment).
+  - Correcció i visualització nítida dels punts XP requerits per als 12 Nivells de Rang (sense valors undefined).
+- [x] **4.6. Insígnia destacada (Pública):**
+  - Sistema perquè l'alumnat puga triar amb un sol clic quina insígnia de la seua col·lecció vol destacar (`⭐ Destacar`).
+  - Visibilitat pública per a tota la classe: al Rànquing general, a la barra de navegació (Navbar) i a la taula docent.
+- [x] **4.7. Secció de Convivència Digital i Registre d'Incidències:**
+  - Tractament separat i independent de les 5 insígnies de penalització (`EN_01` a `EN_05`), que no es barregen amb els trofeus col·leccionables.
+  - Targeta d'«Expedient Impecable» (0 incidències) si l'alumne no en té cap.
+  - Guia desplegable amb el reglament oficial de les penalitzacions a l'aula informàtica.
+- [ ] **4.8. Integració de les descripcions oficials d'Aules per a cada insígnia:**
+  - Carregar la redacció exacta d'Aules dels criteris d'entrega i com s'aconsegueix cadascuna.
 
 ---
 

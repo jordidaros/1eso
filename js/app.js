@@ -7,6 +7,7 @@ import { renderRepteEngine } from './components/repteEngine.js';
 import { renderMecanografia } from './components/mecanografia.js';
 import { renderRanquing } from './components/ranquing.js';
 import { renderAdmin } from './components/admin.js';
+import { renderVitrina } from './components/vitrina.js';
 
 function initApp() {
     // Configurar escolta de modals
@@ -41,6 +42,9 @@ function renderCurrentState() {
             break;
         case 'admin':
             renderAdmin();
+            break;
+        case 'vitrina':
+            renderVitrina();
             break;
         default:
             renderDashboard();
