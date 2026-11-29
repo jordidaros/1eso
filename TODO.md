@@ -125,6 +125,15 @@
 ---
 
 ## 📚 6. Continguts Pedagògics
+- [x] **6.0. Tour Virtual i Escape Room de Consolidació del Bloc 1 (Primer Contacte a l'Aula):**
+  - **Tour Virtual (`B1_R0` - 🏆 +25 XP):** Recorregut guiat en 5 passos (Navbar/Perfil/Rangs, Tauler/Hero, Vitrina/⭐ Destacar, Rànquing cooperatiu i Mecanografia) + test de comprovació de 3 preguntes.
+  - **Escape Room Digital (`B1_FINAL` - 🏆 +50 XP):** 4 fases desbloquejables seqüencialment:
+    - *Fase 1:* Sopa de lletres interactiva (10x10) amb les 6 definicions oficials de la Conselleria (*Netiqueta*, *Avatar*, *OneDrive*, *Outlook*, *Aules*, *Àlies*).
+    - *Fase 2:* Mestre de OneDrive i Word (Arbre de carpetes interactiu, menú *Inserir* vs *Inici*, dreceres de teclat *Ctrl+C/V/Z/X* i bones pràctiques).
+    - *Fase 3:* El Gran Classificador (8 elements HW vs SW i 8 elements SSOO vs Apps).
+    - *Fase 4:* Test de Mestria de 10 preguntes oficials amb avaluació sobre 10 i desament automàtic.
+  - **Hero dinàmic intel·ligent:** El botó superior guia l'alumne autònomament (Tour ➔ Escape Room ➔ Repte 1 del Bloc 2).
+  - Sincronització dual completa a fitxers modulars i a `bundle.js`.
 - [ ] **6.1. Repte 2 del Bloc 2 (Maquinari / Hardware):**
   - Desenvolupar seguint l'estructura d'èxit del Repte 1 (diagnòstic inicial + passos guiats de Word amb caselles de verificació + targetes de conceptes + avaluació oficial sobre 10 a 1 sol intent).
 - [ ] **6.2. Creació de les insígnies restants:**

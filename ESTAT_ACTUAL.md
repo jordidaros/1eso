@@ -3,13 +3,28 @@
 **Projecte:** Plataforma Web Educativa - *Taller de Relacions Digitals Responsables (1r ESO)*  
 **Centre:** IES Benigasló (Curs 2026-2027)  
 **Professors:** Jordi Daròs i Alfonso  
-**Data d'actualització:** 28 de novembre de 2026 (23:10)
+**Data d'actualització:** 30 de novembre de 2026 (00:30)
 
 ---
 
 ## 📌 Estat Actual de la Plataforma
 
-1. **Repte 1 del Bloc 2 (100% completat i testat):**
+1. **Tasca Inicial i Escape Room de Consolidació del Bloc 1 (100% Operatius per al primer dia de classe):**
+   - **Tour Virtual de Benvinguda (`B1_R0` - 🏆 +25 XP):**
+     - Recorregut interactiu en 5 estacions: Barra superior/Perfil (Rangs N1-N12), Tauler i botó Hero d'acció ràpida, Vitrina d'Insígnies i botó «⭐ Destacar», Rànquing cooperatiu de l'aula i Gimnàs de Mecanografia (15 nivells).
+     - Test de comprovació de 3 preguntes amb explicacions detallades i celebració de benvinguda.
+   - **Escape Room Digital: El Pont entre Blocs (`B1_FINAL` - 🏆 +50 XP):**
+     - **Fase 1 (El Desxifrador):** Sopa de lletres interactiva (10x10) amb 6 definicions oficials del PDF del Bloc 1 (*Netiqueta*, *Avatar*, *OneDrive*, *Outlook*, *Aules*, *Àlies*). Detecció de clic inicial i final en horitzontal/vertical, ressaltat en verd brillant i desbloqueig de la fase següent.
+     - **Fase 2 (Mestre de OneDrive i Word):** Reconstrucció interactiva de l'arbre de carpetes (`OneDrive` ➔ `2026-2027` ➔ `Informàtica` ➔ `B1A5_HorariDigital.docx`), 5 preguntes sobre els menús de Word (*Inserir* vs *Inici*), emparellament de dreceres de teclat (*Ctrl+C*, *Ctrl+V*, *Ctrl+Z*, *Ctrl+X*) i criteris d'arxiu net.
+     - **Fase 3 (El Gran Classificador):** Classificació interactiva de 8 elements entre Hardware i Software, i 8 elements entre Sistemes Operatius (SSOO) i Aplicacions (Apps).
+     - **Fase 4 (Test de Mestria):** 10 preguntes oficials de consolidació sobre identitat digital, seguretat, eines de la Conselleria i arquitectura bàsica. Nota sobre 10 i atorgament automàtic dels +50 XP.
+   - **Hero Dinàmic Intel·ligent:** El botó superior del Tauler guia l'alumne pas a pas:
+     - Si no ha fet el Tour: `🚀 Pas 1: Començar el Tour Virtual (+25 XP) ➔`
+     - Si ja ha fet el Tour però no l'Escape: `🚀 Pas 2: Entrar a l'Escape Room (+50 XP) ➔`
+     - Si ja ha superat ambdós: `🚀 Començar el Repte 1: B2_R1 ➔`
+   - **Persistència de Fases:** El progrés a l'Escape Room es guarda de manera autònoma en `localStorage` (i Supabase si està connectat) per a no perdre mai les fases assolides.
+
+2. **Repte 1 del Bloc 2 (100% completat i testat):**
    - Activitat inicial de diagnòstic (ordinadors en electrodomèstics).
    - Guia de treball pas a pas per al document de Word amb casella de verificació integrada en cada pas.
    - Targetes de suport conceptual revelades en el Pas 5 (Informàtica, Ordinador, Dispositiu Digital).

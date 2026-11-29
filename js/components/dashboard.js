@@ -12,9 +12,10 @@ export function renderDashboard() {
     const progress = student ? (state.progress[student.id] || {}) : {};
     const lvl = getLevelForXP(student ? student.punts : 0);
 
-    // Pestanya activa de blocs (per defecte Bloc 2 - Dispositius Digitals)
+    // Pestanya activa de blocs (per defecte Bloc 1 si no s'ha fet el Tour/Escape, o Bloc 2)
     if (!state.activeBlocTab) {
-        state.activeBlocTab = 'B2';
+        const needsB1 = !(progress['B1_R0']?.completat && progress['B1_FINAL']?.completat);
+        state.activeBlocTab = needsB1 ? 'B1' : 'B2';
     }
     const currentBlocTab = state.activeBlocTab;
 
@@ -25,16 +26,42 @@ export function renderDashboard() {
     });
 
     // Detectar el repte actiu de hui (estil PIAR / Gerard)
-    // Busquem el primer repte desbloquejat no completat del Bloc 2 (o el primer desbloquejat)
+    // 1. Si no ha fet el Tour Virtual (B1_R0), és la màxima prioritat de benvinguda (+25 XP)
+    // 2. Si ha fet el Tour però no l'Escape Room (B1_FINAL), és la missió de repàs de la sessió (+50 XP)
+    // 3. Si ja ha superat ambdós, proposar el Repte 1 de Dispositius Digitals (B2_R1)
+    const bloc1 = BLOCS.find(b => b.id === 'B1');
     const bloc2 = BLOCS.find(b => b.id === 'B2');
+    
     let activeRepteHui = null;
-    if (bloc2 && bloc2.reptes) {
-        activeRepteHui = bloc2.reptes.find(r => state.isRepteUnlocked(r.id) && !(progress[r.id] && progress[r.id].completat));
-        if (!activeRepteHui) {
-            // Si ja els ha completat tots o no n'hi ha cap pendent, agafar el Repte 1
-            activeRepteHui = bloc2.reptes[0];
+    let heroBlocTitol = 'Bloc 2: Dispositius Digitals';
+    let heroBadgeText = 'Repte Actiu a l\'Aula';
+    let heroButtonText = 'Començar el Repte de hui 🚀';
+    
+    const tourProg = progress['B1_R0'];
+    const escapeProg = progress['B1_FINAL'];
+
+    if (!tourProg || !tourProg.completat) {
+        activeRepteHui = bloc1?.reptes.find(r => r.id === 'B1_R0');
+        heroBlocTitol = 'Bloc 1: Identitat Digital';
+        heroBadgeText = 'Pas 1: Benvinguda (+25 XP)';
+        heroButtonText = 'Començar el Tour Virtual 🚀';
+    } else if (!escapeProg || !escapeProg.completat) {
+        activeRepteHui = bloc1?.reptes.find(r => r.id === 'B1_FINAL');
+        heroBlocTitol = 'Bloc 1: Missió Especial';
+        heroBadgeText = 'Pas 2: Escape Room (+50 XP)';
+        heroButtonText = 'Entrar a l\'Escape Room 🚀';
+    } else {
+        if (bloc2 && bloc2.reptes) {
+            activeRepteHui = bloc2.reptes.find(r => state.isRepteUnlocked(r.id) && !(progress[r.id] && progress[r.id].completat));
+            if (!activeRepteHui) {
+                activeRepteHui = bloc2.reptes[0];
+            }
         }
+        heroBlocTitol = 'Bloc 2: Dispositius Digitals';
+        heroBadgeText = 'Repte Actiu a l\'Aula';
+        heroButtonText = 'Començar el Repte 1 🚀';
     }
+
     const isRepteHuiCompleted = activeRepteHui && progress[activeRepteHui.id] && progress[activeRepteHui.id].completat;
 
     // Obtenir el bloc seleccionat per la pestanya
@@ -165,20 +192,20 @@ export function renderDashboard() {
                             <div>
                                 <div class="flex items-center gap-2">
                                     <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-500/40">
-                                        Repte Actiu a l'Aula
+                                        ${heroBadgeText}
                                     </span>
-                                    <span class="text-xs text-slate-400 font-semibold">Bloc 2: Dispositius Digitals</span>
+                                    <span class="text-xs text-slate-400 font-semibold">${heroBlocTitol}</span>
                                 </div>
                                 <h3 class="text-base sm:text-lg font-black text-white mt-0.5">
-                                    Repte ${activeRepteHui.numero}: ${activeRepteHui.titol}
+                                    ${activeRepteHui.numero !== undefined ? `Repte ${activeRepteHui.numero}: ` : ''}${activeRepteHui.titol}
                                 </h3>
                                 <p class="text-xs text-slate-300 mt-0.5">
-                                    ${isRepteHuiCompleted ? '✓ Ja l\'has completat! Pots revisar les teues respostes o practicar mecanografia.' : 'El teu document de treball oficial a OneDrive i conceptes clau.'}
+                                    ${isRepteHuiCompleted ? '✓ Ja l\'has completat! Pots revisar les teues respostes o practicar mecanografia.' : activeRepteHui.descripcio}
                                 </p>
                             </div>
                         </div>
                         <button data-repte-id="${activeRepteHui.id}" class="btn-start-repte w-full sm:w-auto px-6 py-3 bg-gradient-to-r from-blue-500 via-indigo-500 to-cyan-500 hover:from-blue-400 hover:to-cyan-400 text-white font-black text-sm rounded-xl shadow-lg shadow-blue-500/30 hover:scale-105 transition-all whitespace-nowrap flex items-center justify-center gap-2">
-                            <span>${isRepteHuiCompleted ? 'Revisar Repte ➔' : 'Començar el Repte de hui 🚀'}</span>
+                            <span>${isRepteHuiCompleted ? 'Revisar Repte ➔' : heroButtonText}</span>
                         </button>
                     </div>
                 ` : ''}

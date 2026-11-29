@@ -104,9 +104,9 @@ class AppState {
                 try { return JSON.parse(saved); } catch(e) {}
             }
         }
-        // Per defecte provisional, només el Repte 1 de Dispositius Digitals (B2_R1) i Mecanografia estan oberts
+        // Per defecte provisional, el Tour (B1_R0), l'Escape Room (B1_FINAL), el Repte 1 (B2_R1) i Mecanografia estan oberts
         localStorage.setItem('rdr_config_v2', 'true');
-        const defaultReptes = ['B2_R1'];
+        const defaultReptes = ['B1_R0', 'B1_FINAL', 'B2_R1'];
         const initialConfig = {
             'BCE': { reptesOberts: [...defaultReptes], mecanografiaOberta: true },
             'FG': { reptesOberts: [...defaultReptes], mecanografiaOberta: true },
@@ -709,16 +709,20 @@ class AppState {
 
     // Comprovar si un repte està obert per a l'alumne actual
     isRepteUnlocked(repteId) {
+        // Reptes universals oberts per defecte (Tour Virtual, Escape Room B1 i Repte 1 B2)
+        const universalReptes = ['B1_R0', 'B1_FINAL', 'B2_R1'];
+        if (universalReptes.includes(repteId)) return true;
+
         if (this.previewStudent) {
             const classeId = this.previewStudent.classeId || 'BCE';
             const config = this.classConfig[classeId];
-            if (!config) return repteId === 'B2_R1';
+            if (!config) return false;
             return config.reptesOberts.includes(repteId);
         }
         if (this.isTeacherMode) return true;
         const classeId = this.currentStudent ? this.currentStudent.classeId : 'BCE';
         const config = this.classConfig[classeId];
-        if (!config) return repteId === 'B2_R1';
+        if (!config) return false;
         return config.reptesOberts.includes(repteId);
     }
 

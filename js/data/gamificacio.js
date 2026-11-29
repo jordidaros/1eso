@@ -219,6 +219,8 @@ export const CATEGORIES_INSIGNIA = {
  */
 export const INSIGNIES = [
     // Bloc 1: Activitats Aules
+    { id: 'B1_R0', nom: 'Tour Virtual', categoria: 'ACTIVITAT', punts: 25, imatge: 'assets/insignies/Ins_Act_06_Connectat.jpg', descripcio: 'Exploració i reconeixement de la nova plataforma.' },
+    { id: 'B1_FINAL', nom: 'Escape Room B1', categoria: 'ESPECIAL', punts: 50, imatge: 'assets/insignies/Ins_Act_12_TestSuperat.jpg', descripcio: 'Superació amb èxit de les 4 fases de l\'Escape Room digital.' },
     { id: 'B1_A1', nom: 'Envia Imatge', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_Act_01_Mailer.jpg', descripcio: 'Enviament d\'imatges per correu d\'estudiant.' },
     { id: 'B1_A2', nom: 'Penja Imatge', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_Act_02_Auler.jpg', descripcio: 'Pujada de tasques multimèdia a Aules.' },
     { id: 'B1_A3', nom: 'Canvia Perfil', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_Act_03_Perfilat.jpg', descripcio: 'Configuració inicial del perfil d\'usuari.' },
