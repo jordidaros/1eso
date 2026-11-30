@@ -1,7 +1,7 @@
 # 📋 Llistat de Tasques Pendents (TODO)
 **Plataforma Interactiva: Taller de Relacions Digitals Responsables (1r d'ESO)**  
 **Centre:** IES Benigasló • **Professors:** Jordi Daròs i Alfonso  
-*Darrera actualització: 28 de novembre de 2026*
+*Darrera actualització: 30 de novembre de 2026 (10:00)*
 
 ---
 
@@ -148,3 +148,11 @@
 ## 📱 7. Eines i Productivitat Docent
 - [ ] **7.1. Configuració i Guia del Remote Controller d'Antigravity:**
   - Explicar i posar en marxa el funcionament del Remote Controller i notificacions al mòbil per a poder delegar tasques llargues a l'assistent i rebre avisos en temps real quan acaben els processos en segon pla.
+
+---
+
+## 🗣️ 8. Criteris Lingüístics i Vocabulari Valencià
+- [ ] **8.1. Adaptació al Valencià d'Ús Habitual d'Aula:**
+  - Substituir **«lliurar»** (i derivats: *lliurament*, *lliurat*, *lliuraments*) per **«entregar»** (*entrega*, *entregat*, *entregues*).
+  - Substituir **«cercar»** (i derivats: *cerca*, *cercadors*) per **«buscar»** (*busca*, *buscadors*, *buscar a la xarxa*).
+  - Aplicar la substitució a tots els textos de la interfície, qüestionaris, enunciats i rúbriques a la pròxima sessió de treball des del portàtil del centre.

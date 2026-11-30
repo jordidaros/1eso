@@ -157,3 +157,6 @@
 ### 4. Operacions Docents i Productivitat
 - **Migració manual d'Aules:** Bolcar les qualificacions i insígnies del primer trimestre a la plataforma.
 - **Remote Controller d'Antigravity:** Funcionament i notificacions al mòbil per a supervisar sessions i alertes de processos finalitzats.
+
+### 5. Criteris Lingüístics (Valencià d'Ús Habitual)
+- **Substitució terminològica a tota la web:** Canviar «lliurar» per «entregar» (i derivats: *entregat*, *entrega*) i «cercar» per «buscar» (i derivats: *busca*, *buscadors*, *buscar a la xarxa*) a tots els components, reptes i qüestionaris.
