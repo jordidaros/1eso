@@ -23,25 +23,25 @@ export const BLOCS = [
                         titol: 'La Barra Superior (Navbar), Privadesa i el Teu Rang',
                         icon: '👑',
                         color: 'from-blue-600 to-indigo-600',
-                        desc: 'La barra superior sempre t\'acompanya i s\'organitza d\'esquerra a dreta: a l\'esquerra el botó «Arrere» (quan estàs dins d\'un apartat) i el Logotip ⚡; al centre els 4 enllaços directes en 1 única paraula (🗺️ Reptes, ⌨️ Gimnàs, 🏆 Rànquing, 🏅 Vitrina); i a la dreta el control de So 🔊 i el teu Perfil. Al Perfil tens el teu Avatar, el teu Emblema de Nivell (N1 a N12), la teua ⭐ Insígnia Destacada, el teu Àlies protegit amb el teu Grup (mai el teu nom real, per cuidar la teua privadesa!), la barra de punts XP i, just baix de la barra, els punts que et falten per pujar de nivell.'
+                        desc: 'La barra superior sempre t\'acompanya i s\'organitza d\'esquerra a dreta: a l\'esquerra el botó «Arrere» (quan estàs dins d\'un apartat) i el Logotip ⚡; al centre els 4 enllaços directes en 1 única paraula (🗺️ Reptes, ⌨️ Gimnàs, 🏆 Rànquing, 🏅 Vitrina); i a la dreta el control de So 🔊 i el teu Perfil. Al Perfil tens el teu Avatar, el teu Emblema de Nivell (N1 a N12), la teua ⭐ Insígnia Destacada, el teu Àlies protegit amb el teu Grup (mai el teu nom real, per a cuidar la teua privadesa!), la barra de punts XP i, just baix de la barra, els punts que et falten per a pujar de nivell.'
                     },
                     {
                         pas: 2,
                         titol: 'El Tauler de Reptes, Accés Ràpid i Navegació per Blocs',
                         icon: '🚀',
                         color: 'from-indigo-600 to-purple-600',
-                        desc: 'S\'accedeix clicant a «🗺️ Reptes» o al logotip ⚡. A dalt de tot tens sempre el gran botó d\'Acció Ràpida («🚀 Començar el Repte de hui ➔») que et porta directe a la tasca activa de la classe sense perdre temps. A més, pots explorar el temari mitjançant les pestanyes dels 5 Blocs (Identitat, Dispositius, Cerca, Presentacions i Programació) per consultar tasques, punts en joc i quin és el Bloc Actiu en cada moment.'
+                        desc: 'S\'accedeix clicant a «🗺️ Reptes» o al logotip ⚡. A dalt de tot tens sempre el gran botó d\'Acció Ràpida («🚀 Començar el Repte de hui ➔») que et porta directe a la tasca activa de la classe sense perdre temps. A més, pots explorar el temari mitjançant les pestanyes dels 5 Blocs (Identitat, Dispositius, Buscadors, Presentacions i Programació) per a consultar tasques, punts en joc i quin és el Bloc Actiu en cada moment.'
                     },
                     {
                         pas: 3,
                         titol: 'La Vitrina d\'Insígnies i la Medalla Destacada ⭐',
                         icon: '🏆',
                         color: 'from-amber-500 to-orange-600',
-                        desc: 'Pots anar a la Vitrina en qualsevol moment clicant a «🏅 Vitrina» a la barra o polsant sobre el teu emblema de nivell/estrela. Ací tens el teu àlbum amb les 60 medalles col·leccionables del curs amb aures de colors segons el mèrit. A més, a qualsevol insígnia que hages aconseguit pots fer clic al botó «⭐ Destacar» per triar quina vols lluir públicament a la barra superior i al Rànquing davant de tota la classe!'
+                        desc: 'Pots anar a la Vitrina en qualsevol moment clicant a «🏅 Vitrina» a la barra o polsant sobre el teu emblema de nivell/estrela. Ací tens el teu àlbum amb les 60 medalles col·leccionables del curs amb aures de colors segons el mèrit. A més, a qualsevol insígnia que hages aconseguit pots fer clic al botó «⭐ Destacar» per a triar quina vols lluir públicament a la barra superior i al Rànquing davant de tota la classe!'
                     },
                     {
                         pas: 4,
-                        titol: 'El Rànquing de l\'Aula i els Filtres de Cerca',
+                        titol: 'El Rànquing de l\'Aula i els Filtres de Busca',
                         icon: '🥇',
                         color: 'from-emerald-500 to-teal-600',
                         desc: 'Entrant des de «🏆 Rànquing» pots consultar el podi d\'honor i els punts de tota la classe. Tant a la Vitrina com al Rànquing disposes de filtres avançats: a la Vitrina pots filtrar per «Meues», «Nivells N1-N12», «Blocs i PRO», «Curriculars» o «Especials/Podi»; i al Rànquing pots alternar entre la visió Global de 1r d\'ESO, la teua Classe (BCE, FG, AD) o el teu Grup específic.'
@@ -51,14 +51,14 @@ export const BLOCS = [
                         titol: 'El Gimnàs de Mecanografia (Pròximament disponible ⌨️)',
                         icon: '⌨️',
                         color: 'from-fuchsia-600 to-pink-600',
-                        desc: 'S\'accedirà des de «⌨️ Gimnàs». NORMA D\'OR D\'AULA: El Gimnàs és una activitat d\'ampliació i atenció a la diversitat EXCLUSIVA per a qui ja ha completat totes les tasques i reptes del dia! Actualment està en preparació pel professor per adaptar els textos i exercicis. Quan estiga actiu, el professor anirà desbloquejant els 15 nivells progressius en blocs de 5 en 5.'
+                        desc: 'S\'accedirà des de «⌨️ Gimnàs». NORMA D\'OR D\'AULA: El Gimnàs és una activitat d\'ampliació i atenció a la diversitat EXCLUSIVA per a qui ja ha completat totes les tasques i reptes del dia! Actualment està en preparació pel professor per a adaptar els textos i exercicis. Quan estiga actiu, el professor anirà desbloquejant els 15 nivells progressius en blocs de 5 en 5.'
                     },
                     {
                         pas: 6,
                         titol: 'El Sistema de Monedes Digitals i Privilegis d\'Aula (Pròximament 🪙)',
                         icon: '🪙',
                         color: 'from-yellow-500 to-amber-600',
-                        desc: 'Molt prompte s\'afegirà un sistema de Monedes Digitals (*CiberCoins*): guanyaràs quantitats xicotetes i valuoses de monedes (1, 2 o 3 monedes) com a reconeixement a la bona convivència, ajuda als companys i reptes cooperatius. PRINCIPI SAGRAT: Les monedes mai resten punts XP ni fan baixar de rang! Es podran bescanviar a la Botiga de Privilegis per recompenses d\'aula acordades amb el professor (costaran 1 o 2 monedes per triar lloc o música, temps especial de jocs...). Mai caldran quantitats grans!'
+                        desc: 'Molt prompte s\'afegirà un sistema de Monedes Digitals (*CiberCoins*): guanyaràs quantitats xicotetes i valuoses de monedes (1, 2 o 3 monedes) com a reconeixement a la bona convivència, ajuda als companys i reptes cooperatius. PRINCIPI SAGRAT: Les monedes mai resten punts XP ni fan baixar de rang! Es podran bescanviar a la Botiga de Privilegis per recompenses d\'aula acordades amb el professor (costaran 1 o 2 monedes per a triar lloc o música, temps especial de jocs...). Mai caldran quantitats grans!'
                     }
                 ],
                 quizTour: [
@@ -74,14 +74,14 @@ export const BLOCS = [
                         pregunta: 'Com es puja de nivell a la plataforma (des de N1 fins a N12 Llegenda Digital)?',
                         opcions: [
                             { text: 'Esperant que passe el temps sense fer res.', correcta: false, explicacio: 'Els punts es guanyen amb l\'esforç i les tasques de classe!' },
-                            { text: 'Sumant punts XP completant reptes a la web, lliurant tasques a Aules i superant nivells de mecanografia.', correcta: true, explicacio: 'Molt bé! Cada activitat oficial i repte et suma punts XP que et fan pujar automàticament d\'escala.' },
+                            { text: 'Sumant punts XP completant reptes a la web, entregant tasques a Aules i superant nivells de mecanografia.', correcta: true, explicacio: 'Molt bé! Cada activitat oficial i repte et suma punts XP que et fan pujar automàticament d\'escala.' },
                             { text: 'Pagant diners reals o comprant monedes.', correcta: false, explicacio: 'Totalment fals: la plataforma és 100% educativa i gratuïta.' }
                         ]
                     },
                     {
                         pregunta: 'Quan arribes a l\'aula d\'informàtica, quina és la forma més ràpida de començar la faena sense perdre temps?',
                         opcions: [
-                            { text: 'Pulsar el botó destacat d\'Acció Ràpida que apareix a la part superior del Tauler («Començar el Repte de hui»).', correcta: true, explicacio: 'Molt bé! Amb 1 sol clic entres directament al treball de la sessió.' },
+                            { text: 'Polsar el botó destacat d\'Acció Ràpida que apareix a la part superior del Tauler («Començar el Repte de hui»).', correcta: true, explicacio: 'Molt bé! Amb 1 sol clic entres directament al treball de la sessió.' },
                             { text: 'Obrir 10 pestanyes de jocs i vídeos de YouTube.', correcta: false, explicacio: 'Recorda les normes de l\'aula: venim a aprofitar el temps i aprendre!' },
                             { text: 'Esperar que el professor vinga al teu ordinador a obrir-te la tasca.', correcta: false, explicacio: 'Pots ser autònom i entrar amb un sol clic des del Tauler.' }
                         ]
@@ -90,7 +90,7 @@ export const BLOCS = [
                         pregunta: 'Quan està permés utilitzar el Gimnàs de Mecanografia a les classes?',
                         opcions: [
                             { text: 'Només quan ja has acabat totes les tasques i reptes del dia indicats pel professor.', correcta: true, explicacio: 'Molt bé! És una eina de pràctica per quan s\'ha complert la faena de la sessió.' },
-                            { text: 'En qualsevol moment, encara que no tingues el repte de classe lliurat.', correcta: false, explicacio: 'No! La tasca del dia sempre és la prioritat absoluta.' },
+                            { text: 'En qualsevol moment, encara que no tingues el repte de classe entregat.', correcta: false, explicacio: 'No! La tasca del dia sempre és la prioritat absoluta.' },
                             { text: 'Està prohibit tot el curs per a tothom.', correcta: false, explicacio: 'Fals: està permés per a practicar i sumar XP en acabar!' }
                         ]
                     },
@@ -112,7 +112,7 @@ export const BLOCS = [
                 punts: 50,
                 tipus: 'concepte_i_test',
                 teoria: {
-                    resum: 'Tot el que fem a internet (cerques, likes, fotos que pugem, comentaris) deixa un rastre conegut com a EMPREMTA DIGITAL. Esta empremta és pràcticament permanent i pot influir en la nostra reputació futura.',
+                    resum: 'Tot el que fem a internet (busques, likes, fotos que pugem, comentaris) deixa un rastre conegut com a EMPREMTA DIGITAL. Esta empremta és pràcticament permanent i pot influir en la nostra reputació futura.',
                     puntsClau: [
                         'No compartisques mai adreces, telèfons ni dades personals amb desconeguts.',
                         'Una contrasenya segura ha de tindre més de 8 caràcters, majúscules, minúscules, números i símbols.',
@@ -126,7 +126,7 @@ export const BLOCS = [
                         opcions: [
                             { text: 'Pujar una foto dels teus bitllets d\'avió on es veu el teu nom i dates de viatge.', correcta: false, explicacio: 'Molt perillós! Mostra quan estarà ta casa buida i les teues dades personals.' },
                             { text: 'Acceptar la sol·licitud d\'amistat d\'un compte desconegut que té la foto del teu joc favorit.', correcta: false, explicacio: 'Pots ser víctima de frau o perfils falsos.' },
-                            { text: 'Configurar el teu perfil en mode PRIVAT perquè només amics reals puguen veure el que publiques.', correcta: true, explicacio: 'Molt bé! Mantindre el perfil privat et dóna control sobre la teua intimitat.' }
+                            { text: 'Configurar el teu perfil en mode PRIVAT perquè només amics reals puguen veure el que publiques.', correcta: true, explicacio: 'Molt bé! Mantindre el perfil privat et dona control sobre la teua intimitat.' }
                         ]
                     },
                     {
@@ -192,7 +192,7 @@ export const BLOCS = [
                         },
                         menusWord: {
                             titol: '2. En quin Menú de Word trobem cada eina?',
-                            instruccions: 'Indica a quina pestanya principal de Word hem d\'anar per a cadascuna d\'aquestes accions:',
+                            instruccions: 'Indica a quina pestanya principal de Word hem d\'anar per a cadascuna d\'estes accions:',
                             preguntes: [
                                 {
                                     accio: 'Afegir una Taula per a fer l\'horari de classe de la setmana:',
@@ -228,15 +228,15 @@ export const BLOCS = [
                                 { drecera: 'Ctrl + C', funcio: 'Copiar el text o imatge seleccionat' },
                                 { drecera: 'Ctrl + V', funcio: 'Apegar / Pegar allò que hem copiat' },
                                 { drecera: 'Ctrl + Z', funcio: 'Desfer l\'última acció si m\'equivoque' },
-                                { drecera: 'Ctrl + X', funcio: 'Tallar (llevar d\'un lloc per moure\'l a un altre)' }
+                                { drecera: 'Ctrl + X', funcio: 'Tallar (llevar d\'un lloc per a moure\'l a un altre)' }
                             ]
                         },
                         bonesPractiques: {
                             titol: '4. Seguretat i Noms de Fitxer',
-                            pregunta: 'Quin d\'aquests noms és el recomanat per a lliurar la tasca 5 a Aules sense confondre el professor ni perdre el document?',
+                            pregunta: 'Quin d\'estos noms és el recomanat per a entregar la tasca 5 a Aules sense confondre el professor ni perdre el document?',
                             opcions: [
                                 { text: 'B1_A5_Horari_MarcPerez.docx', correcta: true, explicacio: 'Molt bé! Té el codi de la tasca, el contingut i el nom de l\'estudiant.' },
-                                { text: 'documento1 (3) (1).docx', correcta: false, explicacio: 'Un nom caòtic que no diu qui ets ni de què és el treball.' },
+                                { text: 'documento1 (3) (1).docx', correcta: false, explicacio: 'Un nom caòtic que no diu qui eres ni de què és el treball.' },
                                 { text: 'horari.docx', correcta: false, explicacio: 'Massa genèric; si tots envien «horari.docx», el professor no sap de qui és cadascun!' }
                             ]
                         }
@@ -279,12 +279,12 @@ export const BLOCS = [
                         fase: 4,
                         titol: 'Fase 4: El Gran Test de Mestria (10 Preguntes Finals)',
                         icon: '🎯',
-                        descripcio: 'Demostra tot el que has aprés al Bloc 1 i al taller preparatori del Bloc 2 per desbloquejar els +50 XP:',
+                        descripcio: 'Demostra tot el que has aprés al Bloc 1 i al taller preparatori del Bloc 2 per a desbloquejar els +50 XP:',
                         preguntes: [
                             {
                                 p: '1. Quina és la teua Identitat Digital oficial per a accedir a les plataformes de la Conselleria d\'Educació?',
                                 opcions: [
-                                    { text: 'El meu correu d\'estudiant acabat en @alu.edu.gva.es.', correcta: true, exp: 'Molt bé! És el compte institucional que et dóna accés a Aules, Teams, OneDrive i Office.' },
+                                    { text: 'El meu correu d\'estudiant acabat en @alu.edu.gva.es.', correcta: true, exp: 'Molt bé! És el compte institucional que et dona accés a Aules, Teams, OneDrive i Office.' },
                                     { text: 'El meu compte privat de Gmail o de TikTok.', correcta: false, exp: 'Els comptes privats no serveixen per a l\'entorn oficial de la Conselleria.' },
                                     { text: 'El número de telèfon mòbil dels meus pares.', correcta: false, exp: 'No, l\'alumnat té la seua pròpia ID digital.' }
                                 ]
@@ -292,15 +292,15 @@ export const BLOCS = [
                             {
                                 p: '2. Per a què s\'utilitza la plataforma Aules a l\'institut?',
                                 opcions: [
-                                    { text: 'Per a rebre explicacions dels professors, consultar tasques, lliurar treballs i veure notes.', correcta: true, exp: 'Exacte! És l\'entorn virtual d\'aprenentatge oficial.' },
+                                    { text: 'Per a rebre explicacions dels professors, consultar tasques, entregar treballs i veure notes.', correcta: true, exp: 'Exacte! És l\'entorn virtual d\'aprenentatge oficial.' },
                                     { text: 'Per a descarregar jocs pirata i pel·lícules.', correcta: false, exp: 'En absolut, és una plataforma exclusivament educativa.' },
                                     { text: 'Per a comprar material escolar en línia.', correcta: false, exp: 'Aules no és una botiga.' }
                                 ]
                             },
                             {
-                                p: '3. Quins requisits mínims ha de complir una contrasenya per ser considerada segura?',
+                                p: '3. Quins requisits mínims ha de complir una contrasenya per a ser considerada segura?',
                                 opcions: [
-                                    { text: 'Almenys 8 caràcters, combinant majúscules, minúscules, números i símbols.', correcta: true, exp: 'Excel·lent! Aquesta combinació fa que siga quasi impossible de desxifrar.' },
+                                    { text: 'Almenys 8 caràcters, combinant majúscules, minúscules, números i símbols.', correcta: true, exp: 'Excel·lent! Esta combinació fa que siga quasi impossible de desxifrar.' },
                                     { text: 'El meu any de naixement (ex: 2013).', correcta: false, exp: 'Massa curta i fàcil d\'endevinar per qualsevol conegut.' },
                                     { text: 'La paraula «contrasenya» escrita del revés.', correcta: false, exp: 'És una de les primeres proves que fan els programes d\'atac.' }
                                 ]
@@ -316,8 +316,8 @@ export const BLOCS = [
                             {
                                 p: '5. Per què és molt recomanable utilitzar un Avatar i un Àlies en comptes de fotos personals reals?',
                                 opcions: [
-                                    { text: 'Perquè protegeix la nostra privadesa, intimitat i imatge enfront de desconeguts a la xarxa.', correcta: true, exp: 'Molt bé! Mantenir la privadesa és la clau de la seguretat digital.' },
-                                    { text: 'Perquè és obligatori per llei no tenir cara.', correcta: false, exp: 'No és obligatori, però sí una recomanació essencial de seguretat per a menors.' },
+                                    { text: 'Perquè protegeix la nostra privadesa, intimitat i imatge enfront de desconeguts a la xarxa.', correcta: true, exp: 'Molt bé! Mantindre la privadesa és la clau de la seguretat digital.' },
+                                    { text: 'Perquè és obligatori per llei no tindre cara.', correcta: false, exp: 'No és obligatori, però sí una recomanació essencial de seguretat per a menors.' },
                                     { text: 'Perquè així podem insultar sense que ens enxampen.', correcta: false, exp: 'L\'anonimat mai s\'ha d\'usar per a fer mal; a més, el rastre digital sempre es pot investigar.' }
                                 ]
                             },
@@ -342,11 +342,11 @@ export const BLOCS = [
                                 opcions: [
                                     { text: 'El Hardware és la part física que es pot tocar (peces, cables, pantalla) i el Software són els programes i dades.', correcta: true, exp: 'Perfecte! Sense maquinari el programari no té on executar-se, i sense programari el maquinari és una caixa inútil.' },
                                     { text: 'El Hardware és d\'ordinadors xicotets i el Software és d\'ordinadors gegants.', correcta: false, exp: 'No, tots els ordinadors tenen tant Hardware com Software.' },
-                                    { text: 'Són dues paraules en anglés que signifiquen exactament el mateix.', correcta: false, exp: 'No, són conceptes oposats i complementaris.' }
+                                    { text: 'Són dos paraules en anglés que signifiquen exactament el mateix.', correcta: false, exp: 'No, són conceptes oposats i complementaris.' }
                                 ]
                             },
                             {
-                                p: '9. Quin d\'aquests elements és un SISTEMA OPERATIU (el programa base que gestiona tot l\'ordinador)?',
+                                p: '9. Quin d\'estos elements és un SISTEMA OPERATIU (el programa base que gestiona tot l\'ordinador)?',
                                 opcions: [
                                     { text: 'LliureX / Windows 11.', correcta: true, exp: 'Molt bé! Són els sistemes operatius que fan d\'intermediaris entre les peces físiques i tu.' },
                                     { text: 'Spotify.', correcta: false, exp: 'Spotify és una aplicació per a escoltar música.' },
@@ -356,8 +356,8 @@ export const BLOCS = [
                             {
                                 p: '10. Si un desconegut et demana fotos personals a xarxes socials o algú et molesta a internet, què has de fer?',
                                 opcions: [
-                                    { text: 'No contestar, fer captura de pantalla com a prova i avisar de seguida als professors o a la família.', correcta: true, exp: 'Brillant! Aquesta és la regla d\'or per a protegir-se i resoldre qualsevol conflicte digital.' },
-                                    { text: 'Enviar-li les fotos per a que no s\'enfade.', correcta: false, exp: 'Molt perillós! Mai s\'han d\'enviar fotos íntimes ni cedir a xantatges.' },
+                                    { text: 'No contestar, fer captura de pantalla com a prova i avisar de seguida als professors o a la família.', correcta: true, exp: 'Brillant! Esta és la regla d\'or per a protegir-se i resoldre qualsevol conflicte digital.' },
+                                    { text: 'Enviar-li les fotos perquè no s\'enfade.', correcta: false, exp: 'Molt perillós! Mai s\'han d\'enviar fotos íntimes ni cedir a xantatges.' },
                                     { text: 'Callar-se i esborrar-ho tot perquè ningú se n\'assabente.', correcta: false, exp: 'Demanar ajuda a adults de confiança és fonamental i sempre et donaran suport.' }
                                 ]
                             }
@@ -441,7 +441,7 @@ export const BLOCS = [
                         {
                             num: 7,
                             titol: 'Format coherent i neteja d\'informació d\'Internet',
-                            detall: 'Revisa tot el document: utilitza sempre la mateixa font (ex: Arial o Calibri, tamany 11 o 12) i el mateix interlineat. Si has buscat informació a la xarxa, elimina enllaços blaus, subratllats, fons grisos estranys i referències numèriques com "[2]".',
+                            detall: 'Revisa tot el document: utilitza sempre la mateixa font (ex: Arial o Calibri, mida 11 o 12) i el mateix interlineat. Si has buscat informació a la xarxa, elimina enllaços blaus, subratllats, fons grisos estranys i referències numèriques com "[2]".',
                             consell: 'Pega sempre amb "Pegar només text" (o selecciona el text i polsa l\'esborrador de format de Word).',
                             casella: 'He revisat la coherència del format: mateixa lletra i mida, sense enllaços blaus ni fons grisos.'
                         },
@@ -453,7 +453,7 @@ export const BLOCS = [
                         },
                         {
                             num: 9,
-                            titol: 'Guardar i Lliurar a Aules',
+                            titol: 'Guardar i Entregar a Aules',
                             detall: 'Comprova que el document està guardat al teu OneDrive i penja l\'arxiu .docx a la tasca corresponent d\'Aules.',
                             casella: 'He comprovat que el document està guardat i l\'he penjat a la tasca d\'Aules.'
                         }
@@ -736,7 +736,7 @@ export const BLOCS = [
         id: 'B3',
         numero: 3,
         titol: 'Buscadors i Internet',
-        subtitol: 'Cerca avançada, fonts fiables, guardar informació i investigació',
+        subtitol: 'Busca avançada, fonts fiables, guardar informació i investigació',
         icon: '🔍',
         color: 'from-emerald-600 to-teal-700',
         reptes: [
@@ -744,15 +744,15 @@ export const BLOCS = [
                 id: 'B3_P1',
                 numero: 1,
                 titol: 'Pràctica 1: Com Buscar',
-                descripcio: 'Buscadors avançats, filtres i operadors de cerca per a trobar informació precisa.',
+                descripcio: 'Buscadors avançats, filtres i operadors de busca per a trobar informació precisa.',
                 punts: 25,
                 aulesPunts: 100,
                 puntsTotals: 125,
                 teoria: {
                     tipus: [
-                        { nom: '1. Cerca en pàgina coneguda', desc: 'Ctrl + F per trobar ràpidament una dada dins d\'un lloc web.' },
+                        { nom: '1. Busca en pàgina coneguda', desc: 'Ctrl + F per a trobar ràpidament una dada dins d\'un lloc web.' },
                         { nom: '2. Buscadors especialitzats', desc: 'Buscadors temàtics (PubMed, Google Acadèmic).' },
-                        { nom: '3. Operadors de cerca', desc: 'Cometes "frase exacta", filetype:pdf, site:domini.' }
+                        { nom: '3. Operadors de busca', desc: 'Cometes "frase exacta", filetype:pdf, site:domini.' }
                     ]
                 },
                 activitats: [
@@ -761,7 +761,7 @@ export const BLOCS = [
                         pregunta: 'Quin operador s\'utilitza per a buscar un tipus concret de fitxer (com un PDF)?',
                         opcions: [
                             { text: 'filetype:pdf', correcta: true, explicacio: 'Molt bé! filetype: filtra pel format desitjat.' },
-                            { text: 'cerca:pdf', correcta: false },
+                            { text: 'busca:pdf', correcta: false },
                             { text: 'download:pdf', correcta: false }
                         ]
                     }
@@ -771,7 +771,7 @@ export const BLOCS = [
                 id: 'B3_P2',
                 numero: 2,
                 titol: 'Pràctica 2: Disney',
-                descripcio: 'Cerca guiada de fonts d\'informació i contrast de dades a Internet.',
+                descripcio: 'Busca guiada de fonts d\'informació i contrast de dades a Internet.',
                 punts: 25,
                 aulesPunts: 100,
                 puntsTotals: 125,
@@ -794,19 +794,19 @@ export const BLOCS = [
                 id: 'B3_P3',
                 numero: 3,
                 titol: 'Pràctica 3: 1945',
-                descripcio: 'Verificació històrica, cerca avançada i fiabilitat de les dades digitals.',
+                descripcio: 'Verificació històrica, busca avançada i fiabilitat de les dades digitals.',
                 punts: 25,
                 aulesPunts: 100,
                 puntsTotals: 125,
                 teoria: {
-                    resum: 'Aprendre a utilitzar dates, arxius digitals i cercadors per a investigar esdeveniments històrics.'
+                    resum: 'Aprendre a utilitzar dates, arxius digitals i buscadors per a investigar esdeveniments històrics.'
                 },
                 activitats: [
                     {
                         tipus: 'quiz',
                         pregunta: 'Com pots buscar informació sobre un fet històric acotant els resultats a un any concret?',
                         opcions: [
-                            { text: 'Afegint l\'any i cometes per a la frase exacta, com "1945".', correcta: true, explicacio: 'Molt bé! Les cometes asseguren que el motor cerque exactament eixa data.' },
+                            { text: 'Afegint l\'any i cometes per a la frase exacta, com "1945".', correcta: true, explicacio: 'Molt bé! Les cometes asseguren que el motor busque exactament eixa data.' },
                             { text: 'Escriure només paraules soltes.', correcta: false }
                         ]
                     }
@@ -816,17 +816,17 @@ export const BLOCS = [
                 id: 'B3_P4',
                 numero: 4,
                 titol: 'Pràctica 4: Coneix La Vall',
-                descripcio: 'Recerca local, extracció de dades fiables i síntesi de continguts de la Vall d\'Uixó.',
+                descripcio: 'Investigació local, extracció de dades fiables i síntesi de continguts de la Vall d\'Uixó.',
                 punts: 25,
                 aulesPunts: 100,
                 puntsTotals: 125,
                 teoria: {
-                    resum: 'Aplicar totes les tècniques de cerca aprenent sobre el patrimoni i la història de la Vall d\'Uixó.'
+                    resum: 'Aplicar totes les tècniques de busca aprenent sobre el patrimoni i la història de la Vall d\'Uixó.'
                 },
                 activitats: [
                     {
                         tipus: 'quiz',
-                        pregunta: 'Si cerquem informació oficial sobre la Vall d\'Uixó, quina font és la més recomanada?',
+                        pregunta: 'Si busquem informació oficial sobre la Vall d\'Uixó, quina font és la més recomanada?',
                         opcions: [
                             { text: 'El portal municipal oficial (lavallduixo.es) o publicacions institucionals contrastades.', correcta: true, explicacio: 'Perfecte! Les fonts institucionals i arxius històrics són les més rigoroses.' },
                             { text: 'Un blog anònim sense autor conegut.', correcta: false }

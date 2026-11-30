@@ -1,7 +1,7 @@
 // Aplicació principal i router de la plataforma
 import { state } from './state.js';
 import { renderNavbar } from './components/navbar.js';
-import { setupModals, checkAndShowStudentNewsModal } from './components/authModal.js';
+import { setupModals, checkAndShowStudentNewsModal, renderLoginGate } from './components/authModal.js';
 import { renderDashboard } from './components/dashboard.js';
 import { renderRepteEngine } from './components/repteEngine.js';
 import { renderMecanografia } from './components/mecanografia.js';
@@ -31,7 +31,13 @@ function renderCurrentState() {
     // 1. Sempre renderitzar la barra de navegació
     renderNavbar();
 
-    // 2. Renderitzar la vista activa
+    // 2. Mur d'Accés Obligatori (Login Gate): bloquejar tota vista sense sessió
+    if (!state.isAuthenticated()) {
+        renderLoginGate();
+        return;
+    }
+
+    // 3. Renderitzar la vista activa
     switch (state.currentView) {
         case 'dashboard':
             renderDashboard();

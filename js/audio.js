@@ -104,6 +104,33 @@ class SoundFX {
         } catch(e) {}
     }
 
+    playLevelUp() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+            const now = this.ctx.currentTime;
+            const fanfare = [
+                { f: 523.25, t: 0,    d: 0.14 }, // C5
+                { f: 659.25, t: 0.09, d: 0.14 }, // E5
+                { f: 783.99, t: 0.18, d: 0.14 }, // G5
+                { f: 1046.50, t: 0.28, d: 0.38 } // C6
+            ];
+            fanfare.forEach(n => {
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(n.f, now + n.t);
+                gain.gain.setValueAtTime(0.14, now + n.t);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now + n.t);
+                osc.stop(now + n.t + n.d);
+            });
+        } catch(e) {}
+    }
+
     playError() {
         if (!this.enabled) return;
         this.init();

@@ -243,11 +243,11 @@ export const INSIGNIES = [
     { id: 'B2_R6', nom: 'Repte 6 - Info Extra', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_B2R6.png', descripcio: 'Curiositats i avanços tecnològics.' },
     { id: 'B2_R7', nom: 'Repte 7 - Comentari Personal', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_B2R7.png', descripcio: 'Reflexió sobre el futur de la tecnologia.' },
 
-    // Bloc 3: Pràctiques de Cerca a Aules
-    { id: 'B3_P1', nom: 'Com Buscar', categoria: 'ACTIVITAT', punts: 100, imatge: 'assets/insignies/Ins_B3_P1.jpg', descripcio: 'Buscadors avançats i filtres de cerca.' },
-    { id: 'B3_P2', nom: 'Disney', categoria: 'ACTIVITAT', punts: 100, imatge: 'assets/insignies/Ins_B3_P2.jpg', descripcio: 'Cerca guiada de fonts d\'informació.' },
+    // Bloc 3: Pràctiques de Busca a Aules
+    { id: 'B3_P1', nom: 'Com Buscar', categoria: 'ACTIVITAT', punts: 100, imatge: 'assets/insignies/Ins_B3_P1.jpg', descripcio: 'Buscadors avançats i filtres de busca.' },
+    { id: 'B3_P2', nom: 'Disney', categoria: 'ACTIVITAT', punts: 100, imatge: 'assets/insignies/Ins_B3_P2.jpg', descripcio: 'Busca guiada de fonts d\'informació.' },
     { id: 'B3_P3', nom: '1945', categoria: 'ACTIVITAT', punts: 100, imatge: 'assets/insignies/Ins_B3_P3.jpg', descripcio: 'Verificació històrica i fiabilitat de dades.' },
-    { id: 'B3_P4', nom: 'Coneix La Vall', categoria: 'ACTIVITAT', punts: 100, imatge: 'assets/insignies/Ins_B3_P4.jpg', descripcio: 'Recerca local i síntesi de continguts.' },
+    { id: 'B3_P4', nom: 'Coneix La Vall', categoria: 'ACTIVITAT', punts: 100, imatge: 'assets/insignies/Ins_B3_P4.jpg', descripcio: 'Investigació local i síntesi de continguts.' },
 
     // Bloc 4: Tasques de Presentacions Digitals a Aules
     { id: 'B4_P1', nom: 'Presentació Meravelles', categoria: 'ACTIVITAT', punts: 100, imatge: 'assets/insignies/Ins_B4_PresentacionsDigitals.jpg', descripcio: 'Disseny responsable i exposició de les meravelles del món.' },

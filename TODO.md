@@ -1,28 +1,27 @@
 # 📋 Llistat de Tasques Pendents (TODO)
 **Plataforma Interactiva: Taller de Relacions Digitals Responsables (1r d'ESO)**  
 **Centre:** IES Benigasló • **Professors:** Jordi Daròs i Alfonso  
-*Darrera actualització: 30 de novembre de 2026 (10:00)*
+*Darrera actualització: 30 de novembre de 2026 (14:35)*
 
 ---
 
 ## 🔒 1. Seguretat i Gestió d'Usuaris
-- [ ] **1.1. Mur d'Accés Obligatori (*Login Gate*):**
-  - Pantalla d'inici de sessió neta com a portada obligatòria.
-  - Bloquejar la renderització del Dashboard, rànquings, mecanografia i reptes si no s'ha iniciat sessió amb NIA o credencials docents.
-- [ ] **1.2. Neteja de dades d'accés de prova:**
-  - Eliminar tots els botons ràpids de demo del modal docent (`btn-quick-teacher`).
-  - Eliminar texts i usuaris demo visibles (`jordi`, `alfonso`, contrasenyes visibles `ies2026`).
-  - Configurar contrasenyes reals i privades per a `jordi`, `alfonso` i `admin`.
-- [ ] **1.3. Creació i Gestió d'Usuaris:**
-  - Eina i flux per a donar d'alta nous alumnes i professors a la base de dades (individual o per llistat de classe/grup) sense haver de tocar el codi.
+- [x] **1.1. Mur d'Accés Obligatori (*Login Gate*):**
+  - Pantalla d'inici de sessió neta com a portada obligatòria (pestanyes Alumnat i Professorat).
+  - Bloquejada la renderització del Dashboard, rànquings, mecanografia, vitrina i reptes si no s'ha iniciat sessió.
+- [x] **1.2. Neteja de dades d'accés de prova:**
+  - Eliminats tots els botons ràpids de demo (`btn-quick-teacher`, `btn-login-tester`), contrasenyes visibles i claus mestres de bypass.
+  - Afegit botó `🧪 Demo Avançat` al Panell Docent per a simular un alumne virtual avançat (*CiberÀlex (Demo)*, 825 XP, Nivell 4) que MAI es guarda ni apareix als rànquings.
+  - Pendent només que `jordi`, `alfonso` i `admin` entren a la pestanya `🔐 Usuaris i Accés` per canviar la seua contrasenya inicial per una de privada (es guarda a Supabase).
+- [x] **1.3. Creació i Gestió d'Usuaris:**
+  - Alta individual, importació massiva intel·ligent des d'Ítaca/Excel (detecció automàtica de NIA/grup i opció d'usar el NIA com a clau inicial), modal d'edició d'alumne (`✏️` nom, NIA, grup, contrasenya, àlies, monedes o baixa) i gestió de comptes docents a la pestanya `🔐 Usuaris i Accés`.
 
 ---
 
 ## ☁️ 2. Base de Dades i Sincronització (Supabase)
-- [ ] **2.1. Revisió de l'esquema en producció:**
-  - Comprovar que les 6 taules (`classes`, `grups`, `alumnes`, `configuracio_aula`, `progres_reptes`, `mecanografia_records`) estan sincronitzades.
-  - Assegurar que la columna `punts_aules` està creada a la taula `alumnes`.
-  - Revisar polítiques de seguretat RLS per a evitar edicions no autoritzades des del client.
+- [x] **2.1. Esquema complet v2.0 preparat (`supabase_schema.sql`, `supabaseClient.js`, `state.js`):**
+  - Dissenyades i integrades 14 taules idempotents + vista resum (`vista_resum_alumnes`): `professors`, `classes`, `grups`, `alumnes` (amb XP Aules/Web/Total, monedes, insígnies, notificacions i estat Escape), `configuracio_aula` (amb `meca_max_level` i `botiga_oberta`), `progres_reptes`, `tasques_entregades`, `insignies_cataleg`, `alumne_insignies`, `punts_moviments`, `monedes_moviments`, `beneficis_cataleg`, `beneficis_adquirits` i `mecanografia_records`.
+  - Pendent només executar `supabase_schema.sql` a l'SQL Editor de Supabase (i més avant endurir polítiques RLS amb el Login Gate).
 
 ---
 
@@ -146,13 +145,11 @@
 ---
 
 ## 📱 7. Eines i Productivitat Docent
-- [ ] **7.1. Configuració i Guia del Remote Controller d'Antigravity:**
-  - Explicar i posar en marxa el funcionament del Remote Controller i notificacions al mòbil per a poder delegar tasques llargues a l'assistent i rebre avisos en temps real quan acaben els processos en segon pla.
+- [x] **7.1. Configuració i Guia del Remote Controller d'Antigravity:**
+  - Explicat el procediment complet: activar *Enable Remote Control* a Ajustos (`Ctrl + ,` > *Application*) i instal·lar el panell `antigravity.google.com` al mòbil com a Web App per a rebre notificacions push en temps real.
 
 ---
 
 ## 🗣️ 8. Criteris Lingüístics i Vocabulari Valencià
-- [ ] **8.1. Adaptació al Valencià d'Ús Habitual d'Aula:**
-  - Substituir **«lliurar»** (i derivats: *lliurament*, *lliurat*, *lliuraments*) per **«entregar»** (*entrega*, *entregat*, *entregues*).
-  - Substituir **«cercar»** (i derivats: *cerca*, *cercadors*) per **«buscar»** (*busca*, *buscadors*, *buscar a la xarxa*).
-  - Aplicar la substitució a tots els textos de la interfície, qüestionaris, enunciats i rúbriques a la pròxima sessió de treball des del portàtil del centre.
+- [x] **8.1. Adaptació al Valencià d'Ús Habitual d'Aula:**
+  - Substituït **«lliurar»** per **«entregar»** (i derivats), **«cercar»** per **«buscar»** (i derivats), i unificades formes valencianes (*guardar*, *este/esta*, *mantindre/tindre*, *apegar*, *polsar*, *aprén*, *dona*, *dos*, *xicotet*, *mida*, *eres*) a tots els fitxers modulars i a `bundle.js`.

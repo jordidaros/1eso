@@ -3,11 +3,19 @@
 **Projecte:** Plataforma Web Educativa - *Taller de Relacions Digitals Responsables (1r ESO)*  
 **Centre:** IES Benigasló (Curs 2026-2027)  
 **Professors:** Jordi Daròs i Alfonso  
-**Data d'actualització:** 30 de novembre de 2026 (09:55)
+**Data d'actualització:** 30 de novembre de 2026 (14:35)
 
 ---
 
 ## 📌 Estat Actual de la Plataforma
+
+0. **Actualitzacions recents (30/11/2026 — Sessió centre, pendent de commit a casa via GitHub Desktop):**
+   - **Adaptació Lingüística Completa al Valencià:** Substituïts tots els casos de *lliurar/cercar/desar* per **entregar/buscar/guardar** i unificades formes valencianes (*este/esta*, *mantindre/tindre*, *apegar*, *polsar*, *aprén*, *dona*, *dos*, *xicotet*, *mida*, *eres*) a tots els mòduls i a `bundle.js`.
+   - **Correcció de l'Escape Room (`B1_FINAL`) i Tour (`B1_R0`):** Implementat el mètode que faltava `sound.playLevelUp()` a `js/audio.js`, que bloquejava amb error els botons inferiors de canvi de fase (`Avançar a la Fase 2/3/4`) i l'entrega final. Afegit desplaçament suau cap amunt en canviar de fase i corregit el botó `🔒 Tots Tancats (0)` de mecanografia a `admin.js`.
+   - **Base de Dades Supabase v2.0 Operativa:** Executat i verificat `supabase_schema.sql` (14 taules + `vista_resum_alumnes`) al projecte `jxscssjkcnvjlilftdom.supabase.co`, amb sincronització completa a `supabaseClient.js` i `state.js` (usuaris, tasques entregades, insígnies, XP, monedes i beneficis) i clau pública (*Publishable Key*) configurada per defecte.
+   - **Mur d'Accés Obligatori (*Login Gate*), Simulació Virtual i Gestió d'Usuaris:** Portada d'accés obligatòria sense cap botó ni clau de prova; validació estricta contra Supabase; botó `🧪 Demo Avançat` al Panell Docent per simular un alumne avançat virtual que mai apareix als rànquings; modal `✏️` d'edició/baixa d'alumne; importació directa en format nadiu d'Ítaca (`COGNOMS, NOM` + `Nia : ...` respectant comes i actualitzant noms existents per NIA); botó `⬆️ Pujar Alumnes Locals a Supabase`; i nova pestanya `🔐 Usuaris i Accés` per canviar contrasenyes docents i gestionar professors.
+   - **Càrrega d'Alumnat Real Iniciada:** Els 17 alumnes de la classe **FG** (1r F i 1r G) ja estan carregats i guardats a Supabase i els usuaris de prova locals han sigut eliminats. Pendents de carregar/actualitzar a Supabase: classe **BCE** (1r B, C i E) i **AD** (1r A i D, Alfonso), i canviar les contrasenyes inicials docents.
+   - **Pròxim bloc de treball (en continuar des de casa):** 1) Fer commit i push dels canvis amb GitHub Desktop; 2) Acabar de carregar BCE/AD i canviar contrasenyes docents; 3) Revisar/dissenyar els emblemes de nivell (N1–N12), les insígnies faltants (Blocs 4 i 5) i homogeneïtzar les existents + sincronitzar `insignies_cataleg` a Supabase.
 
 1. **Configuració de Blocs i Detecció Dinàmica del Bloc Actiu (Nou):**
    - **Bloc 1 establit com a Actiu:** El Bloc 1 (Identitat Digital) està marcat amb la insígnia `ACTIU` i `⭐ Tema Actual (Reptes Oberts)`.

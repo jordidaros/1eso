@@ -333,7 +333,7 @@ const MECANOGRAFIA_LESSONS = [
         textos: [
             'qwer tyui op po iu yt rewq',
             'pot trot que qui per perque pol',
-            'el gat petit puja al teulat que regalima',
+            'el gat xicotet puja al teulat que regalima',
             'tot el poble porta pa que crema a la taula'
         ],
         puntsPerSuperacio: 25
@@ -496,25 +496,25 @@ const BLOCS = [
                         titol: 'La Barra Superior (Navbar), Privadesa i el Teu Rang',
                         icon: '👑',
                         color: 'from-blue-600 to-indigo-600',
-                        desc: 'La barra superior sempre t\'acompanya i s\'organitza d\'esquerra a dreta: a l\'esquerra el botó «Arrere» (quan estàs dins d\'un apartat) i el Logotip ⚡; al centre els 4 enllaços directes en 1 única paraula (🗺️ Reptes, ⌨️ Gimnàs, 🏆 Rànquing, 🏅 Vitrina); i a la dreta el control de So 🔊 i el teu Perfil. Al Perfil tens el teu Avatar, el teu Emblema de Nivell (N1 a N12), la teua ⭐ Insígnia Destacada, el teu Àlies protegit amb el teu Grup (mai el teu nom real, per cuidar la teua privadesa!), la barra de punts XP i, just baix de la barra, els punts que et falten per pujar de nivell.'
+                        desc: 'La barra superior sempre t\'acompanya i s\'organitza d\'esquerra a dreta: a l\'esquerra el botó «Arrere» (quan estàs dins d\'un apartat) i el Logotip ⚡; al centre els 4 enllaços directes en 1 única paraula (🗺️ Reptes, ⌨️ Gimnàs, 🏆 Rànquing, 🏅 Vitrina); i a la dreta el control de So 🔊 i el teu Perfil. Al Perfil tens el teu Avatar, el teu Emblema de Nivell (N1 a N12), la teua ⭐ Insígnia Destacada, el teu Àlies protegit amb el teu Grup (mai el teu nom real, per a cuidar la teua privadesa!), la barra de punts XP i, just baix de la barra, els punts que et falten per a pujar de nivell.'
                     },
                     {
                         pas: 2,
                         titol: 'El Tauler de Reptes, Accés Ràpid i Navegació per Blocs',
                         icon: '🚀',
                         color: 'from-indigo-600 to-purple-600',
-                        desc: 'S\'accedeix clicant a «🗺️ Reptes» o al logotip ⚡. A dalt de tot tens sempre el gran botó d\'Acció Ràpida («🚀 Començar el Repte de hui ➔») que et porta directe a la tasca activa de la classe sense perdre temps. A més, pots explorar el temari mitjançant les pestanyes dels 5 Blocs (Identitat, Dispositius, Cerca, Presentacions i Programació) per consultar tasques, punts en joc i quin és el Bloc Actiu en cada moment.'
+                        desc: 'S\'accedeix clicant a «🗺️ Reptes» o al logotip ⚡. A dalt de tot tens sempre el gran botó d\'Acció Ràpida («🚀 Començar el Repte de hui ➔») que et porta directe a la tasca activa de la classe sense perdre temps. A més, pots explorar el temari mitjançant les pestanyes dels 5 Blocs (Identitat, Dispositius, Buscadors, Presentacions i Programació) per a consultar tasques, punts en joc i quin és el Bloc Actiu en cada moment.'
                     },
                     {
                         pas: 3,
                         titol: 'La Vitrina d\'Insígnies i la Medalla Destacada ⭐',
                         icon: '🏆',
                         color: 'from-amber-500 to-orange-600',
-                        desc: 'Pots anar a la Vitrina en qualsevol moment clicant a «🏅 Vitrina» a la barra o polsant sobre el teu emblema de nivell/estrela. Ací tens el teu àlbum amb les 60 medalles col·leccionables del curs amb aures de colors segons el mèrit. A més, a qualsevol insígnia que hages aconseguit pots fer clic al botó «⭐ Destacar» per triar quina vols lluir públicament a la barra superior i al Rànquing davant de tota la classe!'
+                        desc: 'Pots anar a la Vitrina en qualsevol moment clicant a «🏅 Vitrina» a la barra o polsant sobre el teu emblema de nivell/estrela. Ací tens el teu àlbum amb les 60 medalles col·leccionables del curs amb aures de colors segons el mèrit. A més, a qualsevol insígnia que hages aconseguit pots fer clic al botó «⭐ Destacar» per a triar quina vols lluir públicament a la barra superior i al Rànquing davant de tota la classe!'
                     },
                     {
                         pas: 4,
-                        titol: 'El Rànquing de l\'Aula i els Filtres de Cerca',
+                        titol: 'El Rànquing de l\'Aula i els Filtres de Busca',
                         icon: '🥇',
                         color: 'from-emerald-500 to-teal-600',
                         desc: 'Entrant des de «🏆 Rànquing» pots consultar el podi d\'honor i els punts de tota la classe. Tant a la Vitrina com al Rànquing disposes de filtres avançats: a la Vitrina pots filtrar per «Meues», «Nivells N1-N12», «Blocs i PRO», «Curriculars» o «Especials/Podi»; i al Rànquing pots alternar entre la visió Global de 1r d\'ESO, la teua Classe (BCE, FG, AD) o el teu Grup específic.'
@@ -524,14 +524,14 @@ const BLOCS = [
                         titol: 'El Gimnàs de Mecanografia (Pròximament disponible ⌨️)',
                         icon: '⌨️',
                         color: 'from-fuchsia-600 to-pink-600',
-                        desc: 'S\'accedirà des de «⌨️ Gimnàs». NORMA D\'OR D\'AULA: El Gimnàs és una activitat d\'ampliació i atenció a la diversitat EXCLUSIVA per a qui ja ha completat totes les tasques i reptes del dia! Actualment està en preparació pel professor per adaptar els textos i exercicis. Quan estiga actiu, el professor anirà desbloquejant els 15 nivells progressius en blocs de 5 en 5.'
+                        desc: 'S\'accedirà des de «⌨️ Gimnàs». NORMA D\'OR D\'AULA: El Gimnàs és una activitat d\'ampliació i atenció a la diversitat EXCLUSIVA per a qui ja ha completat totes les tasques i reptes del dia! Actualment està en preparació pel professor per a adaptar els textos i exercicis. Quan estiga actiu, el professor anirà desbloquejant els 15 nivells progressius en blocs de 5 en 5.'
                     },
                     {
                         pas: 6,
                         titol: 'El Sistema de Monedes Digitals i Privilegis d\'Aula (Pròximament 🪙)',
                         icon: '🪙',
                         color: 'from-yellow-500 to-amber-600',
-                        desc: 'Molt prompte s\'afegirà un sistema de Monedes Digitals (*CiberCoins*): guanyaràs quantitats xicotetes i valuoses de monedes (1, 2 o 3 monedes) com a reconeixement a la bona convivència, ajuda als companys i reptes cooperatius. PRINCIPI SAGRAT: Les monedes mai resten punts XP ni fan baixar de rang! Es podran bescanviar a la Botiga de Privilegis per recompenses d\'aula acordades amb el professor (costaran 1 o 2 monedes per triar lloc o música, temps especial de jocs...). Mai caldran quantitats grans!'
+                        desc: 'Molt prompte s\'afegirà un sistema de Monedes Digitals (*CiberCoins*): guanyaràs quantitats xicotetes i valuoses de monedes (1, 2 o 3 monedes) com a reconeixement a la bona convivència, ajuda als companys i reptes cooperatius. PRINCIPI SAGRAT: Les monedes mai resten punts XP ni fan baixar de rang! Es podran bescanviar a la Botiga de Privilegis per recompenses d\'aula acordades amb el professor (costaran 1 o 2 monedes per a triar lloc o música, temps especial de jocs...). Mai caldran quantitats grans!'
                     }
                 ],
                 quizTour: [
@@ -547,14 +547,14 @@ const BLOCS = [
                         pregunta: 'Com es puja de nivell a la plataforma (des de N1 fins a N12 Llegenda Digital)?',
                         opcions: [
                             { text: 'Esperant que passe el temps sense fer res.', correcta: false, explicacio: 'Els punts es guanyen amb l\'esforç i les tasques de classe!' },
-                            { text: 'Sumant punts XP completant reptes a la web, lliurant tasques a Aules i superant nivells de mecanografia.', correcta: true, explicacio: 'Molt bé! Cada activitat oficial i repte et suma punts XP que et fan pujar automàticament d\'escala.' },
+                            { text: 'Sumant punts XP completant reptes a la web, entregant tasques a Aules i superant nivells de mecanografia.', correcta: true, explicacio: 'Molt bé! Cada activitat oficial i repte et suma punts XP que et fan pujar automàticament d\'escala.' },
                             { text: 'Pagant diners reals o comprant monedes.', correcta: false, explicacio: 'Totalment fals: la plataforma és 100% educativa i gratuïta.' }
                         ]
                     },
                     {
                         pregunta: 'Quan arribes a l\'aula d\'informàtica, quina és la forma més ràpida de començar la faena sense perdre temps?',
                         opcions: [
-                            { text: 'Pulsar el botó destacat d\'Acció Ràpida que apareix a la part superior del Tauler («Començar el Repte de hui»).', correcta: true, explicacio: 'Molt bé! Amb 1 sol clic entres directament al treball de la sessió.' },
+                            { text: 'Polsar el botó destacat d\'Acció Ràpida que apareix a la part superior del Tauler («Començar el Repte de hui»).', correcta: true, explicacio: 'Molt bé! Amb 1 sol clic entres directament al treball de la sessió.' },
                             { text: 'Obrir 10 pestanyes de jocs i vídeos de YouTube.', correcta: false, explicacio: 'Recorda les normes de l\'aula: venim a aprofitar el temps i aprendre!' },
                             { text: 'Esperar que el professor vinga al teu ordinador a obrir-te la tasca.', correcta: false, explicacio: 'Pots ser autònom i entrar amb un sol clic des del Tauler.' }
                         ]
@@ -563,7 +563,7 @@ const BLOCS = [
                         pregunta: 'Quan està permés utilitzar el Gimnàs de Mecanografia a les classes?',
                         opcions: [
                             { text: 'Només quan ja has acabat totes les tasques i reptes del dia indicats pel professor.', correcta: true, explicacio: 'Molt bé! És una eina de pràctica per quan s\'ha complert la faena de la sessió.' },
-                            { text: 'En qualsevol moment, encara que no tingues el repte de classe lliurat.', correcta: false, explicacio: 'No! La tasca del dia sempre és la prioritat absoluta.' },
+                            { text: 'En qualsevol moment, encara que no tingues el repte de classe entregat.', correcta: false, explicacio: 'No! La tasca del dia sempre és la prioritat absoluta.' },
                             { text: 'Està prohibit tot el curs per a tothom.', correcta: false, explicacio: 'Fals: està permés per a practicar i sumar XP en acabar!' }
                         ]
                     },
@@ -585,7 +585,7 @@ const BLOCS = [
                 punts: 50,
                 tipus: 'concepte_i_test',
                 teoria: {
-                    resum: 'Tot el que fem a internet (cerques, likes, fotos que pugem, comentaris) deixa un rastre conegut com a EMPREMTA DIGITAL. Esta empremta és pràcticament permanent i pot influir en la nostra reputació futura.',
+                    resum: 'Tot el que fem a internet (busques, likes, fotos que pugem, comentaris) deixa un rastre conegut com a EMPREMTA DIGITAL. Esta empremta és pràcticament permanent i pot influir en la nostra reputació futura.',
                     puntsClau: [
                         'No compartisques mai adreces, telèfons ni dades personals amb desconeguts.',
                         'Una contrasenya segura ha de tindre més de 8 caràcters, majúscules, minúscules, números i símbols.',
@@ -599,7 +599,7 @@ const BLOCS = [
                         opcions: [
                             { text: 'Pujar una foto dels teus bitllets d\'avió on es veu el teu nom i dates de viatge.', correcta: false, explicacio: 'Molt perillós! Mostra quan estarà ta casa buida i les teues dades personals.' },
                             { text: 'Acceptar la sol·licitud d\'amistat d\'un compte desconegut que té la foto del teu joc favorit.', correcta: false, explicacio: 'Pots ser víctima de frau o perfils falsos.' },
-                            { text: 'Configurar el teu perfil en mode PRIVAT perquè només amics reals puguen veure el que publiques.', correcta: true, explicacio: 'Molt bé! Mantindre el perfil privat et dóna control sobre la teua intimitat.' }
+                            { text: 'Configurar el teu perfil en mode PRIVAT perquè només amics reals puguen veure el que publiques.', correcta: true, explicacio: 'Molt bé! Mantindre el perfil privat et dona control sobre la teua intimitat.' }
                         ]
                     },
                     {
@@ -665,7 +665,7 @@ const BLOCS = [
                         },
                         menusWord: {
                             titol: '2. En quin Menú de Word trobem cada eina?',
-                            instruccions: 'Indica a quina pestanya principal de Word hem d\'anar per a cadascuna d\'aquestes accions:',
+                            instruccions: 'Indica a quina pestanya principal de Word hem d\'anar per a cadascuna d\'estes accions:',
                             preguntes: [
                                 {
                                     accio: 'Afegir una Taula per a fer l\'horari de classe de la setmana:',
@@ -701,15 +701,15 @@ const BLOCS = [
                                 { drecera: 'Ctrl + C', funcio: 'Copiar el text o imatge seleccionat' },
                                 { drecera: 'Ctrl + V', funcio: 'Apegar / Pegar allò que hem copiat' },
                                 { drecera: 'Ctrl + Z', funcio: 'Desfer l\'última acció si m\'equivoque' },
-                                { drecera: 'Ctrl + X', funcio: 'Tallar (llevar d\'un lloc per moure\'l a un altre)' }
+                                { drecera: 'Ctrl + X', funcio: 'Tallar (llevar d\'un lloc per a moure\'l a un altre)' }
                             ]
                         },
                         bonesPractiques: {
                             titol: '4. Seguretat i Noms de Fitxer',
-                            pregunta: 'Quin d\'aquests noms és el recomanat per a lliurar la tasca 5 a Aules sense confondre el professor ni perdre el document?',
+                            pregunta: 'Quin d\'estos noms és el recomanat per a entregar la tasca 5 a Aules sense confondre el professor ni perdre el document?',
                             opcions: [
                                 { text: 'B1_A5_Horari_MarcPerez.docx', correcta: true, explicacio: 'Molt bé! Té el codi de la tasca, el contingut i el nom de l\'estudiant.' },
-                                { text: 'documento1 (3) (1).docx', correcta: false, explicacio: 'Un nom caòtic que no diu qui ets ni de què és el treball.' },
+                                { text: 'documento1 (3) (1).docx', correcta: false, explicacio: 'Un nom caòtic que no diu qui eres ni de què és el treball.' },
                                 { text: 'horari.docx', correcta: false, explicacio: 'Massa genèric; si tots envien «horari.docx», el professor no sap de qui és cadascun!' }
                             ]
                         }
@@ -752,12 +752,12 @@ const BLOCS = [
                         fase: 4,
                         titol: 'Fase 4: El Gran Test de Mestria (10 Preguntes Finals)',
                         icon: '🎯',
-                        descripcio: 'Demostra tot el que has aprés al Bloc 1 i al taller preparatori del Bloc 2 per desbloquejar els +50 XP:',
+                        descripcio: 'Demostra tot el que has aprés al Bloc 1 i al taller preparatori del Bloc 2 per a desbloquejar els +50 XP:',
                         preguntes: [
                             {
                                 p: '1. Quina és la teua Identitat Digital oficial per a accedir a les plataformes de la Conselleria d\'Educació?',
                                 opcions: [
-                                    { text: 'El meu correu d\'estudiant acabat en @alu.edu.gva.es.', correcta: true, exp: 'Molt bé! És el compte institucional que et dóna accés a Aules, Teams, OneDrive i Office.' },
+                                    { text: 'El meu correu d\'estudiant acabat en @alu.edu.gva.es.', correcta: true, exp: 'Molt bé! És el compte institucional que et dona accés a Aules, Teams, OneDrive i Office.' },
                                     { text: 'El meu compte privat de Gmail o de TikTok.', correcta: false, exp: 'Els comptes privats no serveixen per a l\'entorn oficial de la Conselleria.' },
                                     { text: 'El número de telèfon mòbil dels meus pares.', correcta: false, exp: 'No, l\'alumnat té la seua pròpia ID digital.' }
                                 ]
@@ -765,15 +765,15 @@ const BLOCS = [
                             {
                                 p: '2. Per a què s\'utilitza la plataforma Aules a l\'institut?',
                                 opcions: [
-                                    { text: 'Per a rebre explicacions dels professors, consultar tasques, lliurar treballs i veure notes.', correcta: true, exp: 'Exacte! És l\'entorn virtual d\'aprenentatge oficial.' },
+                                    { text: 'Per a rebre explicacions dels professors, consultar tasques, entregar treballs i veure notes.', correcta: true, exp: 'Exacte! És l\'entorn virtual d\'aprenentatge oficial.' },
                                     { text: 'Per a descarregar jocs pirata i pel·lícules.', correcta: false, exp: 'En absolut, és una plataforma exclusivament educativa.' },
                                     { text: 'Per a comprar material escolar en línia.', correcta: false, exp: 'Aules no és una botiga.' }
                                 ]
                             },
                             {
-                                p: '3. Quins requisits mínims ha de complir una contrasenya per ser considerada segura?',
+                                p: '3. Quins requisits mínims ha de complir una contrasenya per a ser considerada segura?',
                                 opcions: [
-                                    { text: 'Almenys 8 caràcters, combinant majúscules, minúscules, números i símbols.', correcta: true, exp: 'Excel·lent! Aquesta combinació fa que siga quasi impossible de desxifrar.' },
+                                    { text: 'Almenys 8 caràcters, combinant majúscules, minúscules, números i símbols.', correcta: true, exp: 'Excel·lent! Esta combinació fa que siga quasi impossible de desxifrar.' },
                                     { text: 'El meu any de naixement (ex: 2013).', correcta: false, exp: 'Massa curta i fàcil d\'endevinar per qualsevol conegut.' },
                                     { text: 'La paraula «contrasenya» escrita del revés.', correcta: false, exp: 'És una de les primeres proves que fan els programes d\'atac.' }
                                 ]
@@ -789,8 +789,8 @@ const BLOCS = [
                             {
                                 p: '5. Per què és molt recomanable utilitzar un Avatar i un Àlies en comptes de fotos personals reals?',
                                 opcions: [
-                                    { text: 'Perquè protegeix la nostra privadesa, intimitat i imatge enfront de desconeguts a la xarxa.', correcta: true, exp: 'Molt bé! Mantenir la privadesa és la clau de la seguretat digital.' },
-                                    { text: 'Perquè és obligatori per llei no tenir cara.', correcta: false, exp: 'No és obligatori, però sí una recomanació essencial de seguretat per a menors.' },
+                                    { text: 'Perquè protegeix la nostra privadesa, intimitat i imatge enfront de desconeguts a la xarxa.', correcta: true, exp: 'Molt bé! Mantindre la privadesa és la clau de la seguretat digital.' },
+                                    { text: 'Perquè és obligatori per llei no tindre cara.', correcta: false, exp: 'No és obligatori, però sí una recomanació essencial de seguretat per a menors.' },
                                     { text: 'Perquè així podem insultar sense que ens enxampen.', correcta: false, exp: 'L\'anonimat mai s\'ha d\'usar per a fer mal; a més, el rastre digital sempre es pot investigar.' }
                                 ]
                             },
@@ -815,11 +815,11 @@ const BLOCS = [
                                 opcions: [
                                     { text: 'El Hardware és la part física que es pot tocar (peces, cables, pantalla) i el Software són els programes i dades.', correcta: true, exp: 'Perfecte! Sense maquinari el programari no té on executar-se, i sense programari el maquinari és una caixa inútil.' },
                                     { text: 'El Hardware és d\'ordinadors xicotets i el Software és d\'ordinadors gegants.', correcta: false, exp: 'No, tots els ordinadors tenen tant Hardware com Software.' },
-                                    { text: 'Són dues paraules en anglés que signifiquen exactament el mateix.', correcta: false, exp: 'No, són conceptes oposats i complementaris.' }
+                                    { text: 'Són dos paraules en anglés que signifiquen exactament el mateix.', correcta: false, exp: 'No, són conceptes oposats i complementaris.' }
                                 ]
                             },
                             {
-                                p: '9. Quin d\'aquests elements és un SISTEMA OPERATIU (el programa base que gestiona tot l\'ordinador)?',
+                                p: '9. Quin d\'estos elements és un SISTEMA OPERATIU (el programa base que gestiona tot l\'ordinador)?',
                                 opcions: [
                                     { text: 'LliureX / Windows 11.', correcta: true, exp: 'Molt bé! Són els sistemes operatius que fan d\'intermediaris entre les peces físiques i tu.' },
                                     { text: 'Spotify.', correcta: false, exp: 'Spotify és una aplicació per a escoltar música.' },
@@ -829,8 +829,8 @@ const BLOCS = [
                             {
                                 p: '10. Si un desconegut et demana fotos personals a xarxes socials o algú et molesta a internet, què has de fer?',
                                 opcions: [
-                                    { text: 'No contestar, fer captura de pantalla com a prova i avisar de seguida als professors o a la família.', correcta: true, exp: 'Brillant! Aquesta és la regla d\'or per a protegir-se i resoldre qualsevol conflicte digital.' },
-                                    { text: 'Enviar-li les fotos per a que no s\'enfade.', correcta: false, exp: 'Molt perillós! Mai s\'han d\'enviar fotos íntimes ni cedir a xantatges.' },
+                                    { text: 'No contestar, fer captura de pantalla com a prova i avisar de seguida als professors o a la família.', correcta: true, exp: 'Brillant! Esta és la regla d\'or per a protegir-se i resoldre qualsevol conflicte digital.' },
+                                    { text: 'Enviar-li les fotos perquè no s\'enfade.', correcta: false, exp: 'Molt perillós! Mai s\'han d\'enviar fotos íntimes ni cedir a xantatges.' },
                                     { text: 'Callar-se i esborrar-ho tot perquè ningú se n\'assabente.', correcta: false, exp: 'Demanar ajuda a adults de confiança és fonamental i sempre et donaran suport.' }
                                 ]
                             }
@@ -914,7 +914,7 @@ const BLOCS = [
                         {
                             num: 7,
                             titol: 'Format coherent i neteja d\'informació d\'Internet',
-                            detall: 'Revisa tot el document: utilitza sempre la mateixa font (ex: Arial o Calibri, tamany 11 o 12) i el mateix interlineat. Si has buscat informació a la xarxa, elimina enllaços blaus, subratllats, fons grisos estranys i referències numèriques com "[2]".',
+                            detall: 'Revisa tot el document: utilitza sempre la mateixa font (ex: Arial o Calibri, mida 11 o 12) i el mateix interlineat. Si has buscat informació a la xarxa, elimina enllaços blaus, subratllats, fons grisos estranys i referències numèriques com "[2]".',
                             consell: 'Pega sempre amb "Pegar només text" (o selecciona el text i polsa l\'esborrador de format de Word).',
                             casella: 'He revisat la coherència del format: mateixa lletra i mida, sense enllaços blaus ni fons grisos.'
                         },
@@ -926,7 +926,7 @@ const BLOCS = [
                         },
                         {
                             num: 9,
-                            titol: 'Guardar i Lliurar a Aules',
+                            titol: 'Guardar i Entregar a Aules',
                             detall: 'Comprova que el document està guardat al teu OneDrive i penja l\'arxiu .docx a la tasca corresponent d\'Aules.',
                             casella: 'He comprovat que el document està guardat i l\'he penjat a la tasca d\'Aules.'
                         }
@@ -1209,7 +1209,7 @@ const BLOCS = [
         id: 'B3',
         numero: 3,
         titol: 'Buscadors i Internet',
-        subtitol: 'Cerca avançada, fonts fiables, guardar informació i investigació',
+        subtitol: 'Busca avançada, fonts fiables, guardar informació i investigació',
         icon: '🔍',
         color: 'from-emerald-600 to-teal-700',
         reptes: [
@@ -1217,15 +1217,15 @@ const BLOCS = [
                 id: 'B3_P1',
                 numero: 1,
                 titol: 'Pràctica 1: Com Buscar',
-                descripcio: 'Buscadors avançats, filtres i operadors de cerca per a trobar informació precisa.',
+                descripcio: 'Buscadors avançats, filtres i operadors de busca per a trobar informació precisa.',
                 punts: 25,
                 aulesPunts: 100,
                 puntsTotals: 125,
                 teoria: {
                     tipus: [
-                        { nom: '1. Cerca en pàgina coneguda', desc: 'Ctrl + F per trobar ràpidament una dada dins d\'un lloc web.' },
+                        { nom: '1. Busca en pàgina coneguda', desc: 'Ctrl + F per a trobar ràpidament una dada dins d\'un lloc web.' },
                         { nom: '2. Buscadors especialitzats', desc: 'Buscadors temàtics (PubMed, Google Acadèmic).' },
-                        { nom: '3. Operadors de cerca', desc: 'Cometes "frase exacta", filetype:pdf, site:domini.' }
+                        { nom: '3. Operadors de busca', desc: 'Cometes "frase exacta", filetype:pdf, site:domini.' }
                     ]
                 },
                 activitats: [
@@ -1234,7 +1234,7 @@ const BLOCS = [
                         pregunta: 'Quin operador s\'utilitza per a buscar un tipus concret de fitxer (com un PDF)?',
                         opcions: [
                             { text: 'filetype:pdf', correcta: true, explicacio: 'Molt bé! filetype: filtra pel format desitjat.' },
-                            { text: 'cerca:pdf', correcta: false },
+                            { text: 'busca:pdf', correcta: false },
                             { text: 'download:pdf', correcta: false }
                         ]
                     }
@@ -1244,7 +1244,7 @@ const BLOCS = [
                 id: 'B3_P2',
                 numero: 2,
                 titol: 'Pràctica 2: Disney',
-                descripcio: 'Cerca guiada de fonts d\'informació i contrast de dades a Internet.',
+                descripcio: 'Busca guiada de fonts d\'informació i contrast de dades a Internet.',
                 punts: 25,
                 aulesPunts: 100,
                 puntsTotals: 125,
@@ -1267,19 +1267,19 @@ const BLOCS = [
                 id: 'B3_P3',
                 numero: 3,
                 titol: 'Pràctica 3: 1945',
-                descripcio: 'Verificació històrica, cerca avançada i fiabilitat de les dades digitals.',
+                descripcio: 'Verificació històrica, busca avançada i fiabilitat de les dades digitals.',
                 punts: 25,
                 aulesPunts: 100,
                 puntsTotals: 125,
                 teoria: {
-                    resum: 'Aprendre a utilitzar dates, arxius digitals i cercadors per a investigar esdeveniments històrics.'
+                    resum: 'Aprendre a utilitzar dates, arxius digitals i buscadors per a investigar esdeveniments històrics.'
                 },
                 activitats: [
                     {
                         tipus: 'quiz',
                         pregunta: 'Com pots buscar informació sobre un fet històric acotant els resultats a un any concret?',
                         opcions: [
-                            { text: 'Afegint l\'any i cometes per a la frase exacta, com "1945".', correcta: true, explicacio: 'Molt bé! Les cometes asseguren que el motor cerque exactament eixa data.' },
+                            { text: 'Afegint l\'any i cometes per a la frase exacta, com "1945".', correcta: true, explicacio: 'Molt bé! Les cometes asseguren que el motor busque exactament eixa data.' },
                             { text: 'Escriure només paraules soltes.', correcta: false }
                         ]
                     }
@@ -1289,17 +1289,17 @@ const BLOCS = [
                 id: 'B3_P4',
                 numero: 4,
                 titol: 'Pràctica 4: Coneix La Vall',
-                descripcio: 'Recerca local, extracció de dades fiables i síntesi de continguts de la Vall d\'Uixó.',
+                descripcio: 'Investigació local, extracció de dades fiables i síntesi de continguts de la Vall d\'Uixó.',
                 punts: 25,
                 aulesPunts: 100,
                 puntsTotals: 125,
                 teoria: {
-                    resum: 'Aplicar totes les tècniques de cerca aprenent sobre el patrimoni i la història de la Vall d\'Uixó.'
+                    resum: 'Aplicar totes les tècniques de busca aprenent sobre el patrimoni i la història de la Vall d\'Uixó.'
                 },
                 activitats: [
                     {
                         tipus: 'quiz',
-                        pregunta: 'Si cerquem informació oficial sobre la Vall d\'Uixó, quina font és la més recomanada?',
+                        pregunta: 'Si busquem informació oficial sobre la Vall d\'Uixó, quina font és la més recomanada?',
                         opcions: [
                             { text: 'El portal municipal oficial (lavallduixo.es) o publicacions institucionals contrastades.', correcta: true, explicacio: 'Perfecte! Les fonts institucionals i arxius històrics són les més rigoroses.' },
                             { text: 'Un blog anònim sense autor conegut.', correcta: false }
@@ -1510,6 +1510,33 @@ class SoundFX {
         } catch(e) {}
     }
 
+    playLevelUp() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        try {
+            const now = this.ctx.currentTime;
+            const fanfare = [
+                { f: 523.25, t: 0,    d: 0.14 }, // C5
+                { f: 659.25, t: 0.09, d: 0.14 }, // E5
+                { f: 783.99, t: 0.18, d: 0.14 }, // G5
+                { f: 1046.50, t: 0.28, d: 0.38 } // C6
+            ];
+            fanfare.forEach(n => {
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(n.f, now + n.t);
+                gain.gain.setValueAtTime(0.14, now + n.t);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now + n.t);
+                osc.stop(now + n.t + n.d);
+            });
+        } catch(e) {}
+    }
+
     playError() {
         if (!this.enabled) return;
         this.init();
@@ -1536,14 +1563,20 @@ const sound = new SoundFX();
     // -------------------------------------------------------------
     // 5. CLIENT SUPABASE
     // -------------------------------------------------------------
-// Client d'integració amb Supabase amb fallback automàtic a emmagatzematge local
+// Client d'integració amb Supabase (v2.0) amb fallback automàtic a emmagatzematge local
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 class SupabaseManager {
     constructor() {
         this.url = localStorage.getItem('rdr_supabase_url') || 'https://jxscssjkcnvjlilftdom.supabase.co';
-        this.anonKey = localStorage.getItem('rdr_supabase_key') || '';
+        this.anonKey = localStorage.getItem('rdr_supabase_key') || 'sb_publishable_2S0Xwvte5naru5fIFt-Qrg_uvKw7MaW';
         this.client = null;
         this.isCloudActive = false;
         this.init();
+    }
+
+    isValidUuid(val) {
+        return typeof val === 'string' && UUID_REGEX.test(val);
     }
 
     init() {
@@ -1593,7 +1626,7 @@ class SupabaseManager {
             return { ok: false, error: 'No s\'ha pogut inicialitzar el client de Supabase.' };
         }
         try {
-            const { data, error } = await this.client
+            const { error } = await this.client
                 .from('configuracio_aula')
                 .select('classe_id')
                 .limit(1);
@@ -1613,16 +1646,74 @@ class SupabaseManager {
         }
     }
 
-    // Carregar llista d'alumnes
+    // ----------------------------------------------------------------------
+    // 1. PROFESSORS (Usuaris docents i administradors)
+    // ----------------------------------------------------------------------
+    async getProfessors() {
+        if (!this.isCloudActive || !this.client) return null;
+        try {
+            const { data, error } = await this.client
+                .from('professors')
+                .select('*')
+                .eq('actiu', true);
+            if (!error && Array.isArray(data) && data.length > 0) {
+                return data.map(p => ({
+                    id: p.id,
+                    username: p.username,
+                    nom: p.nom,
+                    password: p.password,
+                    rol: p.rol || 'professor',
+                    classes: Array.isArray(p.classes) ? p.classes : [],
+                    icon: p.icona || '👨‍🏫'
+                }));
+            }
+        } catch(e) {
+            console.warn('Error llegint professors de Supabase', e);
+        }
+        return null;
+    }
+
+    async saveProfessor(prof) {
+        if (!this.isCloudActive || !this.client) return false;
+        try {
+            const { error } = await this.client
+                .from('professors')
+                .upsert({
+                    id: prof.id,
+                    username: prof.username,
+                    nom: prof.nom,
+                    password: prof.password,
+                    rol: prof.rol || 'professor',
+                    classes: prof.classes || [],
+                    icona: prof.icon || prof.icona || '👨‍🏫',
+                    actiu: prof.actiu !== false,
+                    actualitzat_el: new Date().toISOString()
+                }, { onConflict: 'id' });
+            if (error) {
+                console.warn('Error guardant professor a Supabase:', error);
+                return false;
+            }
+            return true;
+        } catch(e) {
+            console.warn('Error de xarxa guardant professor', e);
+            return false;
+        }
+    }
+
+    // ----------------------------------------------------------------------
+    // 2. ALUMNES (Perfil, XP, Monedes, Insígnies, Notificacions i Progrés)
+    // ----------------------------------------------------------------------
     async getAlumnes() {
-        if (this.isCloudActive && this.client) {
-            try {
-                const { data, error } = await this.client
-                    .from('alumnes')
-                    .select('*')
-                    .order('punts_totals', { ascending: false });
-                if (!error && data) {
-                    return data.map(d => ({
+        if (!this.isCloudActive || !this.client) return null;
+        try {
+            const { data, error } = await this.client
+                .from('alumnes')
+                .select('*')
+                .order('punts_totals', { ascending: false });
+            if (!error && data) {
+                return data
+                    .filter(d => d.actiu !== false)
+                    .map(d => ({
                         id: d.id,
                         nomReal: d.nom_real || '',
                         nia: d.nia || d.pin || '',
@@ -1635,142 +1726,491 @@ class SupabaseManager {
                         onboardingCompletat: !!d.onboarding_completat,
                         punts: d.punts_totals || 0,
                         puntsAules: d.punts_aules || 0,
-                        mecaStats: d.meca_stats || { maxLevel: 0, records: {} }
+                        punts_aules: d.punts_aules || 0,
+                        puntsWeb: d.punts_web || Math.max(0, (d.punts_totals || 0) - (d.punts_aules || 0)),
+                        monedes: d.monedes || 0,
+                        monedesAcumulades: d.monedes_acumulades || 0,
+                        insignies: Array.isArray(d.insignies) ? d.insignies : [],
+                        insigniaDestacada: d.insignia_destacada || null,
+                        ultimNivellNotificat: d.ultim_nivell_notificat || 1,
+                        insigniesNotificades: Array.isArray(d.insignies_notificades) ? d.insignies_notificades : [],
+                        mecaStats: d.meca_stats || { maxLevel: 0, records: {} },
+                        escapeEstat: d.escape_estat || {},
+                        ultimAcces: d.ultim_acces || null
                     }));
-                }
-            } catch(e) {
-                console.warn('Error llegint alumnes de Supabase', e);
             }
-        }
-        return null; // El state farà servir el fallback local
-    }
-
-    // Guardar / Actualitzar alumne
-    async saveAlumne(alumne) {
-        if (this.isCloudActive && this.client) {
-            try {
-                const payload = {
-                    nom_real: alumne.nomReal || alumne.nom_real || '',
-                    nia: alumne.nia || alumne.pin || null,
-                    password: alumne.password || alumne.pin || 'ies2026',
-                    alies: alumne.alies || null,
-                    pin: alumne.pin || alumne.password || null,
-                    classe_id: alumne.classeId,
-                    grup_id: alumne.grupId,
-                    avatar: alumne.avatar || 'robot-1',
-                    onboarding_completat: !!alumne.onboardingCompletat,
-                    punts_totals: alumne.punts || 0,
-                    punts_aules: alumne.puntsAules || 0,
-                    meca_stats: alumne.mecaStats || { maxLevel: 0, records: {} }
-                };
-                if (alumne.id && !alumne.id.startsWith('s-')) {
-                    payload.id = alumne.id;
-                }
-                const onConflictField = alumne.nia ? 'nia' : 'classe_id, pin';
-                const { data, error } = await this.client
-                    .from('alumnes')
-                    .upsert(payload, { onConflict: onConflictField })
-                    .select();
-                if (error) console.error('Error pujant alumne a Supabase:', error);
-                else if (data && data[0]) {
-                    alumne.id = data[0].id;
-                }
-            } catch(e) {
-                console.warn('Error en xarxa Supabase', e);
-            }
-        }
-    }
-
-    // Eliminar alumne
-    async deleteAlumne(id) {
-        if (this.isCloudActive && this.client) {
-            try {
-                await this.client.from('alumnes').delete().eq('id', id);
-                return true;
-            } catch(e) {
-                console.warn('Error esborrant alumne a Supabase', e);
-            }
-        }
-        return false;
-    }
-
-    // Guardar progrés d'un repte
-    async saveProgresRepte(alumneId, blocId, repteId, punts, completat, respostes) {
-        if (this.isCloudActive && this.client) {
-            try {
-                await this.client
-                    .from('progres_reptes')
-                    .upsert({
-                        alumne_id: alumneId,
-                        bloc_id: blocId,
-                        repte_id: repteId,
-                        punts: punts,
-                        completat: completat,
-                        respostes: respostes,
-                        actualitzat_el: new Date().toISOString()
-                    }, { onConflict: 'alumne_id, repte_id' });
-            } catch(e) {
-                console.warn('Error guardant progrés a Supabase', e);
-            }
-        }
-    }
-
-    // Carregar configuració d'obertura de reptes per classe
-    async getConfiguracioAula() {
-        if (this.isCloudActive && this.client) {
-            try {
-                const { data, error } = await this.client
-                    .from('configuracio_aula')
-                    .select('*');
-                if (!error && data) {
-                    const configMap = {};
-                    data.forEach(c => {
-                        configMap[c.classe_id] = {
-                            reptesOberts: c.reptes_oberts || [],
-                            mecanografiaOberta: c.mecanografia_oberta
-                        };
-                    });
-                    return configMap;
-                }
-            } catch(e) {
-                console.warn('Error llegint configuració de Supabase', e);
-            }
+        } catch(e) {
+            console.warn('Error llegint alumnes de Supabase', e);
         }
         return null;
     }
 
-    // Actualitzar configuració d'una classe (obrir/tancar reptes)
-    async saveConfiguracioAula(classeId, reptesOberts, mecanografiaOberta = true) {
-        if (this.isCloudActive && this.client) {
-            try {
-                await this.client
-                    .from('configuracio_aula')
-                    .upsert({
-                        classe_id: classeId,
-                        reptes_oberts: reptesOberts,
-                        mecanografia_oberta: mecanografiaOberta,
-                        actualitzat_el: new Date().toISOString()
-                    });
-            } catch(e) {
-                console.warn('Error actualitzant configuració d\'aula a Supabase', e);
+    async saveAlumne(alumne) {
+        if (!this.isCloudActive || !this.client) return null;
+        try {
+            const puntsAules = typeof alumne.punts_aules === 'number'
+                ? alumne.punts_aules
+                : (typeof alumne.puntsAules === 'number' ? alumne.puntsAules : 0);
+            const puntsTotals = alumne.punts || 0;
+            const puntsWeb = Math.max(0, puntsTotals - puntsAules);
+
+            const payload = {
+                nom_real: alumne.nomReal || alumne.nom_real || '',
+                nia: alumne.nia || alumne.pin || null,
+                password: alumne.password || alumne.pin || 'ies2026',
+                alies: alumne.alies || null,
+                pin: alumne.pin || alumne.password || null,
+                classe_id: alumne.classeId,
+                grup_id: alumne.grupId,
+                avatar: alumne.avatar || 'robot-1',
+                onboarding_completat: !!alumne.onboardingCompletat,
+                punts_totals: puntsTotals,
+                punts_aules: puntsAules,
+                punts_web: puntsWeb,
+                monedes: alumne.monedes || 0,
+                monedes_acumulades: alumne.monedesAcumulades || 0,
+                insignies: Array.isArray(alumne.insignies) ? alumne.insignies : [],
+                insignia_destacada: alumne.insigniaDestacada || null,
+                ultim_nivell_notificat: alumne.ultimNivellNotificat || 1,
+                insignies_notificades: Array.isArray(alumne.insigniesNotificades) ? alumne.insigniesNotificades : [],
+                meca_stats: alumne.mecaStats || { maxLevel: 0, records: {} },
+                escape_estat: alumne.escapeEstat || {},
+                actualitzat_el: new Date().toISOString()
+            };
+
+            if (alumne.ultimAcces) {
+                payload.ultim_acces = alumne.ultimAcces;
             }
+            if (this.isValidUuid(alumne.id)) {
+                payload.id = alumne.id;
+            }
+
+            const onConflictField = alumne.nia ? 'nia' : 'id';
+            const { data, error } = await this.client
+                .from('alumnes')
+                .upsert(payload, { onConflict: onConflictField })
+                .select();
+
+            if (error) {
+                console.error('Error pujant alumne a Supabase:', error);
+                return null;
+            }
+            if (data && data[0]) {
+                alumne.id = data[0].id;
+                return data[0];
+            }
+        } catch(e) {
+            console.warn('Error en xarxa Supabase guardant alumne', e);
+        }
+        return null;
+    }
+
+    async deleteAlumne(id) {
+        if (!this.isCloudActive || !this.client || !this.isValidUuid(id)) return false;
+        try {
+            await this.client.from('alumnes').delete().eq('id', id);
+            return true;
+        } catch(e) {
+            console.warn('Error esborrant alumne a Supabase', e);
+        }
+        return false;
+    }
+
+    // ----------------------------------------------------------------------
+    // 3. PROGRÉS DE REPTES WEB (Qüestionaris, Tour, Escape Room...)
+    // ----------------------------------------------------------------------
+    async getProgresReptes() {
+        if (!this.isCloudActive || !this.client) return null;
+        try {
+            const { data, error } = await this.client
+                .from('progres_reptes')
+                .select('*');
+            if (!error && Array.isArray(data)) {
+                const progressMap = {};
+                data.forEach(row => {
+                    if (!progressMap[row.alumne_id]) progressMap[row.alumne_id] = {};
+                    progressMap[row.alumne_id][row.repte_id] = {
+                        blocId: row.bloc_id,
+                        completat: !!row.completat,
+                        estat: row.estat || (row.completat ? 'superat' : 'en_progres'),
+                        punts: row.punts || 0,
+                        nota: row.nota !== null ? Number(row.nota) : null,
+                        respostes: row.respostes || {},
+                        data: row.completat_el || row.actualitzat_el
+                    };
+                });
+                return progressMap;
+            }
+        } catch(e) {
+            console.warn('Error llegint progres_reptes de Supabase', e);
+        }
+        return null;
+    }
+
+    async saveProgresRepte(alumneId, blocId, repteId, punts, completat, respostes = {}) {
+        if (!this.isCloudActive || !this.client || !this.isValidUuid(alumneId)) return false;
+        try {
+            const nota = (respostes && typeof respostes.nota === 'number') ? respostes.nota : null;
+            const now = new Date().toISOString();
+            const { error } = await this.client
+                .from('progres_reptes')
+                .upsert({
+                    alumne_id: alumneId,
+                    bloc_id: blocId,
+                    repte_id: repteId,
+                    estat: completat ? 'superat' : 'en_progres',
+                    punts: punts || 0,
+                    nota: nota,
+                    completat: !!completat,
+                    respostes: respostes || {},
+                    completat_el: completat ? now : null,
+                    actualitzat_el: now
+                }, { onConflict: 'alumne_id, repte_id' });
+            if (error) console.warn('Error guardant progrés a Supabase:', error);
+            return !error;
+        } catch(e) {
+            console.warn('Error guardant progrés a Supabase', e);
+            return false;
         }
     }
 
-    // Guardar rècord de mecanografia
+    // ----------------------------------------------------------------------
+    // 4. TASQUES ENTREGADES (Aules, Word, Projectes, Kahoots)
+    // ----------------------------------------------------------------------
+    async getTasquesEntregades() {
+        if (!this.isCloudActive || !this.client) return null;
+        try {
+            const { data, error } = await this.client
+                .from('tasques_entregades')
+                .select('*');
+            if (!error && Array.isArray(data)) {
+                const map = {};
+                data.forEach(row => {
+                    if (!map[row.alumne_id]) map[row.alumne_id] = {};
+                    map[row.alumne_id][row.tasca_id] = {
+                        id: row.id,
+                        blocId: row.bloc_id,
+                        tascaId: row.tasca_id,
+                        tipus: row.tipus,
+                        estat: row.estat,
+                        nota: row.nota !== null ? Number(row.nota) : null,
+                        puntsXp: row.punts_xp || 0,
+                        comentariDocent: row.comentari_docent || '',
+                        corregitPer: row.corregit_per || null,
+                        dataEntrega: row.data_entrega || row.actualitzat_el
+                    };
+                });
+                return map;
+            }
+        } catch(e) {
+            console.warn('Error llegint tasques_entregades de Supabase', e);
+        }
+        return null;
+    }
+
+    async saveTascaEntregada(alumneId, blocId, tascaId, datos = {}) {
+        if (!this.isCloudActive || !this.client || !this.isValidUuid(alumneId)) return false;
+        try {
+            const now = new Date().toISOString();
+            const { error } = await this.client
+                .from('tasques_entregades')
+                .upsert({
+                    alumne_id: alumneId,
+                    bloc_id: blocId,
+                    tasca_id: tascaId,
+                    tipus: datos.tipus || 'aules',
+                    estat: datos.estat || 'entregat',
+                    nota: typeof datos.nota === 'number' ? datos.nota : null,
+                    punts_xp: datos.puntsXp || 0,
+                    comentari_docent: datos.comentariDocent || null,
+                    corregit_per: datos.corregitPer || null,
+                    data_entrega: datos.dataEntrega || now,
+                    actualitzat_el: now
+                }, { onConflict: 'alumne_id, tasca_id' });
+            if (error) console.warn('Error guardant tasca entregada a Supabase:', error);
+            return !error;
+        } catch(e) {
+            console.warn('Error de xarxa guardant tasca entregada', e);
+            return false;
+        }
+    }
+
+    // ----------------------------------------------------------------------
+    // 5. INSÍGNIES (Catàleg i Registre històric d'assignacions)
+    // ----------------------------------------------------------------------
+    async syncCatalegInsignies(insigniesList = []) {
+        if (!this.isCloudActive || !this.client || !Array.isArray(insigniesList) || insigniesList.length === 0) return false;
+        try {
+            const rows = insigniesList.map((b, idx) => ({
+                id: b.id,
+                nom: b.nom,
+                categoria: b.categoria,
+                bloc_id: b.blocId || null,
+                punts_xp: b.punts || 0,
+                monedes_bonus: b.monedes || 0,
+                imatge: b.imatge || null,
+                descripcio: b.descripcio || '',
+                descripcio_aules: b.descripcioAules || null,
+                ordre: idx + 1,
+                activa: true,
+                actualitzat_el: new Date().toISOString()
+            }));
+            const { error } = await this.client
+                .from('insignies_cataleg')
+                .upsert(rows, { onConflict: 'id' });
+            if (error) console.warn('Error sincronitzant catàleg d\'insígnies:', error);
+            return !error;
+        } catch(e) {
+            console.warn('Error sincronitzant catàleg d\'insígnies', e);
+            return false;
+        }
+    }
+
+    async saveAlumneInsignia(alumneId, insigniaId, meta = {}) {
+        if (!this.isCloudActive || !this.client || !this.isValidUuid(alumneId)) return false;
+        try {
+            const { error } = await this.client
+                .from('alumne_insignies')
+                .upsert({
+                    alumne_id: alumneId,
+                    insignia_id: insigniaId,
+                    origen: meta.origen || 'manual',
+                    punts_xp: meta.puntsXp || 0,
+                    atorgada_per: meta.atorgadaPer || null,
+                    motiu: meta.motiu || null,
+                    notificada: !!meta.notificada,
+                    atorgada_el: new Date().toISOString()
+                }, { onConflict: 'alumne_id, insignia_id' });
+            if (error) console.warn('Error guardant alumne_insignies:', error);
+            return !error;
+        } catch(e) {
+            console.warn('Error guardant alumne_insignies', e);
+            return false;
+        }
+    }
+
+    async deleteAlumneInsignia(alumneId, insigniaId) {
+        if (!this.isCloudActive || !this.client || !this.isValidUuid(alumneId)) return false;
+        try {
+            await this.client
+                .from('alumne_insignies')
+                .delete()
+                .eq('alumne_id', alumneId)
+                .eq('insignia_id', insigniaId);
+            return true;
+        } catch(e) {
+            console.warn('Error retirant alumne_insignies', e);
+            return false;
+        }
+    }
+
+    // ----------------------------------------------------------------------
+    // 6. MOVIMENTS D'XP I MONEDES (Auditoria i Saldo paral·lel CiberCoins)
+    // ----------------------------------------------------------------------
+    async registrarMovimentPunts(alumneId, origen, quantitatXp, motiu = '', referenciaId = null, registratPer = null) {
+        if (!this.isCloudActive || !this.client || !this.isValidUuid(alumneId) || !quantitatXp) return false;
+        try {
+            await this.client
+                .from('punts_moviments')
+                .insert({
+                    alumne_id: alumneId,
+                    origen: origen,
+                    referencia_id: referenciaId,
+                    quantitat_xp: quantitatXp,
+                    motiu: motiu,
+                    registrat_per: registratPer
+                });
+            return true;
+        } catch(e) {
+            console.warn('Error registrant moviment d\'XP', e);
+            return false;
+        }
+    }
+
+    async getMonedesMoviments(alumneId = null) {
+        if (!this.isCloudActive || !this.client) return null;
+        try {
+            let query = this.client
+                .from('monedes_moviments')
+                .select('*')
+                .order('creat_el', { ascending: false })
+                .limit(200);
+            if (alumneId && this.isValidUuid(alumneId)) {
+                query = query.eq('alumne_id', alumneId);
+            }
+            const { data, error } = await query;
+            if (!error && Array.isArray(data)) return data;
+        } catch(e) {
+            console.warn('Error llegint moviments de monedes', e);
+        }
+        return null;
+    }
+
+    async registrarMovimentMonedes(alumneId, quantitat, tipus = 'guany', concepte = '', referenciaId = null, registratPer = null) {
+        if (!this.isCloudActive || !this.client || !this.isValidUuid(alumneId) || !quantitat) return false;
+        try {
+            const { error } = await this.client
+                .from('monedes_moviments')
+                .insert({
+                    alumne_id: alumneId,
+                    quantitat: quantitat,
+                    tipus: tipus,
+                    concepte: concepte,
+                    referencia_id: referenciaId,
+                    registrat_per: registratPer
+                });
+            return !error;
+        } catch(e) {
+            console.warn('Error registrant moviment de monedes', e);
+            return false;
+        }
+    }
+
+    // ----------------------------------------------------------------------
+    // 7. BENEFICIS / BOTIGA DE PRIVILEGIS D'AULA
+    // ----------------------------------------------------------------------
+    async getBeneficisCataleg() {
+        if (!this.isCloudActive || !this.client) return null;
+        try {
+            const { data, error } = await this.client
+                .from('beneficis_cataleg')
+                .select('*')
+                .eq('actiu', true)
+                .order('ordre', { ascending: true });
+            if (!error && Array.isArray(data)) return data;
+        } catch(e) {
+            console.warn('Error llegint catàleg de beneficis', e);
+        }
+        return null;
+    }
+
+    async getBeneficisAdquirits(alumneId = null) {
+        if (!this.isCloudActive || !this.client) return null;
+        try {
+            let query = this.client
+                .from('beneficis_adquirits')
+                .select('*')
+                .order('sol_licitat_el', { ascending: false });
+            if (alumneId && this.isValidUuid(alumneId)) {
+                query = query.eq('alumne_id', alumneId);
+            }
+            const { data, error } = await query;
+            if (!error && Array.isArray(data)) return data;
+        } catch(e) {
+            console.warn('Error llegint beneficis adquirits', e);
+        }
+        return null;
+    }
+
+    async adquirirBenefici(alumneId, beneficiId, costMonedes, notesAlumne = '') {
+        if (!this.isCloudActive || !this.client || !this.isValidUuid(alumneId)) return null;
+        try {
+            const { data, error } = await this.client
+                .from('beneficis_adquirits')
+                .insert({
+                    alumne_id: alumneId,
+                    benefici_id: beneficiId,
+                    cost_monedes: costMonedes,
+                    estat: 'sol_licitat',
+                    notes_alumne: notesAlumne || null
+                })
+                .select();
+            if (!error && data && data[0]) return data[0];
+        } catch(e) {
+            console.warn('Error registrant benefici adquirit', e);
+        }
+        return null;
+    }
+
+    async actualitzarEstatBenefici(adquisicioId, nouEstat, gestionatPer = null, notesDocent = null) {
+        if (!this.isCloudActive || !this.client || !this.isValidUuid(adquisicioId)) return false;
+        try {
+            const now = new Date().toISOString();
+            const updateData = {
+                estat: nouEstat,
+                gestionat_per: gestionatPer,
+                notes_docent: notesDocent,
+                actualitzat_el: now
+            };
+            if (nouEstat === 'consumit') updateData.consumit_el = now;
+
+            const { error } = await this.client
+                .from('beneficis_adquirits')
+                .update(updateData)
+                .eq('id', adquisicioId);
+            return !error;
+        } catch(e) {
+            console.warn('Error actualitzant estat de benefici', e);
+            return false;
+        }
+    }
+
+    // ----------------------------------------------------------------------
+    // 8. CONFIGURACIÓ D'AULA I MECANOGRAFIA
+    // ----------------------------------------------------------------------
+    async getConfiguracioAula() {
+        if (!this.isCloudActive || !this.client) return null;
+        try {
+            const { data, error } = await this.client
+                .from('configuracio_aula')
+                .select('*');
+            if (!error && data) {
+                const configMap = {};
+                data.forEach(c => {
+                    configMap[c.classe_id] = {
+                        reptesOberts: c.reptes_oberts || ['B1_R0', 'B1_FINAL'],
+                        mecanografiaOberta: !!c.mecanografia_oberta,
+                        mecaMaxLevel: typeof c.meca_max_level === 'number' ? c.meca_max_level : 0,
+                        botigaOberta: !!c.botiga_oberta,
+                        blocActiuManual: c.bloc_actiu_manual || null
+                    };
+                });
+                return configMap;
+            }
+        } catch(e) {
+            console.warn('Error llegint configuració de Supabase', e);
+        }
+        return null;
+    }
+
+    async saveConfiguracioAula(classeId, reptesOberts, mecanografiaOberta = false, extras = {}) {
+        if (!this.isCloudActive || !this.client) return false;
+        try {
+            const payload = {
+                classe_id: classeId,
+                reptes_oberts: reptesOberts,
+                mecanografia_oberta: !!mecanografiaOberta,
+                actualitzat_el: new Date().toISOString()
+            };
+            if (typeof extras.mecaMaxLevel === 'number') payload.meca_max_level = extras.mecaMaxLevel;
+            if (typeof extras.botigaOberta === 'boolean') payload.botiga_oberta = extras.botigaOberta;
+            if (extras.blocActiuManual !== undefined) payload.bloc_actiu_manual = extras.blocActiuManual;
+
+            const { error } = await this.client
+                .from('configuracio_aula')
+                .upsert(payload, { onConflict: 'classe_id' });
+            return !error;
+        } catch(e) {
+            console.warn('Error actualitzant configuració d\'aula a Supabase', e);
+            return false;
+        }
+    }
+
     async saveMecanografiaRecord(alumneId, llicoId, ppm, precisio, punts) {
-        if (this.isCloudActive && this.client) {
-            try {
-                await this.client
-                    .from('mecanografia_records')
-                    .insert({
-                        alumne_id: alumneId,
-                        llico_id: llicoId,
-                        ppm: ppm,
-                        precisio: precisio,
-                        punts: punts
-                    });
-            } catch(e) {}
+        if (!this.isCloudActive || !this.client || !this.isValidUuid(alumneId)) return false;
+        try {
+            await this.client
+                .from('mecanografia_records')
+                .insert({
+                    alumne_id: alumneId,
+                    llico_id: llicoId,
+                    ppm: ppm,
+                    precisio: precisio,
+                    punts: punts
+                });
+            return true;
+        } catch(e) {
+            return false;
         }
     }
 }
@@ -1781,6 +2221,40 @@ const supabaseManager = new SupabaseManager();
     // 6. ESTAT GLOBAL (STATE)
     // -------------------------------------------------------------
 // Gestió de l'estat global de la plataforma
+
+// Alumne virtual avançat per a simulació docent (MAI es guarda ni apareix als rànquings)
+const VIRTUAL_DEMO_STUDENT = {
+    id: 'virtual-demo-cyberalex',
+    isVirtualDemo: true,
+    nomReal: 'Alumne Avançat (Simulació)',
+    nia: 'DEMO-VIRTUAL',
+    password: '',
+    alies: 'CiberÀlex (Demo)',
+    classeId: 'BCE',
+    grupId: '1B',
+    avatar: 'robot-1',
+    onboardingCompletat: true,
+    punts: 825,
+    punts_aules: 550,
+    puntsAules: 550,
+    puntsWeb: 275,
+    monedes: 3,
+    monedesAcumulades: 4,
+    insignies: ['B1_OK', 'B1_PRO', 'B2_R1', 'ESP_01', 'ESP_02', 'ESP_13'],
+    insigniaDestacada: 'ESP_13',
+    ultimNivellNotificat: 4,
+    insigniesNotificades: ['B1_OK', 'B1_PRO', 'B2_R1', 'ESP_01', 'ESP_02', 'ESP_13'],
+    mecaStats: {
+        maxLevel: 5,
+        records: {
+            'mec-1': { maxPpm: 42, bestPrecisio: 98, completions: 3 },
+            'mec-2': { maxPpm: 39, bestPrecisio: 96, completions: 2 },
+            'mec-3': { maxPpm: 36, bestPrecisio: 95, completions: 2 },
+            'mec-4': { maxPpm: 33, bestPrecisio: 93, completions: 1 },
+            'mec-5': { maxPpm: 31, bestPrecisio: 92, completions: 1 }
+        }
+    }
+};
 
 class AppState {
     constructor() {
@@ -1793,7 +2267,7 @@ class AppState {
         this.savedTeacher = null;
         
         // Professors, Classes i grups
-        this.teachers = DEFAULT_TEACHERS;
+        this.teachers = this.loadTeachers();
         this.classes = DEFAULT_CLASSES;
         this.grups = DEFAULT_GRUPS;
 
@@ -1802,6 +2276,13 @@ class AppState {
 
         // Progrés dels alumnes (map de alumneId -> { [repteId]: { completat, punts, respostes } })
         this.progress = this.loadProgress();
+
+        // Tasques entregades d'Aules (map de alumneId -> { [tascaId]: { blocId, estat, nota, puntsXp, ... } })
+        this.tasquesEntregades = this.loadTasquesEntregades();
+
+        // Catàleg i adquisicions de beneficis (Botiga de CiberCoins)
+        this.beneficisCataleg = this.loadBeneficisCataleg();
+        this.beneficisAdquirits = this.loadBeneficisAdquirits();
 
         // Configuració d'obertura de reptes per classe
         this.classConfig = this.loadClassConfig();
@@ -1844,6 +2325,22 @@ class AppState {
         const lvl = Math.max(0, Math.min(15, parseInt(level, 10) || 0));
         this.mecaMaxUnlockedLevel = lvl;
         localStorage.setItem('rdr_meca_max_level', lvl.toString());
+
+        // Sincronitzar amb les classes del professor actual (o totes) a Supabase
+        const classIds = this.getTeacherClassIds();
+        classIds.forEach(cid => {
+            if (!this.classConfig[cid]) {
+                this.classConfig[cid] = { reptesOberts: ['B1_R0', 'B1_FINAL'], mecanografiaOberta: lvl > 0, mecaMaxLevel: lvl };
+            } else {
+                this.classConfig[cid].mecaMaxLevel = lvl;
+                this.classConfig[cid].mecanografiaOberta = lvl > 0;
+            }
+            supabaseManager.saveConfiguracioAula(cid, this.classConfig[cid].reptesOberts, lvl > 0, {
+                mecaMaxLevel: lvl,
+                botigaOberta: !!this.classConfig[cid].botigaOberta
+            });
+        });
+        this.saveClassConfig();
         this.notify();
     }
 
@@ -1852,42 +2349,52 @@ class AppState {
         return this.mecaMaxUnlockedLevel !== undefined ? this.mecaMaxUnlockedLevel : 0;
     }
 
+    isAuthenticated() {
+        return !!(this.currentStudent || this.isTeacherMode || this.previewStudent);
+    }
+
+    loadTeachers() {
+        const saved = localStorage.getItem('rdr_teachers');
+        if (saved) {
+            try {
+                const parsed = JSON.parse(saved);
+                if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+            } catch(e) {}
+        }
+        return DEFAULT_TEACHERS.map(t => ({ ...t, rol: t.id === 'admin' ? 'admin' : 'professor' }));
+    }
+
+    saveTeachers() {
+        localStorage.setItem('rdr_teachers', JSON.stringify(this.teachers));
+    }
+
     loadStudents() {
         const saved = localStorage.getItem('rdr_students');
         if (saved) {
             try {
                 const list = JSON.parse(saved);
-                if (Array.isArray(list) && list.length > 0) {
+                if (Array.isArray(list)) {
                     // Assegurar compatibilitat amb el camp NIA i contrasenya alfanumèrica
-                    const migrated = list.map(s => {
-                        const def = DEFAULT_STUDENTS.find(d => d.id === s.id);
-                        return {
+                    return list
+                        .filter(s => !s.isVirtualDemo && s.id !== VIRTUAL_DEMO_STUDENT.id)
+                        .map(s => ({
                             ...s,
-                            nomReal: s.nomReal || (def ? def.nomReal : ''),
-                            nia: s.nia || (def ? def.nia : (s.pin ? '1082' + s.pin : '1082' + Math.floor(1000 + Math.random() * 9000))),
-                            password: s.password || (def ? def.password : (s.pin || 'ies1234')),
-                            pin: s.pin || s.password || '1234'
-                        };
-                    });
-
-                    // Assegurar que tots els alumnes predefinits (com Joan Ferrandis amb NIA 10821099 per a provar onboarding)
-                    // estiguen disponibles encara que el navegador guardara una llista anterior
-                    DEFAULT_STUDENTS.forEach(def => {
-                        const exists = migrated.some(st => st.id === def.id || (st.nia && def.nia && st.nia.toString() === def.nia.toString()));
-                        if (!exists) {
-                            migrated.push({ ...def });
-                        }
-                    });
-
-                    return migrated;
+                            nomReal: s.nomReal || '',
+                            nia: s.nia || (s.pin ? '1082' + s.pin : ''),
+                            password: s.password || s.pin || 'ies2026',
+                            pin: s.pin || s.password || ''
+                        }));
                 }
             } catch(e) {}
         }
+        // Si Supabase està actiu i encara no hi ha res en local, començar net per rebre les dades del núvol
+        if (supabaseManager.isCloudActive) return [];
         return [...DEFAULT_STUDENTS];
     }
 
     saveStudents() {
-        localStorage.setItem('rdr_students', JSON.stringify(this.students));
+        const clean = this.students.filter(s => !s.isVirtualDemo && s.id !== VIRTUAL_DEMO_STUDENT.id);
+        localStorage.setItem('rdr_students', JSON.stringify(clean));
     }
 
     loadProgress() {
@@ -1904,6 +2411,50 @@ class AppState {
 
     saveProgress() {
         localStorage.setItem('rdr_progress', JSON.stringify(this.progress));
+    }
+
+    loadTasquesEntregades() {
+        const saved = localStorage.getItem('rdr_tasques_entregades');
+        if (saved) {
+            try { return JSON.parse(saved); } catch(e) {}
+        }
+        return {};
+    }
+
+    saveTasquesEntregades() {
+        localStorage.setItem('rdr_tasques_entregades', JSON.stringify(this.tasquesEntregades));
+    }
+
+    loadBeneficisCataleg() {
+        const saved = localStorage.getItem('rdr_beneficis_cataleg');
+        if (saved) {
+            try {
+                const parsed = JSON.parse(saved);
+                if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+            } catch(e) {}
+        }
+        return [
+            { id: 'BEN_LLOC', nom: 'Triar lloc a l\'aula', descripcio: 'Tria el teu ordinador o company/a de treball durant una sessió acordada amb el professor.', icona: '🪑', cost_monedes: 1, tipus: 'individual', actiu: true },
+            { id: 'BEN_MUSICA', nom: 'Música ambiental de treball', descripcio: 'Proposa una llista de música instrumental o relaxant per a la classe durant el treball autònom.', icona: '🎧', cost_monedes: 1, tipus: 'classe', actiu: true },
+            { id: 'BEN_KAHOOT', nom: 'Proposar un Kahoot de repàs', descripcio: 'Sol·licita una partida especial de Kahoot per a repassar el tema amb tota la classe.', icona: '🏆', cost_monedes: 2, tipus: 'classe', actiu: true },
+            { id: 'BEN_JOCS', nom: 'Temps extra de jocs educatius', descripcio: 'Gaudeix de 10 minuts de jocs digitals educatius al final de la sessió en acabar la faena.', icona: '🎮', cost_monedes: 2, tipus: 'individual', actiu: true },
+            { id: 'BEN_COMODI', nom: 'Comodí de revisió prèvia', descripcio: 'Revisió prèvia ràpida del professor abans d\'entregar una tasca d\'Aules per a polir detalls.', icona: '✨', cost_monedes: 2, tipus: 'individual', actiu: true }
+        ];
+    }
+
+    loadBeneficisAdquirits() {
+        const saved = localStorage.getItem('rdr_beneficis_adquirits');
+        if (saved) {
+            try {
+                const parsed = JSON.parse(saved);
+                if (Array.isArray(parsed)) return parsed;
+            } catch(e) {}
+        }
+        return [];
+    }
+
+    saveBeneficisAdquirits() {
+        localStorage.setItem('rdr_beneficis_adquirits', JSON.stringify(this.beneficisAdquirits));
     }
 
     loadClassConfig() {
@@ -1965,17 +2516,72 @@ class AppState {
     async syncWithCloud() {
         if (!supabaseManager.isCloudActive) return;
         try {
+            const cloudTeachers = await supabaseManager.getProfessors();
+            if (Array.isArray(cloudTeachers) && cloudTeachers.length > 0) {
+                this.teachers = cloudTeachers;
+                this.saveTeachers();
+                if (this.currentTeacher) {
+                    const updatedT = this.teachers.find(t => t.id === this.currentTeacher.id);
+                    if (updatedT) {
+                        this.currentTeacher = updatedT;
+                        localStorage.setItem('rdr_session_teacher', JSON.stringify(updatedT));
+                    }
+                }
+            }
+
             const cloudStudents = await supabaseManager.getAlumnes();
             if (Array.isArray(cloudStudents) && cloudStudents.length > 0) {
-                this.students = cloudStudents;
+                this.students = cloudStudents.filter(s => !s.isVirtualDemo && s.id !== VIRTUAL_DEMO_STUDENT.id);
                 this.saveStudents();
+                // Actualitzar sessió activa d'alumne si n'hi ha (excepte simulació virtual)
+                if (this.currentStudent && !this.currentStudent.isVirtualDemo) {
+                    const updated = this.students.find(st =>
+                        st.id === this.currentStudent.id ||
+                        (st.nia && this.currentStudent.nia && st.nia === this.currentStudent.nia)
+                    );
+                    if (updated) {
+                        this.currentStudent = updated;
+                        localStorage.setItem('rdr_session_student', JSON.stringify(updated));
+                    }
+                }
             }
 
             const cloudConfig = await supabaseManager.getConfiguracioAula();
             if (cloudConfig) {
                 this.classConfig = cloudConfig;
                 this.saveClassConfig();
+                // Sincronitzar el nivell màxim de mecanografia de la classe activa
+                const refClasse = (this.currentStudent && this.currentStudent.classeId) || 'BCE';
+                if (cloudConfig[refClasse] && typeof cloudConfig[refClasse].mecaMaxLevel === 'number') {
+                    this.mecaMaxUnlockedLevel = cloudConfig[refClasse].mecaMaxLevel;
+                    localStorage.setItem('rdr_meca_max_level', this.mecaMaxUnlockedLevel.toString());
+                }
             }
+
+            const cloudProgress = await supabaseManager.getProgresReptes();
+            if (cloudProgress) {
+                this.progress = { ...this.progress, ...cloudProgress };
+                this.saveProgress();
+            }
+
+            const cloudTasques = await supabaseManager.getTasquesEntregades();
+            if (cloudTasques) {
+                this.tasquesEntregades = cloudTasques;
+                this.saveTasquesEntregades();
+            }
+
+            const cloudBeneficis = await supabaseManager.getBeneficisCataleg();
+            if (Array.isArray(cloudBeneficis) && cloudBeneficis.length > 0) {
+                this.beneficisCataleg = cloudBeneficis;
+                localStorage.setItem('rdr_beneficis_cataleg', JSON.stringify(cloudBeneficis));
+            }
+
+            const cloudAdquirits = await supabaseManager.getBeneficisAdquirits();
+            if (Array.isArray(cloudAdquirits)) {
+                this.beneficisAdquirits = cloudAdquirits;
+                this.saveBeneficisAdquirits();
+            }
+
             this.notify();
         } catch(e) {
             console.warn('Error sincronitzant amb el núvol:', e);
@@ -2075,8 +2681,9 @@ class AppState {
             return { ok: false, error: 'Has d\'introduir la teua contrasenya.' };
         }
 
-        // Cerca per NIA o per PIN (compatibilitat)
+        // Busca per NIA o per PIN (compatibilitat)
         let student = this.students.find(s => {
+            if (s.isVirtualDemo) return false;
             const matchesNia = s.nia && s.nia.toString().trim().toLowerCase() === cleanNia.toLowerCase();
             const matchesPin = s.pin && s.pin.toString().trim() === cleanNia;
             if (classeId) {
@@ -2085,39 +2692,27 @@ class AppState {
             return matchesNia || matchesPin;
         });
 
-        // Si no s'ha trobat a la memòria local, buscar si és un alumne per defecte
-        if (!student) {
-            const def = DEFAULT_STUDENTS.find(d => 
-                (d.nia && d.nia.toString().trim().toLowerCase() === cleanNia.toLowerCase()) ||
-                (d.pin && d.pin.toString().trim() === cleanNia)
-            );
-            if (def) {
-                student = { ...def };
-                this.students.push(student);
-                this.saveStudents();
-            }
-        }
-
         if (!student) {
             return { ok: false, error: `No s'ha trobat cap alumne amb el NIA "${cleanNia}". Consulta amb el teu professor.` };
         }
 
-        // Comprovació de contrasenya alfanumèrica (admet contrasenya de l'alumne, ies2026, ies1234 o 1234)
-        const validPassword = 
-            (student.password && student.password.toString().trim() === cleanPass) ||
-            (student.pin && student.pin.toString().trim() === cleanPass) ||
-            cleanPass === 'ies2026' || cleanPass === 'ies1234' || cleanPass === '1234';
+        // Comprovació estricta de la contrasenya real de l'alumne
+        const expectedPass = (student.password || student.pin || '').toString().trim();
+        const validPassword = expectedPass.length > 0 && expectedPass === cleanPass;
 
         if (!validPassword) {
             return { ok: false, error: 'Contrasenya incorrecta. Comprova les majúscules i minúscules.' };
         }
 
         const needsOnboarding = !student.onboardingCompletat || !student.alies;
+        student.ultimAcces = new Date().toISOString();
         this.currentStudent = student;
         this.isTeacherMode = false;
         this.currentTeacher = null;
         localStorage.removeItem('rdr_session_teacher');
         localStorage.setItem('rdr_session_student', JSON.stringify(student));
+        this.saveStudents();
+        supabaseManager.saveAlumne(student);
         sound.playSuccess();
         return { ok: true, student, needsOnboarding };
     }
@@ -2200,6 +2795,11 @@ class AppState {
             this.currentStudent.insigniaDestacada = badgeId;
         }
 
+        if (this.currentStudent.isVirtualDemo) {
+            this.notify();
+            return true;
+        }
+
         const idx = this.students.findIndex(s => s.id === this.currentStudent.id);
         if (idx >= 0) {
             this.students[idx] = { ...this.currentStudent };
@@ -2245,15 +2845,17 @@ class AppState {
         return { ok: true, student };
     }
 
-    importStudents(list) {
+    importStudents(list, options = {}) {
+        const updateExisting = options.updateExisting !== false;
         let created = 0;
+        let updated = 0;
         let duplicates = 0;
         list.forEach(item => {
             const cleanNia = (item.nia || item.pin || '').toString().trim();
             if (!cleanNia) return;
-            const exists = this.students.some(s => s.nia && s.nia.toString().toLowerCase() === cleanNia.toLowerCase());
-            if (!exists) {
-                const pass = (item.password || item.pin || 'ies2026').toString().trim();
+            const existing = this.students.find(s => s.nia && s.nia.toString().toLowerCase() === cleanNia.toLowerCase());
+            if (!existing) {
+                const pass = (item.password || item.pin || cleanNia).toString().trim();
                 const s = {
                     id: 's-' + Date.now() + '-' + Math.floor(Math.random() * 10000) + '-' + created,
                     nomReal: (item.nomReal || '').trim(),
@@ -2271,13 +2873,35 @@ class AppState {
                 this.students.push(s);
                 supabaseManager.saveAlumne(s);
                 created++;
+            } else if (updateExisting) {
+                if (item.nomReal && item.nomReal.trim()) existing.nomReal = item.nomReal.trim();
+                if (item.classeId) existing.classeId = item.classeId;
+                if (item.grupId) existing.grupId = item.grupId;
+                supabaseManager.saveAlumne(existing);
+                updated++;
             } else {
                 duplicates++;
             }
         });
         this.saveStudents();
         this.notify();
-        return { created, duplicates };
+        return { created, updated, duplicates };
+    }
+
+    // Pujar tots els alumnes reals locals actuals a Supabase (útil si es van carregar en Mode Local)
+    async syncLocalStudentsToCloud() {
+        if (!supabaseManager.isCloudActive) {
+            return { ok: false, error: 'Supabase no està connectat.' };
+        }
+        const realStudents = this.students.filter(s => !s.isVirtualDemo && !/^s-(b|c|e|f|g|a|d|test)-/i.test(s.id || ''));
+        let synced = 0;
+        for (const s of realStudents) {
+            const res = await supabaseManager.saveAlumne(s);
+            if (res) synced++;
+        }
+        this.saveStudents();
+        this.notify();
+        return { ok: true, synced, total: realStudents.length };
     }
 
     deleteStudent(id) {
@@ -2291,6 +2915,143 @@ class AppState {
             return true;
         }
         return false;
+    }
+
+    // Editar dades d'un alumne existent (nom, NIA, classe, grup, contrasenya, àlies, monedes)
+    updateStudent(studentId, updates = {}) {
+        const student = this.students.find(s => s.id === studentId);
+        if (!student) return { ok: false, error: 'Alumne no trobat.' };
+
+        const newNia = updates.nia !== undefined ? updates.nia.toString().trim() : student.nia;
+        if (!newNia) return { ok: false, error: 'El NIA no pot quedar buit.' };
+
+        const dupNia = this.students.find(s => s.id !== studentId && s.nia && s.nia.toString().trim().toLowerCase() === newNia.toLowerCase());
+        if (dupNia) {
+            return { ok: false, error: `El NIA ${newNia} ja pertany a ${dupNia.nomReal || dupNia.alies}.` };
+        }
+
+        if (updates.nomReal !== undefined) student.nomReal = updates.nomReal.trim();
+        student.nia = newNia;
+        if (updates.classeId) student.classeId = updates.classeId;
+        if (updates.grupId) student.grupId = updates.grupId;
+        if (updates.password && updates.password.trim()) {
+            student.password = updates.password.trim();
+            student.pin = student.password;
+        }
+        if (updates.resetOnboarding) {
+            student.alies = '';
+            student.onboardingCompletat = false;
+        } else if (updates.alies !== undefined) {
+            student.alies = updates.alies.trim();
+            if (student.alies) student.onboardingCompletat = true;
+        }
+        if (typeof updates.monedes === 'number' && !isNaN(updates.monedes)) {
+            const diff = Math.max(0, updates.monedes) - (student.monedes || 0);
+            student.monedes = Math.max(0, updates.monedes);
+            if (diff > 0) student.monedesAcumulades = (student.monedesAcumulades || 0) + diff;
+            if (diff !== 0) {
+                supabaseManager.registrarMovimentMonedes(student.id, diff, 'ajust_docent', 'Ajust manual des de fitxa d\'alumne', null, this.currentTeacher?.id || null);
+            }
+        }
+
+        this.saveStudents();
+        if (this.currentStudent && this.currentStudent.id === student.id) {
+            this.currentStudent = { ...student };
+            localStorage.setItem('rdr_session_student', JSON.stringify(this.currentStudent));
+        }
+        supabaseManager.saveAlumne(student);
+        this.notify();
+        return { ok: true, student };
+    }
+
+    // Netejar tots els alumnes ficticis locals (ids s-b-*, s-f-*, s-a-*, s-test-*)
+    clearLocalDemoStudents() {
+        const before = this.students.length;
+        this.students = this.students.filter(s => !/^s-(b|c|e|f|g|a|d|test)-/i.test(s.id || ''));
+        const removed = before - this.students.length;
+        this.saveStudents();
+        this.notify();
+        return removed;
+    }
+
+    // Canviar contrasenya del professor (guardada a Supabase)
+    async changeTeacherPassword(teacherId, currentPassword, newPassword, isAdminOverride = false) {
+        const teacher = this.teachers.find(t => t.id === teacherId);
+        if (!teacher) return { ok: false, error: 'Compte docent no trobat.' };
+
+        const cleanNew = (newPassword || '').toString().trim();
+        if (cleanNew.length < 4) {
+            return { ok: false, error: 'La nova contrasenya ha de tindre com a mínim 4 caràcters.' };
+        }
+        if (!isAdminOverride && teacher.password !== (currentPassword || '').toString().trim()) {
+            return { ok: false, error: 'La contrasenya actual no és correcta.' };
+        }
+
+        teacher.password = cleanNew;
+        this.saveTeachers();
+        if (this.currentTeacher && this.currentTeacher.id === teacher.id) {
+            this.currentTeacher = { ...teacher };
+            localStorage.setItem('rdr_session_teacher', JSON.stringify(this.currentTeacher));
+        }
+        await supabaseManager.saveProfessor(teacher);
+        this.notify();
+        return { ok: true, teacher };
+    }
+
+    // Crear o actualitzar un compte docent (només admin)
+    async addOrUpdateTeacher({ id, username, nom, password, rol = 'professor', classes = [], icon = '👨‍🏫' }) {
+        const cleanUser = (username || '').toString().trim().toLowerCase();
+        const cleanNom = (nom || '').toString().trim();
+        if (!cleanUser || !cleanNom) {
+            return { ok: false, error: 'Cal indicar nom i usuari d\'accés.' };
+        }
+
+        const existing = this.teachers.find(t => t.id === (id || cleanUser) || t.username.toLowerCase() === cleanUser);
+        if (existing && !id) {
+            return { ok: false, error: `Ja existeix un compte docent amb l'usuari "${cleanUser}".` };
+        }
+
+        const finalId = id || cleanUser;
+        const cleanPass = (password || '').toString().trim();
+        if (!existing && cleanPass.length < 4) {
+            return { ok: false, error: 'La contrasenya inicial ha de tindre com a mínim 4 caràcters.' };
+        }
+
+        const profObj = {
+            id: finalId,
+            username: cleanUser,
+            nom: cleanNom,
+            password: cleanPass || (existing ? existing.password : 'ies2026'),
+            rol: rol === 'admin' ? 'admin' : 'professor',
+            classes: Array.isArray(classes) && classes.length > 0 ? classes : ['BCE'],
+            icon: rol === 'admin' ? '⚙️' : (icon || '👨‍🏫'),
+            actiu: true
+        };
+
+        if (existing) {
+            Object.assign(existing, profObj);
+        } else {
+            this.teachers.push(profObj);
+        }
+        this.saveTeachers();
+        await supabaseManager.saveProfessor(profObj);
+        this.notify();
+        return { ok: true, teacher: profObj };
+    }
+
+    async deactivateTeacher(teacherId) {
+        if (teacherId === 'admin') return { ok: false, error: 'No es pot desactivar el compte administrador.' };
+        if (this.currentTeacher && this.currentTeacher.id === teacherId) {
+            return { ok: false, error: 'No pots desactivar el teu propi compte amb sessió oberta.' };
+        }
+        const teacher = this.teachers.find(t => t.id === teacherId);
+        if (!teacher) return { ok: false, error: 'Professor no trobat.' };
+
+        await supabaseManager.saveProfessor({ ...teacher, actiu: false });
+        this.teachers = this.teachers.filter(t => t.id !== teacherId);
+        this.saveTeachers();
+        this.notify();
+        return { ok: true };
     }
 
     getDefaultGrupForClasse(classeId) {
@@ -2308,37 +3069,27 @@ class AppState {
         this.setView('dashboard');
     }
 
-    // Mode Professor (Accés individual per a Jordi i Alfonso)
+    // Mode Professor (Accés estricte amb contrasenya real des de Supabase/estat)
     enterTeacherMode(username, password) {
         const cleanUser = (username || '').toString().trim().toLowerCase();
         const cleanPass = (password || '').toString().trim();
 
-        // Compatibilitat: si només es passa un argument
-        if (!cleanPass && cleanUser) {
-            const masterPass = cleanUser;
-            if (masterPass === 'ies2026' || masterPass === 'admin' || masterPass === 'benigaslo') {
-                this.currentTeacher = this.teachers.find(t => t.id === 'jordi') || this.teachers[0];
-                this.isTeacherMode = true;
-                this.currentStudent = null;
-                localStorage.removeItem('rdr_session_student');
-                localStorage.setItem('rdr_session_teacher', JSON.stringify(this.currentTeacher));
-                sound.playSuccess();
-                this.setView('admin');
-                return { ok: true, teacher: this.currentTeacher };
-            }
+        if (!cleanUser || !cleanPass) {
+            sound.playError();
+            return { ok: false, error: 'Introdueix el teu usuari i la teua contrasenya.' };
         }
 
         const teacher = this.teachers.find(t => t.username.toLowerCase() === cleanUser || t.id.toLowerCase() === cleanUser);
         if (!teacher) {
             sound.playError();
-            return { ok: false, error: 'Usuari de professor desconegut. Comprova l\'usuari (ex: jordi o alfonso).' };
+            return { ok: false, error: 'Usuari o contrasenya incorrectes.' };
         }
 
-        const validPass = cleanPass === teacher.password || cleanPass === 'ies2026' || cleanPass === 'admin' || cleanPass === 'benigaslo';
-        if (validPass) {
+        if (cleanPass === (teacher.password || '').toString().trim()) {
             this.currentTeacher = teacher;
             this.isTeacherMode = true;
             this.currentStudent = null;
+            this.previewStudent = null;
             localStorage.removeItem('rdr_session_student');
             localStorage.setItem('rdr_session_teacher', JSON.stringify(teacher));
             sound.playSuccess();
@@ -2346,7 +3097,7 @@ class AppState {
             return { ok: true, teacher };
         } else {
             sound.playError();
-            return { ok: false, error: 'Contrasenya incorrecta.' };
+            return { ok: false, error: 'Usuari o contrasenya incorrectes.' };
         }
     }
 
@@ -2447,7 +3198,7 @@ class AppState {
 
         student.insignies = student.insignies || [];
         if (student.insignies.includes(badgeId)) {
-            return { ok: false, error: 'L\'alumne ja té aquesta insígnia assignada' };
+            return { ok: false, error: 'L\'alumne ja té esta insígnia assignada' };
         }
 
         student.insignies.push(badgeId);
@@ -2460,7 +3211,24 @@ class AppState {
             this.currentStudent.punts = student.punts;
             localStorage.setItem('rdr_session_student', JSON.stringify(this.currentStudent));
         }
+        const teacherId = this.currentTeacher ? this.currentTeacher.id : null;
         supabaseManager.saveAlumne(student);
+        supabaseManager.saveAlumneInsignia(student.id, badgeId, {
+            origen: badge.categoria === 'NEGATIVA' ? 'convivencia' : (badge.categoria === 'KAHOOT' ? 'kahoot' : 'manual'),
+            puntsXp: puntsChange,
+            atorgadaPer: teacherId,
+            motiu: badge.nom
+        });
+        if (puntsChange !== 0) {
+            supabaseManager.registrarMovimentPunts(
+                student.id,
+                badge.categoria === 'NEGATIVA' ? 'convivencia' : 'insignia',
+                puntsChange,
+                `Insígnia: ${badge.nom}`,
+                badgeId,
+                teacherId
+            );
+        }
         this.notify();
         return { ok: true, student, badge };
     }
@@ -2486,7 +3254,19 @@ class AppState {
             this.currentStudent.punts = student.punts;
             localStorage.setItem('rdr_session_student', JSON.stringify(this.currentStudent));
         }
+        const teacherId = this.currentTeacher ? this.currentTeacher.id : null;
         supabaseManager.saveAlumne(student);
+        supabaseManager.deleteAlumneInsignia(student.id, badgeId);
+        if (puntsChange !== 0) {
+            supabaseManager.registrarMovimentPunts(
+                student.id,
+                'ajust_docent',
+                -puntsChange,
+                `Retirada insígnia: ${badge.nom}`,
+                badgeId,
+                teacherId
+            );
+        }
         this.notify();
         return { ok: true, student, badge };
     }
@@ -2502,6 +3282,7 @@ class AppState {
         let count = 0;
         const puntsChange = badge.punts || 0;
 
+        const teacherId = this.currentTeacher ? this.currentTeacher.id : null;
         studentIds.forEach(sId => {
             const student = this.students.find(s => s.id === sId);
             if (!student) return;
@@ -2513,6 +3294,15 @@ class AppState {
                 student.insignies.push(badgeId);
                 student.punts = Math.max(0, (student.punts || 0) + puntsChange);
                 supabaseManager.saveAlumne(student);
+                supabaseManager.saveAlumneInsignia(student.id, badgeId, {
+                    origen: badge.categoria === 'NEGATIVA' ? 'convivencia' : (badge.categoria === 'KAHOOT' ? 'kahoot' : 'manual'),
+                    puntsXp: puntsChange,
+                    atorgadaPer: teacherId,
+                    motiu: badge.nom
+                });
+                if (puntsChange !== 0) {
+                    supabaseManager.registrarMovimentPunts(student.id, badge.categoria === 'NEGATIVA' ? 'convivencia' : 'insignia', puntsChange, `Insígnia en bloc: ${badge.nom}`, badgeId, teacherId);
+                }
                 count++;
             } else if (isRevoke && hasBadge) {
                 student.insignies = student.insignies.filter(id => id !== badgeId);
@@ -2521,6 +3311,10 @@ class AppState {
                 }
                 student.punts = Math.max(0, (student.punts || 0) - puntsChange);
                 supabaseManager.saveAlumne(student);
+                supabaseManager.deleteAlumneInsignia(student.id, badgeId);
+                if (puntsChange !== 0) {
+                    supabaseManager.registrarMovimentPunts(student.id, 'ajust_docent', -puntsChange, `Retirada en bloc: ${badge.nom}`, badgeId, teacherId);
+                }
                 count++;
             }
         });
@@ -2551,9 +3345,31 @@ class AppState {
         return this.assignBadgeToSelectedStudents(badgeId, targetStudents.map(s => s.id), isRevoke);
     }
 
-    // Mode Previsualitzar com a alumne
+    // Mode Previsualitzar com a alumne (real o alumne virtual avançat sense rànquing)
     startPreviewMode(studentId) {
-        const student = this.students.find(s => s.id === studentId);
+        let student = null;
+        if (studentId === VIRTUAL_DEMO_STUDENT.id || studentId === '__VIRTUAL_DEMO__') {
+            const teacherClassIds = this.getTeacherClassIds();
+            const demoClasse = teacherClassIds[0] || 'BCE';
+            const demoGrup = this.getDefaultGrupForClasse(demoClasse);
+            student = {
+                ...VIRTUAL_DEMO_STUDENT,
+                classeId: demoClasse,
+                grupId: demoGrup,
+                insignies: [...VIRTUAL_DEMO_STUDENT.insignies],
+                insigniesNotificades: [...VIRTUAL_DEMO_STUDENT.insigniesNotificades],
+                mecaStats: JSON.parse(JSON.stringify(VIRTUAL_DEMO_STUDENT.mecaStats))
+            };
+            // Progrés virtual en memòria (mai guardat ni enviat a Supabase)
+            this.progress[student.id] = {
+                'B1_R0': { completat: true, punts: 25, respostes: { nota: 10 } },
+                'B1_FINAL': { completat: true, punts: 50, respostes: { nota: 9 } },
+                'B2_R1': { completat: true, punts: 25, respostes: { nota: 10 } }
+            };
+        } else {
+            student = this.students.find(s => s.id === studentId);
+        }
+
         if (!student) return false;
         this.previewStudent = student;
         this.savedTeacher = this.currentTeacher;
@@ -2561,13 +3377,18 @@ class AppState {
         this.isTeacherMode = false;
         sound.playClick();
         this.setView('dashboard');
-        setTimeout(() => {
-            window.dispatchEvent(new CustomEvent('check-student-news', { detail: { student } }));
-        }, 400);
+        if (!student.isVirtualDemo) {
+            setTimeout(() => {
+                window.dispatchEvent(new CustomEvent('check-student-news', { detail: { student } }));
+            }, 400);
+        }
         return true;
     }
 
     exitPreviewMode() {
+        if (this.previewStudent && this.previewStudent.isVirtualDemo) {
+            delete this.progress[this.previewStudent.id];
+        }
         this.previewStudent = null;
         if (this.savedTeacher) {
             this.currentTeacher = this.savedTeacher;
@@ -2611,7 +3432,12 @@ class AppState {
             list.push(repteId);
         }
         this.saveClassConfig();
-        supabaseManager.saveConfiguracioAula(classeId, list, this.classConfig[classeId].mecanografiaOberta);
+        supabaseManager.saveConfiguracioAula(classeId, list, this.classConfig[classeId].mecanografiaOberta, {
+            mecaMaxLevel: typeof this.classConfig[classeId].mecaMaxLevel === 'number'
+                ? this.classConfig[classeId].mecaMaxLevel
+                : this.mecaMaxUnlockedLevel,
+            botigaOberta: !!this.classConfig[classeId].botigaOberta
+        });
         sound.playClick();
         this.notify();
     }
@@ -2635,6 +3461,13 @@ class AppState {
 
         this.currentStudent.punts = (this.currentStudent.punts || 0) + puntsIncrement;
 
+        // Si és l'alumne virtual de simulació, no guardar mai en localStorage ni Supabase
+        if (this.currentStudent.isVirtualDemo) {
+            sound.playBadge();
+            this.notify();
+            return;
+        }
+
         // Actualitzar l'alumne a la llista
         const idx = this.students.findIndex(s => s.id === sId);
         if (idx >= 0) {
@@ -2648,6 +3481,9 @@ class AppState {
         // Enviar a Supabase
         supabaseManager.saveProgresRepte(sId, blocId, repteId, this.progress[sId][repteId].punts, true, this.progress[sId][repteId].respostes);
         supabaseManager.saveAlumne(this.currentStudent);
+        if (puntsIncrement > 0) {
+            supabaseManager.registrarMovimentPunts(sId, 'web', puntsIncrement, `Repte completat: ${repteId}`, repteId);
+        }
 
         sound.playBadge();
         this.notify();
@@ -2686,6 +3522,12 @@ class AppState {
             );
         }
 
+        if (this.currentStudent.isVirtualDemo) {
+            sound.playSuccess();
+            this.notify();
+            return;
+        }
+
         const idx = this.students.findIndex(s => s.id === this.currentStudent.id);
         if (idx >= 0) {
             this.students[idx] = { ...this.currentStudent };
@@ -2694,14 +3536,150 @@ class AppState {
         localStorage.setItem('rdr_session_student', JSON.stringify(this.currentStudent));
         supabaseManager.saveMecanografiaRecord(this.currentStudent.id, llicoId, ppm, precisio, puntsGuanyats);
         supabaseManager.saveAlumne(this.currentStudent);
+        if (puntsGuanyats > 0) {
+            supabaseManager.registrarMovimentPunts(this.currentStudent.id, 'mecanografia', puntsGuanyats, `Mecanografia ${llicoId} (${ppm} PPM, ${precisio}%)`, llicoId);
+        }
         sound.playSuccess();
         this.notify();
+    }
+
+    // Registrar o actualitzar una tasca entregada d'Aules (B1_A1..B5_P1)
+    recordTascaEntregada(studentId, blocId, tascaId, datos = {}) {
+        const student = this.students.find(s => s.id === studentId);
+        if (!student) return { ok: false, error: 'Alumne no trobat' };
+
+        if (!this.tasquesEntregades[studentId]) this.tasquesEntregades[studentId] = {};
+        const teacherId = this.currentTeacher ? this.currentTeacher.id : null;
+        const entry = {
+            blocId,
+            tascaId,
+            tipus: datos.tipus || 'aules',
+            estat: datos.estat || 'entregat',
+            nota: typeof datos.nota === 'number' ? datos.nota : null,
+            puntsXp: datos.puntsXp || 0,
+            comentariDocent: datos.comentariDocent || '',
+            corregitPer: datos.corregitPer || teacherId,
+            dataEntrega: datos.dataEntrega || new Date().toISOString()
+        };
+        this.tasquesEntregades[studentId][tascaId] = entry;
+        this.saveTasquesEntregades();
+        supabaseManager.saveTascaEntregada(student.id, blocId, tascaId, entry);
+        this.notify();
+        return { ok: true, entry };
+    }
+
+    // Afegir o ajustar Monedes Digitals (CiberCoins - saldo paral·lel que MAI resta XP)
+    addMonedes(studentId, quantitat, concepte = 'Recompensa d\'aula', referenciaId = null) {
+        const student = this.students.find(s => s.id === studentId);
+        if (!student) return { ok: false, error: 'Alumne no trobat' };
+        const delta = parseInt(quantitat, 10) || 0;
+        if (delta === 0) return { ok: false, error: 'La quantitat ha de ser diferent de zero' };
+
+        const nouSaldo = Math.max(0, (student.monedes || 0) + delta);
+        student.monedes = nouSaldo;
+        if (delta > 0) {
+            student.monedesAcumulades = (student.monedesAcumulades || 0) + delta;
+        }
+
+        if (this.currentStudent && this.currentStudent.id === student.id) {
+            this.currentStudent.monedes = student.monedes;
+            this.currentStudent.monedesAcumulades = student.monedesAcumulades;
+            localStorage.setItem('rdr_session_student', JSON.stringify(this.currentStudent));
+        }
+
+        const teacherId = this.currentTeacher ? this.currentTeacher.id : null;
+        this.saveStudents();
+        supabaseManager.saveAlumne(student);
+        supabaseManager.registrarMovimentMonedes(
+            student.id,
+            delta,
+            delta > 0 ? 'guany' : 'ajust_docent',
+            concepte,
+            referenciaId,
+            teacherId
+        );
+        this.notify();
+        return { ok: true, monedes: student.monedes };
+    }
+
+    // Sol·licitar/adquirir un benefici de la Botiga amb CiberCoins (MAI resta XP)
+    async adquirirBenefici(studentId, beneficiId, notesAlumne = '') {
+        const student = this.students.find(s => s.id === studentId);
+        if (!student) return { ok: false, error: 'Alumne no trobat' };
+        const benefici = this.beneficisCataleg.find(b => b.id === beneficiId && b.actiu !== false);
+        if (!benefici) return { ok: false, error: 'Benefici no disponible al catàleg' };
+
+        const cost = benefici.cost_monedes || 1;
+        if ((student.monedes || 0) < cost) {
+            return { ok: false, error: `No tens prou monedes (necessites ${cost} 🪙 i en tens ${student.monedes || 0}).` };
+        }
+
+        student.monedes -= cost;
+        if (this.currentStudent && this.currentStudent.id === student.id) {
+            this.currentStudent.monedes = student.monedes;
+            localStorage.setItem('rdr_session_student', JSON.stringify(this.currentStudent));
+        }
+        this.saveStudents();
+
+        const localRecord = {
+            id: 'ben-' + Date.now(),
+            alumne_id: student.id,
+            benefici_id: beneficiId,
+            cost_monedes: cost,
+            estat: 'sol_licitat',
+            notes_alumne: notesAlumne || '',
+            sol_licitat_el: new Date().toISOString()
+        };
+
+        const cloudRecord = await supabaseManager.adquirirBenefici(student.id, beneficiId, cost, notesAlumne);
+        this.beneficisAdquirits.unshift(cloudRecord || localRecord);
+        this.saveBeneficisAdquirits();
+
+        supabaseManager.saveAlumne(student);
+        supabaseManager.registrarMovimentMonedes(student.id, -cost, 'bescanvi', `Benefici: ${benefici.nom}`, beneficiId);
+        sound.playSuccess();
+        this.notify();
+        return { ok: true, adquisicio: cloudRecord || localRecord };
+    }
+
+    // Aprovar, marcar com a consumit o rebutjar (amb devolució de monedes) un benefici
+    async actualitzarEstatBenefici(adquisicioId, nouEstat, notesDocent = '') {
+        const rec = this.beneficisAdquirits.find(b => b.id === adquisicioId);
+        if (!rec) return { ok: false, error: 'Registre de benefici no trobat' };
+
+        const prevEstat = rec.estat;
+        const teacherId = this.currentTeacher ? this.currentTeacher.id : null;
+        rec.estat = nouEstat;
+        rec.notes_docent = notesDocent;
+        rec.gestionat_per = teacherId;
+        if (nouEstat === 'consumit') rec.consumit_el = new Date().toISOString();
+
+        // Si el professor rebutja una sol·licitud, retornar les monedes a l'alumne
+        if (nouEstat === 'rebutjat' && prevEstat !== 'rebutjat') {
+            const student = this.students.find(s => s.id === rec.alumne_id);
+            if (student) {
+                student.monedes = (student.monedes || 0) + (rec.cost_monedes || 0);
+                this.saveStudents();
+                supabaseManager.saveAlumne(student);
+                supabaseManager.registrarMovimentMonedes(student.id, rec.cost_monedes, 'devolucio', `Devolució benefici rebutjat (${rec.benefici_id})`, rec.benefici_id, teacherId);
+            }
+        }
+
+        this.saveBeneficisAdquirits();
+        await supabaseManager.actualitzarEstatBenefici(adquisicioId, nouEstat, teacherId, notesDocent);
+        this.notify();
+        return { ok: true, rec };
     }
 
     // Actualitzar avatar de l'alumne
     updateAvatar(avatarId) {
         if (!this.currentStudent) return;
         this.currentStudent.avatar = avatarId;
+        if (this.currentStudent.isVirtualDemo) {
+            sound.playClick();
+            this.notify();
+            return;
+        }
         const idx = this.students.findIndex(s => s.id === this.currentStudent.id);
         if (idx >= 0) {
             this.students[idx].avatar = avatarId;
@@ -2964,11 +3942,11 @@ const INSIGNIES = [
     { id: 'B2_R6', nom: 'Repte 6 - Info Extra', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_B2R6.png', descripcio: 'Curiositats i avanços tecnològics.' },
     { id: 'B2_R7', nom: 'Repte 7 - Comentari Personal', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_B2R7.png', descripcio: 'Reflexió sobre el futur de la tecnologia.' },
 
-    // Bloc 3: Pràctiques de Cerca a Aules
-    { id: 'B3_P1', nom: 'Com Buscar', categoria: 'ACTIVITAT', punts: 100, imatge: 'assets/insignies/Ins_B3_P1.jpg', descripcio: 'Buscadors avançats i filtres de cerca.' },
-    { id: 'B3_P2', nom: 'Disney', categoria: 'ACTIVITAT', punts: 100, imatge: 'assets/insignies/Ins_B3_P2.jpg', descripcio: 'Cerca guiada de fonts d\'informació.' },
+    // Bloc 3: Pràctiques de Busca a Aules
+    { id: 'B3_P1', nom: 'Com Buscar', categoria: 'ACTIVITAT', punts: 100, imatge: 'assets/insignies/Ins_B3_P1.jpg', descripcio: 'Buscadors avançats i filtres de busca.' },
+    { id: 'B3_P2', nom: 'Disney', categoria: 'ACTIVITAT', punts: 100, imatge: 'assets/insignies/Ins_B3_P2.jpg', descripcio: 'Busca guiada de fonts d\'informació.' },
     { id: 'B3_P3', nom: '1945', categoria: 'ACTIVITAT', punts: 100, imatge: 'assets/insignies/Ins_B3_P3.jpg', descripcio: 'Verificació històrica i fiabilitat de dades.' },
-    { id: 'B3_P4', nom: 'Coneix La Vall', categoria: 'ACTIVITAT', punts: 100, imatge: 'assets/insignies/Ins_B3_P4.jpg', descripcio: 'Recerca local i síntesi de continguts.' },
+    { id: 'B3_P4', nom: 'Coneix La Vall', categoria: 'ACTIVITAT', punts: 100, imatge: 'assets/insignies/Ins_B3_P4.jpg', descripcio: 'Investigació local i síntesi de continguts.' },
 
     // Bloc 4: Tasques de Presentacions Digitals a Aules
     { id: 'B4_P1', nom: 'Presentació Meravelles', categoria: 'ACTIVITAT', punts: 100, imatge: 'assets/insignies/Ins_B4_PresentacionsDigitals.jpg', descripcio: 'Disseny responsable i exposició de les meravelles del món.' },
@@ -3085,6 +4063,34 @@ function renderNavbar() {
     const nav = document.getElementById('navbar-container');
     if (!nav) return;
 
+    // Si no hi ha sessió iniciada (Mur d'Accés Obligatori), mostrar barra minimalista sense pestanyes
+    if (!state.isAuthenticated()) {
+        nav.innerHTML = `
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-14">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-500 to-cyan-400 flex items-center justify-center text-base shadow-md shadow-blue-500/30">
+                            ⚡
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-black text-sm tracking-tight bg-gradient-to-r from-blue-400 via-cyan-300 to-emerald-400 bg-clip-text text-transparent leading-tight">
+                                RELACIONS DIGITALS
+                            </span>
+                            <span class="text-[9px] font-semibold text-slate-400 tracking-wider uppercase leading-none mt-0.5">
+                                1r d'ESO • IES Benigasló
+                            </span>
+                        </div>
+                    </div>
+                    <button id="btn-toggle-sound" title="${state.soundEnabled ? 'Silenciar efectes de so' : 'Activar so'}" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-sm border border-slate-700 transition">
+                        ${state.soundEnabled ? '🔊' : '🔇'}
+                    </button>
+                </div>
+            </div>
+        `;
+        document.getElementById('btn-toggle-sound')?.addEventListener('click', () => state.toggleSound());
+        return;
+    }
+
     const student = state.currentStudent;
     const isTeacher = state.isTeacherMode;
     const activeView = state.currentView;
@@ -3180,14 +4186,19 @@ function renderNavbar() {
     }
 
     const previewBannerHtml = state.previewStudent ? `
-        <div class="bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 text-white text-xs font-bold py-2 px-4 shadow-md border-b border-amber-400/40">
+        <div class="bg-gradient-to-r ${state.previewStudent.isVirtualDemo ? 'from-indigo-700 via-purple-700 to-amber-700' : 'from-amber-600 via-orange-600 to-amber-700'} text-white text-xs font-bold py-2 px-4 shadow-md border-b border-amber-400/40">
             <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
-                    <span class="text-base">👁️</span>
-                    <span><strong>Mode Previsualització d'Alumne:</strong> Estàs explorant la plataforma com a <u class="font-black text-amber-100">${state.previewStudent.nomReal || state.previewStudent.alies}</u> (Classe <strong>${state.previewStudent.classeId}</strong> • Grup <strong>${state.previewStudent.grupId}</strong> • NIA <code>${state.previewStudent.nia}</code>)</span>
+                    <span class="text-base">${state.previewStudent.isVirtualDemo ? '🧪' : '👁️'}</span>
+                    <span>
+                        ${state.previewStudent.isVirtualDemo
+                            ? `<strong>Mode Simulació Virtual Avançada:</strong> Estàs provant la web com a <u class="font-black text-amber-100">${state.previewStudent.alies}</u> (${state.previewStudent.punts} XP • Nivell 4 • Classe <strong>${state.previewStudent.classeId}</strong>). <span class="text-amber-200">Este usuari és fictici i MAI apareix als rànquings ni es guarda.</span>`
+                            : `<strong>Mode Previsualització d'Alumne:</strong> Estàs explorant la plataforma com a <u class="font-black text-amber-100">${state.previewStudent.nomReal || state.previewStudent.alies}</u> (Classe <strong>${state.previewStudent.classeId}</strong> • Grup <strong>${state.previewStudent.grupId}</strong> • NIA <code>${state.previewStudent.nia}</code>)`
+                        }
+                    </span>
                 </div>
                 <button id="btn-exit-preview" class="bg-slate-950/80 hover:bg-slate-900 text-amber-300 hover:text-white px-3 py-1 rounded-xl text-xs font-black border border-amber-400/50 shadow transition flex items-center gap-1.5 whitespace-nowrap">
-                    <span>✕</span> Eixir de la Previsualització
+                    <span>✕</span> Eixir de la Simulació
                 </button>
             </div>
         </div>
@@ -4934,7 +5945,7 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                                     🔒 Bloc 2: Dispositius
                                 </div>
                                 <div class="p-2 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-400 text-[11px] font-bold">
-                                    Bloc 3: Cerca
+                                    Bloc 3: Buscadors
                                 </div>
                                 <div class="p-2 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-400 text-[11px] font-bold">
                                     Bloc 4: Presentacions
@@ -5138,7 +6149,7 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                                 <span class="px-1.5 py-0.5 rounded bg-slate-800">G</span><span class="px-1.5 py-0.5 rounded bg-slate-800">H</span>
                                 <span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-black shadow">J</span><span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-black shadow">K</span><span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-black shadow">L</span><span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-black shadow">Ñ</span>
                             </div>
-                            <span class="text-[9px] text-amber-400 font-sans block mt-1">Col·locació dels 8 dits a la fila guia: aprèn a escriure sense mirar el teclat!</span>
+                            <span class="text-[9px] text-amber-400 font-sans block mt-1">Col·locació dels 8 dits a la fila guia: aprén a escriure sense mirar el teclat!</span>
                         </div>
                     </div>
                 </div>
@@ -5755,7 +6766,7 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                             <span class="text-xs font-bold text-emerald-400 bg-emerald-950 border border-emerald-700/60 px-3 py-1 rounded-xl">✓ Associat</span>
                         ` : `
                             <button data-drecera-idx="${dIdx}" class="btn-drecera-confirm text-xs px-3 py-1.5 rounded-xl bg-blue-600/30 border border-blue-500/50 text-blue-300 hover:bg-blue-600 hover:text-white transition font-bold">
-                                Clica per confirmar
+                                Clica per a confirmar
                             </button>
                         `}
                     </div>
@@ -5814,7 +6825,7 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                             ${currentTree.length > 0 ? `<button id="btn-tree-reset" class="text-[11px] font-bold text-amber-400 hover:text-amber-200 transition">🔄 Reiniciar</button>` : ''}
                         </div>
                         <div class="space-y-1.5">
-                            ${currentTree.length > 0 ? treeSlotsHtml : '<span class="text-xs text-slate-500 italic">Clica sobre les targetes de dalt per col·locar-les en ordre...</span>'}
+                            ${currentTree.length > 0 ? treeSlotsHtml : '<span class="text-xs text-slate-500 italic">Clica sobre les targetes de dalt per a col·locar-les en ordre...</span>'}
                         </div>
                         ${isTreeDone ? '<div class="mt-2.5 text-xs font-bold text-emerald-400">✓ Excel·lent! Jerarquia de OneDrive correcta.</div>' : (currentTree.length === 4 ? '<div class="mt-2.5 text-xs font-bold text-rose-400">❌ Ordre incorrecte. Clica a «Reiniciar» per a tornar-ho a provar!</div>' : '')}
                     </div>
@@ -5966,7 +6977,7 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                             <span class="text-3xl">🔓</span>
                             <div>
                                 <h4 class="text-sm font-black text-emerald-300">Fase 3 Superada amb Èxit!</h4>
-                                <p class="text-xs text-slate-300">Classificació 100% impecable. Ja pots accedir al Test de Mestria Final per guanyar els teus +50 XP!</p>
+                                <p class="text-xs text-slate-300">Classificació 100% impecable. Ja pots accedir al Test de Mestria Final per a guanyar els teus +50 XP!</p>
                             </div>
                         </div>
                         <button id="btn-next-phase-3" class="px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-extrabold text-xs shadow-lg transition">
@@ -6187,6 +7198,7 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
             localStorage.setItem(maxPhaseKey, maxPhase.toString());
             localStorage.setItem(activePhaseKey, '2');
             renderEscapeRoom(main, currentBloc, currentRepte);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     }
 
@@ -6265,6 +7277,7 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
             localStorage.setItem(maxPhaseKey, maxPhase.toString());
             localStorage.setItem(activePhaseKey, '3');
             renderEscapeRoom(main, currentBloc, currentRepte);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     }
 
@@ -6306,6 +7319,7 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
             localStorage.setItem(maxPhaseKey, maxPhase.toString());
             localStorage.setItem(activePhaseKey, '4');
             renderEscapeRoom(main, currentBloc, currentRepte);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     }
 
@@ -6337,7 +7351,7 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                     answeredAll = false;
                     if (fb) {
                         fb.className = 'final-q-feedback mt-2.5 p-2.5 rounded-xl text-xs font-semibold bg-rose-950/60 border border-rose-700/60 text-rose-300';
-                        fb.textContent = '⚠️ Respon a aquesta pregunta abans d\'entregar!';
+                        fb.textContent = '⚠️ Respon a esta pregunta abans d\'entregar!';
                         fb.classList.remove('hidden');
                     }
                     return;
@@ -6472,7 +7486,7 @@ function renderMecaExerciseView(main, navTabsHtml, student) {
             `;
         } else {
             return `
-                <button data-locked-level="${idx + 1}" class="btn-locked-level px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-950/70 border border-slate-800 text-slate-500 opacity-60 cursor-not-allowed flex items-center gap-1" title="Aquest nivell està bloquejat pel professor (Disponibles de l'1 al ${maxUnlocked})">
+                <button data-locked-level="${idx + 1}" class="btn-locked-level px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-950/70 border border-slate-800 text-slate-500 opacity-60 cursor-not-allowed flex items-center gap-1" title="Este nivell està bloquejat pel professor (Disponibles de l'1 al ${maxUnlocked})">
                     <span>🔒</span> Nivell ${idx + 1}
                 </button>
             `;
@@ -6572,7 +7586,7 @@ function renderMecaExerciseView(main, navTabsHtml, student) {
 
                 <div class="mt-4 text-center">
                     <span class="text-xs text-slate-400 flex items-center justify-center gap-2">
-                        <span>💡</span> Fes clic sobre la caixa de text i comença a escriure. Usa les dues mans a la fila guia!
+                        <span>💡</span> Fes clic sobre la caixa de text i comença a escriure. Usa les dos mans a la fila guia!
                     </span>
                 </div>
             </div>
@@ -7403,6 +8417,9 @@ function renderAdmin() {
             <button data-tab="respostes" class="btn-admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${activeAdminTab === 'respostes' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
                 📝 Opinions i Treballs (Repte 7)
             </button>
+            <button data-tab="usuaris" class="btn-admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${activeAdminTab === 'usuaris' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                🔐 Usuaris i Accés
+            </button>
             ${isAdmin ? `
             <button data-tab="supabase" class="btn-admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${activeAdminTab === 'supabase' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
                 ☁️ Núvol (Supabase)
@@ -7418,6 +8435,8 @@ function renderAdmin() {
         contentHtml = renderNotesTab();
     } else if (activeAdminTab === 'respostes') {
         contentHtml = renderRespostesTab();
+    } else if (activeAdminTab === 'usuaris') {
+        contentHtml = renderUsuarisTab();
     } else if (activeAdminTab === 'supabase') {
         contentHtml = renderSupabaseTab();
     }
@@ -7437,15 +8456,18 @@ function renderAdmin() {
                     <button id="btn-exit-admin" class="flex items-center gap-2 text-xs sm:text-sm font-bold text-purple-300 bg-purple-950/60 hover:bg-purple-900/60 px-3.5 py-2 rounded-xl border border-purple-700/50 transition w-fit" title="Explorar els continguts mantenint la teua sessió docent oberta">
                         🗺️ Veure Reptes d'Alumne
                     </button>
-                    <!-- Selector ràpid de Previsualització com a alumne -->
-                    <div class="flex items-center gap-2 bg-amber-950/40 border border-amber-600/50 px-3 py-1.5 rounded-xl">
+                    <!-- Selector ràpid de Previsualització com a alumne (Real o Demo Virtual) -->
+                    <div class="flex flex-wrap items-center gap-2 bg-amber-950/40 border border-amber-600/50 px-3 py-1.5 rounded-xl">
                         <span class="text-xs font-black text-amber-300 flex items-center gap-1">
-                            <span>👁️</span> Simular com a alumne:
+                            <span>👁️</span> Simular:
                         </span>
-                        <select id="sel-preview-student" class="bg-slate-900 border border-amber-700/60 text-xs font-bold text-amber-200 rounded-lg px-2.5 py-1 focus:outline-none focus:border-amber-400 max-w-[210px] truncate">
-                            <option value="">Tria un alumne...</option>
+                        <select id="sel-preview-student" class="bg-slate-900 border border-amber-700/60 text-xs font-bold text-amber-200 rounded-lg px-2.5 py-1 focus:outline-none focus:border-amber-400 max-w-[190px] truncate">
+                            <option value="">Tria un alumne real...</option>
                             ${previewOptionsHtml}
                         </select>
+                        <button id="btn-preview-virtual-demo" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-600/90 hover:bg-indigo-500 text-white text-[11px] font-black border border-indigo-400/50 shadow transition flex items-center gap-1 whitespace-nowrap" title="Simula un alumne virtual avançat (Nivell 4, 825 XP, medalles) sense que aparega mai als rànquings">
+                            <span>🧪</span> Demo Avançat
+                        </button>
                     </div>
                 </div>
                 <div class="flex flex-wrap items-center gap-3">
@@ -7722,14 +8744,17 @@ function renderNotesTab() {
                     </span>
                 </td>
 
-                <!-- Accions: Insígnies manuals i Simular -->
+                <!-- Accions: Insígnies manuals, Editar i Simular -->
                 <td class="px-2.5 py-2.5 text-center whitespace-nowrap">
                     <div class="flex items-center justify-center gap-1.5">
                         <button data-student-id="${s.id}" title="Assignar o retirar insígnies i mèrits" class="btn-manage-badges px-2.5 py-1 rounded-lg bg-purple-900/70 hover:bg-purple-800 text-purple-200 border border-purple-700/60 font-bold text-[11px] transition hover:scale-105 flex items-center gap-1">
-                            <span>🏅</span> <span>${numBadges > 0 ? `${numBadges} mèrits` : 'Mèrits'}</span>
+                            <span>🏅</span> <span>${numBadges > 0 ? `${numBadges}` : 'Mèrits'}</span>
                         </button>
-                        <button data-student-id="${s.id}" title="Previsualitzar la plataforma com a este alumne" class="btn-preview-student-row px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-amber-900/60 text-slate-300 hover:text-amber-200 border border-slate-700 font-bold text-[11px] transition hover:scale-105 flex items-center gap-1">
-                            <span>👁️</span> Simular
+                        <button data-student-id="${s.id}" title="Editar dades, contrasenya, àlies, monedes o eliminar alumne" class="btn-edit-student-row px-2 py-1 rounded-lg bg-blue-950/70 hover:bg-blue-800 text-blue-200 border border-blue-700/60 font-bold text-[11px] transition hover:scale-105">
+                            ✏️
+                        </button>
+                        <button data-student-id="${s.id}" title="Previsualitzar la plataforma com a este alumne" class="btn-preview-student-row px-2 py-1 rounded-lg bg-slate-800 hover:bg-amber-900/60 text-slate-300 hover:text-amber-200 border border-slate-700 font-bold text-[11px] transition hover:scale-105">
+                            👁️
                         </button>
                     </div>
                 </td>
@@ -7794,7 +8819,7 @@ function renderNotesTab() {
                     </div>
 
                     <div>
-                        <label class="block text-[11px] font-black text-slate-400 uppercase mb-1">Cerca ràpida</label>
+                        <label class="block text-[11px] font-black text-slate-400 uppercase mb-1">Busca ràpida</label>
                         <input id="input-search-notes" type="text" placeholder="🔍 Nom, NIA o Àlies..." value="${searchQueryNotes}" class="bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 rounded-xl px-3 py-2 w-48 sm:w-56 focus:border-purple-500 focus:outline-none placeholder-slate-500" />
                     </div>
                 </div>
@@ -7948,6 +8973,172 @@ function renderSupabaseTab() {
     `;
 }
 
+function renderUsuarisTab() {
+    const teacher = state.currentTeacher || state.teachers[0];
+    const isAdmin = teacher.id === 'admin' || teacher.rol === 'admin';
+    const localDemoCount = state.students.filter(s => /^s-(b|c|e|f|g|a|d|test)-/i.test(s.id || '')).length;
+
+    const teachersRowsHtml = state.teachers.map(t => `
+        <tr class="border-b border-slate-800/80 text-xs text-slate-200">
+            <td class="px-3 py-2.5 font-bold text-white">${t.icon || '👨‍🏫'} ${t.nom}</td>
+            <td class="px-3 py-2.5 font-mono text-cyan-300">${t.username}</td>
+            <td class="px-3 py-2.5">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${t.rol === 'admin' || t.id === 'admin' ? 'bg-amber-950 text-amber-300 border border-amber-700/60' : 'bg-purple-950 text-purple-300 border border-purple-700/60'}">
+                    ${t.rol === 'admin' || t.id === 'admin' ? 'Admin' : 'Professor'}
+                </span>
+            </td>
+            <td class="px-3 py-2.5 text-slate-400">${(t.classes || []).join(', ')}</td>
+            <td class="px-3 py-2.5 text-right whitespace-nowrap">
+                <button data-reset-teacher-id="${t.id}" class="btn-admin-reset-teacher-pass px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-blue-900/70 text-blue-300 border border-slate-700 text-[11px] font-bold transition mr-1">
+                    🔑 Canviar clau
+                </button>
+                ${t.id !== 'admin' && t.id !== teacher.id ? `
+                    <button data-del-teacher-id="${t.id}" class="btn-admin-del-teacher px-2 py-1 rounded-lg bg-rose-950/60 hover:bg-rose-800 text-rose-300 hover:text-white border border-rose-800/60 text-[11px] font-bold transition">
+                        🗑️
+                    </button>
+                ` : ''}
+            </td>
+        </tr>
+    `).join('');
+
+    return `
+        <div class="space-y-6">
+            <!-- 1. Canvi de contrasenya personal del docent -->
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl max-w-2xl">
+                <h2 class="text-lg font-black text-white mb-1 flex items-center gap-2">
+                    <span>🔑</span> Canviar la meua contrasenya (${teacher.username})
+                </h2>
+                <p class="text-xs text-slate-400 mb-5">
+                    Actualitza la teua contrasenya privada d'accés. El canvi es guarda directament a la taula <code class="text-purple-300">professors</code> de Supabase.
+                </p>
+
+                <form id="form-change-my-pass" class="space-y-3.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">Contrasenya actual</label>
+                            <input id="my-pass-current" type="password" required placeholder="••••••••" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-100 focus:border-purple-500 focus:outline-none" />
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">Nova contrasenya</label>
+                            <input id="my-pass-new" type="password" required minlength="4" placeholder="Mínim 4 caràcters" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-100 focus:border-purple-500 focus:outline-none" />
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">Repeteix la nova</label>
+                            <input id="my-pass-confirm" type="password" required minlength="4" placeholder="Repeteix-la" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-100 focus:border-purple-500 focus:outline-none" />
+                        </div>
+                    </div>
+                    <div id="my-pass-feedback" class="hidden text-xs p-2.5 rounded-xl border"></div>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-extrabold text-xs shadow-md transition">
+                        Guardar Nova Contrasenya 🔒
+                    </button>
+                </form>
+            </div>
+
+            <!-- 2. Gestió ràpida d'alumnat i neteja de dades demo -->
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+                <h2 class="text-lg font-black text-white mb-1 flex items-center gap-2">
+                    <span>🎒</span> Alumnat i Dades de Prova
+                </h2>
+                <p class="text-xs text-slate-400 mb-4">
+                    Dona d'alta o importa l'alumnat real d'Ítaca/Excel. Per a provar la plataforma com un alumne avançat sense embrutar els rànquings, usa el botó <strong>🧪 Demo Avançat</strong> de la barra superior.
+                </p>
+                <div class="flex flex-wrap items-center gap-3">
+                    <button id="btn-users-add-student" class="px-4 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-600 text-white font-extrabold text-xs shadow transition flex items-center gap-1.5">
+                        <span>👤</span> Afegir Alumne Individual
+                    </button>
+                    <button id="btn-users-bulk-import" class="px-4 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white font-extrabold text-xs shadow transition flex items-center gap-1.5">
+                        <span>📋</span> Importar Llistat d'Ítaca / Excel
+                    </button>
+                    <button id="btn-users-push-cloud" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-xs shadow transition flex items-center gap-1.5" title="Puja a Supabase tots els alumnes reals que estiguen guardats en local">
+                        <span>⬆️</span> Pujar Alumnes Locals a Supabase
+                    </button>
+                    ${localDemoCount > 0 ? `
+                        <button id="btn-users-clear-demo" class="px-4 py-2.5 rounded-xl bg-rose-950/70 hover:bg-rose-800 text-rose-200 hover:text-white border border-rose-700/60 font-extrabold text-xs transition flex items-center gap-1.5">
+                            <span>🧹</span> Eliminar ${localDemoCount} alumnes demo locals
+                        </button>
+                    ` : `
+                        <span class="text-xs font-bold text-emerald-400 bg-emerald-950/50 border border-emerald-700/50 px-3 py-2 rounded-xl">
+                            ✓ Sense alumnes ficticis en memòria
+                        </span>
+                    `}
+                </div>
+            </div>
+
+            <!-- 3. Gestió de Comptes Docents (Només Administrador) -->
+            ${isAdmin ? `
+                <div class="bg-slate-900 border border-purple-900/60 rounded-3xl p-6 sm:p-8 shadow-xl">
+                    <h2 class="text-lg font-black text-white mb-1 flex items-center gap-2">
+                        <span>👨‍🏫</span> Gestió de Comptes Docents (Administrador)
+                    </h2>
+                    <p class="text-xs text-slate-400 mb-5">
+                        Afig nous professors, assigna'ls classes o reinicia les seues contrasenyes a Supabase.
+                    </p>
+
+                    <div class="overflow-x-auto mb-6 border border-slate-800 rounded-2xl">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-950 border-b border-slate-800 text-[11px] uppercase text-slate-400">
+                                    <th class="px-3 py-2.5">Nom</th>
+                                    <th class="px-3 py-2.5">Usuari</th>
+                                    <th class="px-3 py-2.5">Rol</th>
+                                    <th class="px-3 py-2.5">Classes</th>
+                                    <th class="px-3 py-2.5 text-right">Accions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${teachersRowsHtml}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <form id="form-add-teacher" class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-4">
+                        <h3 class="text-sm font-black text-purple-300">➕ Afegir Nou Professor</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Nom visible</label>
+                                <input id="new-teacher-nom" type="text" required placeholder="Ex: Maria López" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-100" />
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Usuari d'accés</label>
+                                <input id="new-teacher-user" type="text" required placeholder="Ex: maria" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-cyan-300" />
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Contrasenya inicial</label>
+                                <input id="new-teacher-pass" type="text" required minlength="4" placeholder="Mínim 4 caràcters" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-amber-300" />
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Rol</label>
+                                <select id="new-teacher-rol" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200">
+                                    <option value="professor">Professor</option>
+                                    <option value="admin">Administrador</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <span class="block text-[11px] font-bold text-slate-400 uppercase mb-1.5">Classes assignades:</span>
+                            <div class="flex flex-wrap gap-3 text-xs text-slate-200">
+                                ${state.classes.map(c => `
+                                    <label class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-xl cursor-pointer">
+                                        <input type="checkbox" name="new-teacher-classes" value="${c.id}" checked class="rounded bg-slate-800 border-slate-600 text-purple-500" />
+                                        <span class="font-bold">${c.nom} (${c.id})</span>
+                                    </label>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div id="add-teacher-feedback" class="hidden text-xs p-2.5 rounded-xl border"></div>
+
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs shadow transition">
+                            Crear Compte Docent ✓
+                        </button>
+                    </form>
+                </div>
+            ` : ''}
+        </div>
+    `;
+}
+
 function setupTabEvents() {
     // Control de classe a la pestanya de control
     document.querySelectorAll('.btn-sel-control-classe').forEach(btn => {
@@ -7970,7 +9161,8 @@ function setupTabEvents() {
     // Control de desbloqueig de nivells de mecanografia
     document.querySelectorAll('.btn-set-meca-level').forEach(btn => {
         btn.addEventListener('click', () => {
-            const lvl = parseInt(btn.getAttribute('data-meca-set'), 10) || 5;
+            const raw = parseInt(btn.getAttribute('data-meca-set'), 10);
+            const lvl = isNaN(raw) ? 0 : raw;
             state.setMecaMaxUnlockedLevel(lvl);
             sound.playSuccess();
             renderAdmin();
@@ -8006,7 +9198,7 @@ function setupTabEvents() {
         renderAdmin();
     });
 
-    // Cerca en temps real a la taula de notes
+    // Busca en temps real a la taula de notes
     const searchInput = document.getElementById('input-search-notes');
     if (searchInput) {
         searchInput.addEventListener('input', (e) => {
@@ -8047,6 +9239,14 @@ function setupTabEvents() {
         });
     });
 
+    // Editar un alumne des de la fila de la taula
+    document.querySelectorAll('.btn-edit-student-row').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const sId = btn.getAttribute('data-student-id');
+            window.dispatchEvent(new CustomEvent('open-edit-student-modal', { detail: { studentId: sId } }));
+        });
+    });
+
     // Previsualització directa d'un alumne des de la fila de la taula
     document.querySelectorAll('.btn-preview-student-row').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -8060,6 +9260,134 @@ function setupTabEvents() {
         const sId = e.target.value;
         if (sId) {
             state.startPreviewMode(sId);
+        }
+    });
+
+    // Botó de simulació virtual avançada (no apareix mai als rànquings)
+    document.getElementById('btn-preview-virtual-demo')?.addEventListener('click', () => {
+        state.startPreviewMode('__VIRTUAL_DEMO__');
+    });
+
+    // Pestanya Usuaris i Accés: Canvi de contrasenya personal
+    document.getElementById('form-change-my-pass')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const curPass = document.getElementById('my-pass-current').value;
+        const newPass = document.getElementById('my-pass-new').value;
+        const confirmPass = document.getElementById('my-pass-confirm').value;
+        const fb = document.getElementById('my-pass-feedback');
+
+        const showFb = (msg, ok) => {
+            if (!fb) return;
+            fb.className = `text-xs p-2.5 rounded-xl border ${ok ? 'bg-emerald-950/60 border-emerald-700 text-emerald-300' : 'bg-rose-950/60 border-rose-700 text-rose-300'}`;
+            fb.textContent = msg;
+            fb.classList.remove('hidden');
+        };
+
+        if (newPass !== confirmPass) {
+            showFb('Les dos noves contrasenyes no coincideixen.', false);
+            sound.playError();
+            return;
+        }
+
+        const res = await state.changeTeacherPassword(state.currentTeacher.id, curPass, newPass);
+        if (res.ok) {
+            showFb('✅ Contrasenya actualitzada i guardada correctament!', true);
+            sound.playSuccess();
+            e.target.reset();
+        } else {
+            showFb(res.error || 'Error canviant la contrasenya.', false);
+            sound.playError();
+        }
+    });
+
+    // Pestanya Usuaris i Accés: Botons d'alumnat i neteja demo
+    document.getElementById('btn-users-add-student')?.addEventListener('click', () => {
+        window.dispatchEvent(new CustomEvent('open-add-student-modal', { detail: { classeId: selectedClasseForControl } }));
+    });
+    document.getElementById('btn-users-bulk-import')?.addEventListener('click', () => {
+        window.dispatchEvent(new CustomEvent('open-bulk-import-modal', { detail: { classeId: selectedClasseForControl } }));
+    });
+    document.getElementById('btn-users-push-cloud')?.addEventListener('click', async () => {
+        const btn = document.getElementById('btn-users-push-cloud');
+        if (btn) {
+            btn.disabled = true;
+            btn.textContent = '⏳ Pujant a Supabase...';
+        }
+        const res = await state.syncLocalStudentsToCloud();
+        if (res.ok) {
+            sound.playSuccess();
+            alert(`✅ S'han sincronitzat ${res.synced} de ${res.total} alumnes reals amb la taula "alumnes" de Supabase!`);
+        } else {
+            sound.playError();
+            alert(`❌ ${res.error || 'Error pujant a Supabase.'}`);
+        }
+        renderAdmin();
+    });
+    document.getElementById('btn-users-clear-demo')?.addEventListener('click', () => {
+        if (confirm('Vols eliminar tots els alumnes ficticis de prova de la memòria local per a deixar només el teu alumnat real?')) {
+            const n = state.clearLocalDemoStudents();
+            sound.playSuccess();
+            alert(`✅ S'han eliminat ${n} alumnes de prova locals. Recorda que sempre pots usar «🧪 Demo Avançat» per a provar sense embrutar els rànquings!`);
+            renderAdmin();
+        }
+    });
+
+    // Pestanya Usuaris i Accés: Gestió de comptes docents (Admin)
+    document.querySelectorAll('.btn-admin-reset-teacher-pass').forEach(btn => {
+        btn.addEventListener('click', async () => {
+            const tId = btn.getAttribute('data-reset-teacher-id');
+            const newPass = prompt(`Introdueix la nova contrasenya per a l'usuari docent "${tId}" (mínim 4 caràcters):`);
+            if (!newPass) return;
+            const res = await state.changeTeacherPassword(tId, '', newPass, true);
+            if (res.ok) {
+                sound.playSuccess();
+                alert(`✅ Contrasenya de "${tId}" actualitzada a Supabase!`);
+            } else {
+                sound.playError();
+                alert(res.error || 'Error actualitzant contrasenya.');
+            }
+        });
+    });
+
+    document.querySelectorAll('.btn-admin-del-teacher').forEach(btn => {
+        btn.addEventListener('click', async () => {
+            const tId = btn.getAttribute('data-del-teacher-id');
+            if (!confirm(`Segur que vols desactivar el compte docent "${tId}"?`)) return;
+            const res = await state.deactivateTeacher(tId);
+            if (res.ok) {
+                sound.playClick();
+                renderAdmin();
+            } else {
+                alert(res.error || 'No s\'ha pogut desactivar.');
+            }
+        });
+    });
+
+    document.getElementById('form-add-teacher')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nom = document.getElementById('new-teacher-nom').value;
+        const username = document.getElementById('new-teacher-user').value;
+        const password = document.getElementById('new-teacher-pass').value;
+        const rol = document.getElementById('new-teacher-rol').value;
+        const classes = Array.from(document.querySelectorAll('input[name="new-teacher-classes"]:checked')).map(cb => cb.value);
+        const fb = document.getElementById('add-teacher-feedback');
+
+        const res = await state.addOrUpdateTeacher({ username, nom, password, rol, classes });
+        if (res.ok) {
+            sound.playSuccess();
+            if (fb) {
+                fb.className = 'text-xs p-2.5 rounded-xl border bg-emerald-950/60 border-emerald-700 text-emerald-300';
+                fb.textContent = `✅ Compte docent "${res.teacher.username}" creat i guardat a Supabase!`;
+                fb.classList.remove('hidden');
+            }
+            setTimeout(() => renderAdmin(), 700);
+        } else {
+            sound.playError();
+            if (fb) {
+                fb.className = 'text-xs p-2.5 rounded-xl border bg-rose-950/60 border-rose-700 text-rose-300';
+                fb.textContent = res.error || 'Error creant el compte.';
+                fb.classList.remove('hidden');
+            }
         }
     });
 
@@ -8409,7 +9737,7 @@ function showImportPuntsAulesModal() {
                 <div class="text-center mb-5">
                     <div class="w-14 h-14 mx-auto mb-2 bg-gradient-to-tr from-amber-600 to-purple-600 rounded-2xl flex items-center justify-center text-2xl shadow-lg shadow-purple-500/30">📁</div>
                     <h2 class="text-xl font-black text-white">Importar o Actualitzar Punts d'Aules (Bloc 1)</h2>
-                    <p class="text-xs text-purple-300/70 mt-1">Enganxa les qualificacions d'Aules o Excel per a actualitzar els alumnes en bloc</p>
+                    <p class="text-xs text-purple-300/70 mt-1">Apega les qualificacions d'Aules o Excel per a actualitzar els alumnes en bloc</p>
                 </div>
 
                 <form id="form-import-aules" class="space-y-4">
@@ -8680,7 +10008,7 @@ function showBulkBadgeModal() {
     });
 
     document.getElementById('btn-bulk-badge-revoke')?.addEventListener('click', () => {
-        if (confirm('Segur que vols retirar aquesta insígnia dels alumnes seleccionats?')) {
+        if (confirm('Segur que vols retirar esta insígnia dels alumnes seleccionats?')) {
             executeBulkSelected(true);
         }
     });
@@ -8697,8 +10025,152 @@ function setupModals() {
     window.addEventListener('open-teacher-modal', () => showTeacherModal());
     window.addEventListener('open-avatar-modal', () => showAvatarModal());
     window.addEventListener('open-add-student-modal', (e) => showAddStudentModal(e.detail?.classeId));
+    window.addEventListener('open-edit-student-modal', (e) => showEditStudentModal(e.detail?.studentId));
     window.addEventListener('open-bulk-import-modal', (e) => showBulkImportModal(e.detail?.classeId));
     window.addEventListener('check-student-news', (e) => checkAndShowStudentNewsModal(e.detail?.student));
+}
+
+// =========================================================================
+// MUR D'ACCÉS OBLIGATORI (LOGIN GATE) - PORTADA NETA SENSE DADES DEMO
+// =========================================================================
+let loginGateTab = 'student'; // 'student' | 'teacher'
+
+function renderLoginGate() {
+    const main = document.getElementById('main-content');
+    if (!main) return;
+
+    main.innerHTML = `
+        <div class="min-h-[calc(100vh-140px)] flex items-center justify-center px-4 py-10 animate-fade-in">
+            <div class="w-full max-w-md">
+                <!-- Capçalera institucional -->
+                <div class="text-center mb-7">
+                    <div class="w-20 h-20 mx-auto mb-4 rounded-3xl bg-gradient-to-tr from-blue-600 via-indigo-500 to-cyan-400 flex items-center justify-center text-4xl shadow-2xl shadow-blue-500/30 border border-blue-400/40">
+                        ⚡
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-black tracking-tight bg-gradient-to-r from-blue-400 via-cyan-300 to-emerald-400 bg-clip-text text-transparent">
+                        RELACIONS DIGITALS
+                    </h1>
+                    <p class="text-xs sm:text-sm font-bold text-slate-400 mt-1">
+                        Taller de Relacions Digitals Responsables • 1r d'ESO
+                    </p>
+                    <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-widest mt-0.5">
+                        IES Benigasló • La Vall d'Uixó
+                    </p>
+                </div>
+
+                <!-- Targeta d'accés -->
+                <div class="bg-slate-900/95 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                    <!-- Selector Alumnat / Professorat -->
+                    <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-950 rounded-2xl border border-slate-800 mb-6">
+                        <button type="button" id="gate-tab-student" class="py-2.5 px-3 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-1.5 ${loginGateTab === 'student' ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200'}">
+                            <span>🎒</span> Alumnat
+                        </button>
+                        <button type="button" id="gate-tab-teacher" class="py-2.5 px-3 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-1.5 ${loginGateTab === 'teacher' ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200'}">
+                            <span>🔒</span> Professorat
+                        </button>
+                    </div>
+
+                    ${loginGateTab === 'student' ? `
+                        <form id="form-gate-student" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">NIA (Número d'Identificació)</label>
+                                <input id="gate-nia" type="text" required autocomplete="username" placeholder="Introdueix el teu NIA" class="w-full tracking-wider text-sm bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 font-mono font-bold text-cyan-300 placeholder-slate-500 focus:outline-none focus:border-blue-500" />
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Contrasenya d'accés</label>
+                                <input id="gate-student-pass" type="password" required autocomplete="current-password" placeholder="••••••••" class="w-full text-sm bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 font-mono font-bold text-amber-300 placeholder-slate-500 focus:outline-none focus:border-blue-500" />
+                            </div>
+
+                            <div id="gate-student-error" class="hidden text-xs text-rose-300 bg-rose-950/60 border border-rose-800/70 p-3 rounded-xl text-center font-semibold"></div>
+
+                            <button type="submit" class="w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-lg shadow-blue-600/25 transition-all hover:scale-[1.01]">
+                                Entrar a la Plataforma 🚀
+                            </button>
+
+                            <p class="text-[11px] text-slate-500 text-center pt-1 leading-relaxed">
+                                Accés exclusiu per a l'alumnat matriculat.<br>
+                                Si no recordes la contrasenya, demana-la al teu professor a classe.
+                            </p>
+                        </form>
+                    ` : `
+                        <form id="form-gate-teacher" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Usuari Docent</label>
+                                <input id="gate-teacher-user" type="text" required autocomplete="username" placeholder="Nom d'usuari" class="w-full text-sm bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 font-semibold text-slate-100 placeholder-slate-500 focus:outline-none focus:border-purple-500" />
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Contrasenya</label>
+                                <input id="gate-teacher-pass" type="password" required autocomplete="current-password" placeholder="••••••••" class="w-full text-sm bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 font-semibold text-slate-100 placeholder-slate-500 focus:outline-none focus:border-purple-500" />
+                            </div>
+
+                            <div id="gate-teacher-error" class="hidden text-xs text-rose-300 bg-rose-950/60 border border-rose-800/70 p-3 rounded-xl text-center font-semibold"></div>
+
+                            <button type="submit" class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-lg shadow-purple-600/25 transition-all hover:scale-[1.01]">
+                                Entrar al Panell Docent 👨‍🏫
+                            </button>
+                        </form>
+                    `}
+                </div>
+
+                <!-- Estat del núvol -->
+                <div class="mt-4 text-center">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold ${supabaseManager.isCloudActive ? 'bg-emerald-950/70 text-emerald-300 border border-emerald-700/60' : 'bg-slate-900 text-slate-400 border border-slate-800'}">
+                        ${supabaseManager.isCloudActive ? '🟢 Connectat al núvol de l\'aula' : '🟡 Mode local (sense connexió al núvol configurada)'}
+                    </span>
+                </div>
+            </div>
+        </div>
+    `;
+
+    document.getElementById('gate-tab-student')?.addEventListener('click', () => {
+        loginGateTab = 'student';
+        sound.playClick();
+        renderLoginGate();
+    });
+
+    document.getElementById('gate-tab-teacher')?.addEventListener('click', () => {
+        loginGateTab = 'teacher';
+        sound.playClick();
+        renderLoginGate();
+    });
+
+    document.getElementById('form-gate-student')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nia = document.getElementById('gate-nia').value.trim();
+        const pass = document.getElementById('gate-student-pass').value.trim();
+        const res = state.loginStudent(nia, pass);
+        if (!res.ok) {
+            const err = document.getElementById('gate-student-error');
+            if (err) {
+                err.textContent = res.error || 'Dades d\'accés incorrectes.';
+                err.classList.remove('hidden');
+            }
+            sound.playError();
+            return;
+        }
+        if (res.needsOnboarding) {
+            showOnboardingModal(res.student);
+        } else {
+            state.setView('dashboard');
+            setTimeout(() => checkAndShowStudentNewsModal(res.student), 300);
+        }
+    });
+
+    document.getElementById('form-gate-teacher')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const user = document.getElementById('gate-teacher-user').value.trim();
+        const pass = document.getElementById('gate-teacher-pass').value.trim();
+        const res = state.enterTeacherMode(user, pass);
+        if (!res.ok) {
+            const err = document.getElementById('gate-teacher-error');
+            if (err) {
+                err.textContent = res.error || 'Usuari o contrasenya incorrectes.';
+                err.classList.remove('hidden');
+            }
+        }
+    });
 }
 
 function showLoginModal() {
@@ -8767,30 +10239,11 @@ function showLoginModal() {
                         Començar la Missió ⚡
                     </button>
                 </form>
-
-                <div class="mt-5 pt-4 border-t border-slate-800 text-center">
-                    <p class="text-[11px] font-bold text-slate-400 mb-2 flex items-center justify-center gap-1.5">
-                        <span>🧪</span> Accés Ràpid de Proves (Professor / Tester):
-                    </p>
-                    <button type="button" id="btn-login-tester" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-purple-950/70 to-indigo-950/70 border border-purple-500/40 hover:border-purple-400 text-purple-200 text-xs font-bold transition flex items-center justify-center gap-2 hover:scale-[1.01] shadow-md">
-                        <span>⚡</span> Entrar com a "Usuari de Prova" (TesterPro • Nivell 5)
-                    </button>
-                    <span class="text-[10px] text-slate-500 block mt-1">NIA: 10829999 • Clau: ies1234 (825 XP, 6 insígnies actives)</span>
-                </div>
             </div>
         </div>
     `;
 
     document.getElementById('modal-close')?.addEventListener('click', closeModal);
-
-    document.getElementById('btn-login-tester')?.addEventListener('click', () => {
-        const res = state.loginStudent('10829999', 'ies1234');
-        if (res.ok) {
-            closeModal();
-            state.setView('dashboard');
-            setTimeout(() => checkAndShowStudentNewsModal(res.student), 300);
-        }
-    });
 
     document.getElementById('btn-quick-access')?.addEventListener('click', () => {
         closeModal();
@@ -8948,8 +10401,13 @@ function showAddStudentModal(defaultClasseId = null) {
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Contrasenya Inicial (Alfanumèrica)</label>
-                        <input id="new-password" type="text" required value="ies2026" placeholder="Ex: ies2026 o Aules2026" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-xs font-bold text-amber-400 focus:border-purple-500 focus:outline-none" />
-                        <p class="text-[10px] text-slate-400 mt-1">Pots deixar <code class="text-purple-300">ies2026</code> o posar la que use en Aules/Microsoft.</p>
+                        <div class="flex gap-2">
+                            <input id="new-password" type="text" required placeholder="Ex: contrasenya o NIA" class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-xs font-bold text-amber-400 focus:border-purple-500 focus:outline-none" />
+                            <button type="button" id="btn-copy-nia-pass" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-cyan-300 whitespace-nowrap transition" title="Posar el mateix NIA com a contrasenya inicial">
+                                Usar NIA
+                            </button>
+                        </div>
+                        <p class="text-[10px] text-slate-400 mt-1">Pots escriure la contrasenya inicial que vulgues o polsar «Usar NIA».</p>
                     </div>
                     <div id="add-student-error" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-800 p-2.5 rounded-xl text-center"></div>
                     <button type="submit" class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-extrabold text-xs py-3 rounded-xl shadow-lg hover:scale-[1.02] transition-all">
@@ -8961,6 +10419,12 @@ function showAddStudentModal(defaultClasseId = null) {
     `;
 
     document.getElementById('modal-close')?.addEventListener('click', closeModal);
+
+    document.getElementById('btn-copy-nia-pass')?.addEventListener('click', () => {
+        const niaVal = document.getElementById('new-nia')?.value.trim();
+        const passInput = document.getElementById('new-password');
+        if (passInput && niaVal) passInput.value = niaVal;
+    });
     
     document.getElementById('new-classe')?.addEventListener('change', (e) => {
         const cl = state.classes.find(c => c.id === e.target.value);
@@ -9003,39 +10467,66 @@ function showBulkImportModal(defaultClasseId = null) {
         <option value="${c.id}" ${c.id === effectiveClasseId ? 'selected' : ''}>${c.nom} (${c.professor})</option>
     `).join('');
 
+    const initialClassObj = state.classes.find(c => c.id === effectiveClasseId) || teacherClasses[0];
+    const grupOptionsHtml = (initialClassObj?.grups || []).map(g => `
+        <option value="${g}">1r ESO ${g.replace('1', '')} (${g})</option>
+    `).join('');
+
     container.innerHTML = `
         <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in">
-            <div class="bg-slate-900 border border-purple-800/60 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative text-slate-100">
+            <div class="bg-slate-900 border border-purple-800/60 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative text-slate-100 max-h-[92vh] overflow-y-auto">
                 <button id="modal-close" class="absolute top-5 right-5 text-slate-400 hover:text-white text-xl">✕</button>
                 <div class="text-center mb-5">
                     <div class="w-14 h-14 mx-auto mb-2 bg-gradient-to-tr from-purple-600 to-indigo-600 rounded-2xl flex items-center justify-center text-2xl shadow-lg shadow-purple-500/30">📋</div>
                     <h2 class="text-xl font-black text-white">Importació Massiva d'Alumnat</h2>
-                    <p class="text-xs text-purple-300/70 mt-1">Copia i enganxa la llista de classe directament d'Ítaca o Excel</p>
+                    <p class="text-xs text-purple-300/70 mt-1">Copia i apega directament d'Ítaca (amb comes i «Nia : ...») o des d'Excel</p>
                 </div>
 
                 <form id="form-bulk-import" class="space-y-4">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Classe de destí</label>
-                        <select id="bulk-classe" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200">
-                            ${classOptionsHtml}
-                        </select>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Classe de destí</label>
+                            <select id="bulk-classe" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200">
+                                ${classOptionsHtml}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Grup d'ESO (per defecte)</label>
+                            <select id="bulk-grup" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200">
+                                ${grupOptionsHtml}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Contrasenya per defecte</label>
+                            <input id="bulk-default-pass" type="text" placeholder="Buit = usar el NIA" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-amber-300 placeholder-slate-500 focus:border-purple-500 focus:outline-none" />
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 bg-slate-950/60 p-3 rounded-2xl border border-slate-800">
+                        <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
+                            <input id="bulk-use-nia-pass" type="checkbox" checked class="rounded bg-slate-800 border-slate-600 text-purple-500" />
+                            <span>Si no hi ha columna de contrasenya, utilitzar el <strong>NIA</strong> de cada alumne com a clau inicial</span>
+                        </label>
+                        <label class="flex items-center gap-2 text-xs text-emerald-300 cursor-pointer select-none">
+                            <input id="bulk-update-existing" type="checkbox" checked class="rounded bg-slate-800 border-slate-600 text-emerald-500" />
+                            <span>Si un NIA ja existeix, <strong>actualitzar el seu Nom Real</strong> (ex: per a posar la coma «COGNOMS, NOM») i el seu Grup</span>
+                        </label>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Llista d'alumnes (Format CSV, tabuladors o línies)</label>
+                        <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Llista d'alumnes (Ítaca directe, Excel o CSV)</label>
                         <p class="text-[11px] text-slate-400 mb-1.5 leading-relaxed">
-                            Formats admesos per línia:<br>
-                            • <code class="text-purple-300 font-mono">Cognoms i Nom, NIA, Grup, Contrasenya</code><br>
-                            • <code class="text-purple-300 font-mono">Cognoms i Nom, NIA, Grup</code> (contrasenya per defecte: <code>ies2026</code>)<br>
-                            • O directament: <code class="text-purple-300 font-mono">Cognoms i Nom, NIA</code>
+                            Accepta directament el format copiat d'<strong>Ítaca</strong> (respectant les comes entre cognoms i nom):<br>
+                            • <code class="text-cyan-300 font-mono">VIVAS MASCARÓS, JULEN</code> + línia següent <code class="text-cyan-300 font-mono">Nia : 11523581</code><br>
+                            • O en una sola línia (Excel/CSV): <code class="text-purple-300 font-mono">VIVAS MASCARÓS, JULEN; 11523581; 1B</code>
                         </p>
-                        <textarea id="bulk-raw-text" rows="8" required placeholder="García López Marc, 10821045, 1B, ies2026&#10;Martínez Sanchis Laia, 10821046, 1C&#10;Navarro Roig Pau, 10821047" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-xs font-mono text-slate-200 placeholder-slate-600 focus:border-purple-500 focus:outline-none"></textarea>
+                        <textarea id="bulk-raw-text" rows="8" required placeholder="VIVAS MASCARÓS, JULEN&#10;&#10;Nia : 11523581&#10;&#10;GARCÍA LÓPEZ, MARÍA&#10;&#10;Nia : 11523582" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-xs font-mono text-slate-200 placeholder-slate-600 focus:border-purple-500 focus:outline-none"></textarea>
                     </div>
 
                     <div id="bulk-import-feedback" class="hidden text-xs p-3 rounded-xl border"></div>
 
                     <button type="submit" class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-extrabold text-xs py-3 rounded-xl shadow-lg hover:scale-[1.02] transition-all">
-                        Carregar Alumnat a la Base de Dades 🚀
+                        Carregar / Actualitzar Alumnat a Supabase 🚀
                     </button>
                 </form>
             </div>
@@ -9044,33 +10535,283 @@ function showBulkImportModal(defaultClasseId = null) {
 
     document.getElementById('modal-close')?.addEventListener('click', closeModal);
 
+    document.getElementById('bulk-classe')?.addEventListener('change', (e) => {
+        const cl = state.classes.find(c => c.id === e.target.value);
+        const selGrup = document.getElementById('bulk-grup');
+        if (selGrup && cl) {
+            selGrup.innerHTML = (cl.grups || []).map(g => `<option value="${g}">1r ESO ${g.replace('1', '')} (${g})</option>`).join('');
+        }
+    });
+
     document.getElementById('form-bulk-import')?.addEventListener('submit', (e) => {
         e.preventDefault();
-        const classeId = document.getElementById('bulk-classe').value;
+        const defaultClasseId = document.getElementById('bulk-classe').value;
+        const defaultGrupId = document.getElementById('bulk-grup')?.value || state.getDefaultGrupForClasse(defaultClasseId);
+        const customDefaultPass = (document.getElementById('bulk-default-pass')?.value || '').trim();
+        const useNiaAsPass = document.getElementById('bulk-use-nia-pass')?.checked;
+        const updateExisting = document.getElementById('bulk-update-existing')?.checked !== false;
         const raw = document.getElementById('bulk-raw-text').value;
-        const lines = raw.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+        const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+
+        const normalizeGrup = (val) => {
+            if (!val) return null;
+            const m = val.toUpperCase().match(/\b1?\s*(?:R|º|R\s*ESO|ESO)?\s*([A-G])\b/);
+            if (m && m[1]) return '1' + m[1];
+            const direct = val.toUpperCase().trim();
+            if (/^1[A-G]$/.test(direct)) return direct;
+            return null;
+        };
+
+        const resolveClasseAndGrup = (detectedGrup) => {
+            let grupId = detectedGrup || defaultGrupId;
+            let classeId = defaultClasseId;
+            if (detectedGrup) {
+                const matchedGrup = state.grups.find(g => g.id === detectedGrup);
+                if (matchedGrup && state.getTeacherClassIds().includes(matchedGrup.classeId)) {
+                    classeId = matchedGrup.classeId;
+                }
+            }
+            return { classeId, grupId };
+        };
 
         const listToImport = [];
+        let pendingItacaName = null;
+
         for (const line of lines) {
-            const parts = line.split(/[,\t;]/).map(p => p.trim());
-            if (parts.length >= 4) {
-                listToImport.push({ nomReal: parts[0], nia: parts[1], grupId: parts[2], password: parts[3], classeId });
-            } else if (parts.length === 3) {
-                listToImport.push({ nomReal: parts[0], nia: parts[1], grupId: parts[2], password: 'ies2026', classeId });
-            } else if (parts.length === 2) {
-                listToImport.push({ nomReal: parts[0], nia: parts[1], grupId: state.getDefaultGrupForClasse(classeId), password: 'ies2026', classeId });
+            // 1. Format nadiu d'Ítaca (línia de NIA: "Nia : 11523581" o "NIA: 11523581")
+            const itacaNiaOnly = line.match(/^nia\s*[:\-]?\s*(\d{5,12})\b(.*)$/i);
+            if (itacaNiaOnly) {
+                if (pendingItacaName) {
+                    const nia = itacaNiaOnly[1];
+                    const detectedGrup = normalizeGrup(itacaNiaOnly[2]);
+                    const { classeId, grupId } = resolveClasseAndGrup(detectedGrup);
+                    const finalPass = customDefaultPass ? customDefaultPass : (useNiaAsPass ? nia : 'ies2026');
+                    listToImport.push({ nomReal: pendingItacaName, nia, grupId, password: finalPass, classeId });
+                    pendingItacaName = null;
+                }
+                continue;
             }
+
+            // 2. Format Ítaca en una sola línia: "VIVAS MASCARÓS, JULEN Nia : 11523581"
+            const itacaInline = line.match(/^(.*?)\s+nia\s*[:\-]?\s*(\d{5,12})\b(.*)$/i);
+            if (itacaInline && itacaInline[1].trim()) {
+                const nomReal = itacaInline[1].replace(/[;,\t]+$/, '').replace(/^"|"$/g, '').trim();
+                const nia = itacaInline[2];
+                const detectedGrup = normalizeGrup(itacaInline[3]);
+                const { classeId, grupId } = resolveClasseAndGrup(detectedGrup);
+                const finalPass = customDefaultPass ? customDefaultPass : (useNiaAsPass ? nia : 'ies2026');
+                listToImport.push({ nomReal, nia, grupId, password: finalPass, classeId });
+                pendingItacaName = null;
+                continue;
+            }
+
+            // Ignorar línies de capçalera tipus "NIA, Nom..." sense números de NIA
+            if (/^(nia|alumne|nom|cognoms|grup)\b/i.test(line) && !/\d{5,12}/.test(line)) {
+                continue;
+            }
+
+            // 3. Si la línia NO conté un NIA (5-12 dígits), guardar-la com a nom pendent d'Ítaca (ex: "VIVAS MASCARÓS, JULEN")
+            const niaInLine = line.match(/\b(\d{5,12})\b/);
+            if (!niaInLine) {
+                if (!line.includes('@') && line.length >= 3) {
+                    pendingItacaName = line.replace(/^"|"$/g, '').trim();
+                }
+                continue;
+            }
+
+            // 4. Format d'una sola línia (Excel/CSV/Tab/Punt i coma) respectant comes dins "COGNOMS, NOM"
+            pendingItacaName = null;
+            let nomReal = '';
+            let nia = '';
+            let detectedGrup = null;
+            let pass = '';
+
+            if (line.includes('\t') || line.includes(';')) {
+                const parts = line.split(/[\t;]/).map(p => p.replace(/^"|"$/g, '').trim()).filter(Boolean);
+                const niaIdx = parts.findIndex(p => /^\d{5,12}$/.test(p));
+                if (niaIdx === 0) {
+                    nia = parts[0];
+                    nomReal = parts[1] || '';
+                    detectedGrup = normalizeGrup(parts[2]);
+                    pass = parts[3] || '';
+                } else if (niaIdx >= 1) {
+                    nomReal = parts.slice(0, niaIdx).join(', ');
+                    nia = parts[niaIdx];
+                    detectedGrup = normalizeGrup(parts[niaIdx + 1]);
+                    pass = parts[niaIdx + 2] || '';
+                }
+            } else {
+                // Separar al voltant del NIA perquè les comes dins de "COGNOMS, NOM" no es trenquen mai
+                nia = niaInLine[1];
+                const idxNia = line.indexOf(nia);
+                const before = line.slice(0, idxNia).replace(/[,\s"]+$/, '').replace(/^"+/, '').trim();
+                const after = line.slice(idxNia + nia.length).replace(/^[,\s"]+/, '').trim();
+
+                if (before.length > 0) {
+                    nomReal = before;
+                    const afterParts = after ? after.split(',').map(p => p.replace(/^"|"$/g, '').trim()).filter(Boolean) : [];
+                    detectedGrup = normalizeGrup(afterParts[0]);
+                    pass = detectedGrup ? (afterParts[1] || '') : (afterParts[0] || '');
+                } else if (after.length > 0) {
+                    const afterParts = after.split(',').map(p => p.replace(/^"|"$/g, '').trim()).filter(Boolean);
+                    if (afterParts.length >= 2 && normalizeGrup(afterParts[afterParts.length - 1])) {
+                        detectedGrup = normalizeGrup(afterParts.pop());
+                    }
+                    nomReal = afterParts.join(', ');
+                }
+            }
+
+            if (!nia) continue;
+
+            const { classeId, grupId } = resolveClasseAndGrup(detectedGrup);
+            const finalPass = pass || (customDefaultPass ? customDefaultPass : (useNiaAsPass ? nia : 'ies2026'));
+            listToImport.push({ nomReal, nia, grupId, password: finalPass, classeId });
         }
 
         if (listToImport.length === 0) {
-            alert('No s\'ha pogut reconèixer cap línia amb dades vàlides. Revisa el format.');
+            alert('No s\'ha pogut reconèixer cap alumne vàlid. Revisa que cada alumne tinga el seu Nom i NIA.');
             return;
         }
 
-        const res = state.importStudents(listToImport);
+        const res = state.importStudents(listToImport, { updateExisting });
         closeModal();
         window.dispatchEvent(new CustomEvent('student-added'));
-        alert(`✅ S'han processat les dades: ${res.created} alumnes nous afegits (${res.duplicates} duplicats o ja existents) a la classe ${classeId}!`);
+        alert(`✅ Importació completada!\n• Nous alumnes creats: ${res.created}\n• Alumnes existents actualitzats: ${res.updated}\n• Duplicats omesos: ${res.duplicates}`);
+    });
+}
+
+// Modal per editar un alumne existent (nom, NIA, classe/grup, contrasenya, àlies, monedes o eliminar)
+function showEditStudentModal(studentId) {
+    const container = document.getElementById('modal-container');
+    if (!container) return;
+    const student = state.students.find(s => s.id === studentId);
+    if (!student) return;
+
+    const teacherClasses = state.getTeacherClasses();
+    const classOptionsHtml = teacherClasses.map(c => `
+        <option value="${c.id}" ${c.id === student.classeId ? 'selected' : ''}>${c.nom} (${c.professor})</option>
+    `).join('');
+
+    const curClasseObj = state.classes.find(c => c.id === student.classeId) || teacherClasses[0];
+    const grupOptionsHtml = (curClasseObj?.grups || []).map(g => `
+        <option value="${g}" ${g === student.grupId ? 'selected' : ''}>1r ESO ${g.replace('1', '')} (${g})</option>
+    `).join('');
+
+    container.innerHTML = `
+        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm animate-fade-in">
+            <div class="bg-slate-900 border border-blue-700/60 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative text-slate-100 max-h-[92vh] overflow-y-auto">
+                <button id="modal-close" class="absolute top-5 right-5 text-slate-400 hover:text-white text-xl">✕</button>
+
+                <div class="text-center mb-5">
+                    <div class="w-14 h-14 mx-auto mb-2 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-2xl flex items-center justify-center text-2xl shadow-lg">✏️</div>
+                    <h2 class="text-xl font-black text-white">Editar Fitxa d'Alumne</h2>
+                    <p class="text-xs text-slate-400 mt-1">${student.nomReal || student.alies} • NIA ${student.nia}</p>
+                </div>
+
+                <form id="form-edit-student" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Nom i Cognoms (Privat Ítaca)</label>
+                        <input id="edit-nom-real" type="text" required value="${(student.nomReal || '').replace(/"/g, '&quot;')}" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-100 focus:border-blue-500 focus:outline-none" />
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">NIA</label>
+                            <input id="edit-nia" type="text" required value="${student.nia || ''}" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-xs font-bold text-cyan-300 focus:border-blue-500 focus:outline-none" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Àlies públic</label>
+                            <input id="edit-alies" type="text" value="${(student.alies || '').replace(/"/g, '&quot;')}" placeholder="Pendent d'onboarding" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-blue-300 focus:border-blue-500 focus:outline-none" />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Classe</label>
+                            <select id="edit-classe" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200">
+                                ${classOptionsHtml}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Grup d'ESO</label>
+                            <select id="edit-grup" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200">
+                                ${grupOptionsHtml}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Nova Contrasenya (opcional)</label>
+                            <input id="edit-password" type="text" placeholder="Deixa buit per a mantindre l'actual" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-xs font-bold text-amber-300 placeholder-slate-500 focus:border-blue-500 focus:outline-none" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">🪙 Monedes (CiberCoins)</label>
+                            <input id="edit-monedes" type="number" min="0" max="99" value="${student.monedes || 0}" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-xs font-black text-amber-400 focus:border-amber-500 focus:outline-none" />
+                        </div>
+                    </div>
+
+                    <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none bg-slate-950/60 p-2.5 rounded-xl border border-slate-800">
+                        <input id="edit-reset-onboarding" type="checkbox" class="rounded bg-slate-800 border-slate-600 text-amber-500" />
+                        <span>Reiniciar àlies i forçar que l'alumne torne a triar àlies i avatar en el pròxim accés</span>
+                    </label>
+
+                    <div id="edit-student-error" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-800 p-2.5 rounded-xl text-center"></div>
+
+                    <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-800">
+                        <button type="button" id="btn-delete-student-confirm" class="px-3.5 py-2.5 rounded-xl bg-rose-950/60 hover:bg-rose-800 text-rose-300 hover:text-white border border-rose-800/60 text-xs font-extrabold transition">
+                            🗑️ Eliminar
+                        </button>
+                        <button type="submit" class="flex-1 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-extrabold text-xs py-3 rounded-xl shadow-lg transition">
+                            Guardar Canvis ✓
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    `;
+
+    document.getElementById('modal-close')?.addEventListener('click', closeModal);
+
+    document.getElementById('edit-classe')?.addEventListener('change', (e) => {
+        const cl = state.classes.find(c => c.id === e.target.value);
+        const selGrup = document.getElementById('edit-grup');
+        if (selGrup && cl) {
+            selGrup.innerHTML = (cl.grups || []).map(g => `<option value="${g}">1r ESO ${g.replace('1', '')} (${g})</option>`).join('');
+        }
+    });
+
+    document.getElementById('btn-delete-student-confirm')?.addEventListener('click', () => {
+        if (confirm(`Segur que vols eliminar definitivament a "${student.nomReal || student.alies}" (NIA: ${student.nia}) de la base de dades?`)) {
+            state.deleteStudent(student.id);
+            sound.playClick();
+            closeModal();
+        }
+    });
+
+    document.getElementById('form-edit-student')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const res = state.updateStudent(student.id, {
+            nomReal: document.getElementById('edit-nom-real').value,
+            nia: document.getElementById('edit-nia').value,
+            alies: document.getElementById('edit-alies').value,
+            classeId: document.getElementById('edit-classe').value,
+            grupId: document.getElementById('edit-grup').value,
+            password: document.getElementById('edit-password').value,
+            monedes: parseInt(document.getElementById('edit-monedes').value, 10) || 0,
+            resetOnboarding: document.getElementById('edit-reset-onboarding').checked
+        });
+        if (res.ok) {
+            sound.playSuccess();
+            closeModal();
+        } else {
+            const err = document.getElementById('edit-student-error');
+            if (err) {
+                err.textContent = res.error;
+                err.classList.remove('hidden');
+            }
+            sound.playError();
+        }
     });
 }
 
@@ -9088,34 +10829,18 @@ function showTeacherModal() {
                         👨‍🏫
                     </div>
                     <h2 class="text-xl font-black text-white">Accés al Panell Docent</h2>
-                    <p class="text-xs text-purple-300/70 mt-1">Identifica't amb el teu usuari de professor</p>
-                </div>
-
-                <!-- Botons ràpids per a triar professor o admin -->
-                <div class="grid grid-cols-3 gap-2 mb-4">
-                    <button type="button" data-teacher-user="jordi" class="btn-quick-teacher p-2 rounded-xl bg-purple-950/60 border border-purple-700/60 hover:bg-purple-900 text-purple-200 text-xs font-bold transition flex flex-col items-center justify-center">
-                        <span>👨‍🏫 Jordi</span>
-                        <span class="text-[9px] text-purple-400">BCE, FG</span>
-                    </button>
-                    <button type="button" data-teacher-user="alfonso" class="btn-quick-teacher p-2 rounded-xl bg-purple-950/60 border border-purple-700/60 hover:bg-purple-900 text-purple-200 text-xs font-bold transition flex flex-col items-center justify-center">
-                        <span>👨‍🏫 Alfonso</span>
-                        <span class="text-[9px] text-purple-400">AD</span>
-                    </button>
-                    <button type="button" data-teacher-user="admin" class="btn-quick-teacher p-2 rounded-xl bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-300 text-xs font-bold transition flex flex-col items-center justify-center">
-                        <span>⚙️ Admin</span>
-                        <span class="text-[9px] text-slate-400">Núvol / Totes</span>
-                    </button>
+                    <p class="text-xs text-purple-300/70 mt-1">Identifica't amb el teu usuari i contrasenya</p>
                 </div>
 
                 <form id="form-teacher-login" class="space-y-3.5">
                     <div>
                         <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Usuari Docent / Administrador</label>
-                        <input id="teacher-user" type="text" required placeholder="jordi, alfonso o admin" value="jordi" autocomplete="username" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-center text-slate-100 placeholder-slate-500 focus:outline-none focus:border-purple-500" />
+                        <input id="teacher-user" type="text" required placeholder="Nom d'usuari" autocomplete="username" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-center text-slate-100 placeholder-slate-500 focus:outline-none focus:border-purple-500" />
                     </div>
 
                     <div>
                         <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Contrasenya</label>
-                        <input id="teacher-pass" type="password" required value="ies2026" placeholder="Contrasenya" autocomplete="current-password" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-center text-slate-100 placeholder-slate-500 focus:outline-none focus:border-purple-500" />
+                        <input id="teacher-pass" type="password" required placeholder="••••••••" autocomplete="current-password" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-center text-slate-100 placeholder-slate-500 focus:outline-none focus:border-purple-500" />
                     </div>
 
                     <div id="teacher-error" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-800/60 p-2.5 rounded-xl text-center"></div>
@@ -9124,25 +10849,11 @@ function showTeacherModal() {
                         Entrar al Panell 👨‍🏫
                     </button>
                 </form>
-
-                <p class="text-[10px] text-center text-slate-500 mt-3 leading-relaxed">
-                    Docents: <code class="text-purple-400">jordi</code> (BCE, FG) o <code class="text-purple-400">alfonso</code> (AD)<br>
-                    Administrador (Núvol Supabase): <code class="text-purple-400">admin</code><br>
-                    Contrasenya mestra: <code class="text-purple-400">ies2026</code>
-                </p>
             </div>
         </div>
     `;
 
     document.getElementById('modal-close')?.addEventListener('click', closeModal);
-
-    document.querySelectorAll('.btn-quick-teacher').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const u = btn.getAttribute('data-teacher-user');
-            const inputUser = document.getElementById('teacher-user');
-            if (inputUser && u) inputUser.value = u;
-        });
-    });
 
     document.getElementById('form-teacher-login')?.addEventListener('submit', (e) => {
         e.preventDefault();
@@ -9446,6 +11157,10 @@ function checkAndShowStudentNewsModal(student) {
 
     function renderApp() {
         renderNavbar();
+        if (!state.isAuthenticated()) {
+            renderLoginGate();
+            return;
+        }
         switch (state.currentView) {
             case 'dashboard': renderDashboard(); break;
             case 'repte': renderRepteEngine(); break;

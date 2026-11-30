@@ -7,6 +7,34 @@ export function renderNavbar() {
     const nav = document.getElementById('navbar-container');
     if (!nav) return;
 
+    // Si no hi ha sessió iniciada (Mur d'Accés Obligatori), mostrar barra minimalista sense pestanyes
+    if (!state.isAuthenticated()) {
+        nav.innerHTML = `
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-14">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-500 to-cyan-400 flex items-center justify-center text-base shadow-md shadow-blue-500/30">
+                            ⚡
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-black text-sm tracking-tight bg-gradient-to-r from-blue-400 via-cyan-300 to-emerald-400 bg-clip-text text-transparent leading-tight">
+                                RELACIONS DIGITALS
+                            </span>
+                            <span class="text-[9px] font-semibold text-slate-400 tracking-wider uppercase leading-none mt-0.5">
+                                1r d'ESO • IES Benigasló
+                            </span>
+                        </div>
+                    </div>
+                    <button id="btn-toggle-sound" title="${state.soundEnabled ? 'Silenciar efectes de so' : 'Activar so'}" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-sm border border-slate-700 transition">
+                        ${state.soundEnabled ? '🔊' : '🔇'}
+                    </button>
+                </div>
+            </div>
+        `;
+        document.getElementById('btn-toggle-sound')?.addEventListener('click', () => state.toggleSound());
+        return;
+    }
+
     const student = state.currentStudent;
     const isTeacher = state.isTeacherMode;
     const activeView = state.currentView;

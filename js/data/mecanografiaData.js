@@ -60,7 +60,7 @@ export const MECANOGRAFIA_LESSONS = [
         textos: [
             'qwer tyui op po iu yt rewq',
             'pot trot que qui per perque pol',
-            'el gat petit puja al teulat que regalima',
+            'el gat xicotet puja al teulat que regalima',
             'tot el poble porta pa que crema a la taula'
         ],
         puntsPerSuperacio: 25

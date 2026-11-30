@@ -3,7 +3,7 @@ import { state } from '../state.js';
 import { AVATARS } from '../data/defaultStudents.js';
 import { getLevelForXP, INSIGNIES, NIVELLS } from '../data/gamificacio.js';
 import { sound } from '../audio.js';
-import { supabaseManager } from '../supabase.js';
+import { supabaseManager } from '../supabaseClient.js';
 
 export function setupModals() {
     // Escolta d'esdeveniments personalitzats
@@ -11,8 +11,152 @@ export function setupModals() {
     window.addEventListener('open-teacher-modal', () => showTeacherModal());
     window.addEventListener('open-avatar-modal', () => showAvatarModal());
     window.addEventListener('open-add-student-modal', (e) => showAddStudentModal(e.detail?.classeId));
+    window.addEventListener('open-edit-student-modal', (e) => showEditStudentModal(e.detail?.studentId));
     window.addEventListener('open-bulk-import-modal', (e) => showBulkImportModal(e.detail?.classeId));
     window.addEventListener('check-student-news', (e) => checkAndShowStudentNewsModal(e.detail?.student));
+}
+
+// =========================================================================
+// MUR D'ACCÉS OBLIGATORI (LOGIN GATE) - PORTADA NETA SENSE DADES DEMO
+// =========================================================================
+let loginGateTab = 'student'; // 'student' | 'teacher'
+
+export function renderLoginGate() {
+    const main = document.getElementById('main-content');
+    if (!main) return;
+
+    main.innerHTML = `
+        <div class="min-h-[calc(100vh-140px)] flex items-center justify-center px-4 py-10 animate-fade-in">
+            <div class="w-full max-w-md">
+                <!-- Capçalera institucional -->
+                <div class="text-center mb-7">
+                    <div class="w-20 h-20 mx-auto mb-4 rounded-3xl bg-gradient-to-tr from-blue-600 via-indigo-500 to-cyan-400 flex items-center justify-center text-4xl shadow-2xl shadow-blue-500/30 border border-blue-400/40">
+                        ⚡
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-black tracking-tight bg-gradient-to-r from-blue-400 via-cyan-300 to-emerald-400 bg-clip-text text-transparent">
+                        RELACIONS DIGITALS
+                    </h1>
+                    <p class="text-xs sm:text-sm font-bold text-slate-400 mt-1">
+                        Taller de Relacions Digitals Responsables • 1r d'ESO
+                    </p>
+                    <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-widest mt-0.5">
+                        IES Benigasló • La Vall d'Uixó
+                    </p>
+                </div>
+
+                <!-- Targeta d'accés -->
+                <div class="bg-slate-900/95 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                    <!-- Selector Alumnat / Professorat -->
+                    <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-950 rounded-2xl border border-slate-800 mb-6">
+                        <button type="button" id="gate-tab-student" class="py-2.5 px-3 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-1.5 ${loginGateTab === 'student' ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200'}">
+                            <span>🎒</span> Alumnat
+                        </button>
+                        <button type="button" id="gate-tab-teacher" class="py-2.5 px-3 rounded-xl text-xs font-black transition-all flex items-center justify-center gap-1.5 ${loginGateTab === 'teacher' ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200'}">
+                            <span>🔒</span> Professorat
+                        </button>
+                    </div>
+
+                    ${loginGateTab === 'student' ? `
+                        <form id="form-gate-student" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">NIA (Número d'Identificació)</label>
+                                <input id="gate-nia" type="text" required autocomplete="username" placeholder="Introdueix el teu NIA" class="w-full tracking-wider text-sm bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 font-mono font-bold text-cyan-300 placeholder-slate-500 focus:outline-none focus:border-blue-500" />
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Contrasenya d'accés</label>
+                                <input id="gate-student-pass" type="password" required autocomplete="current-password" placeholder="••••••••" class="w-full text-sm bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 font-mono font-bold text-amber-300 placeholder-slate-500 focus:outline-none focus:border-blue-500" />
+                            </div>
+
+                            <div id="gate-student-error" class="hidden text-xs text-rose-300 bg-rose-950/60 border border-rose-800/70 p-3 rounded-xl text-center font-semibold"></div>
+
+                            <button type="submit" class="w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-lg shadow-blue-600/25 transition-all hover:scale-[1.01]">
+                                Entrar a la Plataforma 🚀
+                            </button>
+
+                            <p class="text-[11px] text-slate-500 text-center pt-1 leading-relaxed">
+                                Accés exclusiu per a l'alumnat matriculat.<br>
+                                Si no recordes la contrasenya, demana-la al teu professor a classe.
+                            </p>
+                        </form>
+                    ` : `
+                        <form id="form-gate-teacher" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Usuari Docent</label>
+                                <input id="gate-teacher-user" type="text" required autocomplete="username" placeholder="Nom d'usuari" class="w-full text-sm bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 font-semibold text-slate-100 placeholder-slate-500 focus:outline-none focus:border-purple-500" />
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Contrasenya</label>
+                                <input id="gate-teacher-pass" type="password" required autocomplete="current-password" placeholder="••••••••" class="w-full text-sm bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 font-semibold text-slate-100 placeholder-slate-500 focus:outline-none focus:border-purple-500" />
+                            </div>
+
+                            <div id="gate-teacher-error" class="hidden text-xs text-rose-300 bg-rose-950/60 border border-rose-800/70 p-3 rounded-xl text-center font-semibold"></div>
+
+                            <button type="submit" class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-lg shadow-purple-600/25 transition-all hover:scale-[1.01]">
+                                Entrar al Panell Docent 👨‍🏫
+                            </button>
+                        </form>
+                    `}
+                </div>
+
+                <!-- Estat del núvol -->
+                <div class="mt-4 text-center">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold ${supabaseManager.isCloudActive ? 'bg-emerald-950/70 text-emerald-300 border border-emerald-700/60' : 'bg-slate-900 text-slate-400 border border-slate-800'}">
+                        ${supabaseManager.isCloudActive ? '🟢 Connectat al núvol de l\'aula' : '🟡 Mode local (sense connexió al núvol configurada)'}
+                    </span>
+                </div>
+            </div>
+        </div>
+    `;
+
+    document.getElementById('gate-tab-student')?.addEventListener('click', () => {
+        loginGateTab = 'student';
+        sound.playClick();
+        renderLoginGate();
+    });
+
+    document.getElementById('gate-tab-teacher')?.addEventListener('click', () => {
+        loginGateTab = 'teacher';
+        sound.playClick();
+        renderLoginGate();
+    });
+
+    document.getElementById('form-gate-student')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nia = document.getElementById('gate-nia').value.trim();
+        const pass = document.getElementById('gate-student-pass').value.trim();
+        const res = state.loginStudent(nia, pass);
+        if (!res.ok) {
+            const err = document.getElementById('gate-student-error');
+            if (err) {
+                err.textContent = res.error || 'Dades d\'accés incorrectes.';
+                err.classList.remove('hidden');
+            }
+            sound.playError();
+            return;
+        }
+        if (res.needsOnboarding) {
+            showOnboardingModal(res.student);
+        } else {
+            state.setView('dashboard');
+            setTimeout(() => checkAndShowStudentNewsModal(res.student), 300);
+        }
+    });
+
+    document.getElementById('form-gate-teacher')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const user = document.getElementById('gate-teacher-user').value.trim();
+        const pass = document.getElementById('gate-teacher-pass').value.trim();
+        const res = state.enterTeacherMode(user, pass);
+        if (!res.ok) {
+            const err = document.getElementById('gate-teacher-error');
+            if (err) {
+                err.textContent = res.error || 'Usuari o contrasenya incorrectes.';
+                err.classList.remove('hidden');
+            }
+        }
+    });
 }
 
 export function showLoginModal() {
@@ -81,30 +225,11 @@ export function showLoginModal() {
                         Començar la Missió ⚡
                     </button>
                 </form>
-
-                <div class="mt-5 pt-4 border-t border-slate-800 text-center">
-                    <p class="text-[11px] font-bold text-slate-400 mb-2 flex items-center justify-center gap-1.5">
-                        <span>🧪</span> Accés Ràpid de Proves (Professor / Tester):
-                    </p>
-                    <button type="button" id="btn-login-tester" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-purple-950/70 to-indigo-950/70 border border-purple-500/40 hover:border-purple-400 text-purple-200 text-xs font-bold transition flex items-center justify-center gap-2 hover:scale-[1.01] shadow-md">
-                        <span>⚡</span> Entrar com a "Usuari de Prova" (TesterPro • Nivell 5)
-                    </button>
-                    <span class="text-[10px] text-slate-500 block mt-1">NIA: 10829999 • Clau: ies1234 (825 XP, 6 insígnies actives)</span>
-                </div>
             </div>
         </div>
     `;
 
     document.getElementById('modal-close')?.addEventListener('click', closeModal);
-
-    document.getElementById('btn-login-tester')?.addEventListener('click', () => {
-        const res = state.loginStudent('10829999', 'ies1234');
-        if (res.ok) {
-            closeModal();
-            state.setView('dashboard');
-            setTimeout(() => checkAndShowStudentNewsModal(res.student), 300);
-        }
-    });
 
     document.getElementById('btn-quick-access')?.addEventListener('click', () => {
         closeModal();
@@ -262,8 +387,13 @@ export function showAddStudentModal(defaultClasseId = null) {
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Contrasenya Inicial (Alfanumèrica)</label>
-                        <input id="new-password" type="text" required value="ies2026" placeholder="Ex: ies2026 o Aules2026" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-xs font-bold text-amber-400 focus:border-purple-500 focus:outline-none" />
-                        <p class="text-[10px] text-slate-400 mt-1">Pots deixar <code class="text-purple-300">ies2026</code> o posar la que use en Aules/Microsoft.</p>
+                        <div class="flex gap-2">
+                            <input id="new-password" type="text" required placeholder="Ex: contrasenya o NIA" class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-xs font-bold text-amber-400 focus:border-purple-500 focus:outline-none" />
+                            <button type="button" id="btn-copy-nia-pass" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-cyan-300 whitespace-nowrap transition" title="Posar el mateix NIA com a contrasenya inicial">
+                                Usar NIA
+                            </button>
+                        </div>
+                        <p class="text-[10px] text-slate-400 mt-1">Pots escriure la contrasenya inicial que vulgues o polsar «Usar NIA».</p>
                     </div>
                     <div id="add-student-error" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-800 p-2.5 rounded-xl text-center"></div>
                     <button type="submit" class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-extrabold text-xs py-3 rounded-xl shadow-lg hover:scale-[1.02] transition-all">
@@ -275,6 +405,12 @@ export function showAddStudentModal(defaultClasseId = null) {
     `;
 
     document.getElementById('modal-close')?.addEventListener('click', closeModal);
+
+    document.getElementById('btn-copy-nia-pass')?.addEventListener('click', () => {
+        const niaVal = document.getElementById('new-nia')?.value.trim();
+        const passInput = document.getElementById('new-password');
+        if (passInput && niaVal) passInput.value = niaVal;
+    });
     
     document.getElementById('new-classe')?.addEventListener('change', (e) => {
         const cl = state.classes.find(c => c.id === e.target.value);
@@ -317,39 +453,66 @@ export function showBulkImportModal(defaultClasseId = null) {
         <option value="${c.id}" ${c.id === effectiveClasseId ? 'selected' : ''}>${c.nom} (${c.professor})</option>
     `).join('');
 
+    const initialClassObj = state.classes.find(c => c.id === effectiveClasseId) || teacherClasses[0];
+    const grupOptionsHtml = (initialClassObj?.grups || []).map(g => `
+        <option value="${g}">1r ESO ${g.replace('1', '')} (${g})</option>
+    `).join('');
+
     container.innerHTML = `
         <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in">
-            <div class="bg-slate-900 border border-purple-800/60 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative text-slate-100">
+            <div class="bg-slate-900 border border-purple-800/60 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative text-slate-100 max-h-[92vh] overflow-y-auto">
                 <button id="modal-close" class="absolute top-5 right-5 text-slate-400 hover:text-white text-xl">✕</button>
                 <div class="text-center mb-5">
                     <div class="w-14 h-14 mx-auto mb-2 bg-gradient-to-tr from-purple-600 to-indigo-600 rounded-2xl flex items-center justify-center text-2xl shadow-lg shadow-purple-500/30">📋</div>
                     <h2 class="text-xl font-black text-white">Importació Massiva d'Alumnat</h2>
-                    <p class="text-xs text-purple-300/70 mt-1">Copia i enganxa la llista de classe directament d'Ítaca o Excel</p>
+                    <p class="text-xs text-purple-300/70 mt-1">Copia i apega directament d'Ítaca (amb comes i «Nia : ...») o des d'Excel</p>
                 </div>
 
                 <form id="form-bulk-import" class="space-y-4">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Classe de destí</label>
-                        <select id="bulk-classe" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200">
-                            ${classOptionsHtml}
-                        </select>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Classe de destí</label>
+                            <select id="bulk-classe" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200">
+                                ${classOptionsHtml}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Grup d'ESO (per defecte)</label>
+                            <select id="bulk-grup" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200">
+                                ${grupOptionsHtml}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Contrasenya per defecte</label>
+                            <input id="bulk-default-pass" type="text" placeholder="Buit = usar el NIA" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-amber-300 placeholder-slate-500 focus:border-purple-500 focus:outline-none" />
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 bg-slate-950/60 p-3 rounded-2xl border border-slate-800">
+                        <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
+                            <input id="bulk-use-nia-pass" type="checkbox" checked class="rounded bg-slate-800 border-slate-600 text-purple-500" />
+                            <span>Si no hi ha columna de contrasenya, utilitzar el <strong>NIA</strong> de cada alumne com a clau inicial</span>
+                        </label>
+                        <label class="flex items-center gap-2 text-xs text-emerald-300 cursor-pointer select-none">
+                            <input id="bulk-update-existing" type="checkbox" checked class="rounded bg-slate-800 border-slate-600 text-emerald-500" />
+                            <span>Si un NIA ja existeix, <strong>actualitzar el seu Nom Real</strong> (ex: per a posar la coma «COGNOMS, NOM») i el seu Grup</span>
+                        </label>
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Llista d'alumnes (Format CSV, tabuladors o línies)</label>
+                        <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Llista d'alumnes (Ítaca directe, Excel o CSV)</label>
                         <p class="text-[11px] text-slate-400 mb-1.5 leading-relaxed">
-                            Formats admesos per línia:<br>
-                            • <code class="text-purple-300 font-mono">Cognoms i Nom, NIA, Grup, Contrasenya</code><br>
-                            • <code class="text-purple-300 font-mono">Cognoms i Nom, NIA, Grup</code> (contrasenya per defecte: <code>ies2026</code>)<br>
-                            • O directament: <code class="text-purple-300 font-mono">Cognoms i Nom, NIA</code>
+                            Accepta directament el format copiat d'<strong>Ítaca</strong> (respectant les comes entre cognoms i nom):<br>
+                            • <code class="text-cyan-300 font-mono">VIVAS MASCARÓS, JULEN</code> + línia següent <code class="text-cyan-300 font-mono">Nia : 11523581</code><br>
+                            • O en una sola línia (Excel/CSV): <code class="text-purple-300 font-mono">VIVAS MASCARÓS, JULEN; 11523581; 1B</code>
                         </p>
-                        <textarea id="bulk-raw-text" rows="8" required placeholder="García López Marc, 10821045, 1B, ies2026&#10;Martínez Sanchis Laia, 10821046, 1C&#10;Navarro Roig Pau, 10821047" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-xs font-mono text-slate-200 placeholder-slate-600 focus:border-purple-500 focus:outline-none"></textarea>
+                        <textarea id="bulk-raw-text" rows="8" required placeholder="VIVAS MASCARÓS, JULEN&#10;&#10;Nia : 11523581&#10;&#10;GARCÍA LÓPEZ, MARÍA&#10;&#10;Nia : 11523582" class="w-full bg-slate-800 border border-slate-700 rounded-xl p-3 text-xs font-mono text-slate-200 placeholder-slate-600 focus:border-purple-500 focus:outline-none"></textarea>
                     </div>
 
                     <div id="bulk-import-feedback" class="hidden text-xs p-3 rounded-xl border"></div>
 
                     <button type="submit" class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-extrabold text-xs py-3 rounded-xl shadow-lg hover:scale-[1.02] transition-all">
-                        Carregar Alumnat a la Base de Dades 🚀
+                        Carregar / Actualitzar Alumnat a Supabase 🚀
                     </button>
                 </form>
             </div>
@@ -358,33 +521,283 @@ export function showBulkImportModal(defaultClasseId = null) {
 
     document.getElementById('modal-close')?.addEventListener('click', closeModal);
 
+    document.getElementById('bulk-classe')?.addEventListener('change', (e) => {
+        const cl = state.classes.find(c => c.id === e.target.value);
+        const selGrup = document.getElementById('bulk-grup');
+        if (selGrup && cl) {
+            selGrup.innerHTML = (cl.grups || []).map(g => `<option value="${g}">1r ESO ${g.replace('1', '')} (${g})</option>`).join('');
+        }
+    });
+
     document.getElementById('form-bulk-import')?.addEventListener('submit', (e) => {
         e.preventDefault();
-        const classeId = document.getElementById('bulk-classe').value;
+        const defaultClasseId = document.getElementById('bulk-classe').value;
+        const defaultGrupId = document.getElementById('bulk-grup')?.value || state.getDefaultGrupForClasse(defaultClasseId);
+        const customDefaultPass = (document.getElementById('bulk-default-pass')?.value || '').trim();
+        const useNiaAsPass = document.getElementById('bulk-use-nia-pass')?.checked;
+        const updateExisting = document.getElementById('bulk-update-existing')?.checked !== false;
         const raw = document.getElementById('bulk-raw-text').value;
-        const lines = raw.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+        const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+
+        const normalizeGrup = (val) => {
+            if (!val) return null;
+            const m = val.toUpperCase().match(/\b1?\s*(?:R|º|R\s*ESO|ESO)?\s*([A-G])\b/);
+            if (m && m[1]) return '1' + m[1];
+            const direct = val.toUpperCase().trim();
+            if (/^1[A-G]$/.test(direct)) return direct;
+            return null;
+        };
+
+        const resolveClasseAndGrup = (detectedGrup) => {
+            let grupId = detectedGrup || defaultGrupId;
+            let classeId = defaultClasseId;
+            if (detectedGrup) {
+                const matchedGrup = state.grups.find(g => g.id === detectedGrup);
+                if (matchedGrup && state.getTeacherClassIds().includes(matchedGrup.classeId)) {
+                    classeId = matchedGrup.classeId;
+                }
+            }
+            return { classeId, grupId };
+        };
 
         const listToImport = [];
+        let pendingItacaName = null;
+
         for (const line of lines) {
-            const parts = line.split(/[,\t;]/).map(p => p.trim());
-            if (parts.length >= 4) {
-                listToImport.push({ nomReal: parts[0], nia: parts[1], grupId: parts[2], password: parts[3], classeId });
-            } else if (parts.length === 3) {
-                listToImport.push({ nomReal: parts[0], nia: parts[1], grupId: parts[2], password: 'ies2026', classeId });
-            } else if (parts.length === 2) {
-                listToImport.push({ nomReal: parts[0], nia: parts[1], grupId: state.getDefaultGrupForClasse(classeId), password: 'ies2026', classeId });
+            // 1. Format nadiu d'Ítaca (línia de NIA: "Nia : 11523581" o "NIA: 11523581")
+            const itacaNiaOnly = line.match(/^nia\s*[:\-]?\s*(\d{5,12})\b(.*)$/i);
+            if (itacaNiaOnly) {
+                if (pendingItacaName) {
+                    const nia = itacaNiaOnly[1];
+                    const detectedGrup = normalizeGrup(itacaNiaOnly[2]);
+                    const { classeId, grupId } = resolveClasseAndGrup(detectedGrup);
+                    const finalPass = customDefaultPass ? customDefaultPass : (useNiaAsPass ? nia : 'ies2026');
+                    listToImport.push({ nomReal: pendingItacaName, nia, grupId, password: finalPass, classeId });
+                    pendingItacaName = null;
+                }
+                continue;
             }
+
+            // 2. Format Ítaca en una sola línia: "VIVAS MASCARÓS, JULEN Nia : 11523581"
+            const itacaInline = line.match(/^(.*?)\s+nia\s*[:\-]?\s*(\d{5,12})\b(.*)$/i);
+            if (itacaInline && itacaInline[1].trim()) {
+                const nomReal = itacaInline[1].replace(/[;,\t]+$/, '').replace(/^"|"$/g, '').trim();
+                const nia = itacaInline[2];
+                const detectedGrup = normalizeGrup(itacaInline[3]);
+                const { classeId, grupId } = resolveClasseAndGrup(detectedGrup);
+                const finalPass = customDefaultPass ? customDefaultPass : (useNiaAsPass ? nia : 'ies2026');
+                listToImport.push({ nomReal, nia, grupId, password: finalPass, classeId });
+                pendingItacaName = null;
+                continue;
+            }
+
+            // Ignorar línies de capçalera tipus "NIA, Nom..." sense números de NIA
+            if (/^(nia|alumne|nom|cognoms|grup)\b/i.test(line) && !/\d{5,12}/.test(line)) {
+                continue;
+            }
+
+            // 3. Si la línia NO conté un NIA (5-12 dígits), guardar-la com a nom pendent d'Ítaca (ex: "VIVAS MASCARÓS, JULEN")
+            const niaInLine = line.match(/\b(\d{5,12})\b/);
+            if (!niaInLine) {
+                if (!line.includes('@') && line.length >= 3) {
+                    pendingItacaName = line.replace(/^"|"$/g, '').trim();
+                }
+                continue;
+            }
+
+            // 4. Format d'una sola línia (Excel/CSV/Tab/Punt i coma) respectant comes dins "COGNOMS, NOM"
+            pendingItacaName = null;
+            let nomReal = '';
+            let nia = '';
+            let detectedGrup = null;
+            let pass = '';
+
+            if (line.includes('\t') || line.includes(';')) {
+                const parts = line.split(/[\t;]/).map(p => p.replace(/^"|"$/g, '').trim()).filter(Boolean);
+                const niaIdx = parts.findIndex(p => /^\d{5,12}$/.test(p));
+                if (niaIdx === 0) {
+                    nia = parts[0];
+                    nomReal = parts[1] || '';
+                    detectedGrup = normalizeGrup(parts[2]);
+                    pass = parts[3] || '';
+                } else if (niaIdx >= 1) {
+                    nomReal = parts.slice(0, niaIdx).join(', ');
+                    nia = parts[niaIdx];
+                    detectedGrup = normalizeGrup(parts[niaIdx + 1]);
+                    pass = parts[niaIdx + 2] || '';
+                }
+            } else {
+                // Separar al voltant del NIA perquè les comes dins de "COGNOMS, NOM" no es trenquen mai
+                nia = niaInLine[1];
+                const idxNia = line.indexOf(nia);
+                const before = line.slice(0, idxNia).replace(/[,\s"]+$/, '').replace(/^"+/, '').trim();
+                const after = line.slice(idxNia + nia.length).replace(/^[,\s"]+/, '').trim();
+
+                if (before.length > 0) {
+                    nomReal = before;
+                    const afterParts = after ? after.split(',').map(p => p.replace(/^"|"$/g, '').trim()).filter(Boolean) : [];
+                    detectedGrup = normalizeGrup(afterParts[0]);
+                    pass = detectedGrup ? (afterParts[1] || '') : (afterParts[0] || '');
+                } else if (after.length > 0) {
+                    const afterParts = after.split(',').map(p => p.replace(/^"|"$/g, '').trim()).filter(Boolean);
+                    if (afterParts.length >= 2 && normalizeGrup(afterParts[afterParts.length - 1])) {
+                        detectedGrup = normalizeGrup(afterParts.pop());
+                    }
+                    nomReal = afterParts.join(', ');
+                }
+            }
+
+            if (!nia) continue;
+
+            const { classeId, grupId } = resolveClasseAndGrup(detectedGrup);
+            const finalPass = pass || (customDefaultPass ? customDefaultPass : (useNiaAsPass ? nia : 'ies2026'));
+            listToImport.push({ nomReal, nia, grupId, password: finalPass, classeId });
         }
 
         if (listToImport.length === 0) {
-            alert('No s\'ha pogut reconèixer cap línia amb dades vàlides. Revisa el format.');
+            alert('No s\'ha pogut reconèixer cap alumne vàlid. Revisa que cada alumne tinga el seu Nom i NIA.');
             return;
         }
 
-        const res = state.importStudents(listToImport);
+        const res = state.importStudents(listToImport, { updateExisting });
         closeModal();
         window.dispatchEvent(new CustomEvent('student-added'));
-        alert(`✅ S'han processat les dades: ${res.created} alumnes nous afegits (${res.duplicates} duplicats o ja existents) a la classe ${classeId}!`);
+        alert(`✅ Importació completada!\n• Nous alumnes creats: ${res.created}\n• Alumnes existents actualitzats: ${res.updated}\n• Duplicats omesos: ${res.duplicates}`);
+    });
+}
+
+// Modal per editar un alumne existent (nom, NIA, classe/grup, contrasenya, àlies, monedes o eliminar)
+export function showEditStudentModal(studentId) {
+    const container = document.getElementById('modal-container');
+    if (!container) return;
+    const student = state.students.find(s => s.id === studentId);
+    if (!student) return;
+
+    const teacherClasses = state.getTeacherClasses();
+    const classOptionsHtml = teacherClasses.map(c => `
+        <option value="${c.id}" ${c.id === student.classeId ? 'selected' : ''}>${c.nom} (${c.professor})</option>
+    `).join('');
+
+    const curClasseObj = state.classes.find(c => c.id === student.classeId) || teacherClasses[0];
+    const grupOptionsHtml = (curClasseObj?.grups || []).map(g => `
+        <option value="${g}" ${g === student.grupId ? 'selected' : ''}>1r ESO ${g.replace('1', '')} (${g})</option>
+    `).join('');
+
+    container.innerHTML = `
+        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm animate-fade-in">
+            <div class="bg-slate-900 border border-blue-700/60 rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative text-slate-100 max-h-[92vh] overflow-y-auto">
+                <button id="modal-close" class="absolute top-5 right-5 text-slate-400 hover:text-white text-xl">✕</button>
+
+                <div class="text-center mb-5">
+                    <div class="w-14 h-14 mx-auto mb-2 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-2xl flex items-center justify-center text-2xl shadow-lg">✏️</div>
+                    <h2 class="text-xl font-black text-white">Editar Fitxa d'Alumne</h2>
+                    <p class="text-xs text-slate-400 mt-1">${student.nomReal || student.alies} • NIA ${student.nia}</p>
+                </div>
+
+                <form id="form-edit-student" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Nom i Cognoms (Privat Ítaca)</label>
+                        <input id="edit-nom-real" type="text" required value="${(student.nomReal || '').replace(/"/g, '&quot;')}" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-100 focus:border-blue-500 focus:outline-none" />
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">NIA</label>
+                            <input id="edit-nia" type="text" required value="${student.nia || ''}" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-xs font-bold text-cyan-300 focus:border-blue-500 focus:outline-none" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Àlies públic</label>
+                            <input id="edit-alies" type="text" value="${(student.alies || '').replace(/"/g, '&quot;')}" placeholder="Pendent d'onboarding" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-blue-300 focus:border-blue-500 focus:outline-none" />
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Classe</label>
+                            <select id="edit-classe" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200">
+                                ${classOptionsHtml}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Grup d'ESO</label>
+                            <select id="edit-grup" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200">
+                                ${grupOptionsHtml}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Nova Contrasenya (opcional)</label>
+                            <input id="edit-password" type="text" placeholder="Deixa buit per a mantindre l'actual" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-xs font-bold text-amber-300 placeholder-slate-500 focus:border-blue-500 focus:outline-none" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">🪙 Monedes (CiberCoins)</label>
+                            <input id="edit-monedes" type="number" min="0" max="99" value="${student.monedes || 0}" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 font-mono text-xs font-black text-amber-400 focus:border-amber-500 focus:outline-none" />
+                        </div>
+                    </div>
+
+                    <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none bg-slate-950/60 p-2.5 rounded-xl border border-slate-800">
+                        <input id="edit-reset-onboarding" type="checkbox" class="rounded bg-slate-800 border-slate-600 text-amber-500" />
+                        <span>Reiniciar àlies i forçar que l'alumne torne a triar àlies i avatar en el pròxim accés</span>
+                    </label>
+
+                    <div id="edit-student-error" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-800 p-2.5 rounded-xl text-center"></div>
+
+                    <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-800">
+                        <button type="button" id="btn-delete-student-confirm" class="px-3.5 py-2.5 rounded-xl bg-rose-950/60 hover:bg-rose-800 text-rose-300 hover:text-white border border-rose-800/60 text-xs font-extrabold transition">
+                            🗑️ Eliminar
+                        </button>
+                        <button type="submit" class="flex-1 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-extrabold text-xs py-3 rounded-xl shadow-lg transition">
+                            Guardar Canvis ✓
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    `;
+
+    document.getElementById('modal-close')?.addEventListener('click', closeModal);
+
+    document.getElementById('edit-classe')?.addEventListener('change', (e) => {
+        const cl = state.classes.find(c => c.id === e.target.value);
+        const selGrup = document.getElementById('edit-grup');
+        if (selGrup && cl) {
+            selGrup.innerHTML = (cl.grups || []).map(g => `<option value="${g}">1r ESO ${g.replace('1', '')} (${g})</option>`).join('');
+        }
+    });
+
+    document.getElementById('btn-delete-student-confirm')?.addEventListener('click', () => {
+        if (confirm(`Segur que vols eliminar definitivament a "${student.nomReal || student.alies}" (NIA: ${student.nia}) de la base de dades?`)) {
+            state.deleteStudent(student.id);
+            sound.playClick();
+            closeModal();
+        }
+    });
+
+    document.getElementById('form-edit-student')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const res = state.updateStudent(student.id, {
+            nomReal: document.getElementById('edit-nom-real').value,
+            nia: document.getElementById('edit-nia').value,
+            alies: document.getElementById('edit-alies').value,
+            classeId: document.getElementById('edit-classe').value,
+            grupId: document.getElementById('edit-grup').value,
+            password: document.getElementById('edit-password').value,
+            monedes: parseInt(document.getElementById('edit-monedes').value, 10) || 0,
+            resetOnboarding: document.getElementById('edit-reset-onboarding').checked
+        });
+        if (res.ok) {
+            sound.playSuccess();
+            closeModal();
+        } else {
+            const err = document.getElementById('edit-student-error');
+            if (err) {
+                err.textContent = res.error;
+                err.classList.remove('hidden');
+            }
+            sound.playError();
+        }
     });
 }
 
@@ -402,34 +815,18 @@ export function showTeacherModal() {
                         👨‍🏫
                     </div>
                     <h2 class="text-xl font-black text-white">Accés al Panell Docent</h2>
-                    <p class="text-xs text-purple-300/70 mt-1">Identifica't amb el teu usuari de professor</p>
-                </div>
-
-                <!-- Botons ràpids per a triar professor o admin -->
-                <div class="grid grid-cols-3 gap-2 mb-4">
-                    <button type="button" data-teacher-user="jordi" class="btn-quick-teacher p-2 rounded-xl bg-purple-950/60 border border-purple-700/60 hover:bg-purple-900 text-purple-200 text-xs font-bold transition flex flex-col items-center justify-center">
-                        <span>👨‍🏫 Jordi</span>
-                        <span class="text-[9px] text-purple-400">BCE, FG</span>
-                    </button>
-                    <button type="button" data-teacher-user="alfonso" class="btn-quick-teacher p-2 rounded-xl bg-purple-950/60 border border-purple-700/60 hover:bg-purple-900 text-purple-200 text-xs font-bold transition flex flex-col items-center justify-center">
-                        <span>👨‍🏫 Alfonso</span>
-                        <span class="text-[9px] text-purple-400">AD</span>
-                    </button>
-                    <button type="button" data-teacher-user="admin" class="btn-quick-teacher p-2 rounded-xl bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-300 text-xs font-bold transition flex flex-col items-center justify-center">
-                        <span>⚙️ Admin</span>
-                        <span class="text-[9px] text-slate-400">Núvol / Totes</span>
-                    </button>
+                    <p class="text-xs text-purple-300/70 mt-1">Identifica't amb el teu usuari i contrasenya</p>
                 </div>
 
                 <form id="form-teacher-login" class="space-y-3.5">
                     <div>
                         <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Usuari Docent / Administrador</label>
-                        <input id="teacher-user" type="text" required placeholder="jordi, alfonso o admin" value="jordi" autocomplete="username" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-center text-slate-100 placeholder-slate-500 focus:outline-none focus:border-purple-500" />
+                        <input id="teacher-user" type="text" required placeholder="Nom d'usuari" autocomplete="username" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-center text-slate-100 placeholder-slate-500 focus:outline-none focus:border-purple-500" />
                     </div>
 
                     <div>
                         <label class="block text-xs font-bold text-slate-300 uppercase mb-1">Contrasenya</label>
-                        <input id="teacher-pass" type="password" required value="ies2026" placeholder="Contrasenya" autocomplete="current-password" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-center text-slate-100 placeholder-slate-500 focus:outline-none focus:border-purple-500" />
+                        <input id="teacher-pass" type="password" required placeholder="••••••••" autocomplete="current-password" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-center text-slate-100 placeholder-slate-500 focus:outline-none focus:border-purple-500" />
                     </div>
 
                     <div id="teacher-error" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-800/60 p-2.5 rounded-xl text-center"></div>
@@ -438,25 +835,11 @@ export function showTeacherModal() {
                         Entrar al Panell 👨‍🏫
                     </button>
                 </form>
-
-                <p class="text-[10px] text-center text-slate-500 mt-3 leading-relaxed">
-                    Docents: <code class="text-purple-400">jordi</code> (BCE, FG) o <code class="text-purple-400">alfonso</code> (AD)<br>
-                    Administrador (Núvol Supabase): <code class="text-purple-400">admin</code><br>
-                    Contrasenya mestra: <code class="text-purple-400">ies2026</code>
-                </p>
             </div>
         </div>
     `;
 
     document.getElementById('modal-close')?.addEventListener('click', closeModal);
-
-    document.querySelectorAll('.btn-quick-teacher').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const u = btn.getAttribute('data-teacher-user');
-            const inputUser = document.getElementById('teacher-user');
-            if (inputUser && u) inputUser.value = u;
-        });
-    });
 
     document.getElementById('form-teacher-login')?.addEventListener('submit', (e) => {
         e.preventDefault();

@@ -50,6 +50,9 @@ export function renderAdmin() {
             <button data-tab="respostes" class="btn-admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${activeAdminTab === 'respostes' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
                 📝 Opinions i Treballs (Repte 7)
             </button>
+            <button data-tab="usuaris" class="btn-admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${activeAdminTab === 'usuaris' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                🔐 Usuaris i Accés
+            </button>
             ${isAdmin ? `
             <button data-tab="supabase" class="btn-admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${activeAdminTab === 'supabase' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
                 ☁️ Núvol (Supabase)
@@ -65,6 +68,8 @@ export function renderAdmin() {
         contentHtml = renderNotesTab();
     } else if (activeAdminTab === 'respostes') {
         contentHtml = renderRespostesTab();
+    } else if (activeAdminTab === 'usuaris') {
+        contentHtml = renderUsuarisTab();
     } else if (activeAdminTab === 'supabase') {
         contentHtml = renderSupabaseTab();
     }
@@ -84,15 +89,18 @@ export function renderAdmin() {
                     <button id="btn-exit-admin" class="flex items-center gap-2 text-xs sm:text-sm font-bold text-purple-300 bg-purple-950/60 hover:bg-purple-900/60 px-3.5 py-2 rounded-xl border border-purple-700/50 transition w-fit" title="Explorar els continguts mantenint la teua sessió docent oberta">
                         🗺️ Veure Reptes d'Alumne
                     </button>
-                    <!-- Selector ràpid de Previsualització com a alumne -->
-                    <div class="flex items-center gap-2 bg-amber-950/40 border border-amber-600/50 px-3 py-1.5 rounded-xl">
+                    <!-- Selector ràpid de Previsualització com a alumne (Real o Demo Virtual) -->
+                    <div class="flex flex-wrap items-center gap-2 bg-amber-950/40 border border-amber-600/50 px-3 py-1.5 rounded-xl">
                         <span class="text-xs font-black text-amber-300 flex items-center gap-1">
-                            <span>👁️</span> Simular com a alumne:
+                            <span>👁️</span> Simular:
                         </span>
-                        <select id="sel-preview-student" class="bg-slate-900 border border-amber-700/60 text-xs font-bold text-amber-200 rounded-lg px-2.5 py-1 focus:outline-none focus:border-amber-400 max-w-[210px] truncate">
-                            <option value="">Tria un alumne...</option>
+                        <select id="sel-preview-student" class="bg-slate-900 border border-amber-700/60 text-xs font-bold text-amber-200 rounded-lg px-2.5 py-1 focus:outline-none focus:border-amber-400 max-w-[190px] truncate">
+                            <option value="">Tria un alumne real...</option>
                             ${previewOptionsHtml}
                         </select>
+                        <button id="btn-preview-virtual-demo" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-600/90 hover:bg-indigo-500 text-white text-[11px] font-black border border-indigo-400/50 shadow transition flex items-center gap-1 whitespace-nowrap" title="Simula un alumne virtual avançat (Nivell 4, 825 XP, medalles) sense que aparega mai als rànquings">
+                            <span>🧪</span> Demo Avançat
+                        </button>
                     </div>
                 </div>
                 <div class="flex flex-wrap items-center gap-3">
@@ -369,14 +377,17 @@ function renderNotesTab() {
                     </span>
                 </td>
 
-                <!-- Accions: Insígnies manuals i Simular -->
+                <!-- Accions: Insígnies manuals, Editar i Simular -->
                 <td class="px-2.5 py-2.5 text-center whitespace-nowrap">
                     <div class="flex items-center justify-center gap-1.5">
                         <button data-student-id="${s.id}" title="Assignar o retirar insígnies i mèrits" class="btn-manage-badges px-2.5 py-1 rounded-lg bg-purple-900/70 hover:bg-purple-800 text-purple-200 border border-purple-700/60 font-bold text-[11px] transition hover:scale-105 flex items-center gap-1">
-                            <span>🏅</span> <span>${numBadges > 0 ? `${numBadges} mèrits` : 'Mèrits'}</span>
+                            <span>🏅</span> <span>${numBadges > 0 ? `${numBadges}` : 'Mèrits'}</span>
                         </button>
-                        <button data-student-id="${s.id}" title="Previsualitzar la plataforma com a este alumne" class="btn-preview-student-row px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-amber-900/60 text-slate-300 hover:text-amber-200 border border-slate-700 font-bold text-[11px] transition hover:scale-105 flex items-center gap-1">
-                            <span>👁️</span> Simular
+                        <button data-student-id="${s.id}" title="Editar dades, contrasenya, àlies, monedes o eliminar alumne" class="btn-edit-student-row px-2 py-1 rounded-lg bg-blue-950/70 hover:bg-blue-800 text-blue-200 border border-blue-700/60 font-bold text-[11px] transition hover:scale-105">
+                            ✏️
+                        </button>
+                        <button data-student-id="${s.id}" title="Previsualitzar la plataforma com a este alumne" class="btn-preview-student-row px-2 py-1 rounded-lg bg-slate-800 hover:bg-amber-900/60 text-slate-300 hover:text-amber-200 border border-slate-700 font-bold text-[11px] transition hover:scale-105">
+                            👁️
                         </button>
                     </div>
                 </td>
@@ -441,7 +452,7 @@ function renderNotesTab() {
                     </div>
 
                     <div>
-                        <label class="block text-[11px] font-black text-slate-400 uppercase mb-1">Cerca ràpida</label>
+                        <label class="block text-[11px] font-black text-slate-400 uppercase mb-1">Busca ràpida</label>
                         <input id="input-search-notes" type="text" placeholder="🔍 Nom, NIA o Àlies..." value="${searchQueryNotes}" class="bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 rounded-xl px-3 py-2 w-48 sm:w-56 focus:border-purple-500 focus:outline-none placeholder-slate-500" />
                     </div>
                 </div>
@@ -595,6 +606,172 @@ function renderSupabaseTab() {
     `;
 }
 
+function renderUsuarisTab() {
+    const teacher = state.currentTeacher || state.teachers[0];
+    const isAdmin = teacher.id === 'admin' || teacher.rol === 'admin';
+    const localDemoCount = state.students.filter(s => /^s-(b|c|e|f|g|a|d|test)-/i.test(s.id || '')).length;
+
+    const teachersRowsHtml = state.teachers.map(t => `
+        <tr class="border-b border-slate-800/80 text-xs text-slate-200">
+            <td class="px-3 py-2.5 font-bold text-white">${t.icon || '👨‍🏫'} ${t.nom}</td>
+            <td class="px-3 py-2.5 font-mono text-cyan-300">${t.username}</td>
+            <td class="px-3 py-2.5">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${t.rol === 'admin' || t.id === 'admin' ? 'bg-amber-950 text-amber-300 border border-amber-700/60' : 'bg-purple-950 text-purple-300 border border-purple-700/60'}">
+                    ${t.rol === 'admin' || t.id === 'admin' ? 'Admin' : 'Professor'}
+                </span>
+            </td>
+            <td class="px-3 py-2.5 text-slate-400">${(t.classes || []).join(', ')}</td>
+            <td class="px-3 py-2.5 text-right whitespace-nowrap">
+                <button data-reset-teacher-id="${t.id}" class="btn-admin-reset-teacher-pass px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-blue-900/70 text-blue-300 border border-slate-700 text-[11px] font-bold transition mr-1">
+                    🔑 Canviar clau
+                </button>
+                ${t.id !== 'admin' && t.id !== teacher.id ? `
+                    <button data-del-teacher-id="${t.id}" class="btn-admin-del-teacher px-2 py-1 rounded-lg bg-rose-950/60 hover:bg-rose-800 text-rose-300 hover:text-white border border-rose-800/60 text-[11px] font-bold transition">
+                        🗑️
+                    </button>
+                ` : ''}
+            </td>
+        </tr>
+    `).join('');
+
+    return `
+        <div class="space-y-6">
+            <!-- 1. Canvi de contrasenya personal del docent -->
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl max-w-2xl">
+                <h2 class="text-lg font-black text-white mb-1 flex items-center gap-2">
+                    <span>🔑</span> Canviar la meua contrasenya (${teacher.username})
+                </h2>
+                <p class="text-xs text-slate-400 mb-5">
+                    Actualitza la teua contrasenya privada d'accés. El canvi es guarda directament a la taula <code class="text-purple-300">professors</code> de Supabase.
+                </p>
+
+                <form id="form-change-my-pass" class="space-y-3.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">Contrasenya actual</label>
+                            <input id="my-pass-current" type="password" required placeholder="••••••••" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-100 focus:border-purple-500 focus:outline-none" />
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">Nova contrasenya</label>
+                            <input id="my-pass-new" type="password" required minlength="4" placeholder="Mínim 4 caràcters" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-100 focus:border-purple-500 focus:outline-none" />
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">Repeteix la nova</label>
+                            <input id="my-pass-confirm" type="password" required minlength="4" placeholder="Repeteix-la" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-100 focus:border-purple-500 focus:outline-none" />
+                        </div>
+                    </div>
+                    <div id="my-pass-feedback" class="hidden text-xs p-2.5 rounded-xl border"></div>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-extrabold text-xs shadow-md transition">
+                        Guardar Nova Contrasenya 🔒
+                    </button>
+                </form>
+            </div>
+
+            <!-- 2. Gestió ràpida d'alumnat i neteja de dades demo -->
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+                <h2 class="text-lg font-black text-white mb-1 flex items-center gap-2">
+                    <span>🎒</span> Alumnat i Dades de Prova
+                </h2>
+                <p class="text-xs text-slate-400 mb-4">
+                    Dona d'alta o importa l'alumnat real d'Ítaca/Excel. Per a provar la plataforma com un alumne avançat sense embrutar els rànquings, usa el botó <strong>🧪 Demo Avançat</strong> de la barra superior.
+                </p>
+                <div class="flex flex-wrap items-center gap-3">
+                    <button id="btn-users-add-student" class="px-4 py-2.5 rounded-xl bg-purple-700 hover:bg-purple-600 text-white font-extrabold text-xs shadow transition flex items-center gap-1.5">
+                        <span>👤</span> Afegir Alumne Individual
+                    </button>
+                    <button id="btn-users-bulk-import" class="px-4 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white font-extrabold text-xs shadow transition flex items-center gap-1.5">
+                        <span>📋</span> Importar Llistat d'Ítaca / Excel
+                    </button>
+                    <button id="btn-users-push-cloud" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-xs shadow transition flex items-center gap-1.5" title="Puja a Supabase tots els alumnes reals que estiguen guardats en local">
+                        <span>⬆️</span> Pujar Alumnes Locals a Supabase
+                    </button>
+                    ${localDemoCount > 0 ? `
+                        <button id="btn-users-clear-demo" class="px-4 py-2.5 rounded-xl bg-rose-950/70 hover:bg-rose-800 text-rose-200 hover:text-white border border-rose-700/60 font-extrabold text-xs transition flex items-center gap-1.5">
+                            <span>🧹</span> Eliminar ${localDemoCount} alumnes demo locals
+                        </button>
+                    ` : `
+                        <span class="text-xs font-bold text-emerald-400 bg-emerald-950/50 border border-emerald-700/50 px-3 py-2 rounded-xl">
+                            ✓ Sense alumnes ficticis en memòria
+                        </span>
+                    `}
+                </div>
+            </div>
+
+            <!-- 3. Gestió de Comptes Docents (Només Administrador) -->
+            ${isAdmin ? `
+                <div class="bg-slate-900 border border-purple-900/60 rounded-3xl p-6 sm:p-8 shadow-xl">
+                    <h2 class="text-lg font-black text-white mb-1 flex items-center gap-2">
+                        <span>👨‍🏫</span> Gestió de Comptes Docents (Administrador)
+                    </h2>
+                    <p class="text-xs text-slate-400 mb-5">
+                        Afig nous professors, assigna'ls classes o reinicia les seues contrasenyes a Supabase.
+                    </p>
+
+                    <div class="overflow-x-auto mb-6 border border-slate-800 rounded-2xl">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-950 border-b border-slate-800 text-[11px] uppercase text-slate-400">
+                                    <th class="px-3 py-2.5">Nom</th>
+                                    <th class="px-3 py-2.5">Usuari</th>
+                                    <th class="px-3 py-2.5">Rol</th>
+                                    <th class="px-3 py-2.5">Classes</th>
+                                    <th class="px-3 py-2.5 text-right">Accions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${teachersRowsHtml}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <form id="form-add-teacher" class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-4">
+                        <h3 class="text-sm font-black text-purple-300">➕ Afegir Nou Professor</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Nom visible</label>
+                                <input id="new-teacher-nom" type="text" required placeholder="Ex: Maria López" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-100" />
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Usuari d'accés</label>
+                                <input id="new-teacher-user" type="text" required placeholder="Ex: maria" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-cyan-300" />
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Contrasenya inicial</label>
+                                <input id="new-teacher-pass" type="text" required minlength="4" placeholder="Mínim 4 caràcters" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-amber-300" />
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Rol</label>
+                                <select id="new-teacher-rol" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200">
+                                    <option value="professor">Professor</option>
+                                    <option value="admin">Administrador</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <span class="block text-[11px] font-bold text-slate-400 uppercase mb-1.5">Classes assignades:</span>
+                            <div class="flex flex-wrap gap-3 text-xs text-slate-200">
+                                ${state.classes.map(c => `
+                                    <label class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-xl cursor-pointer">
+                                        <input type="checkbox" name="new-teacher-classes" value="${c.id}" checked class="rounded bg-slate-800 border-slate-600 text-purple-500" />
+                                        <span class="font-bold">${c.nom} (${c.id})</span>
+                                    </label>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div id="add-teacher-feedback" class="hidden text-xs p-2.5 rounded-xl border"></div>
+
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs shadow transition">
+                            Crear Compte Docent ✓
+                        </button>
+                    </form>
+                </div>
+            ` : ''}
+        </div>
+    `;
+}
+
 function setupTabEvents() {
     // Control de classe a la pestanya de control
     document.querySelectorAll('.btn-sel-control-classe').forEach(btn => {
@@ -617,7 +794,8 @@ function setupTabEvents() {
     // Control de desbloqueig de nivells de mecanografia
     document.querySelectorAll('.btn-set-meca-level').forEach(btn => {
         btn.addEventListener('click', () => {
-            const lvl = parseInt(btn.getAttribute('data-meca-set'), 10) || 5;
+            const raw = parseInt(btn.getAttribute('data-meca-set'), 10);
+            const lvl = isNaN(raw) ? 0 : raw;
             state.setMecaMaxUnlockedLevel(lvl);
             sound.playSuccess();
             renderAdmin();
@@ -653,7 +831,7 @@ function setupTabEvents() {
         renderAdmin();
     });
 
-    // Cerca en temps real a la taula de notes
+    // Busca en temps real a la taula de notes
     const searchInput = document.getElementById('input-search-notes');
     if (searchInput) {
         searchInput.addEventListener('input', (e) => {
@@ -694,6 +872,14 @@ function setupTabEvents() {
         });
     });
 
+    // Editar un alumne des de la fila de la taula
+    document.querySelectorAll('.btn-edit-student-row').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const sId = btn.getAttribute('data-student-id');
+            window.dispatchEvent(new CustomEvent('open-edit-student-modal', { detail: { studentId: sId } }));
+        });
+    });
+
     // Previsualització directa d'un alumne des de la fila de la taula
     document.querySelectorAll('.btn-preview-student-row').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -707,6 +893,118 @@ function setupTabEvents() {
         const sId = e.target.value;
         if (sId) {
             state.startPreviewMode(sId);
+        }
+    });
+
+    // Botó de simulació virtual avançada (no apareix mai als rànquings)
+    document.getElementById('btn-preview-virtual-demo')?.addEventListener('click', () => {
+        state.startPreviewMode('__VIRTUAL_DEMO__');
+    });
+
+    // Pestanya Usuaris i Accés: Canvi de contrasenya personal
+    document.getElementById('form-change-my-pass')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const curPass = document.getElementById('my-pass-current').value;
+        const newPass = document.getElementById('my-pass-new').value;
+        const confirmPass = document.getElementById('my-pass-confirm').value;
+        const fb = document.getElementById('my-pass-feedback');
+
+        const showFb = (msg, ok) => {
+            if (!fb) return;
+            fb.className = `text-xs p-2.5 rounded-xl border ${ok ? 'bg-emerald-950/60 border-emerald-700 text-emerald-300' : 'bg-rose-950/60 border-rose-700 text-rose-300'}`;
+            fb.textContent = msg;
+            fb.classList.remove('hidden');
+        };
+
+        if (newPass !== confirmPass) {
+            showFb('Les dos noves contrasenyes no coincideixen.', false);
+            sound.playError();
+            return;
+        }
+
+        const res = await state.changeTeacherPassword(state.currentTeacher.id, curPass, newPass);
+        if (res.ok) {
+            showFb('✅ Contrasenya actualitzada i guardada correctament!', true);
+            sound.playSuccess();
+            e.target.reset();
+        } else {
+            showFb(res.error || 'Error canviant la contrasenya.', false);
+            sound.playError();
+        }
+    });
+
+    // Pestanya Usuaris i Accés: Botons d'alumnat i neteja demo
+    document.getElementById('btn-users-add-student')?.addEventListener('click', () => {
+        window.dispatchEvent(new CustomEvent('open-add-student-modal', { detail: { classeId: selectedClasseForControl } }));
+    });
+    document.getElementById('btn-users-bulk-import')?.addEventListener('click', () => {
+        window.dispatchEvent(new CustomEvent('open-bulk-import-modal', { detail: { classeId: selectedClasseForControl } }));
+    });
+    document.getElementById('btn-users-clear-demo')?.addEventListener('click', () => {
+        if (confirm('Vols eliminar tots els alumnes ficticis de prova de la memòria local per a deixar només el teu alumnat real?')) {
+            const n = state.clearLocalDemoStudents();
+            sound.playSuccess();
+            alert(`✅ S'han eliminat ${n} alumnes de prova locals. Recorda que sempre pots usar «🧪 Demo Avançat» per a provar sense embrutar els rànquings!`);
+            renderAdmin();
+        }
+    });
+
+    // Pestanya Usuaris i Accés: Gestió de comptes docents (Admin)
+    document.querySelectorAll('.btn-admin-reset-teacher-pass').forEach(btn => {
+        btn.addEventListener('click', async () => {
+            const tId = btn.getAttribute('data-reset-teacher-id');
+            const newPass = prompt(`Introdueix la nova contrasenya per a l'usuari docent "${tId}" (mínim 4 caràcters):`);
+            if (!newPass) return;
+            const res = await state.changeTeacherPassword(tId, '', newPass, true);
+            if (res.ok) {
+                sound.playSuccess();
+                alert(`✅ Contrasenya de "${tId}" actualitzada a Supabase!`);
+            } else {
+                sound.playError();
+                alert(res.error || 'Error actualitzant contrasenya.');
+            }
+        });
+    });
+
+    document.querySelectorAll('.btn-admin-del-teacher').forEach(btn => {
+        btn.addEventListener('click', async () => {
+            const tId = btn.getAttribute('data-del-teacher-id');
+            if (!confirm(`Segur que vols desactivar el compte docent "${tId}"?`)) return;
+            const res = await state.deactivateTeacher(tId);
+            if (res.ok) {
+                sound.playClick();
+                renderAdmin();
+            } else {
+                alert(res.error || 'No s\'ha pogut desactivar.');
+            }
+        });
+    });
+
+    document.getElementById('form-add-teacher')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nom = document.getElementById('new-teacher-nom').value;
+        const username = document.getElementById('new-teacher-user').value;
+        const password = document.getElementById('new-teacher-pass').value;
+        const rol = document.getElementById('new-teacher-rol').value;
+        const classes = Array.from(document.querySelectorAll('input[name="new-teacher-classes"]:checked')).map(cb => cb.value);
+        const fb = document.getElementById('add-teacher-feedback');
+
+        const res = await state.addOrUpdateTeacher({ username, nom, password, rol, classes });
+        if (res.ok) {
+            sound.playSuccess();
+            if (fb) {
+                fb.className = 'text-xs p-2.5 rounded-xl border bg-emerald-950/60 border-emerald-700 text-emerald-300';
+                fb.textContent = `✅ Compte docent "${res.teacher.username}" creat i guardat a Supabase!`;
+                fb.classList.remove('hidden');
+            }
+            setTimeout(() => renderAdmin(), 700);
+        } else {
+            sound.playError();
+            if (fb) {
+                fb.className = 'text-xs p-2.5 rounded-xl border bg-rose-950/60 border-rose-700 text-rose-300';
+                fb.textContent = res.error || 'Error creant el compte.';
+                fb.classList.remove('hidden');
+            }
         }
     });
 
@@ -1056,7 +1354,7 @@ export function showImportPuntsAulesModal() {
                 <div class="text-center mb-5">
                     <div class="w-14 h-14 mx-auto mb-2 bg-gradient-to-tr from-amber-600 to-purple-600 rounded-2xl flex items-center justify-center text-2xl shadow-lg shadow-purple-500/30">📁</div>
                     <h2 class="text-xl font-black text-white">Importar o Actualitzar Punts d'Aules (Bloc 1)</h2>
-                    <p class="text-xs text-purple-300/70 mt-1">Enganxa les qualificacions d'Aules o Excel per a actualitzar els alumnes en bloc</p>
+                    <p class="text-xs text-purple-300/70 mt-1">Apega les qualificacions d'Aules o Excel per a actualitzar els alumnes en bloc</p>
                 </div>
 
                 <form id="form-import-aules" class="space-y-4">
@@ -1327,7 +1625,7 @@ export function showBulkBadgeModal() {
     });
 
     document.getElementById('btn-bulk-badge-revoke')?.addEventListener('click', () => {
-        if (confirm('Segur que vols retirar aquesta insígnia dels alumnes seleccionats?')) {
+        if (confirm('Segur que vols retirar esta insígnia dels alumnes seleccionats?')) {
             executeBulkSelected(true);
         }
     });

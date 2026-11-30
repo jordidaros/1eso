@@ -48,6 +48,10 @@ $section8 = @'
 
     function renderApp() {
         renderNavbar();
+        if (!state.isAuthenticated()) {
+            renderLoginGate();
+            return;
+        }
         switch (state.currentView) {
             case 'dashboard': renderDashboard(); break;
             case 'repte': renderRepteEngine(); break;

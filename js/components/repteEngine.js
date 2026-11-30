@@ -785,7 +785,7 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                                     🔒 Bloc 2: Dispositius
                                 </div>
                                 <div class="p-2 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-400 text-[11px] font-bold">
-                                    Bloc 3: Cerca
+                                    Bloc 3: Buscadors
                                 </div>
                                 <div class="p-2 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-400 text-[11px] font-bold">
                                     Bloc 4: Presentacions
@@ -989,7 +989,7 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                                 <span class="px-1.5 py-0.5 rounded bg-slate-800">G</span><span class="px-1.5 py-0.5 rounded bg-slate-800">H</span>
                                 <span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-black shadow">J</span><span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-black shadow">K</span><span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-black shadow">L</span><span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-black shadow">Ñ</span>
                             </div>
-                            <span class="text-[9px] text-amber-400 font-sans block mt-1">Col·locació dels 8 dits a la fila guia: aprèn a escriure sense mirar el teclat!</span>
+                            <span class="text-[9px] text-amber-400 font-sans block mt-1">Col·locació dels 8 dits a la fila guia: aprén a escriure sense mirar el teclat!</span>
                         </div>
                     </div>
                 </div>
@@ -1606,7 +1606,7 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                             <span class="text-xs font-bold text-emerald-400 bg-emerald-950 border border-emerald-700/60 px-3 py-1 rounded-xl">✓ Associat</span>
                         ` : `
                             <button data-drecera-idx="${dIdx}" class="btn-drecera-confirm text-xs px-3 py-1.5 rounded-xl bg-blue-600/30 border border-blue-500/50 text-blue-300 hover:bg-blue-600 hover:text-white transition font-bold">
-                                Clica per confirmar
+                                Clica per a confirmar
                             </button>
                         `}
                     </div>
@@ -1665,7 +1665,7 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                             ${currentTree.length > 0 ? `<button id="btn-tree-reset" class="text-[11px] font-bold text-amber-400 hover:text-amber-200 transition">🔄 Reiniciar</button>` : ''}
                         </div>
                         <div class="space-y-1.5">
-                            ${currentTree.length > 0 ? treeSlotsHtml : '<span class="text-xs text-slate-500 italic">Clica sobre les targetes de dalt per col·locar-les en ordre...</span>'}
+                            ${currentTree.length > 0 ? treeSlotsHtml : '<span class="text-xs text-slate-500 italic">Clica sobre les targetes de dalt per a col·locar-les en ordre...</span>'}
                         </div>
                         ${isTreeDone ? '<div class="mt-2.5 text-xs font-bold text-emerald-400">✓ Excel·lent! Jerarquia de OneDrive correcta.</div>' : (currentTree.length === 4 ? '<div class="mt-2.5 text-xs font-bold text-rose-400">❌ Ordre incorrecte. Clica a «Reiniciar» per a tornar-ho a provar!</div>' : '')}
                     </div>
@@ -1817,7 +1817,7 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                             <span class="text-3xl">🔓</span>
                             <div>
                                 <h4 class="text-sm font-black text-emerald-300">Fase 3 Superada amb Èxit!</h4>
-                                <p class="text-xs text-slate-300">Classificació 100% impecable. Ja pots accedir al Test de Mestria Final per guanyar els teus +50 XP!</p>
+                                <p class="text-xs text-slate-300">Classificació 100% impecable. Ja pots accedir al Test de Mestria Final per a guanyar els teus +50 XP!</p>
                             </div>
                         </div>
                         <button id="btn-next-phase-3" class="px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-extrabold text-xs shadow-lg transition">
@@ -2038,6 +2038,7 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
             localStorage.setItem(maxPhaseKey, maxPhase.toString());
             localStorage.setItem(activePhaseKey, '2');
             renderEscapeRoom(main, currentBloc, currentRepte);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     }
 
@@ -2116,6 +2117,7 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
             localStorage.setItem(maxPhaseKey, maxPhase.toString());
             localStorage.setItem(activePhaseKey, '3');
             renderEscapeRoom(main, currentBloc, currentRepte);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     }
 
@@ -2157,6 +2159,7 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
             localStorage.setItem(maxPhaseKey, maxPhase.toString());
             localStorage.setItem(activePhaseKey, '4');
             renderEscapeRoom(main, currentBloc, currentRepte);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         });
     }
 
@@ -2188,7 +2191,7 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                     answeredAll = false;
                     if (fb) {
                         fb.className = 'final-q-feedback mt-2.5 p-2.5 rounded-xl text-xs font-semibold bg-rose-950/60 border border-rose-700/60 text-rose-300';
-                        fb.textContent = '⚠️ Respon a aquesta pregunta abans d\'entregar!';
+                        fb.textContent = '⚠️ Respon a esta pregunta abans d\'entregar!';
                         fb.classList.remove('hidden');
                     }
                     return;

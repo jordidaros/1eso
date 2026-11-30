@@ -71,7 +71,7 @@ function renderMecaExerciseView(main, navTabsHtml, student) {
             `;
         } else {
             return `
-                <button data-locked-level="${idx + 1}" class="btn-locked-level px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-950/70 border border-slate-800 text-slate-500 opacity-60 cursor-not-allowed flex items-center gap-1" title="Aquest nivell està bloquejat pel professor (Disponibles de l'1 al ${maxUnlocked})">
+                <button data-locked-level="${idx + 1}" class="btn-locked-level px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-950/70 border border-slate-800 text-slate-500 opacity-60 cursor-not-allowed flex items-center gap-1" title="Este nivell està bloquejat pel professor (Disponibles de l'1 al ${maxUnlocked})">
                     <span>🔒</span> Nivell ${idx + 1}
                 </button>
             `;
@@ -171,7 +171,7 @@ function renderMecaExerciseView(main, navTabsHtml, student) {
 
                 <div class="mt-4 text-center">
                     <span class="text-xs text-slate-400 flex items-center justify-center gap-2">
-                        <span>💡</span> Fes clic sobre la caixa de text i comença a escriure. Usa les dues mans a la fila guia!
+                        <span>💡</span> Fes clic sobre la caixa de text i comença a escriure. Usa les dos mans a la fila guia!
                     </span>
                 </div>
             </div>
