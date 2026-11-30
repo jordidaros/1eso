@@ -276,6 +276,13 @@ export function renderVitrina() {
 
     main.innerHTML = `
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in">
+            <!-- Barra superior amb botó arrere -->
+            <div class="flex items-center justify-between gap-4 mb-4">
+                <button id="btn-vitrina-top-back" class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-700/80 px-3.5 py-2 rounded-xl border border-slate-700 transition">
+                    ← Arrere
+                </button>
+            </div>
+
             <!-- Capçalera Hero de la Vitrina -->
             <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-950 via-slate-900 to-blue-950 border border-slate-800 p-6 sm:p-8 mb-8 shadow-2xl">
                 <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
@@ -366,9 +373,14 @@ export function renderVitrina() {
         </div>
     `;
 
+    document.getElementById('btn-vitrina-top-back')?.addEventListener('click', () => {
+        sound.playClick();
+        state.goBack();
+    });
+
     document.getElementById('btn-vitrina-tornar')?.addEventListener('click', () => {
         sound.playClick();
-        state.setView('dashboard');
+        state.goBack();
     });
 
     document.getElementById('btn-toggle-penalties-guide')?.addEventListener('click', () => {

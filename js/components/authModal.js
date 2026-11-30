@@ -101,7 +101,7 @@ export function showLoginModal() {
         const res = state.loginStudent('10829999', 'ies1234');
         if (res.ok) {
             closeModal();
-            state.setView('vitrina');
+            state.setView('dashboard');
             setTimeout(() => checkAndShowStudentNewsModal(res.student), 300);
         }
     });
@@ -682,21 +682,27 @@ export function showStudentNewsModal(newsData) {
                     ${badgesHtml}
                 </div>
 
-                <div class="pt-4 mt-2 border-t border-slate-800">
-                    <button id="btn-ack-news" type="button" class="w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-extrabold text-xs sm:text-sm py-3.5 rounded-2xl shadow-xl hover:scale-[1.02] transition-all flex items-center justify-center gap-2 cursor-pointer">
-                        <span>🚀</span> Fantàstic, anar a la Missió!
+                <div class="pt-4 mt-2 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button id="btn-ack-news-mission" type="button" class="w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-extrabold text-xs sm:text-sm py-3.5 px-4 rounded-2xl shadow-xl hover:scale-[1.02] transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <span>🚀</span> Tornar a la Missió
+                    </button>
+                    <button id="btn-ack-news-vitrina" type="button" class="w-full bg-gradient-to-r from-amber-600 via-purple-600 to-indigo-600 hover:from-amber-500 hover:to-purple-500 text-white font-extrabold text-xs sm:text-sm py-3.5 px-4 rounded-2xl shadow-xl hover:scale-[1.02] transition-all flex items-center justify-center gap-2 cursor-pointer border border-amber-400/50">
+                        <span>🏆</span> Veure la Vitrina
                     </button>
                 </div>
             </div>
         </div>
     `;
 
-    const markAsNotified = () => {
+    const markAsNotified = (destination = null) => {
         container.innerHTML = '';
         try { sound.playClick?.(); } catch(e) {}
 
         // No persistir canvis si és una simulació del professor
-        if (state.previewStudent) return;
+        if (state.previewStudent) {
+            if (destination) state.setView(destination);
+            return;
+        }
 
         try {
             const pts = state.getStudentPoints(student);
@@ -715,13 +721,18 @@ export function showStudentNewsModal(newsData) {
         } catch(err) {
             console.warn('Error actualitzant estat notificat:', err);
         }
+
+        if (destination) {
+            state.setView(destination);
+        }
     };
 
     // Enllaçar esdeveniments de tancament immediatament
-    document.getElementById('modal-close-news')?.addEventListener('click', markAsNotified);
-    document.getElementById('btn-ack-news')?.addEventListener('click', markAsNotified);
+    document.getElementById('modal-close-news')?.addEventListener('click', () => markAsNotified('dashboard'));
+    document.getElementById('btn-ack-news-mission')?.addEventListener('click', () => markAsNotified('dashboard'));
+    document.getElementById('btn-ack-news-vitrina')?.addEventListener('click', () => markAsNotified('vitrina'));
     document.getElementById('modal-news-backdrop')?.addEventListener('click', (e) => {
-        if (e.target.id === 'modal-news-backdrop') markAsNotified();
+        if (e.target.id === 'modal-news-backdrop') markAsNotified('dashboard');
     });
 
     // So de celebració protegit

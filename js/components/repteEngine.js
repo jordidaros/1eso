@@ -253,7 +253,7 @@ export function renderRepteEngine() {
             <!-- Barra superior de navegació del repte -->
             <div class="flex items-center justify-between gap-4 mb-6">
                 <button id="btn-back-dashboard" class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-700/80 px-3.5 py-2 rounded-xl border border-slate-700 transition">
-                    ← Tornar al Mapa
+                    ← Arrere
                 </button>
                 <div class="flex items-center gap-2">
                     <div class="flex items-center gap-1.5">
@@ -309,7 +309,7 @@ export function renderRepteEngine() {
 
     document.getElementById('btn-back-dashboard')?.addEventListener('click', () => {
         sound.playClick();
-        state.setView('dashboard');
+        state.goBack();
     });
 
     document.getElementById('btn-submit-repte')?.addEventListener('click', () => {
@@ -661,16 +661,425 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
     const passos = currentRepte.passosTour || [];
     const quiz = currentRepte.quizTour || [];
 
+    // Definició dels mockups visuals enriquits per a cadascun dels 6 passos
+    const renderVisualMockupForStep = (pasNum) => {
+        if (pasNum === 1) {
+            return `
+                <div class="mt-4 p-3.5 sm:p-4 rounded-2xl bg-slate-950/80 border border-blue-500/40 shadow-inner">
+                    <div class="flex items-center justify-between text-[11px] font-black uppercase tracking-wider text-blue-300 mb-2">
+                        <span>🔍 Captura Visual: La Barra Superior D'Esquerra a Dreta</span>
+                        <span class="text-amber-400 font-bold">Tres Zones Clau</span>
+                    </div>
+
+                    <!-- Mockup fidel de la barra -->
+                    <div class="flex flex-col lg:flex-row items-center justify-between gap-2.5 p-3 rounded-2xl bg-slate-900 border border-slate-800 shadow-md">
+                        <!-- Zona 1: Arrere i Inici -->
+                        <div class="flex items-center gap-2 p-1.5 rounded-xl bg-blue-950/60 border border-blue-500/50" title="Zona 1: Botó Arrere i Logotip per tornar al Tauler">
+                            <span class="px-2 py-1 rounded-lg bg-slate-800 text-slate-200 border border-slate-700 text-[10px] font-black">⬅️ Arrere</span>
+                            <span class="text-xl">⚡</span>
+                            <div class="text-left">
+                                <span class="text-xs font-black text-blue-200 block leading-tight">RELACIONS DIGITALS</span>
+                                <span class="text-[9px] text-slate-400 font-semibold">1r ESO • Inici ➔</span>
+                            </div>
+                        </div>
+
+                        <!-- Zona 2: Enllaços en 1 única paraula -->
+                        <div class="flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-xl bg-slate-800/60 border border-slate-700/60" title="Zona 2: Accessos directes de navegació">
+                            <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-[11px] font-extrabold shadow-sm">🗺️ Reptes</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-amber-300 border border-amber-600/40 text-[11px] font-bold">⌨️ Gimnàs</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-indigo-300 border border-indigo-600/40 text-[11px] font-bold">🏆 Rànquing</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-purple-300 border border-purple-600/40 text-[11px] font-bold">🏅 Vitrina</span>
+                        </div>
+
+                        <!-- Zona 3: Perfil compacte amb punts baix de la barra -->
+                        <div class="flex items-center gap-2 p-1.5 rounded-xl bg-indigo-950/60 border border-indigo-500/50" title="Zona 3: El teu perfil, rang, medalla destacada i àlies protegit">
+                            <span class="text-xs p-1 rounded bg-slate-800 text-slate-300" title="Control de So">🔊</span>
+                            <span class="text-xl" title="El teu Avatar">🤖</span>
+                            <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-950 font-black text-amber-400 border border-amber-500 shadow-sm" title="Emblema de Rang N1-N12">👑 N1</span>
+                            <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-950/90 text-amber-300 border border-amber-500/80 font-black flex items-center gap-0.5 shadow-sm" title="Insígnia Destacada Pública">
+                                <span>⭐</span> Destacada
+                            </span>
+                            <div class="text-left min-w-[85px]">
+                                <div class="flex items-center gap-1">
+                                    <span class="text-xs font-black text-white">CiberJoan</span>
+                                    <span class="text-[9px] px-1 rounded bg-blue-900 text-blue-200 font-bold">1B</span>
+                                </div>
+                                <span class="text-[10px] text-amber-400 font-black block leading-none">⚡ 150 XP</span>
+                                <div class="w-full bg-slate-950 rounded-full h-1 mt-1 border border-slate-700 overflow-hidden">
+                                    <div class="bg-gradient-to-r from-blue-500 to-emerald-400 h-1 w-3/4"></div>
+                                </div>
+                                <span class="text-[8px] text-slate-400 font-medium tracking-tight block mt-0.5">Falten 50 XP per a N2</span>
+                            </div>
+                            <span class="text-[10px] text-slate-400 px-1.5 py-0.5 rounded bg-slate-800 font-semibold">Eixir</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-2.5 p-2.5 rounded-xl bg-emerald-950/50 border border-emerald-500/40 text-emerald-200 text-xs flex items-center gap-2">
+                        <span class="text-base">🛡️</span>
+                        <span><strong>Privadesa Protegida:</strong> A la barra apareix sempre el teu <u>Àlies i Grup</u> (mai el teu nom real ni el teu NIA públicament) per protegir la teua identitat digital davant de la resta de companys!</span>
+                    </div>
+
+                    <!-- Mini Activitat Interactiva de Relacionar del Pas 1 -->
+                    <div class="mt-4 p-4 rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950/40 to-slate-900 border border-indigo-500/50 shadow-lg">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-3 pb-2 border-b border-indigo-900/50">
+                            <div>
+                                <h5 class="text-xs sm:text-sm font-black text-white flex items-center gap-2">
+                                    <span>🧩</span> Activitat Pràctica: Relaciona cada part de la Barra amb la seua funció
+                                </h5>
+                                <p class="text-[11px] text-slate-300 mt-0.5">Clica sobre un element de l'esquerra i després clica la seua funció corresponent a la dreta per a emparellar-los:</p>
+                            </div>
+                            <span id="match-counter" class="text-xs font-black px-3 py-1 rounded-full bg-indigo-900 text-indigo-200 border border-indigo-400/50 whitespace-nowrap shadow-sm">
+                                0 / 8 Parelles
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="match-activity-grid">
+                            <!-- Columna Elements -->
+                            <div class="space-y-2" id="match-col-items"></div>
+                            <!-- Columna Definicions -->
+                            <div class="space-y-2" id="match-col-defs"></div>
+                        </div>
+
+                        <div id="match-success-banner" class="hidden mt-3 p-3 rounded-xl bg-emerald-950/90 border border-emerald-500 text-emerald-200 text-xs font-bold text-center animate-fade-in shadow-lg">
+                            🎉 Enhorabona! Has dominat i relacionat correctament tots els elements de la barra superior!
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        if (pasNum === 2) {
+            return `
+                <div class="mt-4 p-3.5 sm:p-4 rounded-2xl bg-slate-950/80 border border-indigo-500/40 shadow-inner">
+                    <div class="flex items-center justify-between text-[11px] font-black uppercase tracking-wider text-indigo-300 mb-2">
+                        <span>🔍 Captura Visual: Com accedir i utilitzar el Tauler de Reptes</span>
+                        <span class="text-cyan-400">Accés: «🗺️ Reptes» o Logotip ⚡</span>
+                    </div>
+
+                    <!-- Mockup de l'Hero i Pestanyes de Blocs -->
+                    <div class="space-y-3 p-3 rounded-2xl bg-slate-900 border border-slate-800">
+                        <!-- Botó Hero Destacat -->
+                        <div class="p-3.5 rounded-xl bg-gradient-to-r from-blue-900/80 via-indigo-900/80 to-purple-900/80 border-2 border-amber-400 shadow-lg relative overflow-hidden flex flex-col sm:flex-row items-center justify-between gap-3">
+                            <div class="text-left">
+                                <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-bold inline-block mb-1">
+                                    ⭐ BOTÓ D'ACCIÓ RÀPIDA (HERO)
+                                </span>
+                                <h5 class="text-sm font-black text-white leading-tight">Accés Immediat al Repte de hui</h5>
+                                <p class="text-[11px] text-blue-200">En 1 sol clic comences a treballar directament sense perdre temps buscant!</p>
+                            </div>
+                            <span class="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-black text-xs shadow-md border border-blue-400/50 whitespace-nowrap animate-pulse">
+                                🚀 Començar el Repte de hui ➔
+                            </span>
+                        </div>
+
+                        <!-- Selector de Blocs -->
+                        <div class="pt-2">
+                            <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 block mb-1.5">
+                                📂 Navegació per Blocs del Curs (5 Pestanyes Sense Scroll):
+                            </span>
+                            <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-center">
+                                <div class="p-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-[11px] font-black border-2 border-cyan-400 shadow-md">
+                                    ✨ Bloc 1: Identitat (Actiu)
+                                </div>
+                                <div class="p-2 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-400 text-[11px] font-bold">
+                                    🔒 Bloc 2: Dispositius
+                                </div>
+                                <div class="p-2 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-400 text-[11px] font-bold">
+                                    Bloc 3: Cerca
+                                </div>
+                                <div class="p-2 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-400 text-[11px] font-bold">
+                                    Bloc 4: Presentacions
+                                </div>
+                                <div class="p-2 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-400 text-[11px] font-bold">
+                                    Bloc 5: Codi
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Targeta de Repte d'Exemple -->
+                        <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-between text-left">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-xl">🗺️</span>
+                                <div>
+                                    <span class="text-xs font-bold text-white block">Repte 0: Tour Virtual</span>
+                                    <span class="text-[10px] text-slate-400">Recorregut interactiu i coneixement de la plataforma</span>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-blue-950/80 text-blue-300 border border-blue-600 text-xs font-black">
+                                ⚡ +25 XP
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        if (pasNum === 3) {
+            return `
+                <div class="mt-4 p-3.5 sm:p-4 rounded-2xl bg-slate-950/80 border border-amber-500/40 shadow-inner">
+                    <div class="flex items-center justify-between text-[11px] font-black uppercase tracking-wider text-amber-300 mb-2">
+                        <span>🔍 Captura Visual: On polsar per anar a la Vitrina i Destacar Medalles</span>
+                        <span class="text-amber-400">Dos accessos directes</span>
+                    </div>
+
+                    <!-- Indicador d'on clicar a la barra -->
+                    <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 mb-3">
+                        <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 block mb-1.5">
+                            👆 On has de polsar a la Barra Superior per entrar a la teua Vitrina:
+                        </span>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-950 border-2 border-purple-400 text-purple-200 text-xs font-black ring-4 ring-purple-500/30">
+                                <span>🏅</span> Enllaç «Vitrina» a la barra
+                            </div>
+                            <span class="text-xs text-slate-500 font-bold">o també</span>
+                            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-950 border-2 border-amber-400 text-amber-300 text-xs font-black ring-4 ring-amber-500/30">
+                                <span>👑</span> Sobre el teu Emblema de Rang / Estrela
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mockup de la Targeta d'Insígnia amb botó Destacar -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-2xl bg-slate-900 border border-slate-800">
+                        <div class="p-3 rounded-xl bg-gradient-to-b from-purple-950/50 to-slate-900 border border-purple-500/60 shadow-lg relative flex flex-col justify-between">
+                            <div class="absolute -top-2 -right-2 px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-black text-[9px] shadow flex items-center gap-1">
+                                <span>⭐</span> Destacada Pública
+                            </div>
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-12 h-12 rounded-xl bg-slate-950 border border-amber-400 flex items-center justify-center text-2xl shadow">
+                                    🛡️
+                                </div>
+                                <div class="text-left">
+                                    <span class="text-xs font-black text-white block">Mentor Digital</span>
+                                    <span class="text-[10px] text-amber-300 font-bold">+50 XP • Mèrit Especial</span>
+                                </div>
+                            </div>
+                            <button type="button" class="mt-2 w-full py-1.5 rounded-lg bg-amber-500/20 text-amber-300 border-2 border-amber-400 text-xs font-black flex items-center justify-center gap-1 ring-2 ring-amber-400/50 animate-pulse">
+                                <span>⭐</span> Insígnia Destacada (Visible per tots)
+                            </button>
+                        </div>
+
+                        <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800 opacity-60 flex flex-col justify-between text-left">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center text-xl text-slate-500">
+                                    🔒
+                                </div>
+                                <div>
+                                    <span class="text-xs font-bold text-slate-400 block">Velocista de Teclat</span>
+                                    <span class="text-[10px] text-slate-500">Supera 10 nivells de mecanografia</span>
+                                </div>
+                            </div>
+                            <span class="text-[10px] font-bold text-slate-500 py-1">🔒 Bloquejada (Pendent d'assolir)</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        if (pasNum === 4) {
+            return `
+                <div class="mt-4 p-3.5 sm:p-4 rounded-2xl bg-slate-950/80 border border-emerald-500/40 shadow-inner">
+                    <div class="flex items-center justify-between text-[11px] font-black uppercase tracking-wider text-emerald-300 mb-2">
+                        <span>🔍 Captura Visual: El Rànquing, el Podi i els Filtres Avançats</span>
+                        <span class="text-teal-400">Accés: «🏆 Rànquing»</span>
+                    </div>
+
+                    <div class="space-y-3 p-3 rounded-2xl bg-slate-900 border border-slate-800 text-left">
+                        <!-- Podi de 3 Columnes Mockup -->
+                        <div class="grid grid-cols-3 gap-2 max-w-sm mx-auto text-center items-end py-2">
+                            <div class="p-2 rounded-xl bg-slate-800/90 border border-slate-700 h-24 flex flex-col justify-between">
+                                <span class="text-lg">🥈</span>
+                                <span class="text-[10px] font-extrabold text-white truncate">PixelMarc</span>
+                                <span class="text-[10px] font-black text-amber-400">250 XP</span>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-gradient-to-b from-amber-950/70 to-slate-900 border-2 border-amber-400 h-28 flex flex-col justify-between shadow-lg">
+                                <span class="text-xl">🥇</span>
+                                <span class="text-[11px] font-black text-amber-300 truncate">CiberJoan ⭐</span>
+                                <span class="text-xs font-black text-amber-400">325 XP</span>
+                            </div>
+                            <div class="p-2 rounded-xl bg-slate-800/90 border border-slate-700 h-20 flex flex-col justify-between">
+                                <span class="text-lg">🥉</span>
+                                <span class="text-[10px] font-extrabold text-white truncate">TecnoLaura</span>
+                                <span class="text-[10px] font-black text-amber-400">200 XP</span>
+                            </div>
+                        </div>
+
+                        <!-- Filtres Explicats -->
+                        <div class="border-t border-slate-800 pt-2.5">
+                            <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 block mb-1">
+                                🔘 Filtres del Rànquing:
+                            </span>
+                            <div class="flex flex-wrap gap-1.5 mb-2.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[10px] font-bold">🌍 Global 1r d'ESO</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-bold">🏫 La meua Classe (BCE/FG/AD)</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-bold">👥 El meu Grup (1B, 1C...)</span>
+                            </div>
+
+                            <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 block mb-1">
+                                🔘 Filtres de la Vitrina:
+                            </span>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2 py-0.5 rounded-md bg-purple-900/60 text-purple-200 border border-purple-700 text-[9px] font-bold">Totes</span>
+                                <span class="px-2 py-0.5 rounded-md bg-emerald-900/60 text-emerald-200 border border-emerald-700 text-[9px] font-bold">Meues (18/60)</span>
+                                <span class="px-2 py-0.5 rounded-md bg-indigo-900/60 text-indigo-200 border border-indigo-700 text-[9px] font-bold">👑 Nivells N1-N12</span>
+                                <span class="px-2 py-0.5 rounded-md bg-amber-900/60 text-amber-200 border border-amber-700 text-[9px] font-bold">🏆 Blocs i PRO</span>
+                                <span class="px-2 py-0.5 rounded-md bg-blue-900/60 text-blue-200 border border-blue-700 text-[9px] font-bold">💻 Curriculars</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        if (pasNum === 5) {
+            return `
+                <div class="mt-4 p-3.5 sm:p-4 rounded-2xl bg-slate-950/80 border border-pink-500/40 shadow-inner">
+                    <div class="flex items-center justify-between text-[11px] font-black uppercase tracking-wider text-pink-300 mb-2">
+                        <span>🔍 Captura Visual: El Gimnàs i les Normes d'Aula</span>
+                        <span class="text-rose-400 font-bold">Accés: «⌨️ Gimnàs»</span>
+                    </div>
+
+                    <!-- Avís de gimnàs en preparació -->
+                    <div class="p-3 rounded-xl bg-amber-950/60 border border-amber-500/70 text-amber-200 text-xs mb-3 flex items-start gap-2.5 text-left shadow-md">
+                        <span class="text-xl shrink-0">🚧</span>
+                        <div>
+                            <strong class="text-white block mb-0.5 uppercase tracking-wide">PRÒXIMAMENT DISPONIBLE:</strong>
+                            El Gimnàs està actualment en fase de preparació i ampliació pel professor. S'obrirà pròximament a mesura que avance el curs!
+                        </div>
+                    </div>
+
+                    <!-- Avís de norma d'aula estricta -->
+                    <div class="p-3 rounded-xl bg-rose-950/60 border border-rose-600/70 text-rose-200 text-xs mb-3 flex items-start gap-2.5 text-left">
+                        <span class="text-xl shrink-0">⛔</span>
+                        <div>
+                            <strong class="text-rose-300 block mb-0.5 uppercase tracking-wide">NORMA D'OR DE L'AULA D'INFORMÀTICA:</strong>
+                            El Gimnàs és una eina d'ampliació pedagògica <u>ÚNICAMENT permesa quan ja has acabat i entregat la tasca de classe</u>. Si no has finalitzat el repte de hui, està prohibit obrir el gimnàs!
+                        </div>
+                    </div>
+
+                    <!-- Mockup de nivells i teclat -->
+                    <div class="p-3 rounded-2xl bg-slate-900 border border-slate-800 text-left">
+                        <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 block mb-1.5">
+                            ⌨️ Selector dels 15 Nivells (Desbloquejats en blocs de 5 en 5 pel professor):
+                        </span>
+                        <div class="flex flex-wrap gap-1.5 mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-500 border border-slate-800 text-xs font-bold flex items-center gap-1 opacity-70">
+                                🔒 Nivell 1 (Pendent d'obrir)
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-500 border border-slate-800 text-xs font-bold flex items-center gap-1 opacity-70">
+                                🔒 Nivell 2
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-500 border border-slate-800 text-xs font-bold flex items-center gap-1 opacity-70">
+                                🔒 Nivell 3
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-500 border border-slate-800 text-xs font-bold flex items-center gap-1 opacity-70">
+                                🔒 Nivell 4
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-500 border border-slate-800 text-xs font-bold flex items-center gap-1 opacity-70">
+                                🔒 Nivell 5
+                            </span>
+                        </div>
+
+                        <!-- Mini Teclat visual QWERTY de colors -->
+                        <div class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 text-center font-mono text-[10px] text-slate-300">
+                            <div class="flex justify-center gap-1 mb-1">
+                                <span class="px-1.5 py-0.5 rounded bg-slate-800">Q</span><span class="px-1.5 py-0.5 rounded bg-slate-800">W</span><span class="px-1.5 py-0.5 rounded bg-slate-800">E</span><span class="px-1.5 py-0.5 rounded bg-slate-800">R</span><span class="px-1.5 py-0.5 rounded bg-slate-800">T</span><span class="px-1.5 py-0.5 rounded bg-slate-800">Y</span><span class="px-1.5 py-0.5 rounded bg-slate-800">U</span><span class="px-1.5 py-0.5 rounded bg-slate-800">I</span><span class="px-1.5 py-0.5 rounded bg-slate-800">O</span><span class="px-1.5 py-0.5 rounded bg-slate-800">P</span>
+                            </div>
+                            <div class="flex justify-center gap-1 mb-1">
+                                <span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-black shadow">A</span><span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-black shadow">S</span><span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-black shadow">D</span><span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-black shadow">F</span>
+                                <span class="px-1.5 py-0.5 rounded bg-slate-800">G</span><span class="px-1.5 py-0.5 rounded bg-slate-800">H</span>
+                                <span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-black shadow">J</span><span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-black shadow">K</span><span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-black shadow">L</span><span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-black shadow">Ñ</span>
+                            </div>
+                            <span class="text-[9px] text-amber-400 font-sans block mt-1">Col·locació dels 8 dits a la fila guia: aprèn a escriure sense mirar el teclat!</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        if (pasNum === 6) {
+            return `
+                <div class="mt-4 p-3.5 sm:p-4 rounded-2xl bg-slate-950/80 border border-yellow-500/40 shadow-inner">
+                    <div class="flex items-center justify-between text-[11px] font-black uppercase tracking-wider text-yellow-300 mb-2">
+                        <span>🔍 Captura Visual: El Sistema de Monedes Digitals i Privilegis d'Aula</span>
+                        <span class="text-amber-400 font-bold">Futur Desenvolupament 🪙</span>
+                    </div>
+
+                    <div class="space-y-3 p-3.5 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-yellow-950/40 border border-amber-500/50 text-left">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-400 to-yellow-300 flex items-center justify-center text-2xl shadow-lg shadow-amber-500/40 shrink-0">
+                                🪙
+                            </div>
+                            <div>
+                                <span class="text-xs font-black uppercase tracking-wider text-amber-300 block">Monedes Digitals (CiberCoins)</span>
+                                <p class="text-xs text-slate-200">Saldo paral·lel per a bescanviar beneficis i privilegis cooperatius a l'aula.</p>
+                            </div>
+                        </div>
+
+                        <!-- Principi Clau -->
+                        <div class="p-2.5 rounded-xl bg-amber-950/70 border border-amber-500/60 text-amber-200 text-xs">
+                            ⚖️ <strong>Principi Inviolable:</strong> Les monedes mai resten punts XP ni fan baixar de nivell o rang. El teu prestigi i veterania (N1 a N12) són permanents!
+                        </div>
+
+                        <!-- Botiga de Privilegis Mockup -->
+                        <div>
+                            <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 block mb-1.5">
+                                🛍️ Exemples de la Futura Botiga de Privilegis TIC (Preus reals: 1 o 2 monedes):
+                            </span>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-base">🎵</span>
+                                        <span class="text-xs font-bold text-white">Triar música ambiental de treball</span>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded-lg bg-amber-950 text-amber-300 font-black text-xs border border-amber-600">🪙 1 moneda</span>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-base">👥</span>
+                                        <span class="text-xs font-bold text-white">Triar company en una sessió de pràctiques</span>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded-lg bg-amber-950 text-amber-300 font-black text-xs border border-amber-600">🪙 1 moneda</span>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-base">🎮</span>
+                                        <span class="text-xs font-bold text-white">Temps extra de reptes / jocs educatius</span>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded-lg bg-amber-950 text-amber-300 font-black text-xs border border-amber-600">🪙 2 monedes</span>
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-base">🏆</span>
+                                        <span class="text-xs font-bold text-white">Proposar un Kahoot especial de repàs</span>
+                                    </div>
+                                    <span class="px-2 py-0.5 rounded-lg bg-amber-950 text-amber-300 font-black text-xs border border-amber-600">🪙 2 monedes</span>
+                                </div>
+                            </div>
+                            <p class="text-[10px] text-amber-300/80 mt-2 text-center">
+                                ⭐ Les monedes són poques i preuades. S'aconsegueixen d'una en una i els beneficis costen 1 o 2!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        return '';
+    };
+
     const passosHtml = passos.map(p => `
-        <div class="p-5 rounded-2xl bg-slate-900/90 border border-slate-800 shadow-md flex items-start gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr ${p.color} text-2xl flex items-center justify-center shrink-0 shadow-lg">
-                ${p.icon}
+        <div class="p-5 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-md">
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr ${p.color} text-2xl flex items-center justify-center shrink-0 shadow-lg">
+                    ${p.icon}
+                </div>
+                <div class="flex-1 min-w-0">
+                    <span class="text-[11px] font-black uppercase tracking-wider text-slate-400 block mb-1">Estació ${p.pas}</span>
+                    <h4 class="text-base sm:text-lg font-bold text-white mb-1.5 leading-snug">${p.titol}</h4>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${p.desc}</p>
+                </div>
             </div>
-            <div>
-                <span class="text-[11px] font-black uppercase tracking-wider text-slate-400 block mb-1">Pas ${p.pas}</span>
-                <h4 class="text-base font-bold text-white mb-1.5">${p.titol}</h4>
-                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${p.desc}</p>
-            </div>
+            ${renderVisualMockupForStep(p.pas)}
         </div>
     `).join('');
 
@@ -695,7 +1104,7 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
         <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 animate-fade-in">
             <div class="flex items-center justify-between gap-4 mb-6">
                 <button id="btn-back-dashboard-tour" class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-700/80 px-3.5 py-2 rounded-xl border border-slate-700 transition">
-                    ← Tornar al Mapa
+                    ← Arrere
                 </button>
                 <div class="flex items-center gap-2">
                     <span class="text-xs font-black text-amber-400 bg-amber-950/60 border border-amber-700/50 px-3 py-1.5 rounded-xl shadow-sm">
@@ -721,9 +1130,9 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                 </p>
             </div>
 
-            <div class="space-y-4 mb-8">
+            <div class="space-y-6 mb-8">
                 <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
-                    <span>🗺️</span> Les 5 Estacions de la Nova Plataforma:
+                    <span>🗺️</span> Les 6 Estacions Clau de la Nova Plataforma:
                 </h3>
                 ${passosHtml}
             </div>
@@ -734,7 +1143,7 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                     <h3 class="text-base sm:text-lg font-black text-white">Comprovació Ràpida del Tour</h3>
                 </div>
                 <p class="text-xs text-blue-300 font-medium mb-5">
-                    Respon correctament a les 3 preguntes per a finalitzar el teu bateig digital i guanyar els teus primers <strong>+${currentRepte.punts || 25} XP</strong>!
+                    Respon correctament a les preguntes per a finalitzar el teu bateig digital i guanyar els teus primers <strong>+${currentRepte.punts || 25} XP</strong>!
                 </p>
                 <div class="space-y-4 mb-6">
                     ${quizHtml}
@@ -748,8 +1157,120 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
 
     document.getElementById('btn-back-dashboard-tour')?.addEventListener('click', () => {
         sound.playClick();
-        state.setView('dashboard');
+        state.goBack();
     });
+
+    // Inicialitzar la Mini Activitat Interactiva de Relacionar de la Barra Superior
+    function initMatchActivity() {
+        const colItems = document.getElementById('match-col-items');
+        const colDefs = document.getElementById('match-col-defs');
+        const counterEl = document.getElementById('match-counter');
+        const successBanner = document.getElementById('match-success-banner');
+        if (!colItems || !colDefs) return;
+
+        const MATCH_DATA = [
+            { id: 'logo', text: '⚡ Logotip / Inici', def: 'Tornar al Tauler principal en 1 sol clic' },
+            { id: 'missio', text: '🗺️ Reptes', def: 'Accedir al mapa del curs i als 5 Blocs de treball' },
+            { id: 'meca', text: '⌨️ Gimnàs', def: 'Espai de teclat per a practicar (en acabar la faena)' },
+            { id: 'ranquing', text: '🏆 Rànquing', def: 'Consultar les posicions i punts XP de tota la classe' },
+            { id: 'vitrina', text: '🏅 Vitrina', def: 'Àlbum amb les 60 medalles i trofeus col·leccionables' },
+            { id: 'nivell', text: '👑 Emblema N1-N12', def: 'Mostra el teu rang i veterania d\'experiència actual' },
+            { id: 'destacada', text: '⭐ Insígnia Destacada', def: 'La medalla pública que tries lluir davant de tothom' },
+            { id: 'alies', text: '🔒 Àlies i Grup', def: 'La teua identitat protegida (mai el teu nom real)' }
+        ];
+
+        let selectedItemId = null;
+        let matchedIds = [];
+
+        // Generar columna elements
+        colItems.innerHTML = MATCH_DATA.map(item => `
+            <button type="button" data-match-item="${item.id}" class="btn-match-item w-full p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700/90 border border-slate-700 text-left text-xs font-bold text-white transition flex items-center justify-between cursor-pointer">
+                <span>${item.text}</span>
+                <span class="text-xs text-slate-500 font-normal">➔</span>
+            </button>
+        `).join('');
+
+        // Definicions barrejades
+        const shuffledDefs = [...MATCH_DATA].sort(() => Math.random() - 0.5);
+        colDefs.innerHTML = shuffledDefs.map(def => `
+            <button type="button" data-match-def="${def.id}" class="btn-match-def w-full p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 text-left text-xs font-medium text-slate-200 transition cursor-pointer">
+                ${def.def}
+            </button>
+        `).join('');
+
+        const updateCounter = () => {
+            if (counterEl) {
+                counterEl.textContent = `${matchedIds.length} / ${MATCH_DATA.length} Parelles`;
+                if (matchedIds.length === MATCH_DATA.length) {
+                    counterEl.className = 'text-xs font-black px-3 py-1 rounded-full bg-emerald-600 text-white shadow-md';
+                    if (successBanner) successBanner.classList.remove('hidden');
+                    sound.playBadge();
+                }
+            }
+        };
+
+        const itemButtons = colItems.querySelectorAll('.btn-match-item');
+        const defButtons = colDefs.querySelectorAll('.btn-match-def');
+
+        itemButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const id = btn.getAttribute('data-match-item');
+                if (matchedIds.includes(id)) return;
+
+                selectedItemId = id;
+                sound.playClick();
+
+                itemButtons.forEach(b => {
+                    if (!matchedIds.includes(b.getAttribute('data-match-item'))) {
+                        b.classList.remove('ring-2', 'ring-blue-400', 'bg-blue-950', 'border-blue-400');
+                    }
+                });
+
+                btn.classList.add('ring-2', 'ring-blue-400', 'bg-blue-950', 'border-blue-400');
+            });
+        });
+
+        defButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const id = btn.getAttribute('data-match-def');
+                if (matchedIds.includes(id)) return;
+
+                if (!selectedItemId) {
+                    sound.playError();
+                    btn.classList.add('animate-shake');
+                    setTimeout(() => btn.classList.remove('animate-shake'), 400);
+                    return;
+                }
+
+                if (selectedItemId === id) {
+                    // Acert!
+                    sound.playSuccess();
+                    matchedIds.push(id);
+
+                    const matchedItemBtn = colItems.querySelector(`[data-match-item="${id}"]`);
+                    if (matchedItemBtn) {
+                        matchedItemBtn.className = 'btn-match-item w-full p-2.5 rounded-xl bg-emerald-950/80 border border-emerald-500 text-emerald-200 text-xs font-black pointer-events-none flex items-center justify-between shadow-sm';
+                        matchedItemBtn.innerHTML = `<span>${matchedItemBtn.querySelector('span')?.textContent || ''}</span> <span>✓</span>`;
+                    }
+
+                    btn.className = 'btn-match-def w-full p-2.5 rounded-xl bg-emerald-950/80 border border-emerald-500 text-emerald-200 text-xs font-bold pointer-events-none shadow-sm';
+                    btn.innerHTML = `✓ ${btn.textContent}`;
+
+                    selectedItemId = null;
+                    updateCounter();
+                } else {
+                    // Fallada
+                    sound.playError();
+                    btn.classList.add('bg-rose-950/80', 'border-rose-600', 'text-rose-200');
+                    setTimeout(() => {
+                        btn.classList.remove('bg-rose-950/80', 'border-rose-600', 'text-rose-200');
+                    }, 600);
+                }
+            });
+        });
+    }
+
+    initMatchActivity();
 
     document.getElementById('btn-submit-tour')?.addEventListener('click', () => {
         let allCorrect = true;
@@ -792,7 +1313,7 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
 
         if (allCorrect) {
             sound.playLevelUp();
-            state.completeRepte(currentBloc.id, currentRepte.id, currentRepte.punts || 25, { nota: 10, encerts: 3, total: 3 });
+            state.completeRepte(currentBloc.id, currentRepte.id, currentRepte.punts || 25, { nota: 10, encerts: quiz.length, total: quiz.length });
             
             const container = document.getElementById('modal-container');
             if (container) {
@@ -1372,7 +1893,7 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
             <!-- Barra superior -->
             <div class="flex items-center justify-between gap-4 mb-6">
                 <button id="btn-back-dashboard-escape" class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-700/80 px-3.5 py-2 rounded-xl border border-slate-700 transition">
-                    ← Tornar al Mapa
+                    ← Arrere
                 </button>
                 <div class="flex items-center gap-2">
                     <span class="text-xs font-black text-amber-400 bg-amber-950/60 border border-amber-700/50 px-3 py-1.5 rounded-xl shadow-sm">
@@ -1414,7 +1935,7 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
     // ESDEVENIMENTS NAVEGACIÓ
     document.getElementById('btn-back-dashboard-escape')?.addEventListener('click', () => {
         sound.playClick();
-        state.setView('dashboard');
+        state.goBack();
     });
 
     document.querySelectorAll('.btn-escape-phase-tab').forEach(btn => {
@@ -1473,9 +1994,23 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                             matchedCoords.push([row, start.c]);
                         }
                     }
+                    // Comprovar si és diagonal
+                    else if (Math.abs(start.r - end.r) === Math.abs(start.c - end.c)) {
+                        const stepR = end.r > start.r ? 1 : -1;
+                        const stepC = end.c > start.c ? 1 : -1;
+                        let curR = start.r;
+                        let curC = start.c;
+                        while (true) {
+                            letters += f1Data.graella[curR][curC];
+                            matchedCoords.push([curR, curC]);
+                            if (curR === end.r && curC === end.c) break;
+                            curR += stepR;
+                            curC += stepC;
+                        }
+                    }
 
                     const reversedLetters = letters.split('').reverse().join('');
-                    const validWord = Object.keys(WORD_COORDS).find(w => w === letters || w === reversedLetters);
+                    const validWord = Object.keys(WORD_COORDS).find(w => letters.includes(w) || reversedLetters.includes(w));
 
                     if (validWord && !foundWords.includes(validWord)) {
                         foundWords.push(validWord);

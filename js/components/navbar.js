@@ -42,30 +42,32 @@ export function renderNavbar() {
                 ` : ''}
 
                 <!-- Dades de l'alumne i barra de nivell -->
-                <div class="flex flex-col text-left min-w-[120px]">
+                <div class="flex flex-col text-left min-w-[100px] max-w-[130px]">
                     <div class="flex items-center gap-1.5">
-                        <span class="text-xs sm:text-sm font-black text-slate-100 truncate max-w-[100px]">
+                        <span class="text-xs sm:text-sm font-black text-slate-100 truncate max-w-[85px]" title="${student.alies}">
                             ${student.alies}
                         </span>
-                        <span class="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-blue-900/60 text-blue-300 border border-blue-700/50">
+                        <span class="text-[9px] font-bold px-1.5 py-0.2 rounded-full bg-blue-900/60 text-blue-300 border border-blue-700/50">
                             ${student.grupId || student.classeId}
                         </span>
                     </div>
 
-                    <!-- Punts XP i text de progrés -->
-                    <div class="flex items-center justify-between text-[11px] font-black text-amber-400">
-                        <span>⚡ ${student.punts || 0} XP</span>
-                        <span class="text-[9px] text-slate-400 font-semibold truncate max-w-[140px] hidden lg:inline ml-1">
-                            ${lvl.esMaximNivell ? '👑 Màxim' : `Falten ${lvl.puntsFalten} per a ${lvl.seguentNivell?.nom}`}
-                        </span>
+                    <!-- Punts XP -->
+                    <div class="text-[11px] font-black text-amber-400 leading-tight">
+                        ⚡ ${student.punts || 0} XP
                     </div>
 
-                    <!-- Mini barra de progrés -->
+                    <!-- Mini barra de progrés i text a sota -->
                     ${!lvl.esMaximNivell ? `
-                        <div class="w-full bg-slate-950 rounded-full h-1 mt-0.5 border border-slate-800 overflow-hidden">
+                        <div class="w-full bg-slate-950 rounded-full h-1 mt-0.5 border border-slate-800 overflow-hidden" title="${lvl.percentatgeProgres}% completat">
                             <div class="bg-gradient-to-r from-blue-500 via-indigo-400 to-emerald-400 h-1 rounded-full transition-all duration-300" style="width: ${lvl.percentatgeProgres}%"></div>
                         </div>
-                    ` : ''}
+                        <span class="text-[9px] text-slate-400 font-medium tracking-tight mt-0.5 truncate block" title="Falten ${lvl.puntsFalten} XP per a ${lvl.seguentNivell?.nom}">
+                            Falten ${lvl.puntsFalten} XP per a ${lvl.seguentNivell?.nom || 'següent'}
+                        </span>
+                    ` : `
+                        <span class="text-[9px] text-amber-400 font-bold mt-0.5">👑 Rang Màxim</span>
+                    `}
                 </div>
 
                 <!-- Botó d'eixir -->
@@ -116,47 +118,55 @@ export function renderNavbar() {
     nav.innerHTML = `
         ${previewBannerHtml}
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                <!-- Logotip i títol -->
-                <div class="flex items-center gap-3 cursor-pointer" id="nav-brand">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-500 to-cyan-400 flex items-center justify-center text-xl shadow-md shadow-blue-500/30">
-                        ⚡
-                    </div>
-                    <div class="flex flex-col">
-                        <span class="font-black text-base sm:text-lg tracking-tight bg-gradient-to-r from-blue-400 via-cyan-300 to-emerald-400 bg-clip-text text-transparent">
-                            RELACIONS DIGITALS
-                        </span>
-                        <span class="text-[10px] sm:text-xs font-semibold text-slate-400 tracking-wider uppercase">
-                            1r d'ESO • IES Benigasló
-                        </span>
+            <div class="flex items-center justify-between h-16 gap-2 flex-nowrap">
+                <!-- Logotip, títol i botó arrere -->
+                <div class="flex items-center gap-2 sm:gap-2.5 flex-shrink-0">
+                    ${activeView !== 'dashboard' ? `
+                        <button id="nav-btn-back" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 text-xs font-black shadow transition hover:scale-105 cursor-pointer flex-shrink-0" title="Tornar arrere (o usa la fletxa del navegador)">
+                            <span>⬅️</span> <span class="hidden sm:inline">Arrere</span>
+                        </button>
+                    ` : ''}
+
+                    <div class="flex items-center gap-2.5 cursor-pointer flex-shrink-0" id="nav-brand">
+                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-500 to-cyan-400 flex items-center justify-center text-lg sm:text-xl shadow-md shadow-blue-500/30 flex-shrink-0">
+                            ⚡
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-black text-sm sm:text-base lg:text-lg tracking-tight bg-gradient-to-r from-blue-400 via-cyan-300 to-emerald-400 bg-clip-text text-transparent leading-tight">
+                                RELACIONS DIGITALS
+                            </span>
+                            <span class="text-[9px] sm:text-[10px] font-semibold text-slate-400 tracking-wider uppercase hidden sm:inline leading-none mt-0.5">
+                                1r d'ESO • IES Benigasló
+                            </span>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Botons de navegació principals -->
-                <div class="hidden md:flex items-center gap-1 bg-slate-900/60 p-1 rounded-2xl border border-slate-800">
-                    <button id="nav-btn-dashboard" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${activeView === 'dashboard' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
-                        🗺️ Missió i Reptes
+                <!-- Botons de navegació principals (1 única paraula per pestanya) -->
+                <div class="hidden md:flex items-center gap-1 bg-slate-900/80 p-1 rounded-2xl border border-slate-800 flex-shrink-0">
+                    <button id="nav-btn-dashboard" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${activeView === 'dashboard' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
+                        🗺️ Reptes
                     </button>
-                    <button id="nav-btn-mecanografia" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${activeView === 'mecanografia' ? 'bg-amber-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
-                        ⌨️ Mecanografia
+                    <button id="nav-btn-mecanografia" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${activeView === 'mecanografia' ? 'bg-amber-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
+                        ⌨️ Gimnàs
                     </button>
-                    <button id="nav-btn-ranquing" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${activeView === 'ranquing' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
+                    <button id="nav-btn-ranquing" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${activeView === 'ranquing' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
                         🏆 Rànquing
                     </button>
-                    <button id="nav-btn-vitrina" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${activeView === 'vitrina' ? 'bg-purple-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
+                    <button id="nav-btn-vitrina" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${activeView === 'vitrina' ? 'bg-purple-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
                         🏅 Vitrina
                     </button>
                     ${isTeacher ? `
-                        <button id="nav-btn-admin" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeView === 'admin' ? 'bg-purple-600 text-white shadow-md' : 'text-purple-300 hover:text-white hover:bg-purple-900/60'}">
+                        <button id="nav-btn-admin" class="px-3 py-1.5 rounded-xl text-xs font-black transition-all whitespace-nowrap ${activeView === 'admin' ? 'bg-purple-600 text-white shadow-md' : 'text-purple-300 hover:text-white hover:bg-purple-900/60'}">
                             👨‍🏫 Panell Docent
                         </button>
                     ` : ''}
                 </div>
 
                 <!-- Secció d'usuari i controls extres -->
-                <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2 sm:gap-2.5 flex-shrink-0">
                     <!-- Botó So -->
-                    <button id="btn-toggle-sound" title="${state.soundEnabled ? 'Silenciar efectes de so' : 'Activar so'}" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-sm border border-slate-700 transition">
+                    <button id="btn-toggle-sound" title="${state.soundEnabled ? 'Silenciar efectes de so' : 'Activar so'}" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-sm border border-slate-700 transition flex-shrink-0">
                         ${state.soundEnabled ? '🔊' : '🔇'}
                     </button>
 
@@ -175,6 +185,9 @@ export function renderNavbar() {
     `;
 
     // Connectar esdeveniments
+    document.getElementById('nav-btn-back')?.addEventListener('click', () => {
+        state.goBack();
+    });
     document.getElementById('nav-brand')?.addEventListener('click', () => state.setView('dashboard'));
     document.getElementById('nav-btn-dashboard')?.addEventListener('click', () => state.setView('dashboard'));
     document.getElementById('nav-btn-mecanografia')?.addEventListener('click', () => state.setView('mecanografia'));

@@ -3,17 +3,59 @@
 **Projecte:** Plataforma Web Educativa - *Taller de Relacions Digitals Responsables (1r ESO)*  
 **Centre:** IES Benigasló (Curs 2026-2027)  
 **Professors:** Jordi Daròs i Alfonso  
-**Data d'actualització:** 30 de novembre de 2026 (00:30)
+**Data d'actualització:** 30 de novembre de 2026 (09:55)
 
 ---
 
 ## 📌 Estat Actual de la Plataforma
 
-1. **Tasca Inicial i Escape Room de Consolidació del Bloc 1 (100% Operatius per al primer dia de classe):**
-   - **Tour Virtual de Benvinguda (`B1_R0` - 🏆 +25 XP):**
-     - Recorregut interactiu en 5 estacions: Barra superior/Perfil (Rangs N1-N12), Tauler i botó Hero d'acció ràpida, Vitrina d'Insígnies i botó «⭐ Destacar», Rànquing cooperatiu de l'aula i Gimnàs de Mecanografia (15 nivells).
-     - Test de comprovació de 3 preguntes amb explicacions detallades i celebració de benvinguda.
-   - **Escape Room Digital: El Pont entre Blocs (`B1_FINAL` - 🏆 +50 XP):**
+1. **Configuració de Blocs i Detecció Dinàmica del Bloc Actiu (Nou):**
+   - **Bloc 1 establit com a Actiu:** El Bloc 1 (Identitat Digital) està marcat amb la insígnia `ACTIU` i `⭐ Tema Actual (Reptes Oberts)`.
+   - **Tancament inicial de tasques del Bloc 2:** La tasca `B2_R1` està inicialment tancada a tots els grups, de manera que l'alumnat es focalitza en el Tour Virtual (`B1_R0`) i en l'Escape Room (`B1_FINAL`).
+   - **Detecció Automàtica del Bloc Actiu:** La plataforma determina dinàmicament quin és el Bloc Actiu analitzant de forma descendent quin és l'últim bloc que conté reptes desbloquejats pel professor. Així, quan el professor obri el Repte 1 del Bloc 2, el sistema passarà automàticament a mostrar el Bloc 2 com a Actiu.
+
+2. **Gimnàs de Mecanografia en Preparació (Actualitzat):**
+   - **Nivells tancats per defecte (Nivell 0):** Tots els nivells estan inicialment bloquejats (`🔒`) per a permetre al professor revisar i ampliar els textos dels exercicis.
+   - **Avís Pedagògic:** Es mostra un bàner informatiu indicant que el gimnàs estarà disponible pròximament quan el professor finalitze l'adaptació dels continguts.
+   - **Control Docent Ampliat:** Des del Panell Docent es pot triar ràpidament entre `🔒 Tots Tancats (0)`, `🎯 Bloc 1 (1-5)`, `🔓 Bloc 2 (1-10)` o `🏆 Bloc 3 (1-15)`, a més de l'ajust manual pas a pas (+1 / -1).
+
+3. **Podi del Rànquing Optimitzat (Millorat):**
+   - S'ha ampliat l'amplària del contenidor del podi (`max-w-2xl`) i les altures mínimes de les columnes (1r: 185-210px, 2n: 160-180px, 3r: 150-170px).
+   - Els noms i àlies de l'alumnat ja no es tallen al 3r lloc: s'inclou visualització de grup, nivell i puntuació XP clara i proporcionada.
+
+4. **Navegació i Barra Superior (Navbar) Ultra-Compacta (Millorat):**
+   - **Unificació a 1 sola paraula:** S'ha substituït «🗺️ Missió i Reptes» pel nom més directe i natural: **`🗺️ Reptes`** (i «⌨️ Gimnàs», «🏆 Rànquing», «🏅 Vitrina»).
+   - **Reorganització del Progrés d'XP:** El text indicatiu dels punts que falten per a pujar de nivell s'ha traslladat **just a sota de la mini barra de progrés**, evitant qualsevol tall de text i estalviant amplària horitzontal.
+   - **Protecció contra desbordaments:** S'ha assegurat `flex-nowrap` amb controls d'ajust que eviten que la barra es trenque quan apareix el botó `⬅️ Arrere`.
+
+5. **Tour Virtual i Sistema de Monedes (Actualitzat):**
+   - Adaptat el Pas 1 amb els nous enllaços d'una sola paraula i la nova posició dels punts XP.
+   - Adaptat el Pas 2 amb el Tauler de Reptes i el Bloc 1 com a actiu.
+   - Adaptat el Pas 5 indicant que el Gimnàs s'obrirà pròximament en blocs de 5 en 5.
+   - Adaptat el Pas 6 (Monedes Digitals): eliminades les quantitats altes (25, 50 XP). S'explica que les monedes són poques i preuades (s'aconsegueixen d'1 en 1 o de 2 en 2) i que els privilegis d'aula tindran costos reduïts de **1 o 2 monedes**.
+
+6. **Navegació Bidireccional i Historial Web (Completat):**
+   - **Suport Natiu per a l'Historial del Navegador:** Routing automàtic basat en hash (`#/dashboard`, `#/repte/id`, `#/mecanografia`, `#/ranquing`, `#/vitrina`, `#/admin`) que permet a l'alumnat i professorat utilitzar la fletxa «Arrere» i «Avant» del propi navegador sense sortir mai de la plataforma web.
+   - **Botó físic «⬅️ Arrere»:** Present a la barra superior (Navbar) i a les capçaleres de totes les pantalles interiors per a tornar directament a la tasca anterior sense perdre el context.
+   - **Doble Opció al Modal de Novetats de Login:**
+     - Botó `🚀 Tornar a la Missió` (porta a la vista principal / Tauler).
+     - Botó `🏆 Veure la Vitrina` (permet anar a explorar les noves medalles i triar quina destacar).
+
+2. **Tour Virtual de Benvinguda Ampliat i Enriquit (`B1_R0` - 🏆 +25 XP):**
+   - **Recorregut interactiu en 6 estacions amb captures/mockups visuals integrats:**
+     - **Estació 1 (Barra Superior i Privadesa):** Explicació detallada d'esquerra a dreta (Logotip ⚡, enllaços centrals, control de so, avatar, rang N1-N12, ⭐ insígnia destacada pública i clarificació de privadesa: es mostra l'Àlies i Grup, mai el nom real ni el NIA). A més, inclou una **Mini Activitat Interactiva de Relacionar** on l'alumnat ha d'emparellar 8 elements de la barra amb la seua funció real amb feedback immediat.
+     - **Estació 2 (Tauler de la Missió i Accés Ràpid):** Mockup del Tauler, explicació de com s'accedeix, botó Hero d'acció ràpida superior (`🚀 Començar el Repte de hui ➔`) i navegació pels 5 blocs del curs.
+     - **Estació 3 (La Vitrina d'Insígnies i Medalla Destacada ⭐):** Indicació visual d'on polsar a la barra per a entrar-hi (botó «🏅 Vitrina» o sobre l'emblema/estrela), col·lecció de 60 medalles amb aures i ús del botó `⭐ Destacar`.
+     - **Estació 4 (Rànquing de l'Aula i Filtres):** Podi de 3 columnes, accés des de «🏆 Rànquing» i explicació de tots els filtres de la Vitrina (Totes, Meues, Nivells, Blocs, Curriculars) i del Rànquing (Global, Classe i Grup).
+     - **Estació 5 (Gimnàs de Mecanografia i Normes d'Aula):** Explicació d'accés, recordatori de la norma d'aula estricta (sols per a qui ja ha acabat les tasques de classe) i presentació dels 15 nivells progressius.
+     - **Estació 6 (Sistema de Monedes Digitals i Privilegis d'Aula - Pròximament 🪙):** Explicació pedagògica del saldo paral·lel de *CiberCoins*, principi inviolable (mai resten punts XP ni fan baixar de rang) i exemples de privilegis cooperatius de classe.
+   - **Qüestionari ampliat de 5 preguntes:** Avaluació de consolidació amb explicacions detallades i concessió dels +25 XP.
+
+3. **Control Docent de Nivells del Gimnàs de Mecanografia (100% Operatiu):**
+   - **Gestor al Panell Docent:** El professor pot desbloquejar els 15 nivells disponibles en blocs de 5 en 5 (`Bloc 1: 1 a 5`, `Bloc 2: 1 a 10`, `Bloc 3: 1 a 15`) o amb botons d'ajust manual pas a pas (+1 / -1).
+   - **Bloqueig actiu al Gimnàs:** L'alumnat només pot accedir als nivells autoritzats pel professor. Els nivells tancats mostren un cadenat `🔒` i un avís pedagògic informant del bloc disponible.
+
+4. **Escape Room Digital: El Pont entre Blocs (`B1_FINAL` - 🏆 +50 XP):**
      - **Fase 1 (El Desxifrador):** Sopa de lletres interactiva (10x10) amb 6 definicions oficials del PDF del Bloc 1 (*Netiqueta*, *Avatar*, *OneDrive*, *Outlook*, *Aules*, *Àlies*). Detecció de clic inicial i final en horitzontal/vertical, ressaltat en verd brillant i desbloqueig de la fase següent.
      - **Fase 2 (Mestre de OneDrive i Word):** Reconstrucció interactiva de l'arbre de carpetes (`OneDrive` ➔ `2026-2027` ➔ `Informàtica` ➔ `B1A5_HorariDigital.docx`), 5 preguntes sobre els menús de Word (*Inserir* vs *Inici*), emparellament de dreceres de teclat (*Ctrl+C*, *Ctrl+V*, *Ctrl+Z*, *Ctrl+X*) i criteris d'arxiu net.
      - **Fase 3 (El Gran Classificador):** Classificació interactiva de 8 elements entre Hardware i Software, i 8 elements entre Sistemes Operatius (SSOO) i Aplicacions (Apps).

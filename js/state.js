@@ -28,6 +28,9 @@ class AppState {
         // Configuració d'obertura de reptes per classe
         this.classConfig = this.loadClassConfig();
 
+        // Nivells desbloquejats de mecanografia pel professor (1 a 15, per defecte 5)
+        this.mecaMaxUnlockedLevel = this.loadMecaMaxUnlockedLevel();
+
         // So
         this.soundEnabled = localStorage.getItem('rdr_sound') !== 'false';
         sound.setEnabled(this.soundEnabled);
@@ -38,8 +41,37 @@ class AppState {
         // Comprovar sessió prèvia
         this.restoreSession();
 
+        // Inicialitzar router d'historial
+        this.initRouter();
+
         // Sincronitzar amb el núvol en segon pla si està actiu
         this.syncWithCloud();
+    }
+
+    loadMecaMaxUnlockedLevel() {
+        const isMecaV2 = localStorage.getItem('rdr_meca_v2');
+        if (isMecaV2) {
+            const saved = localStorage.getItem('rdr_meca_max_level');
+            if (saved !== null) {
+                const p = parseInt(saved, 10);
+                if (!isNaN(p) && p >= 0 && p <= 15) return p;
+            }
+        }
+        localStorage.setItem('rdr_meca_v2', 'true');
+        localStorage.setItem('rdr_meca_max_level', '0');
+        return 0; // Per defecte tots tancats (0)
+    }
+
+    setMecaMaxUnlockedLevel(level) {
+        const lvl = Math.max(0, Math.min(15, parseInt(level, 10) || 0));
+        this.mecaMaxUnlockedLevel = lvl;
+        localStorage.setItem('rdr_meca_max_level', lvl.toString());
+        this.notify();
+    }
+
+    getMecaMaxUnlockedLevel() {
+        if (this.isTeacherMode) return 15;
+        return this.mecaMaxUnlockedLevel !== undefined ? this.mecaMaxUnlockedLevel : 0;
     }
 
     loadStudents() {
@@ -97,20 +129,29 @@ class AppState {
     }
 
     loadClassConfig() {
-        const isV2 = localStorage.getItem('rdr_config_v2');
-        if (isV2) {
+        const isV3 = localStorage.getItem('rdr_config_v3');
+        if (isV3) {
             const saved = localStorage.getItem('rdr_class_config');
             if (saved) {
-                try { return JSON.parse(saved); } catch(e) {}
+                try {
+                    const parsed = JSON.parse(saved);
+                    // Assegurar que B2_R1 estiga tancat a tots els grups
+                    Object.keys(parsed).forEach(cid => {
+                        if (parsed[cid] && parsed[cid].reptesOberts) {
+                            parsed[cid].reptesOberts = parsed[cid].reptesOberts.filter(id => id !== 'B2_R1');
+                        }
+                    });
+                    return parsed;
+                } catch(e) {}
             }
         }
-        // Per defecte provisional, el Tour (B1_R0), l'Escape Room (B1_FINAL), el Repte 1 (B2_R1) i Mecanografia estan oberts
-        localStorage.setItem('rdr_config_v2', 'true');
-        const defaultReptes = ['B1_R0', 'B1_FINAL', 'B2_R1'];
+        // Per defecte, només el Tour (B1_R0) i l'Escape Room (B1_FINAL) estan oberts
+        localStorage.setItem('rdr_config_v3', 'true');
+        const defaultReptes = ['B1_R0', 'B1_FINAL'];
         const initialConfig = {
-            'BCE': { reptesOberts: [...defaultReptes], mecanografiaOberta: true },
-            'FG': { reptesOberts: [...defaultReptes], mecanografiaOberta: true },
-            'AD': { reptesOberts: [...defaultReptes], mecanografiaOberta: true }
+            'BCE': { reptesOberts: [...defaultReptes], mecanografiaOberta: false },
+            'FG': { reptesOberts: [...defaultReptes], mecanografiaOberta: false },
+            'AD': { reptesOberts: [...defaultReptes], mecanografiaOberta: false }
         };
         localStorage.setItem('rdr_class_config', JSON.stringify(initialConfig));
         return initialConfig;
@@ -174,12 +215,65 @@ class AppState {
         this.listeners.forEach(fn => fn(this));
     }
 
-    // Navegació
-    setView(view, repteId = null) {
+    // Navegació amb suport per a historial del navegador i botó arrere
+    setView(view, repteId = null, pushHistory = true) {
+        if (this.currentView === view && this.activeRepteId === repteId && !pushHistory) return;
+
         this.currentView = view;
         this.activeRepteId = repteId;
         window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        if (pushHistory) {
+            const hash = '#/' + view + (repteId ? '/' + repteId : '');
+            if (window.location.hash !== hash) {
+                try {
+                    window.location.hash = hash;
+                } catch(e) {
+                    console.warn('Error modificant hash:', e);
+                }
+            }
+        }
+
         this.notify();
+    }
+
+    goBack() {
+        if (window.history.length > 1) {
+            window.history.back();
+        } else {
+            this.setView('dashboard');
+        }
+    }
+
+    initRouter() {
+        if (typeof window === 'undefined') return;
+
+        const parseHash = () => {
+            const hash = window.location.hash.replace(/^#\/?/, '');
+            if (!hash) return { view: 'dashboard', repteId: null };
+            const parts = hash.split('/');
+            const view = parts[0] || 'dashboard';
+            const repteId = parts[1] || null;
+            return { view, repteId };
+        };
+
+        // Escolta canvis d'historial (botó arrere/avant del navegador)
+        window.addEventListener('hashchange', () => {
+            const { view, repteId } = parseHash();
+            const validViews = ['dashboard', 'repte', 'mecanografia', 'ranquing', 'admin', 'vitrina'];
+            if (validViews.includes(view)) {
+                this.setView(view, repteId, false);
+            } else {
+                this.setView('dashboard', null, false);
+            }
+        });
+
+        // Ruta inicial si hi ha un hash al carregar la pàgina
+        const initial = parseHash();
+        if (initial.view && initial.view !== 'dashboard') {
+            this.currentView = initial.view;
+            this.activeRepteId = initial.repteId;
+        }
     }
 
     // So
@@ -709,8 +803,8 @@ class AppState {
 
     // Comprovar si un repte està obert per a l'alumne actual
     isRepteUnlocked(repteId) {
-        // Reptes universals oberts per defecte (Tour Virtual, Escape Room B1 i Repte 1 B2)
-        const universalReptes = ['B1_R0', 'B1_FINAL', 'B2_R1'];
+        // Reptes universals oberts per defecte (Tour Virtual i Escape Room B1)
+        const universalReptes = ['B1_R0', 'B1_FINAL'];
         if (universalReptes.includes(repteId)) return true;
 
         if (this.previewStudent) {

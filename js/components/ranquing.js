@@ -96,7 +96,7 @@ export function renderRanquing() {
             <!-- Barra superior -->
             <div class="flex items-center justify-between gap-4 mb-6">
                 <button id="btn-back-dashboard" class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-700/80 px-3.5 py-2 rounded-xl border border-slate-700 transition">
-                    ← Tornar al Mapa
+                    ← Arrere
                 </button>
                 <span class="text-xs text-slate-400">
                     Sincronitzat en temps real
@@ -133,15 +133,15 @@ export function renderRanquing() {
 
             <!-- Podi dels 3 millors -->
             ${top1 ? `
-                <div class="grid grid-cols-3 gap-2 sm:gap-4 max-w-xl mx-auto mb-8 items-end">
+                <div class="grid grid-cols-3 gap-2.5 sm:gap-5 max-w-2xl mx-auto mb-8 items-end">
                     <!-- Segon lloc -->
-                    ${top2 ? renderPodiumCard(top2, 2, '🥈', 'h-32 sm:h-36 bg-slate-800/80 border-slate-700') : '<div></div>'}
+                    ${top2 ? renderPodiumCard(top2, 2, '🥈', 'min-h-[160px] sm:min-h-[180px] bg-slate-800/80 border-slate-700') : '<div></div>'}
                     
                     <!-- Primer lloc -->
-                    ${renderPodiumCard(top1, 1, '🥇', 'h-40 sm:h-44 bg-gradient-to-t from-amber-950/60 to-amber-900/40 border-amber-500/60 shadow-lg shadow-amber-500/10')}
+                    ${renderPodiumCard(top1, 1, '🥇', 'min-h-[185px] sm:min-h-[210px] bg-gradient-to-t from-amber-950/70 to-amber-900/50 border-2 border-amber-400 shadow-xl shadow-amber-500/20')}
                     
                     <!-- Tercer lloc -->
-                    ${top3 ? renderPodiumCard(top3, 3, '🥉', 'h-28 sm:h-32 bg-slate-800/60 border-slate-700') : '<div></div>'}
+                    ${top3 ? renderPodiumCard(top3, 3, '🥉', 'min-h-[150px] sm:min-h-[170px] bg-slate-800/70 border-slate-700') : '<div></div>'}
                 </div>
             ` : ''}
 
@@ -169,7 +169,7 @@ export function renderRanquing() {
 
     document.getElementById('btn-back-dashboard')?.addEventListener('click', () => {
         sound.playClick();
-        state.setView('dashboard');
+        state.goBack();
     });
 
     document.querySelectorAll('.btn-filter-rank').forEach(btn => {
@@ -183,16 +183,24 @@ export function renderRanquing() {
 
 function renderPodiumCard(st, pos, medal, classes) {
     const avatarObj = AVATARS.find(a => a.id === st.avatar) || AVATARS[0];
+    const sLvl = getLevelForXP(st.punts || 0);
     return `
-        <div class="flex flex-col items-center p-3 rounded-2xl border text-center ${classes}">
-            <span class="text-xl sm:text-2xl">${medal}</span>
-            <span class="text-2xl sm:text-3xl my-1">${avatarObj.icon}</span>
-            <span class="text-xs sm:text-sm font-extrabold text-white truncate max-w-[90px] sm:max-w-[120px]">
-                ${st.alies}
-            </span>
-            <span class="text-[11px] font-black text-amber-400 mt-auto">
-                ${st.punts || 0} XP
-            </span>
+        <div class="flex flex-col items-center justify-between p-3 sm:p-4 rounded-2xl border text-center shadow-lg transition-transform hover:scale-[1.02] ${classes}">
+            <div class="flex flex-col items-center w-full">
+                <span class="text-2xl sm:text-3xl filter drop-shadow">${medal}</span>
+                <span class="text-3xl sm:text-4xl my-1.5 filter drop-shadow">${avatarObj.icon}</span>
+                <span class="text-xs sm:text-sm font-extrabold text-white truncate max-w-full px-1" title="${st.alies}">
+                    ${st.alies}
+                </span>
+                <span class="text-[10px] font-bold text-slate-400 mt-0.5">
+                    ${st.grupId || st.classeId} • Nivell ${sLvl.codi}
+                </span>
+            </div>
+            <div class="mt-2 pt-2 border-t border-white/10 w-full">
+                <span class="text-xs sm:text-sm font-black text-amber-400">
+                    ⚡ ${st.punts || 0} XP
+                </span>
+            </div>
         </div>
     `;
 }

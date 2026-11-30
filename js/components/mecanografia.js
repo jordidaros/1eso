@@ -44,6 +44,11 @@ export function renderMecanografia() {
 // VISTA 1: ENTRENAMENT DE TECLAT
 // --------------------------------------------------------------------------
 function renderMecaExerciseView(main, navTabsHtml, student) {
+    const maxUnlocked = state.getMecaMaxUnlockedLevel();
+    if (activeLessonIndex + 1 > maxUnlocked) {
+        activeLessonIndex = 0;
+    }
+
     const lesson = MECANOGRAFIA_LESSONS[activeLessonIndex] || MECANOGRAFIA_LESSONS[0];
     if (!targetText || isFinished) {
         targetText = lesson.textos[0];
@@ -53,14 +58,24 @@ function renderMecaExerciseView(main, navTabsHtml, student) {
         isFinished = false;
     }
 
-    // Llistat de nivells (15 nivells)
+    // Llistat de nivells (15 nivells) respectant el bloqueig docent
     const levelsNavHtml = MECANOGRAFIA_LESSONS.map((l, idx) => {
         const isCurrent = idx === activeLessonIndex;
-        return `
-            <button data-level-idx="${idx}" class="btn-select-level px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap ${isCurrent ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow-md shadow-amber-500/30 scale-105' : 'bg-slate-800/90 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700/60'}">
-                Nivell ${idx + 1}
-            </button>
-        `;
+        const isUnlocked = (idx + 1) <= maxUnlocked;
+
+        if (isUnlocked) {
+            return `
+                <button data-level-idx="${idx}" class="btn-select-level px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap cursor-pointer ${isCurrent ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow-md shadow-amber-500/30 scale-105' : 'bg-slate-800/90 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700/60'}">
+                    Nivell ${idx + 1}
+                </button>
+            `;
+        } else {
+            return `
+                <button data-locked-level="${idx + 1}" class="btn-locked-level px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-950/70 border border-slate-800 text-slate-500 opacity-60 cursor-not-allowed flex items-center gap-1" title="Aquest nivell està bloquejat pel professor (Disponibles de l'1 al ${maxUnlocked})">
+                    <span>🔒</span> Nivell ${idx + 1}
+                </button>
+            `;
+        }
     }).join('');
 
     // Dibuixar el text amb colors segons s'escriu (Sense forçar &nbsp; per a permetre el salt de línia natural!)
@@ -75,7 +90,7 @@ function renderMecaExerciseView(main, navTabsHtml, student) {
             <!-- Barra superior -->
             <div class="flex items-center justify-between gap-4 mb-4">
                 <button id="btn-back-dashboard" class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-700/80 px-3.5 py-2 rounded-xl border border-slate-700 transition">
-                    ← Tornar al Mapa
+                    ← Arrere
                 </button>
                 <div class="flex items-center gap-2">
                     <span class="text-xs font-black text-amber-400 bg-amber-950/60 border border-amber-700/50 px-3 py-1.5 rounded-xl">
@@ -85,6 +100,20 @@ function renderMecaExerciseView(main, navTabsHtml, student) {
             </div>
 
             ${navTabsHtml}
+
+            <!-- Avís permanent si el gimnàs està tancat -->
+            ${maxUnlocked === 0 ? `
+                <div class="mb-5 p-4 rounded-2xl bg-amber-950/60 border border-amber-500/70 flex items-start sm:items-center gap-3.5 text-amber-200 shadow-xl">
+                    <span class="text-3xl flex-shrink-0">🚧</span>
+                    <div class="text-xs sm:text-sm leading-relaxed">
+                        <strong class="text-white block sm:inline font-black uppercase tracking-wide">Gimnàs en preparació:</strong>
+                        Els nivells de mecanografia estan sent revisats i ampliats pel professor per a fer-los més llargs i complets. Estaran disponibles pròximament per a practicar quan acabes les tasques de classe!
+                    </div>
+                </div>
+            ` : ''}
+
+            <!-- Alerta dinàmica de nivell bloquejat -->
+            <div id="meca-locked-alert" class="hidden mb-4 p-3.5 rounded-2xl bg-amber-950/80 border border-amber-500/70 text-amber-200 text-xs font-semibold flex items-center gap-2.5 animate-fade-in shadow-lg"></div>
 
             <!-- Hero Gimnàs -->
             <div class="bg-gradient-to-r from-amber-950/60 via-slate-900 to-slate-900 border border-amber-900/50 rounded-3xl p-6 sm:p-8 mb-6 shadow-xl">
@@ -162,7 +191,7 @@ function renderMecaExerciseView(main, navTabsHtml, student) {
     // Connectar esdeveniments
     document.getElementById('btn-back-dashboard')?.addEventListener('click', () => {
         sound.playClick();
-        state.setView('dashboard');
+        state.goBack();
     });
 
     document.getElementById('tab-btn-entrenament')?.addEventListener('click', () => {
@@ -188,6 +217,23 @@ function renderMecaExerciseView(main, navTabsHtml, student) {
             isFinished = false;
             sound.playClick();
             renderMecanografia();
+        });
+    });
+
+    document.querySelectorAll('.btn-locked-level').forEach(btn => {
+        btn.addEventListener('click', () => {
+            sound.playError();
+            const lockedLvl = btn.getAttribute('data-locked-level');
+            const alertEl = document.getElementById('meca-locked-alert');
+            if (alertEl) {
+                if (maxUnlocked === 0) {
+                    alertEl.innerHTML = `<span>🚧</span> <span><strong>Gimnàs en preparació:</strong> Els nivells s'obriran pròximament quan el professor acabe d'actualitzar els textos!</span>`;
+                } else {
+                    alertEl.innerHTML = `<span>🔒</span> <span><strong>Nivell ${lockedLvl} bloquejat pel professorat:</strong> Actualment estan disponibles els nivells de l'1 al ${maxUnlocked}. Continua practicant per a quan s'òbriga el següent bloc!</span>`;
+                }
+                alertEl.classList.remove('hidden');
+                setTimeout(() => alertEl.classList.add('hidden'), 5000);
+            }
         });
     });
 
@@ -366,7 +412,7 @@ function renderMecaRanquingView(main, navTabsHtml, student) {
             <!-- Barra superior -->
             <div class="flex items-center justify-between gap-4 mb-4">
                 <button id="btn-back-dashboard" class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-700/80 px-3.5 py-2 rounded-xl border border-slate-700 transition">
-                    ← Tornar al Mapa
+                    ← Arrere
                 </button>
                 <button id="btn-back-to-practice" class="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-slate-950 bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 px-4 py-2 rounded-xl shadow-lg transition">
                     ⌨️ Tornar a l'Entrenament
@@ -458,7 +504,7 @@ function renderMecaRanquingView(main, navTabsHtml, student) {
     // Connectar esdeveniments
     document.getElementById('btn-back-dashboard')?.addEventListener('click', () => {
         sound.playClick();
-        state.setView('dashboard');
+        state.goBack();
     });
 
     document.getElementById('btn-back-to-practice')?.addEventListener('click', () => {

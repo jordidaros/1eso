@@ -12,10 +12,20 @@ export function renderDashboard() {
     const progress = student ? (state.progress[student.id] || {}) : {};
     const lvl = getLevelForXP(student ? student.punts : 0);
 
-    // Pestanya activa de blocs (per defecte Bloc 1 si no s'ha fet el Tour/Escape, o Bloc 2)
+    // Determinar dinàmicament el Bloc Actiu (quin té la tasca oberta més recent)
+    const activeBlocId = (() => {
+        for (let i = BLOCS.length - 1; i >= 0; i--) {
+            const b = BLOCS[i];
+            if (b.reptes && b.reptes.some(r => state.isRepteUnlocked(r.id))) {
+                return b.id;
+            }
+        }
+        return 'B1';
+    })();
+
+    // Pestanya activa de blocs (per defecte el bloc actiu del curs)
     if (!state.activeBlocTab) {
-        const needsB1 = !(progress['B1_R0']?.completat && progress['B1_FINAL']?.completat);
-        state.activeBlocTab = needsB1 ? 'B1' : 'B2';
+        state.activeBlocTab = activeBlocId;
     }
     const currentBlocTab = state.activeBlocTab;
 
@@ -26,14 +36,11 @@ export function renderDashboard() {
     });
 
     // Detectar el repte actiu de hui (estil PIAR / Gerard)
-    // 1. Si no ha fet el Tour Virtual (B1_R0), és la màxima prioritat de benvinguda (+25 XP)
-    // 2. Si ha fet el Tour però no l'Escape Room (B1_FINAL), és la missió de repàs de la sessió (+50 XP)
-    // 3. Si ja ha superat ambdós, proposar el Repte 1 de Dispositius Digitals (B2_R1)
     const bloc1 = BLOCS.find(b => b.id === 'B1');
-    const bloc2 = BLOCS.find(b => b.id === 'B2');
+    const blocAct = BLOCS.find(b => b.id === activeBlocId) || bloc1;
     
     let activeRepteHui = null;
-    let heroBlocTitol = 'Bloc 2: Dispositius Digitals';
+    let heroBlocTitol = `${blocAct.titol}`;
     let heroBadgeText = 'Repte Actiu a l\'Aula';
     let heroButtonText = 'Començar el Repte de hui 🚀';
     
@@ -51,21 +58,28 @@ export function renderDashboard() {
         heroBadgeText = 'Pas 2: Escape Room (+50 XP)';
         heroButtonText = 'Entrar a l\'Escape Room 🚀';
     } else {
-        if (bloc2 && bloc2.reptes) {
-            activeRepteHui = bloc2.reptes.find(r => state.isRepteUnlocked(r.id) && !(progress[r.id] && progress[r.id].completat));
+        if (blocAct && blocAct.reptes) {
+            activeRepteHui = blocAct.reptes.find(r => state.isRepteUnlocked(r.id) && !(progress[r.id] && progress[r.id].completat));
             if (!activeRepteHui) {
-                activeRepteHui = bloc2.reptes[0];
+                activeRepteHui = blocAct.reptes.find(r => state.isRepteUnlocked(r.id));
             }
         }
-        heroBlocTitol = 'Bloc 2: Dispositius Digitals';
-        heroBadgeText = 'Repte Actiu a l\'Aula';
-        heroButtonText = 'Començar el Repte 1 🚀';
+        if (activeRepteHui) {
+            heroBlocTitol = `${blocAct.titol}`;
+            heroBadgeText = 'Repte Actiu a l\'Aula';
+            heroButtonText = `Començar ${activeRepteHui.titol} 🚀`;
+        } else {
+            heroBlocTitol = 'Bloc 1: Completat!';
+            heroBadgeText = '🏆 Missió Complerta';
+            heroButtonText = 'Revisar l\'Escape Room 🚀';
+            activeRepteHui = bloc1?.reptes.find(r => r.id === 'B1_FINAL');
+        }
     }
 
     const isRepteHuiCompleted = activeRepteHui && progress[activeRepteHui.id] && progress[activeRepteHui.id].completat;
 
     // Obtenir el bloc seleccionat per la pestanya
-    const activeBloc = BLOCS.find(b => b.id === currentBlocTab) || BLOCS[1]; // fallback a Bloc 2
+    const activeBloc = BLOCS.find(b => b.id === currentBlocTab) || BLOCS[0]; // fallback a Bloc 1
 
     // Renderitzar els reptes del bloc seleccionat
     const hasUnlockedInBloc = activeBloc.reptes.some(r => state.isRepteUnlocked(r.id));
@@ -241,7 +255,7 @@ export function renderDashboard() {
                 <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
                     ${BLOCS.map(b => {
                         const isActive = b.id === currentBlocTab;
-                        const isCurrentActiveBlock = b.id === 'B2';
+                        const isCurrentActiveBlock = b.id === activeBlocId;
                         return `
                             <button data-bloc-tab-id="${b.id}" class="btn-bloc-tab relative flex items-center gap-2 p-2 sm:p-2.5 rounded-xl text-left transition-all border ${isActive ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white border-blue-400 shadow-md shadow-blue-500/25 ring-2 ring-blue-500/40' : 'bg-slate-900/90 text-slate-400 border-slate-800 hover:text-white hover:bg-slate-800/80 hover:border-slate-700'}">
                                 <span class="text-xl sm:text-2xl flex-shrink-0">${b.icon}</span>
@@ -270,7 +284,7 @@ export function renderDashboard() {
                                 <span class="text-xs font-extrabold uppercase tracking-widest text-slate-400">
                                     Bloc ${activeBloc.numero}
                                 </span>
-                                ${activeBloc.numero === 2 ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-900/60 text-blue-300 border border-blue-600/40">⭐ Tema Actual (Reptes Oberts)</span>' : ''}
+                                ${activeBloc.id === activeBlocId ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-900/60 text-blue-300 border border-blue-600/40">⭐ Tema Actual (Reptes Oberts)</span>' : ''}
                                 ${!hasUnlockedInBloc ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700">🔒 Bloc provisionalment tancat</span>' : ''}
                             </div>
                             <h3 class="text-xl sm:text-2xl font-black text-white">

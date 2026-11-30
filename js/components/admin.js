@@ -193,6 +193,8 @@ function renderControlTab() {
         `;
     });
 
+    const currentMecaLevel = state.getMecaMaxUnlockedLevel();
+
     return `
         <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-6 border-b border-slate-800">
@@ -206,6 +208,67 @@ function renderControlTab() {
             </div>
 
             ${reptesTogglesHtml}
+
+            <!-- Control de Nivells del Gimnàs de Mecanografia -->
+            <div class="mt-8 pt-6 border-t border-slate-800">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h4 class="text-base font-black text-white flex items-center gap-2">
+                            <span>⌨️</span> Gimnàs de Mecanografia: Desbloqueig de Nivells
+                        </h4>
+                        <p class="text-xs text-slate-400 mt-0.5">Controla quants nivells estan oberts per a la pràctica de l'alumnat. Pots obrir-los en blocs de 5 en 5.</p>
+                    </div>
+                    <div class="flex items-center gap-2 bg-slate-950 px-3.5 py-1.5 rounded-xl border border-slate-800 shadow-inner">
+                        <span class="text-xs text-slate-400 font-semibold">Oberts actualment:</span>
+                        <span class="text-sm font-black ${currentMecaLevel === 0 ? 'text-rose-400' : 'text-amber-400'}">
+                            ${currentMecaLevel === 0 ? '🔒 Tots Tancats (0 de 15)' : `Nivells 1 a ${currentMecaLevel} (de 15)`}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Botons ràpids en blocs -->
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 mb-3">
+                    <button type="button" data-meca-set="0" class="btn-set-meca-level p-3 rounded-2xl border text-left transition flex items-center justify-between cursor-pointer ${currentMecaLevel === 0 ? 'bg-rose-950/70 border-rose-400 text-rose-200 ring-2 ring-rose-400/50' : 'bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700'}">
+                        <div>
+                            <span class="text-xs font-black block">🔒 Tots Tancats</span>
+                            <span class="text-[10px] text-slate-400">Gimnàs en preparació (0 nivells)</span>
+                        </div>
+                        ${currentMecaLevel === 0 ? '<span class="text-rose-400 font-bold text-xs">✓ Actiu</span>' : ''}
+                    </button>
+                    <button type="button" data-meca-set="5" class="btn-set-meca-level p-3 rounded-2xl border text-left transition flex items-center justify-between cursor-pointer ${currentMecaLevel === 5 ? 'bg-amber-950/70 border-amber-400 text-amber-200 ring-2 ring-amber-400/50' : 'bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700'}">
+                        <div>
+                            <span class="text-xs font-black block">🎯 Bloc 1 (Nivells 1 a 5)</span>
+                            <span class="text-[10px] text-slate-400">Iniciació bàsica (asdf jklñ)</span>
+                        </div>
+                        ${currentMecaLevel === 5 ? '<span class="text-amber-400 font-bold text-xs">✓ Actiu</span>' : ''}
+                    </button>
+                    <button type="button" data-meca-set="10" class="btn-set-meca-level p-3 rounded-2xl border text-left transition flex items-center justify-between cursor-pointer ${currentMecaLevel === 10 ? 'bg-indigo-950/70 border-indigo-400 text-indigo-200 ring-2 ring-indigo-400/50' : 'bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700'}">
+                        <div>
+                            <span class="text-xs font-black block">🔓 Bloc 2 (Nivells 1 a 10)</span>
+                            <span class="text-[10px] text-slate-400">Intermedi (files sup. i inf.)</span>
+                        </div>
+                        ${currentMecaLevel === 10 ? '<span class="text-indigo-400 font-bold text-xs">✓ Actiu</span>' : ''}
+                    </button>
+                    <button type="button" data-meca-set="15" class="btn-set-meca-level p-3 rounded-2xl border text-left transition flex items-center justify-between cursor-pointer ${currentMecaLevel === 15 ? 'bg-emerald-950/70 border-emerald-400 text-emerald-200 ring-2 ring-emerald-400/50' : 'bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700'}">
+                        <div>
+                            <span class="text-xs font-black block">🏆 Bloc 3 (Nivells 1 a 15)</span>
+                            <span class="text-[10px] text-slate-400">Tots oberts (xifres i signes)</span>
+                        </div>
+                        ${currentMecaLevel === 15 ? '<span class="text-emerald-400 font-bold text-xs">✓ Actiu</span>' : ''}
+                    </button>
+                </div>
+
+                <!-- Ajust fi individual -->
+                <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800">
+                    <span class="text-xs text-slate-400">Ajust manual pas a pas:</span>
+                    <button type="button" id="btn-meca-dec" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-black text-xs transition cursor-pointer">
+                        ➖ Reduir 1 nivell
+                    </button>
+                    <button type="button" id="btn-meca-inc" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-black text-xs transition cursor-pointer">
+                        ➕ Desbloquejar 1 nivell més
+                    </button>
+                </div>
+            </div>
         </div>
     `;
 }
@@ -549,6 +612,34 @@ function setupTabEvents() {
             state.toggleRepteForClass(selectedClasseForControl, repteId);
             renderAdmin();
         });
+    });
+
+    // Control de desbloqueig de nivells de mecanografia
+    document.querySelectorAll('.btn-set-meca-level').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const lvl = parseInt(btn.getAttribute('data-meca-set'), 10) || 5;
+            state.setMecaMaxUnlockedLevel(lvl);
+            sound.playSuccess();
+            renderAdmin();
+        });
+    });
+
+    document.getElementById('btn-meca-dec')?.addEventListener('click', () => {
+        const cur = state.getMecaMaxUnlockedLevel();
+        if (cur > 0) {
+            state.setMecaMaxUnlockedLevel(cur - 1);
+            sound.playClick();
+            renderAdmin();
+        }
+    });
+
+    document.getElementById('btn-meca-inc')?.addEventListener('click', () => {
+        const cur = state.getMecaMaxUnlockedLevel();
+        if (cur < 15) {
+            state.setMecaMaxUnlockedLevel(cur + 1);
+            sound.playSuccess();
+            renderAdmin();
+        }
     });
 
     // Filtres de notes

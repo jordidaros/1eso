@@ -20,38 +20,45 @@ export const BLOCS = [
                 passosTour: [
                     {
                         pas: 1,
-                        titol: 'La Barra Superior (Navbar) i el Teu Rang',
+                        titol: 'La Barra Superior (Navbar), Privadesa i el Teu Rang',
                         icon: '👑',
                         color: 'from-blue-600 to-indigo-600',
-                        desc: 'A la part superior trobes sempre visible el teu perfil: el teu avatar, nom real i àlies, els teus punts XP acumulats i el teu Rang actual (des de N1 Apagat fins a N12 Llegenda Digital!). També tens el botó de so i el botó per a tancar sessió quan acabes a l\'aula.'
+                        desc: 'La barra superior sempre t\'acompanya i s\'organitza d\'esquerra a dreta: a l\'esquerra el botó «Arrere» (quan estàs dins d\'un apartat) i el Logotip ⚡; al centre els 4 enllaços directes en 1 única paraula (🗺️ Reptes, ⌨️ Gimnàs, 🏆 Rànquing, 🏅 Vitrina); i a la dreta el control de So 🔊 i el teu Perfil. Al Perfil tens el teu Avatar, el teu Emblema de Nivell (N1 a N12), la teua ⭐ Insígnia Destacada, el teu Àlies protegit amb el teu Grup (mai el teu nom real, per cuidar la teua privadesa!), la barra de punts XP i, just baix de la barra, els punts que et falten per pujar de nivell.'
                     },
                     {
                         pas: 2,
-                        titol: 'El Tauler de la Missió i Accés Ràpid',
+                        titol: 'El Tauler de Reptes, Accés Ràpid i Navegació per Blocs',
                         icon: '🚀',
                         color: 'from-indigo-600 to-purple-600',
-                        desc: 'El Tauler està organitzat en 5 Blocs. A la part superior tens sempre el botó d\'Acció Ràpida («Començar el Repte de hui») que et porta directament a la tasca que toca sense haver de buscar-la!'
+                        desc: 'S\'accedeix clicant a «🗺️ Reptes» o al logotip ⚡. A dalt de tot tens sempre el gran botó d\'Acció Ràpida («🚀 Començar el Repte de hui ➔») que et porta directe a la tasca activa de la classe sense perdre temps. A més, pots explorar el temari mitjançant les pestanyes dels 5 Blocs (Identitat, Dispositius, Cerca, Presentacions i Programació) per consultar tasques, punts en joc i quin és el Bloc Actiu en cada moment.'
                     },
                     {
                         pas: 3,
-                        titol: 'La Vitrina d\'Insígnies i la Medalla Destacada',
+                        titol: 'La Vitrina d\'Insígnies i la Medalla Destacada ⭐',
                         icon: '🏆',
                         color: 'from-amber-500 to-orange-600',
-                        desc: 'Totes les medalles que guanyes es guarden a la teua Vitrina personal. A més, pots fer clic a «⭐ Destacar» en qualsevol insígnia que tingues per a lluir-la amb orgull al costat del teu nom a la barra superior i al Rànquing davant de tota la classe!'
+                        desc: 'Pots anar a la Vitrina en qualsevol moment clicant a «🏅 Vitrina» a la barra o polsant sobre el teu emblema de nivell/estrela. Ací tens el teu àlbum amb les 60 medalles col·leccionables del curs amb aures de colors segons el mèrit. A més, a qualsevol insígnia que hages aconseguit pots fer clic al botó «⭐ Destacar» per triar quina vols lluir públicament a la barra superior i al Rànquing davant de tota la classe!'
                     },
                     {
                         pas: 4,
-                        titol: 'El Rànquing de l\'Aula i Companyerisme',
+                        titol: 'El Rànquing de l\'Aula i els Filtres de Cerca',
                         icon: '🥇',
                         color: 'from-emerald-500 to-teal-600',
-                        desc: 'Al Rànquing pots vore la teua posició a la classe, els punts totals de cadascú i la insígnia que cadascun ha decidit destacar. Recorda que la informàtica és una eina d\'ajuda mútua i creixement compartit!'
+                        desc: 'Entrant des de «🏆 Rànquing» pots consultar el podi d\'honor i els punts de tota la classe. Tant a la Vitrina com al Rànquing disposes de filtres avançats: a la Vitrina pots filtrar per «Meues», «Nivells N1-N12», «Blocs i PRO», «Curriculars» o «Especials/Podi»; i al Rànquing pots alternar entre la visió Global de 1r d\'ESO, la teua Classe (BCE, FG, AD) o el teu Grup específic.'
                     },
                     {
                         pas: 5,
-                        titol: 'El Gimnàs de Mecanografia (15 Nivells)',
+                        titol: 'El Gimnàs de Mecanografia (Pròximament disponible ⌨️)',
                         icon: '⌨️',
                         color: 'from-fuchsia-600 to-pink-600',
-                        desc: 'Vols escriure súper ràpid com un professional sense mirar el teclat? Al Gimnàs tens 15 nivells progressius. Cada nivell superat et suma punts XP per a pujar de rang i et desbloqueja nous reptes!'
+                        desc: 'S\'accedirà des de «⌨️ Gimnàs». NORMA D\'OR D\'AULA: El Gimnàs és una activitat d\'ampliació i atenció a la diversitat EXCLUSIVA per a qui ja ha completat totes les tasques i reptes del dia! Actualment està en preparació pel professor per adaptar els textos i exercicis. Quan estiga actiu, el professor anirà desbloquejant els 15 nivells progressius en blocs de 5 en 5.'
+                    },
+                    {
+                        pas: 6,
+                        titol: 'El Sistema de Monedes Digitals i Privilegis d\'Aula (Pròximament 🪙)',
+                        icon: '🪙',
+                        color: 'from-yellow-500 to-amber-600',
+                        desc: 'Molt prompte s\'afegirà un sistema de Monedes Digitals (*CiberCoins*): guanyaràs quantitats xicotetes i valuoses de monedes (1, 2 o 3 monedes) com a reconeixement a la bona convivència, ajuda als companys i reptes cooperatius. PRINCIPI SAGRAT: Les monedes mai resten punts XP ni fan baixar de rang! Es podran bescanviar a la Botiga de Privilegis per recompenses d\'aula acordades amb el professor (costaran 1 o 2 monedes per triar lloc o música, temps especial de jocs...). Mai caldran quantitats grans!'
                     }
                 ],
                 quizTour: [
@@ -77,6 +84,22 @@ export const BLOCS = [
                             { text: 'Pulsar el botó destacat d\'Acció Ràpida que apareix a la part superior del Tauler («Començar el Repte de hui»).', correcta: true, explicacio: 'Molt bé! Amb 1 sol clic entres directament al treball de la sessió.' },
                             { text: 'Obrir 10 pestanyes de jocs i vídeos de YouTube.', correcta: false, explicacio: 'Recorda les normes de l\'aula: venim a aprofitar el temps i aprendre!' },
                             { text: 'Esperar que el professor vinga al teu ordinador a obrir-te la tasca.', correcta: false, explicacio: 'Pots ser autònom i entrar amb un sol clic des del Tauler.' }
+                        ]
+                    },
+                    {
+                        pregunta: 'Quan està permés utilitzar el Gimnàs de Mecanografia a les classes?',
+                        opcions: [
+                            { text: 'Només quan ja has acabat totes les tasques i reptes del dia indicats pel professor.', correcta: true, explicacio: 'Molt bé! És una eina de pràctica per quan s\'ha complert la faena de la sessió.' },
+                            { text: 'En qualsevol moment, encara que no tingues el repte de classe lliurat.', correcta: false, explicacio: 'No! La tasca del dia sempre és la prioritat absoluta.' },
+                            { text: 'Està prohibit tot el curs per a tothom.', correcta: false, explicacio: 'Fals: està permés per a practicar i sumar XP en acabar!' }
+                        ]
+                    },
+                    {
+                        pregunta: 'Què passarà amb el teu Nivell/Rang i els teus punts XP si en el futur gastes Monedes Digitals en un privilegi?',
+                        opcions: [
+                            { text: 'Mai es restaran els teus punts XP ni baixaràs de rang: les monedes van en un saldo paral·lel!', correcta: true, explicacio: 'Exacte! El teu rang i veterania són intocables.' },
+                            { text: 'Tornaràs al Nivell 1 Apagat i perdràs totes les medalles.', correcta: false, explicacio: 'Totalment fals: les monedes no toquen mai el teu nivell d\'experiència.' },
+                            { text: 'Et posaran un expedient disciplinari.', correcta: false, explicacio: 'No! Les monedes són una recompensa voluntària per la bona convivència.' }
                         ]
                     }
                 ]

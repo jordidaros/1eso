@@ -29,10 +29,11 @@
 ## 🎨 3. Tauler de l'Alumnat (UX / Estil Gerard - PIAR)
 - [x] **3.1. Botó d'Acció Immediata al Hero (*Zero Fricció*):**
   - Banner destacat superior: `🚀 Començar el Repte de hui: B2_R1 ➔` per a començar a l'aula en 1 sol clic sense buscar.
-- [x] **3.2. Selector de Blocs per Pestanyes (*Tabs*):**
-  - Organitzar els blocs en pestanyes visuals.
-  - **Bloc 2 (Dispositius Digitals)** obert per defecte, evitant scroll innecessari cap avall.
-  - Bloc 1 accessible a l'històric per a repàs sense ocupar espai vertical.
+- [x] **3.2. Selector de Blocs per Pestanyes (*Tabs*) i Detecció Dinàmica:**
+  - Organitzar els blocs en pestanyes visuals sense scroll.
+  - **Bloc 1 (Identitat Digital)** actiu inicialment amb `B1_R0` (Tour) i `B1_FINAL` (Escape Room) oberts.
+  - **Tasca B2_R1 tancada inicialment** fins que el professor decidisca obrir-la des del panell docent.
+  - Detecció automàtica del bloc actiu segons els reptes desbloquejats.
 - [x] **3.3. Indicador de Nivell a la Barra de Navegació i Perfil:**
   - Mostrar la insígnia/emblema del nivell màxim assolit al costat del nom i l'avatar (ex: `PixelMarc [Usuari]`).
   - Subtext amb barra de progrés: `[████████░░░░░░] 450 / 600 XP • Falten 150 punts per a ser Explorador de carpetes`.
@@ -79,8 +80,9 @@
   - Marcador de notificacions guardat a Supabase i `localStorage` per a no repetir l'avís un cop acceptat.
 - [ ] **4.9. Integració de les descripcions oficials d'Aules per a cada insígnia:**
   - Carregar la redacció exacta d'Aules dels criteris d'entrega i com s'aconsegueix cadascuna.
-- [ ] **4.10. Desbloqueig Progressiu dels Nivells de Mecanografia:**
-  - Ajustar la seqüència pedagògica dels 15 nivells perquè s'òbriguen de manera gradual (per exemple, cal superar el nivell anterior amb un mínim de PPM i precisió per a desbloquejar el següent, o per configuració docent) en compte d'estar tots oberts des de l'inici.
+- [x] **4.10. Desbloqueig Progressiu dels Nivells de Mecanografia:**
+  - Control de desbloqueig des del Panell Docent en blocs de 5 en 5 (1 a 5, 1 a 10, 1 a 15) o pas a pas.
+  - Bloqueig actiu al Gimnàs amb avís pedagògic i cadenats en els nivells no autoritzats.
 - [ ] **4.11. Sistema de Privilegis Digitals / Bescanvi de Punts (Futur):**
   - Permetre que l'alumnat puga utilitzar punts per a sol·licitar privilegis a l'aula (sol·licitar un dia de Kahoot, jugar a jocs digitals educatius, triar lloc a l'aula, etc.).
   - Dissenyar un sistema de monedes o saldo bescanviable (*Coins / Tokens*) que s'acumule en paral·lel als punts d'experiència (*XP*), garantint que al consumir un privilegi mai es resten els punts d'XP ni es baixe de nivell ni de rang.
