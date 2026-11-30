@@ -39,11 +39,15 @@ export function renderVitrina() {
     const destacadaId = student ? student.insigniaDestacada : null;
 
     // 1. LLISTA EXCLUSIVA D'INSÍGNIES POSITIVES COL·LECCIONABLES (Èxits i Nivells)
-    // Les insígnies negatives (PENALITZACIO) NO sumen ni compten en esta col·lecció!
-    const collectibleBadges = [
+    // El Trofeu Platí és la primera medalla absoluta de la col·lecció (a l'esquerra de tot)
+    // Les insígnies negatives (PENALITZACIO) i les inactives/amagades pel docent NO sumen ni es mostren!
+    const inactiveBadges = state.getInactiveBadges ? state.getInactiveBadges() : [];
+    const platiBadge = INSIGNIES.find(b => b.id === 'TROFEU_PLATI');
+    const allCollectible = [
+        ...(platiBadge ? [{ ...platiBadge, esNivell: false }] : []),
         ...NIVELLS.map(n => ({
             id: n.codi,
-            nom: `Nivell ${n.nivell}: ${n.nom}`,
+            nom: n.nom,
             categoria: 'NIVELL',
             punts: 0,
             minXP: n.minXP,
@@ -52,30 +56,30 @@ export function renderVitrina() {
             esNivell: true,
             nivellNum: n.nivell
         })),
-        ...INSIGNIES.filter(ins => ins.categoria !== 'PENALITZACIO').map(ins => ({ ...ins, esNivell: false }))
+        ...INSIGNIES.filter(ins => ins.categoria !== 'PENALITZACIO' && ins.id !== 'TROFEU_PLATI').map(ins => ({ ...ins, esNivell: false }))
     ];
 
-    const totalBadgesCount = collectibleBadges.length; // 60 insígnies
+    const collectibleBadges = allCollectible.filter(b => !inactiveBadges.includes(b.id));
+
+    const totalBadgesCount = collectibleBadges.length;
     const unlockedCollectibleIds = collectibleBadges.filter(b => unlockedIds.includes(b.id)).map(b => b.id);
     const unlockedCount = unlockedCollectibleIds.length;
     const pctUnlocked = totalBadgesCount > 0 ? Math.round((unlockedCount / totalBadgesCount) * 100) : 0;
 
-    // 2. APLICAR FILTRE SELECCIONAT
-    const filteredBadges = collectibleBadges.filter(b => {
-        const isUnlocked = unlockedIds.includes(b.id);
-        if (currentFilter === 'desbloquejades') return isUnlocked;
-        if (currentFilter === 'nivells') return b.categoria === 'NIVELL';
-        if (currentFilter === 'pro') return b.categoria === 'PRO' || b.categoria === 'SUPERAT';
-        if (currentFilter === 'activitats') return b.categoria === 'ACTIVITAT';
-        if (currentFilter === 'especials') return b.categoria === 'ESPECIAL';
-        if (currentFilter === 'kahoots') return b.categoria && b.categoria.startsWith('KAHOOT');
-        return true;
-    });
+    // Recompte dinàmic per categoria d'insígnies actives
+    const countNivells = collectibleBadges.filter(b => b.categoria === 'NIVELL').length;
+    const countPro = collectibleBadges.filter(b => b.categoria === 'PRO' || b.categoria === 'SUPERAT').length;
+    const countActivitats = collectibleBadges.filter(b => b.categoria === 'ACTIVITAT').length;
+    const countEspecials = collectibleBadges.filter(b => b.categoria === 'ESPECIAL').length;
+    const countKahoots = collectibleBadges.filter(b => b.categoria && b.categoria.startsWith('KAHOOT')).length;
+    const countPlati = collectibleBadges.filter(b => b.categoria === 'PLATINUM').length;
 
-    const badgesCardsHtml = filteredBadges.map(b => {
+    // 2. RENDERITZADOR DE TARGETA INDIVIDUAL D'INSÍGNIA
+    function renderBadgeCard(b) {
         const isUnlocked = unlockedIds.includes(b.id);
         const isDestacada = destacadaId === b.id;
         const isLevel = b.categoria === 'NIVELL';
+        const isPlatinum = b.categoria === 'PLATINUM';
 
         // Estils visuals adaptats: Vores i aures netes
         let catStyle = CATEGORIES_INSIGNIA[b.categoria] || CATEGORIES_INSIGNIA.ACTIVITAT;
@@ -85,7 +89,7 @@ export function renderVitrina() {
         let badgePill = catStyle.badgePill;
         let badgeIcon = catStyle.icon;
 
-        // ELS NIVELLS TENEN UN DISSENY DIFERENCIAT DE RANG
+        // Els nivells i el trofeu platí tenen aures i dissenys especials
         if (isLevel) {
             badgeIcon = '👑';
             badgePill = 'bg-indigo-950/90 text-indigo-200 border-indigo-400/60';
@@ -93,6 +97,14 @@ export function renderVitrina() {
                 cardBg = 'bg-gradient-to-b from-indigo-950/70 via-slate-900 to-slate-950';
                 cardBorder = 'border-indigo-400/90';
                 auraEffect = 'hover:shadow-[0_0_20px_rgba(99,102,241,0.6)]';
+            }
+        } else if (isPlatinum) {
+            badgeIcon = '💎';
+            badgePill = 'bg-cyan-950/90 text-cyan-200 border-cyan-400/80 animate-pulse';
+            if (isUnlocked) {
+                cardBg = 'bg-gradient-to-b from-cyan-950/80 via-slate-900 to-slate-950';
+                cardBorder = 'border-cyan-300';
+                auraEffect = 'hover:shadow-[0_0_25px_rgba(34,211,238,0.9)]';
             }
         }
 
@@ -116,7 +128,7 @@ export function renderVitrina() {
                 ` : ''}
 
                 <div>
-                    <!-- Emblema de la Insígnia (Sense doble requadre interior) -->
+                    <!-- Emblema de la Insígnia -->
                     <div class="relative w-full aspect-square max-w-[110px] sm:max-w-[125px] mx-auto mb-2 flex items-center justify-center">
                         <img 
                             src="${b.imatge}" 
@@ -141,9 +153,10 @@ export function renderVitrina() {
                             <span class="text-[10px] font-black text-indigo-300 whitespace-nowrap">
                                 ${b.minXP != null ? `${b.minXP} XP` : '0 XP'}
                             </span>
-                        ` : (b.punts !== 0 ? `
-                            <span class="text-[10px] font-black ${b.punts > 0 ? 'text-amber-400' : 'text-rose-400'} whitespace-nowrap">
-                                +${b.punts} XP
+                        ` : (b.punts !== 0 || b.monedes ? `
+                            <span class="text-[10px] font-black ${b.punts > 0 ? 'text-amber-400' : (b.punts < 0 ? 'text-rose-400' : 'text-yellow-400')} whitespace-nowrap flex items-center gap-1">
+                                ${b.punts > 0 ? `+${b.punts} XP` : (b.punts < 0 ? `${b.punts} XP` : '')}
+                                ${b.monedes ? `<span class="text-yellow-300">🪙+${b.monedes}</span>` : ''}
                             </span>
                         ` : '')}
                     </div>
@@ -174,7 +187,225 @@ export function renderVitrina() {
                 </div>
             </div>
         `;
-    }).join('');
+    }
+
+    // 3. ORGANITZACIÓ PER FILES I SECCIONS DEMANADES
+    // Fila 1: Platí (soles en una fila)
+    const platiList = collectibleBadges.filter(b => b.categoria === 'PLATINUM');
+
+    // Després 2 files en les de nivells (N1 a N12 -> 2 files de 6)
+    const nivellsList = collectibleBadges.filter(b => b.categoria === 'NIVELL');
+
+    // Després les 10 de Blocs (5 Superats a la fila superior + 5 PRO a la fila inferior)
+    const blocOkIds = ['B1_OK', 'B2_OK', 'B3_OK', 'B4_OK', 'B5_OK'];
+    const blocProIds = ['B1_PRO', 'B2_PRO', 'B3_PRO', 'B4_PRO', 'B5_PRO'];
+    const blocOkBadges = blocOkIds.map(id => collectibleBadges.find(b => b.id === id)).filter(Boolean);
+    const blocProBadges = blocProIds.map(id => collectibleBadges.find(b => b.id === id)).filter(Boolean);
+    const blocsList = [...blocOkBadges, ...blocProBadges];
+    // Per si s'afegiren altres insígnies de bloc en el futur
+    collectibleBadges.forEach(b => {
+        if ((b.categoria === 'PRO' || b.categoria === 'SUPERAT') && !blocsList.some(x => x.id === b.id)) {
+            blocsList.push(b);
+        }
+    });
+
+    // Començant en una fila nova totes les curriculars (28 activitats)
+    const curricularsList = collectibleBadges.filter(b => b.categoria === 'ACTIVITAT');
+
+    // Una fila nova per a les especials (12 insígnies)
+    const especialsList = collectibleBadges.filter(b => b.categoria === 'ESPECIAL');
+
+    // Una fila nova per a les de Kahoot (3 insígnies de podi)
+    const kahootsList = collectibleBadges.filter(b => b.categoria && b.categoria.startsWith('KAHOOT'));
+
+    // Filtre d'ajuda
+    const filterGroup = (list) => {
+        if (currentFilter === 'desbloquejades') {
+            return list.filter(b => unlockedIds.includes(b.id));
+        }
+        return list;
+    };
+
+    const shouldShow = (categoryKey) => {
+        if (currentFilter === 'totes' || currentFilter === 'desbloquejades') return true;
+        return currentFilter === categoryKey;
+    };
+
+    // GENERACIÓ DE SECCIONS INDEPENDENTS
+    // Secció 1: Platí
+    let platiSectionHtml = '';
+    const displayPlati = filterGroup(platiList);
+    if (shouldShow('plati') && displayPlati.length > 0) {
+        const countUnlocked = displayPlati.filter(b => unlockedIds.includes(b.id)).length;
+        platiSectionHtml = `
+            <section class="mb-10">
+                <div class="flex items-center justify-between border-b border-cyan-500/30 pb-3 mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-xl">💎</span>
+                        <div>
+                            <h3 class="text-base sm:text-lg font-black text-cyan-200">Trofeu Màxim: Platí (100% del Curs)</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400">Fila única: màxim guardó per assolir tots els mèrits curriculars, nivells i especials actius.</p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-black px-2.5 py-1 rounded-full bg-cyan-950 border border-cyan-500/50 text-cyan-300">
+                        ${countUnlocked} / ${displayPlati.length}
+                    </span>
+                </div>
+                <div class="flex justify-center">
+                    <div class="w-full max-w-xs sm:max-w-sm">
+                        ${displayPlati.map(renderBadgeCard).join('')}
+                    </div>
+                </div>
+            </section>
+        `;
+    }
+
+    // Secció 2: Nivells (2 files de 6)
+    let nivellsSectionHtml = '';
+    const displayNivells = filterGroup(nivellsList);
+    if (shouldShow('nivells') && displayNivells.length > 0) {
+        const countUnlocked = displayNivells.filter(b => unlockedIds.includes(b.id)).length;
+        nivellsSectionHtml = `
+            <section class="mb-10">
+                <div class="flex items-center justify-between border-b border-indigo-500/30 pb-3 mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-xl">👑</span>
+                        <div>
+                            <h3 class="text-base sm:text-lg font-black text-indigo-200">Nivells de Rang (1 a 12)</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400">Escala oficial d'experiència XP del curs organitzada en 2 files de 6 nivells.</p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-black px-2.5 py-1 rounded-full bg-indigo-950 border border-indigo-500/50 text-indigo-300">
+                        ${countUnlocked} / ${displayNivells.length}
+                    </span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
+                    ${displayNivells.map(renderBadgeCard).join('')}
+                </div>
+            </section>
+        `;
+    }
+
+    // Secció 3: Blocs (10 de blocs en 2 files de 5)
+    let blocsSectionHtml = '';
+    const displayBlocs = filterGroup(blocsList);
+    if (shouldShow('pro') && displayBlocs.length > 0) {
+        const countUnlocked = displayBlocs.filter(b => unlockedIds.includes(b.id)).length;
+        blocsSectionHtml = `
+            <section class="mb-10">
+                <div class="flex items-center justify-between border-b border-amber-500/30 pb-3 mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-xl">🥇</span>
+                        <div>
+                            <h3 class="text-base sm:text-lg font-black text-amber-200">Insígnies de Superació de Blocs (10)</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400">Començant en fila pròpia: fila superior de Blocs Superats (nota ≥ 5) i fila inferior d'excel·lència PRO (nota ≥ 9, 1 CiberCoin).</p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-black px-2.5 py-1 rounded-full bg-amber-950 border border-amber-500/50 text-amber-300">
+                        ${countUnlocked} / ${displayBlocs.length}
+                    </span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-5 gap-3 sm:gap-4">
+                    ${displayBlocs.map(renderBadgeCard).join('')}
+                </div>
+            </section>
+        `;
+    }
+
+    // Secció 4: Curriculars (28 activitats en fila nova)
+    let curricularsSectionHtml = '';
+    const displayCurriculars = filterGroup(curricularsList);
+    if (shouldShow('activitats') && displayCurriculars.length > 0) {
+        const countUnlocked = displayCurriculars.filter(b => unlockedIds.includes(b.id)).length;
+        curricularsSectionHtml = `
+            <section class="mb-10">
+                <div class="flex items-center justify-between border-b border-blue-500/30 pb-3 mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-xl">🔵</span>
+                        <div>
+                            <h3 class="text-base sm:text-lg font-black text-blue-200">Reptes i Activitats Curriculars (${displayCurriculars.length})</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400">Començant en una fila nova: totes les tasques i activitats dels Blocs 1 a 5 (Aules i Escape Room).</p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-black px-2.5 py-1 rounded-full bg-blue-950 border border-blue-500/50 text-blue-300">
+                        ${countUnlocked} / ${displayCurriculars.length}
+                    </span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3 sm:gap-4">
+                    ${displayCurriculars.map(renderBadgeCard).join('')}
+                </div>
+            </section>
+        `;
+    }
+
+    // Secció 5: Especials (12 en fila nova)
+    let especialsSectionHtml = '';
+    const displayEspecials = filterGroup(especialsList);
+    if (shouldShow('especials') && displayEspecials.length > 0) {
+        const countUnlocked = displayEspecials.filter(b => unlockedIds.includes(b.id)).length;
+        especialsSectionHtml = `
+            <section class="mb-10">
+                <div class="flex items-center justify-between border-b border-purple-500/30 pb-3 mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-xl">🟣</span>
+                        <div>
+                            <h3 class="text-base sm:text-lg font-black text-purple-200">Insígnies Especials de Mèrit (${displayEspecials.length})</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400">Començant en una fila nova: reconeixements individuals per treball cooperatiu, mentoria, perseverança i netiqueta.</p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-black px-2.5 py-1 rounded-full bg-purple-950 border border-purple-500/50 text-purple-300">
+                        ${countUnlocked} / ${displayEspecials.length}
+                    </span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
+                    ${displayEspecials.map(renderBadgeCard).join('')}
+                </div>
+            </section>
+        `;
+    }
+
+    // Secció 6: Kahoot (3 en fila nova)
+    let kahootsSectionHtml = '';
+    const displayKahoots = filterGroup(kahootsList);
+    if (shouldShow('kahoots') && displayKahoots.length > 0) {
+        const countUnlocked = displayKahoots.filter(b => unlockedIds.includes(b.id)).length;
+        kahootsSectionHtml = `
+            <section class="mb-10">
+                <div class="flex items-center justify-between border-b border-yellow-500/30 pb-3 mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-xl">🏆</span>
+                        <div>
+                            <h3 class="text-base sm:text-lg font-black text-yellow-200">Podi de Repàs Kahoot</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400">Començant en una fila nova: medalles oficials d'aula (Or, Plata i Bronze) obtingudes als tornejos Kahoot.</p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-black px-2.5 py-1 rounded-full bg-yellow-950 border border-yellow-500/50 text-yellow-300">
+                        ${countUnlocked} / ${displayKahoots.length}
+                    </span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-3xl mx-auto">
+                    ${displayKahoots.map(renderBadgeCard).join('')}
+                </div>
+            </section>
+        `;
+    }
+
+    const allSectionsCombinedHtml = [
+        platiSectionHtml,
+        nivellsSectionHtml,
+        blocsSectionHtml,
+        curricularsSectionHtml,
+        especialsSectionHtml,
+        kahootsSectionHtml
+    ].filter(Boolean).join('');
+
+    const vitrinaSectionsHtml = allSectionsCombinedHtml || `
+        <div class="p-8 rounded-3xl bg-slate-900/60 border border-slate-800 text-center my-6">
+            <span class="text-4xl mb-3 block">🏅</span>
+            <h3 class="text-base font-bold text-white mb-1">Encara no tens cap insígnia d'esta categoria</h3>
+            <p class="text-xs text-slate-400">Completa activitats a Aules, supera el Tour Virtual o puja de nivell per a omplir la teua vitrina!</p>
+        </div>
+    `;
 
     // 3. TRACTAMENT SEPARAT DE LES INSÍGNIES NEGATIVES / INCIDÈNCIES
     const negativeBadgesList = INSIGNIES.filter(i => i.categoria === 'PENALITZACIO');
@@ -339,26 +570,29 @@ export function renderVitrina() {
                 <button data-filter="desbloquejades" class="btn-filter px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${currentFilter === 'desbloquejades' ? 'bg-emerald-600 text-white border-emerald-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">
                     ✓ Meues (${unlockedCount})
                 </button>
+                <button data-filter="plati" class="btn-filter px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${currentFilter === 'plati' ? 'bg-cyan-600 text-white border-cyan-300 shadow-md' : 'bg-slate-900/80 text-cyan-300 border-cyan-800/60 hover:text-cyan-100'}">
+                    💎 Trofeu Platí (${countPlati})
+                </button>
                 <button data-filter="nivells" class="btn-filter px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${currentFilter === 'nivells' ? 'bg-indigo-600 text-white border-indigo-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">
-                    👑 Nivells de Rang (12)
+                    👑 Nivells de Rang (${countNivells})
                 </button>
                 <button data-filter="pro" class="btn-filter px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${currentFilter === 'pro' ? 'bg-amber-600 text-white border-amber-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">
-                    🥇 PRO i Blocs (10)
+                    🥇 PRO i Blocs (${countPro})
                 </button>
                 <button data-filter="activitats" class="btn-filter px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${currentFilter === 'activitats' ? 'bg-cyan-600 text-white border-cyan-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">
-                    🔵 Reptes Curriculars (23)
+                    🔵 Reptes Curriculars (${countActivitats})
                 </button>
                 <button data-filter="especials" class="btn-filter px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${currentFilter === 'especials' ? 'bg-purple-600 text-white border-purple-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">
-                    🟣 Especials de Mèrit (12)
+                    🟣 Especials de Mèrit (${countEspecials})
                 </button>
                 <button data-filter="kahoots" class="btn-filter px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${currentFilter === 'kahoots' ? 'bg-yellow-600 text-white border-yellow-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">
-                    🏆 Podi Kahoot (3)
+                    🏆 Podi Kahoot (${countKahoots})
                 </button>
             </div>
 
-            <!-- Quadrícula d'Insígnies (Estil Vitrina / Trofeus) -->
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
-                ${badgesCardsHtml}
+            <!-- Seccions Organitzades de la Vitrina -->
+            <div class="space-y-4">
+                ${vitrinaSectionsHtml}
             </div>
 
             <!-- SECCIÓ INDEPENDENT: CONVIVÈNCIA I INCIDÈNCIES -->
@@ -462,9 +696,10 @@ function showBadgeDetailModal(badge, isUnlocked, isDestacada) {
                     <div class="flex items-center justify-center gap-3 text-xs font-bold mb-4">
                         ${isLevel ? `
                             <span class="text-indigo-300 font-black">👑 Requereix ${badge.minXP != null ? badge.minXP : 0} XP Acumulats</span>
-                        ` : (badge.punts !== 0 ? `
-                            <span class="${badge.punts > 0 ? 'text-amber-400' : 'text-rose-400'}">
-                                ${badge.punts > 0 ? `+${badge.punts} XP Recompensa` : `${badge.punts} XP`}
+                        ` : (badge.punts !== 0 || badge.monedes ? `
+                            <span class="${badge.punts > 0 ? 'text-amber-400' : (badge.punts < 0 ? 'text-rose-400' : 'text-yellow-400')} flex items-center gap-1.5">
+                                ${badge.punts > 0 ? `+${badge.punts} XP Recompensa` : (badge.punts < 0 ? `${badge.punts} XP` : '')}
+                                ${badge.monedes ? `<span class="text-yellow-300 font-black">🪙 +${badge.monedes} CiberCoin</span>` : ''}
                             </span>
                         ` : '<span class="text-slate-400">Reconeixement de Fita (0 XP)</span>')}
                         <span class="text-slate-600">•</span>

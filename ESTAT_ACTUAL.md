@@ -3,19 +3,27 @@
 **Projecte:** Plataforma Web Educativa - *Taller de Relacions Digitals Responsables (1r ESO)*  
 **Centre:** IES Benigasló (Curs 2026-2027)  
 **Professors:** Jordi Daròs i Alfonso  
-**Data d'actualització:** 30 de novembre de 2026 (14:35)
+**Data d'actualització:** 30 de novembre de 2026 (15:30)
 
 ---
 
 ## 📌 Estat Actual de la Plataforma
 
-0. **Actualitzacions recents (30/11/2026 — Sessió centre, pendent de commit a casa via GitHub Desktop):**
-   - **Adaptació Lingüística Completa al Valencià:** Substituïts tots els casos de *lliurar/cercar/desar* per **entregar/buscar/guardar** i unificades formes valencianes (*este/esta*, *mantindre/tindre*, *apegar*, *polsar*, *aprén*, *dona*, *dos*, *xicotet*, *mida*, *eres*) a tots els mòduls i a `bundle.js`.
-   - **Correcció de l'Escape Room (`B1_FINAL`) i Tour (`B1_R0`):** Implementat el mètode que faltava `sound.playLevelUp()` a `js/audio.js`, que bloquejava amb error els botons inferiors de canvi de fase (`Avançar a la Fase 2/3/4`) i l'entrega final. Afegit desplaçament suau cap amunt en canviar de fase i corregit el botó `🔒 Tots Tancats (0)` de mecanografia a `admin.js`.
-   - **Base de Dades Supabase v2.0 Operativa:** Executat i verificat `supabase_schema.sql` (14 taules + `vista_resum_alumnes`) al projecte `jxscssjkcnvjlilftdom.supabase.co`, amb sincronització completa a `supabaseClient.js` i `state.js` (usuaris, tasques entregades, insígnies, XP, monedes i beneficis) i clau pública (*Publishable Key*) configurada per defecte.
-   - **Mur d'Accés Obligatori (*Login Gate*), Simulació Virtual i Gestió d'Usuaris:** Portada d'accés obligatòria sense cap botó ni clau de prova; validació estricta contra Supabase; botó `🧪 Demo Avançat` al Panell Docent per simular un alumne avançat virtual que mai apareix als rànquings; modal `✏️` d'edició/baixa d'alumne; importació directa en format nadiu d'Ítaca (`COGNOMS, NOM` + `Nia : ...` respectant comes i actualitzant noms existents per NIA); botó `⬆️ Pujar Alumnes Locals a Supabase`; i nova pestanya `🔐 Usuaris i Accés` per canviar contrasenyes docents i gestionar professors.
-   - **Càrrega d'Alumnat Real Iniciada:** Els 17 alumnes de la classe **FG** (1r F i 1r G) ja estan carregats i guardats a Supabase i els usuaris de prova locals han sigut eliminats. Pendents de carregar/actualitzar a Supabase: classe **BCE** (1r B, C i E) i **AD** (1r A i D, Alfonso), i canviar les contrasenyes inicials docents.
-   - **Pròxim bloc de treball (en continuar des de casa):** 1) Fer commit i push dels canvis amb GitHub Desktop; 2) Acabar de carregar BCE/AD i canviar contrasenyes docents; 3) Revisar/dissenyar els emblemes de nivell (N1–N12), les insígnies faltants (Blocs 4 i 5) i homogeneïtzar les existents + sincronitzar `insignies_cataleg` a Supabase.
+0. **Actualitzacions recents (30/11/2026 — Sessió de vesprada a casa):**
+   - **Nomenclatura i Ordre Oficial d'Insígnies Estandarditzat:**
+     - **Reordenació de l'Escape Room (`B1_FINAL`):** Mogut a continuació de totes les activitats curriculars del Bloc 1 (després de `B1_A12`), tant a `gamificacio.js` com a `bundle.js` i a la fulla Excel `SISTEMA_PUNTS_I_NIVELLS.xlsx`.
+     - **Prefixo de Bloc Unificat (`BX - Nom`):** Aplicat el format `B1 - Nom` (B1 - Mailer, B1 - Auler...), `B3 - Nom` (B3 - Com Buscar...), `B4 - Nom` (B4 - Presentació Meravelles...) i `B5 - Code.org`.
+     - **Format Compacte per al Bloc 2 (`B2RX - Nom`):** Per a evitar títols excessivament llargs, s'ha aplicat el patró `B2R1 - Estructura Bàsica` a `B2R7 - Comentari Personal`.
+     - **Unificació de Code.org:** Eliminada la duplicitat de la insígnia Code.org, mantenint exclusivament la referència oficial `B5_P1` (`B5 - Code.org`, 300 XP).
+     - **Depuració d'Insígnies PRO de Bloc:** Eliminats els parèntesis, quedant simplificades com a `Bloc 1 PRO` a `Bloc 5 PRO`.
+     - **Prefixo per a Insígnies Especials (`ESP - Nom`):** Unificat tot el catàleg de mèrits d'aula i Kahoots amb el prefix `ESP - ` (`ESP - Benvingut`, `ESP - Mentor Digital`... `ESP - Guanyador Kahoot (1r)`).
+     - **Acurtament de Noms dels 12 Nivells (`NX - Nom`):** Estandarditzats els 12 nivells d'experiència amb el format curt `N1 - Apagat`, `N2 - Encés`, `N3 - Usuari`... fins a `N12 - Llegenda Digital`, tant a la Vitrina com a la barra superior, rànquing, panell docent, arxiu de gamificació i a la Pestanya 1 de [SISTEMA_PUNTS_I_NIVELLS.xlsx](file:///c:/Users/Jordi/Desktop/JORDI/OneDrive - Conselleria d'Educació/ANTIGRAVITY/26-27/ESO/INFORMÀTICA_WEB/SISTEMA_PUNTS_I_NIVELLS.xlsx).
+     - **Sincronització Completa en Codi i Excel:** Actualitzat [gamificacio.js](file:///c:/Users/Jordi/Desktop/JORDI/OneDrive - Conselleria d'Educació/ANTIGRAVITY/26-27/ESO/INFORMÀTICA_WEB/js/data/gamificacio.js), compilat [bundle.js](file:///c:/Users/Jordi/Desktop/JORDI/OneDrive - Conselleria d'Educació/ANTIGRAVITY/26-27/ESO/INFORMÀTICA_WEB/js/bundle.js) i reconstruïda la Pestanya 3 de [SISTEMA_PUNTS_I_NIVELLS.xlsx](file:///c:/Users/Jordi/Desktop/JORDI/OneDrive - Conselleria d'Educació/ANTIGRAVITY/26-27/ESO/INFORMÀTICA_WEB/SISTEMA_PUNTS_I_NIVELLS.xlsx) amb les 58 insígnies numerades del curs i les seues descripcions/criteris a la columna J.
+   - **Gestió d'Insígnies Negatives (Penalitzacions):** Es mantenen congelades sense canvis, a l'espera de la revisió i propostes que vol fer el professor.
+   - **Automatització de Punts XP i Monedes Digitals (CiberCoins) per Insígnies:** L'atorgament d'una insígnia (manualment o en bloc) suma ara de forma totalment automàtica els seus punts d'experiència (XP) i les monedes digitals associades (`monedes: 1`), registrant el moviment a Supabase (`punts_moviments` i `monedes_moviments`). Si es retira una insígnia, es descompten automàticament tant els punts com les monedes.
+   - **Substitució de «Punts Aules (B1)» per «🏅 Punts Insígnies» al Panell Docent:** Eliminada la necessitat d'introduir qualificacions manuals número a número. La taula docent calcula de forma transparent els punts obtinguts per insígnies atorgades, mostrant la nova columna `🏅 Punts Insígnies`, una nova columna per al saldo de `🪙 Monedes` i el KPI superior actualitzat.
+   - **Catàleg Oficial d'Insígnies i Excel de Gamificació:** Assignada 1 moneda digital (1 CiberCoin) exclusivament a la Superació de Blocs PRO (`B1_PRO` a `B5_PRO`) i al 1r Podi de Kahoot (`ESP_13`). Totes les altres insígnies queden a 0 monedes pendents que el professor indique directament qualsevol altra assignació. Actualitzat el document Excel `SISTEMA_PUNTS_I_NIVELLS.xlsx` (Pestanya 3: Insígnies del Curs) amb la nova columna oficial `MONEDES (CIBERCOINS)` i els noms d'insígnia correctes.
+   - **Càrrega d'Alumnat Real Completada per a FG i BCE:** Els alumnes de la classe **FG** (1r F i 1r G) i dels grups **B**, **C** i **E** ja estan importats a la plataforma. Pendent de carregar/revisar en el seu moment: classe **AD** (1r A i D, grup d'Alfonso).
 
 1. **Configuració de Blocs i Detecció Dinàmica del Bloc Actiu (Nou):**
    - **Bloc 1 establit com a Actiu:** El Bloc 1 (Identitat Digital) està marcat amb la insígnia `ACTIU` i `⭐ Tema Actual (Reptes Oberts)`.

@@ -689,6 +689,7 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                             <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-amber-300 border border-amber-600/40 text-[11px] font-bold">⌨️ Gimnàs</span>
                             <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-indigo-300 border border-indigo-600/40 text-[11px] font-bold">🏆 Rànquing</span>
                             <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-purple-300 border border-purple-600/40 text-[11px] font-bold">🏅 Vitrina</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-yellow-300 border border-yellow-600/40 text-[11px] font-bold">🪙 Tenda</span>
                         </div>
 
                         <!-- Zona 3: Perfil compacte amb punts baix de la barra -->
@@ -704,7 +705,10 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                                     <span class="text-xs font-black text-white">CiberJoan</span>
                                     <span class="text-[9px] px-1 rounded bg-blue-900 text-blue-200 font-bold">1B</span>
                                 </div>
-                                <span class="text-[10px] text-amber-400 font-black block leading-none">⚡ 150 XP</span>
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="text-[10px] text-amber-400 font-black leading-none">⚡ 150 XP</span>
+                                    <span class="text-[9px] font-black text-amber-300 px-1 rounded bg-amber-950 border border-amber-500/60">🪙 3</span>
+                                </div>
                                 <div class="w-full bg-slate-950 rounded-full h-1 mt-1 border border-slate-700 overflow-hidden">
                                     <div class="bg-gradient-to-r from-blue-500 to-emerald-400 h-1 w-3/4"></div>
                                 </div>
@@ -729,7 +733,7 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                                 <p class="text-[11px] text-slate-300 mt-0.5">Clica sobre un element de l'esquerra i després clica la seua funció corresponent a la dreta per a emparellar-los:</p>
                             </div>
                             <span id="match-counter" class="text-xs font-black px-3 py-1 rounded-full bg-indigo-900 text-indigo-200 border border-indigo-400/50 whitespace-nowrap shadow-sm">
-                                0 / 8 Parelles
+                                0 / 9 Parelles
                             </span>
                         </div>
 
@@ -770,6 +774,36 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                             <span class="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-black text-xs shadow-md border border-blue-400/50 whitespace-nowrap animate-pulse">
                                 🚀 Començar el Repte de hui ➔
                             </span>
+                        </div>
+
+                        <!-- Mockup del Nou Panell de Seguiment de Tasques (28 caselles) -->
+                        <div class="p-3.5 rounded-xl bg-slate-950/90 border border-emerald-500/50 shadow-md text-left">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <div class="flex items-center gap-1.5 text-xs font-black text-emerald-300">
+                                    <span>📋</span> Nou: Panell de Tasques Curriculars (28 Caselles)
+                                </div>
+                                <span class="text-xs font-bold text-amber-300">11/28 superades (39%)</span>
+                            </div>
+                            <div class="flex items-center gap-1 overflow-x-auto pb-1">
+                                <span class="w-6 h-6 rounded bg-[#5cb85c] text-white flex items-center justify-center font-black text-[10px] shadow" title="B1_R0: Tour Virtual - Superada">✓</span>
+                                <span class="w-6 h-6 rounded bg-[#5cb85c] text-white flex items-center justify-center font-black text-[10px] shadow" title="B1_A1: Mailer - Superada">✓</span>
+                                <span class="w-6 h-6 rounded bg-[#5cb85c] text-white flex items-center justify-center font-black text-[10px] shadow" title="B1_A2: Auler - Superada">✓</span>
+                                <span class="w-6 h-6 rounded bg-[#c9302c] text-white flex items-center justify-center font-black text-[10px] shadow" title="B1_A3: Perfilat - No superada (Tasca passada)">✗</span>
+                                <span class="w-6 h-6 rounded bg-[#5cb85c] text-white flex items-center justify-center font-black text-[10px] shadow" title="B1_A4: OneDriver - Superada">✓</span>
+                                <span class="w-6 h-6 rounded bg-[#5cb85c] text-white flex items-center justify-center font-black text-[10px] shadow" title="B1_A5: Horari Digital - Superada">✓</span>
+                                <span class="w-6 h-6 rounded bg-[#c9302c] text-white flex items-center justify-center font-black text-[10px] shadow" title="B1_A6: Connectat - No superada (Tasca passada)">✗</span>
+                                <span class="w-6 h-6 rounded bg-[#004b87] text-blue-300/40 flex items-center justify-center text-[10px]" title="B1_A7: Avatar Creat - Pendent"></span>
+                                <span class="w-6 h-6 rounded bg-[#5cb85c] text-white flex items-center justify-center font-black text-[10px] shadow" title="B1_A8: Investigador - Superada">✓</span>
+                                <span class="w-6 h-6 rounded bg-[#5cb85c] text-white flex items-center justify-center font-black text-[10px] shadow" title="B1_A9: Cibersegur - Superada">✓</span>
+                                <span class="w-6 h-6 rounded bg-[#004b87] text-blue-300/40 flex items-center justify-center text-[10px]" title="B1_A10: Netiquetat - Pendent"></span>
+                                <span class="w-6 h-6 rounded bg-[#004b87] text-blue-300/40 flex items-center justify-center text-[10px]" title="B1_A11: Influencer - Pendent"></span>
+                                <span class="w-6 h-6 rounded bg-[#5cb85c] text-white flex items-center justify-center font-black text-[10px] shadow" title="B1_A12: Test Superat - Superada">✓</span>
+                                <span class="w-6 h-6 rounded bg-[#004b87] text-blue-300/40 flex items-center justify-center text-[10px]" title="B1_FINAL: Escape Room - Pendent"></span>
+                                <span class="text-xs font-bold text-slate-400 pl-1">...fins a 28!</span>
+                            </div>
+                            <p class="text-[10px] text-slate-400 mt-1">
+                                🟩 Verd amb ✓ = Superada (≥ 5) • 🟥 Roig amb ✗ = No superada (tasca passada a Aules) • 🟦 Blau = Pendent futura • Passa el ratolí per veure el nom de cada tasca!
+                            </p>
                         </div>
 
                         <!-- Selector de Blocs -->
@@ -1000,8 +1034,33 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
             return `
                 <div class="mt-4 p-3.5 sm:p-4 rounded-2xl bg-slate-950/80 border border-yellow-500/40 shadow-inner">
                     <div class="flex items-center justify-between text-[11px] font-black uppercase tracking-wider text-yellow-300 mb-2">
-                        <span>🔍 Captura Visual: El Sistema de Monedes Digitals i Privilegis d'Aula</span>
-                        <span class="text-amber-400 font-bold">Futur Desenvolupament 🪙</span>
+                        <span>🔍 Captura Visual: Com accedir a la Tenda i utilitzar les CiberCoins</span>
+                        <span class="text-amber-400 font-bold">Nova Secció: «🪙 Tenda»</span>
+                    </div>
+
+                    <!-- Indicador d'on polsar a la barra superior -->
+                    <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 mb-3 text-left">
+                        <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 block mb-2">
+                            👆 On has de polsar a la Barra Superior per a entrar a la teua Tenda:
+                        </span>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <div class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-950/90 border-2 border-amber-400 text-amber-300 text-xs font-black ring-4 ring-amber-500/30 animate-pulse shadow-md">
+                                <span>🪙</span> Enllaç «🪙 Tenda» al menú central de navegació
+                            </div>
+                            <span class="text-xs text-slate-500 font-bold">o també</span>
+                            <div class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-950 border-2 border-yellow-400 text-yellow-300 text-xs font-black ring-4 ring-yellow-500/30 shadow-md">
+                                <span>🪙</span> Sobre el teu Comptador de Monedes al perfil (a la dreta)
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cartell d'estat de la Tenda -->
+                    <div class="p-3 rounded-xl bg-amber-950/60 border border-amber-500/70 text-amber-200 text-xs mb-3 flex items-start gap-2.5 text-left shadow-md">
+                        <span class="text-xl shrink-0">🚧</span>
+                        <div>
+                            <strong class="text-white block mb-0.5 uppercase tracking-wide">ESTAT ACTUAL: EN CONSTRUCCIÓ I DISSENY</strong>
+                            La Tenda està en preparació pel professorat per a establir les dates i normes dels privilegis. Pots anar acumulant CiberCoins i molt prompte podràs bescanviar-les!
+                        </div>
                     </div>
 
                     <div class="space-y-3 p-3.5 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-yellow-950/40 border border-amber-500/50 text-left">
@@ -1056,7 +1115,7 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                                 </div>
                             </div>
                             <p class="text-[10px] text-amber-300/80 mt-2 text-center">
-                                ⭐ Les monedes són poques i preuades. S'aconsegueixen d'una en una i els beneficis costen 1 o 2!
+                                ⭐ Les monedes són poques i preuades. S'aconsegueixen d'una en una (Blocs PRO, Kahoot Or, Platí) i els beneficis costen 1 o 2!
                             </p>
                         </div>
                     </div>
@@ -1176,6 +1235,7 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
             { id: 'vitrina', text: '🏅 Vitrina', def: 'Àlbum amb les 60 medalles i trofeus col·leccionables' },
             { id: 'nivell', text: '👑 Emblema N1-N12', def: 'Mostra el teu rang i veterania d\'experiència actual' },
             { id: 'destacada', text: '⭐ Insígnia Destacada', def: 'La medalla pública que tries lluir davant de tothom' },
+            { id: 'tenda', text: '🪙 Tenda', def: 'Consultar CiberCoins i recompenses d\'aula' },
             { id: 'alies', text: '🔒 Àlies i Grup', def: 'La teua identitat protegida (mai el teu nom real)' }
         ];
 

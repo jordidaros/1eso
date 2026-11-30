@@ -2,7 +2,7 @@
 import { state } from '../state.js';
 import { BLOCS } from '../data/continguts.js';
 import { sound } from '../audio.js';
-import { getLevelForXP } from '../data/gamificacio.js';
+import { getLevelForXP, CURRICULAR_TASKS } from '../data/gamificacio.js';
 
 export function renderDashboard() {
     const main = document.getElementById('main-content');
@@ -150,6 +150,162 @@ export function renderDashboard() {
         `;
     }).join('');
 
+    // Càlcul del seguiment de les 28 tasques curriculars de l'alumne
+    const unlockedBadges = student ? state.getStudentBadges(student.id) : [];
+    const studentClasseId = student ? student.classeId : null;
+    const tasksProgress = CURRICULAR_TASKS.map(task => {
+        const isDone = unlockedBadges.includes(task.id);
+        const isPast = state.isTascaPassada(task.id, studentClasseId);
+        let status = 'pending'; // 'done', 'failed', 'pending'
+        if (isDone) {
+            status = 'done';
+        } else if (isPast) {
+            status = 'failed';
+        }
+        return {
+            ...task,
+            isDone,
+            isPast,
+            status
+        };
+    });
+    const completedTasksCount = tasksProgress.filter(t => t.status === 'done').length;
+    const failedTasksCount = tasksProgress.filter(t => t.status === 'failed').length;
+    const pendingTasksCount = tasksProgress.filter(t => t.status === 'pending').length;
+    const totalTasksCount = CURRICULAR_TASKS.length;
+    const pctTasks = totalTasksCount > 0 ? Math.round((completedTasksCount / totalTasksCount) * 100) : 0;
+
+    // Resum per Blocs
+    const b1Tasks = tasksProgress.filter(t => t.blocCurt === 'B1');
+    const b2Tasks = tasksProgress.filter(t => t.blocCurt === 'B2');
+    const b3Tasks = tasksProgress.filter(t => t.blocCurt === 'B3');
+    const b4Tasks = tasksProgress.filter(t => t.blocCurt === 'B4');
+    const b5Tasks = tasksProgress.filter(t => t.blocCurt === 'B5');
+
+    const b1Done = b1Tasks.filter(t => t.isDone).length;
+    const b2Done = b2Tasks.filter(t => t.isDone).length;
+    const b3Done = b3Tasks.filter(t => t.isDone).length;
+    const b4Done = b4Tasks.filter(t => t.isDone).length;
+    const b5Done = b5Tasks.filter(t => t.isDone).length;
+
+    const tasksPanelHtml = `
+        <div class="mb-8 p-5 sm:p-6 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-xl relative overflow-hidden">
+            <!-- Capçalera del Panell -->
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-xl flex-shrink-0 shadow-inner">
+                        📋
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="text-base sm:text-lg font-black text-white">
+                                Seguiment de Tasques Curriculars
+                            </h3>
+                            <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-blue-900/60 text-blue-300 border border-blue-600/50">
+                                28 Tasques Oficials
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-0.5">
+                            Barra d'estat interactiva (estil Aules). Passa el ratolí per cada casella per a veure el nom i l'estat de cada tasca:
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <span class="text-xs text-slate-300 font-bold">
+                        <strong class="text-emerald-400 font-black">${completedTasksCount}</strong> / ${totalTasksCount} superades
+                    </span>
+                    <span class="px-3 py-1 rounded-xl bg-slate-950 border border-slate-800 text-sm font-black ${pctTasks >= 80 ? 'text-emerald-400' : (pctTasks >= 50 ? 'text-amber-400' : 'text-blue-400')}">
+                        ${pctTasks}%
+                    </span>
+                </div>
+            </div>
+
+            <!-- La Barra de 28 caselles (estil Moodle / Aules) -->
+            <div class="flex items-center gap-3 bg-slate-950/80 p-3.5 rounded-2xl border border-slate-800/80 shadow-inner overflow-x-auto scrollbar-thin">
+                <div class="flex items-center gap-1 sm:gap-1.5 flex-1 min-w-[560px]">
+                    ${tasksProgress.map((t, idx) => {
+                        let cellClass = '';
+                        let cellIcon = '';
+                        let titleStatus = '';
+                        if (t.status === 'done') {
+                            cellClass = 'bg-[#5cb85c] hover:bg-[#4cae4c] text-white border border-emerald-400/80 shadow-sm';
+                            cellIcon = '✓';
+                            titleStatus = '✓ Superada';
+                        } else if (t.status === 'failed') {
+                            cellClass = 'bg-[#c9302c] hover:bg-[#d9534f] text-white border border-rose-500/80 shadow-sm';
+                            cellIcon = '✗';
+                            titleStatus = '✗ No superada (Tasca passada a Aules)';
+                        } else {
+                            cellClass = 'bg-[#004b87] hover:bg-[#003b6b] text-blue-300/40 border border-blue-900/60';
+                            cellIcon = '';
+                            titleStatus = '⏳ Pendent (Tasca futura)';
+                        }
+                        return `
+                            <div 
+                                data-task-idx="${idx}"
+                                data-task-id="${t.id}"
+                                data-task-nom="${t.nom}"
+                                data-task-bloc="${t.bloc}"
+                                data-task-xp="${t.xp}"
+                                data-task-done="${t.isDone ? '1' : '0'}"
+                                data-task-status="${t.status}"
+                                title="${t.nom} (${t.bloc} • ${t.xp} XP) - ${titleStatus}"
+                                class="task-cell flex-1 h-8 sm:h-9 rounded-md flex items-center justify-center text-xs font-black cursor-pointer transition-all duration-200 hover:scale-110 hover:z-10 ${cellClass}"
+                            >
+                                ${cellIcon}
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+                <div class="text-base sm:text-lg font-black text-white shrink-0 pl-2 border-l border-slate-800 font-mono">
+                    ${pctTasks}%
+                </div>
+            </div>
+
+            <!-- Fila interactiva de detall (mostra la tasca seleccionada o hovered) -->
+            <div id="task-detail-strip" class="mt-3 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="text-slate-500 font-bold shrink-0">ℹ️ Tasca:</span>
+                    <span id="task-detail-title" class="font-bold text-slate-300 truncate">Passa el ratolí per una casella per a veure els seus detalls</span>
+                </div>
+                <div class="flex items-center gap-3 text-[11px] shrink-0">
+                    <span class="flex items-center gap-1 text-emerald-400 font-semibold" title="Tasques aprovades amb qualificació >= 5">
+                        <span class="w-3 h-3 rounded bg-[#5cb85c] inline-block border border-emerald-400"></span> Superada (${completedTasksCount})
+                    </span>
+                    <span class="flex items-center gap-1 text-rose-400 font-semibold" title="Tasques vençudes a Aules no aconseguides">
+                        <span class="w-3 h-3 rounded bg-[#c9302c] inline-block border border-rose-500"></span> No superada (${failedTasksCount})
+                    </span>
+                    <span class="flex items-center gap-1 text-blue-300 font-semibold" title="Tasques de pròximes sessions">
+                        <span class="w-3 h-3 rounded bg-[#004b87] inline-block border border-blue-900"></span> Pendent (${pendingTasksCount})
+                    </span>
+                </div>
+            </div>
+
+            <!-- Mini desglossament per blocs -->
+            <div class="mt-3 pt-3 border-t border-slate-800/60 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+                <span class="font-bold text-slate-300">Progrés per blocs curriculars:</span>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-lg bg-slate-950 border border-slate-800 ${b1Done === 14 ? 'text-emerald-400 border-emerald-800' : 'text-slate-300'}">
+                        <strong>Bloc 1:</strong> ${b1Done}/14
+                    </span>
+                    <span class="px-2 py-0.5 rounded-lg bg-slate-950 border border-slate-800 ${b2Done === 7 ? 'text-emerald-400 border-emerald-800' : 'text-slate-300'}">
+                        <strong>Bloc 2:</strong> ${b2Done}/7
+                    </span>
+                    <span class="px-2 py-0.5 rounded-lg bg-slate-950 border border-slate-800 ${b3Done === 4 ? 'text-emerald-400 border-emerald-800' : 'text-slate-300'}">
+                        <strong>Bloc 3:</strong> ${b3Done}/4
+                    </span>
+                    <span class="px-2 py-0.5 rounded-lg bg-slate-950 border border-slate-800 ${b4Done === 2 ? 'text-emerald-400 border-emerald-800' : 'text-slate-300'}">
+                        <strong>Bloc 4:</strong> ${b4Done}/2
+                    </span>
+                    <span class="px-2 py-0.5 rounded-lg bg-slate-950 border border-slate-800 ${b5Done === 1 ? 'text-emerald-400 border-emerald-800' : 'text-slate-300'}">
+                        <strong>Bloc 5:</strong> ${b5Done}/1
+                    </span>
+                </div>
+            </div>
+        </div>
+    `;
+
     main.innerHTML = `
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in">
             <!-- Capçalera Hero -->
@@ -243,6 +399,9 @@ export function renderDashboard() {
                 </div>
             </div>
 
+            <!-- Panell de Seguiment de les 28 Tasques Curriculars (Estil Moodle / Aules) -->
+            ${tasksPanelHtml}
+
             <!-- Navegador de Pestanyes per Blocs (Compacte i sense scroll) -->
             <div class="mb-6">
                 <div class="flex items-center justify-between mb-2.5">
@@ -323,6 +482,29 @@ export function renderDashboard() {
             sound.playClick();
             state.setView('repte', repteId);
         });
+    });
+
+    // Connectar esdeveniments de les caselles de tasques (Seguiment)
+    const taskDetailTitle = document.getElementById('task-detail-title');
+    document.querySelectorAll('.task-cell').forEach(cell => {
+        const updateDetail = () => {
+            if (!taskDetailTitle) return;
+            const nom = cell.getAttribute('data-task-nom');
+            const bloc = cell.getAttribute('data-task-bloc');
+            const xp = cell.getAttribute('data-task-xp');
+            const status = cell.getAttribute('data-task-status');
+            let statusText = '';
+            if (status === 'done') {
+                statusText = '<span class="text-emerald-400 font-bold">✓ Superada (Tens la insígnia)</span>';
+            } else if (status === 'failed') {
+                statusText = '<span class="text-rose-400 font-bold">✗ No superada (Tasca ja passada a Aules)</span>';
+            } else {
+                statusText = '<span class="text-blue-300 font-bold">⏳ Pendent (Tasca futura)</span>';
+            }
+            taskDetailTitle.innerHTML = `<span class="text-white font-bold">${nom}</span> <span class="text-slate-400 font-normal">(${bloc} • +${xp} XP)</span> — ${statusText}`;
+        };
+        cell.addEventListener('mouseenter', updateDetail);
+        cell.addEventListener('click', updateDetail);
     });
 
     document.getElementById('btn-hero-mecanografia')?.addEventListener('click', () => {

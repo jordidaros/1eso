@@ -373,9 +373,48 @@ export class SupabaseManager {
     // ----------------------------------------------------------------------
     // 5. INSÍGNIES (Catàleg i Registre històric d'assignacions)
     // ----------------------------------------------------------------------
+    async getInsigniesCataleg() {
+        if (!this.isCloudActive || !this.client) return null;
+        try {
+            const { data, error } = await this.client
+                .from('insignies_cataleg')
+                .select('*')
+                .order('ordre', { ascending: true });
+            if (!error && Array.isArray(data)) return data;
+        } catch(e) {
+            console.warn('Error llegint catàleg d\'insígnies de Supabase', e);
+        }
+        return null;
+    }
+
+    async updateInsigniaActiva(insigniaId, activa) {
+        if (!this.isCloudActive || !this.client) return false;
+        try {
+            const { error } = await this.client
+                .from('insignies_cataleg')
+                .update({ activa: !!activa, actualitzat_el: new Date().toISOString() })
+                .eq('id', insigniaId);
+            return !error;
+        } catch(e) {
+            console.warn('Error actualitzant estat d\'insígnia a Supabase', e);
+            return false;
+        }
+    }
+
     async syncCatalegInsignies(insigniesList = []) {
         if (!this.isCloudActive || !this.client || !Array.isArray(insigniesList) || insigniesList.length === 0) return false;
         try {
+            // Respectar l'estat 'activa' preexistent configurat pel professor
+            let existingMap = new Map();
+            try {
+                const { data: existingRows } = await this.client
+                    .from('insignies_cataleg')
+                    .select('id, activa');
+                if (Array.isArray(existingRows)) {
+                    existingMap = new Map(existingRows.map(r => [r.id, r.activa]));
+                }
+            } catch(e) {}
+
             const rows = insigniesList.map((b, idx) => ({
                 id: b.id,
                 nom: b.nom,
@@ -387,7 +426,7 @@ export class SupabaseManager {
                 descripcio: b.descripcio || '',
                 descripcio_aules: b.descripcioAules || null,
                 ordre: idx + 1,
-                activa: true,
+                activa: existingMap.has(b.id) ? !!existingMap.get(b.id) : (b.activa !== undefined ? !!b.activa : true),
                 actualitzat_el: new Date().toISOString()
             }));
             const { error } = await this.client

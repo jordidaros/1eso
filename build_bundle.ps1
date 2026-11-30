@@ -4,11 +4,12 @@
     @{ Header = "// 3. CONTINGUTS DIDÀCTICS (CURRÍCULUM DOGV I IES BENIGASLÓ)"; Path = "js/data/continguts.js" },
     @{ Header = "// 4. SINTETITZADOR DE SO (WEB AUDIO API)"; Path = "js/audio.js" },
     @{ Header = "// 5. CLIENT SUPABASE"; Path = "js/supabaseClient.js" },
+    @{ Header = "// 5.5 SISTEMA DE GAMIFICACIÓ (NIVELLS I INSÍGNIES)"; Path = "js/data/gamificacio.js" },
     @{ Header = "// 6. ESTAT GLOBAL (STATE)"; Path = "js/state.js" },
-    @{ Header = "// 6.5 SISTEMA DE GAMIFICACIÓ (NIVELLS I INSÍGNIES)"; Path = "js/data/gamificacio.js" },
     @{ Header = "// 7.1 NAVBAR"; Path = "js/components/navbar.js" },
     @{ Header = "// 7.2 DASHBOARD"; Path = "js/components/dashboard.js" },
     @{ Header = "// 7.3 VITRINA"; Path = "js/components/vitrina.js" },
+    @{ Header = "// 7.3.5 TENDA DE RECOMPENSES"; Path = "js/components/tenda.js" },
     @{ Header = "// 7.4 MOTOR DE REPTES I ESCAPE ROOM"; Path = "js/components/repteEngine.js" },
     @{ Header = "// 7.5 MECANOGRAFIA"; Path = "js/components/mecanografia.js" },
     @{ Header = "// 7.6 RANQUING"; Path = "js/components/ranquing.js" },
@@ -59,6 +60,7 @@ $section8 = @'
             case 'ranquing': renderRanquing(); break;
             case 'admin': renderAdmin(); break;
             case 'vitrina': renderVitrina(); break;
+            case 'tenda': renderTenda(); break;
             default: renderDashboard(); break;
         }
     }

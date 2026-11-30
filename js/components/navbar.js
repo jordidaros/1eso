@@ -80,9 +80,13 @@ export function renderNavbar() {
                         </span>
                     </div>
 
-                    <!-- Punts XP -->
-                    <div class="text-[11px] font-black text-amber-400 leading-tight">
-                        ⚡ ${student.punts || 0} XP
+                    <!-- Punts XP i Monedes Digitals -->
+                    <div class="flex items-center justify-between gap-1 leading-tight">
+                        <span class="text-[11px] font-black text-amber-400">⚡ ${student.punts || 0} XP</span>
+                        <button id="btn-nav-coins" class="flex items-center gap-0.5 px-1 py-0.2 rounded bg-amber-950/70 border border-amber-500/50 text-amber-300 hover:bg-amber-900/60 text-[10px] font-black transition cursor-pointer" title="CiberCoins: ${student.monedes || 0} monedes • Clica per anar a la Tenda">
+                            <span>🪙</span>
+                            <span>${student.monedes || 0}</span>
+                        </button>
                     </div>
 
                     <!-- Mini barra de progrés i text a sota -->
@@ -184,6 +188,9 @@ export function renderNavbar() {
                     <button id="nav-btn-vitrina" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${activeView === 'vitrina' ? 'bg-purple-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
                         🏅 Vitrina
                     </button>
+                    <button id="nav-btn-tenda" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${activeView === 'tenda' ? 'bg-amber-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
+                        🪙 Tenda
+                    </button>
                     ${isTeacher ? `
                         <button id="nav-btn-admin" class="px-3 py-1.5 rounded-xl text-xs font-black transition-all whitespace-nowrap ${activeView === 'admin' ? 'bg-purple-600 text-white shadow-md' : 'text-purple-300 hover:text-white hover:bg-purple-900/60'}">
                             👨‍🏫 Panell Docent
@@ -221,6 +228,8 @@ export function renderNavbar() {
     document.getElementById('nav-btn-mecanografia')?.addEventListener('click', () => state.setView('mecanografia'));
     document.getElementById('nav-btn-ranquing')?.addEventListener('click', () => state.setView('ranquing'));
     document.getElementById('nav-btn-vitrina')?.addEventListener('click', () => state.setView('vitrina'));
+    document.getElementById('nav-btn-tenda')?.addEventListener('click', () => state.setView('tenda'));
+    document.getElementById('btn-nav-coins')?.addEventListener('click', () => state.setView('tenda'));
     document.getElementById('btn-nav-level-badge')?.addEventListener('click', () => state.setView('vitrina'));
     document.getElementById('btn-nav-destacada')?.addEventListener('click', () => state.setView('vitrina'));
 

@@ -59,8 +59,8 @@ export const DEFAULT_STUDENTS = [
     { 
         id: 's-test-01', nomReal: 'Usuari de Prova', nia: '10829999', password: 'ies1234', pin: '1234', alies: 'TesterPro', classeId: 'BCE', grupId: '1B', avatar: 'robot-1', onboardingCompletat: true, 
         punts: 825, punts_aules: 550,
-        insignies: ['B1_OK', 'B1_PRO', 'ESP_01', 'ESP_02', 'ESP_03', 'ESP_13'],
-        insigniaDestacada: 'ESP_13',
+        insignies: ['B1_OK', 'B1_PRO', 'ESP_01', 'ESP_02', 'ESP_03', 'KHT_01'],
+        insigniaDestacada: 'KHT_01',
         mecaStats: { maxLevel: 5, records: { 'mec-1': { maxPpm: 42, bestPrecisio: 98, completions: 3 } } }
     },
     // Classe BCE (Professor: Jordi Daròs)

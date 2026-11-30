@@ -23,14 +23,14 @@ export const BLOCS = [
                         titol: 'La Barra Superior (Navbar), Privadesa i el Teu Rang',
                         icon: '👑',
                         color: 'from-blue-600 to-indigo-600',
-                        desc: 'La barra superior sempre t\'acompanya i s\'organitza d\'esquerra a dreta: a l\'esquerra el botó «Arrere» (quan estàs dins d\'un apartat) i el Logotip ⚡; al centre els 4 enllaços directes en 1 única paraula (🗺️ Reptes, ⌨️ Gimnàs, 🏆 Rànquing, 🏅 Vitrina); i a la dreta el control de So 🔊 i el teu Perfil. Al Perfil tens el teu Avatar, el teu Emblema de Nivell (N1 a N12), la teua ⭐ Insígnia Destacada, el teu Àlies protegit amb el teu Grup (mai el teu nom real, per a cuidar la teua privadesa!), la barra de punts XP i, just baix de la barra, els punts que et falten per a pujar de nivell.'
+                        desc: 'La barra superior sempre t\'acompanya i s\'organitza d\'esquerra a dreta: a l\'esquerra el botó «Arrere» (quan estàs dins d\'un apartat) i el Logotip ⚡; al centre els 5 enllaços directes en 1 única paraula (🗺️ Reptes, ⌨️ Gimnàs, 🏆 Rànquing, 🏅 Vitrina, 🪙 Tenda); i a la dreta el control de So 🔊 i el teu Perfil. Al Perfil tens el teu Avatar, el teu Emblema de Nivell (N1 a N12), la teua ⭐ Insígnia Destacada, el teu Àlies protegit amb el teu Grup (mai el teu nom real!), el saldo de 🪙 CiberCoins, la barra de punts XP i els punts que et falten per a pujar de nivell.'
                     },
                     {
                         pas: 2,
-                        titol: 'El Tauler de Reptes, Accés Ràpid i Navegació per Blocs',
+                        titol: 'El Tauler de Reptes, el Panell de Tasques (28) i Navegació per Blocs',
                         icon: '🚀',
                         color: 'from-indigo-600 to-purple-600',
-                        desc: 'S\'accedeix clicant a «🗺️ Reptes» o al logotip ⚡. A dalt de tot tens sempre el gran botó d\'Acció Ràpida («🚀 Començar el Repte de hui ➔») que et porta directe a la tasca activa de la classe sense perdre temps. A més, pots explorar el temari mitjançant les pestanyes dels 5 Blocs (Identitat, Dispositius, Buscadors, Presentacions i Programació) per a consultar tasques, punts en joc i quin és el Bloc Actiu en cada moment.'
+                        desc: 'S\'accedeix clicant a «🗺️ Reptes» o al logotip ⚡. A dalt de tot tens el botó d\'Acció Ràpida («🚀 Començar el Repte de hui ➔») per anar directe a la tasca de classe. Just a sota trobaràs el nou «📋 Panell de Seguiment de Tasques Curriculars (28 caselles)»: un indicador estil Aules on veuràs en verd amb ✓ cada tasca superada, en roig amb ✗ les tasques passades que no has aconseguit, i en blau les pendents de pròximes sessions, junt amb el teu percentatge. A més, pots explorar el temari mitjançant les pestanyes dels 5 Blocs (Identitat, Dispositius, Buscadors, Presentacions i Programació) per a consultar tasques i quin és el Bloc Actiu.'
                     },
                     {
                         pas: 3,
@@ -55,10 +55,10 @@ export const BLOCS = [
                     },
                     {
                         pas: 6,
-                        titol: 'El Sistema de Monedes Digitals i Privilegis d\'Aula (Pròximament 🪙)',
+                        titol: 'La Tenda de Recompenses (🪙 Tenda) i les Monedes Digitals',
                         icon: '🪙',
                         color: 'from-yellow-500 to-amber-600',
-                        desc: 'Molt prompte s\'afegirà un sistema de Monedes Digitals (*CiberCoins*): guanyaràs quantitats xicotetes i valuoses de monedes (1, 2 o 3 monedes) com a reconeixement a la bona convivència, ajuda als companys i reptes cooperatius. PRINCIPI SAGRAT: Les monedes mai resten punts XP ni fan baixar de rang! Es podran bescanviar a la Botiga de Privilegis per recompenses d\'aula acordades amb el professor (costaran 1 o 2 monedes per a triar lloc o música, temps especial de jocs...). Mai caldran quantitats grans!'
+                        desc: 'S\'accedeix clicant a «🪙 Tenda» a la barra superior o polsant sobre el teu comptador de monedes. A la Tenda trobaràs el teu saldo de Monedes Digitals (CiberCoins), guanyades per superar Blocs PRO (9+ a Aules), guanyar Kahoots o assolir el Trofeu Platí. Actualment la tenda està en construcció i preparació pel professorat, però molt prompte podràs bescanviar-les per privilegis d\'aula com triar lloc (1 🪙), música ambiental (1 🪙), demanar un Kahoot (2 🪙) o comodins de revisió (2 🪙). PRINCIPI SAGRAT: Les monedes mai resten punts XP ni fan baixar de rang!'
                     }
                 ],
                 quizTour: [
@@ -68,6 +68,22 @@ export const BLOCS = [
                             { text: 'Entrant a la Vitrina d\'Insígnies i fent clic al botó «⭐ Destacar» de la meua medalla.', correcta: true, explicacio: 'Exacte! L\'alumnat pot triar en qualsevol moment quina medalla vol mostrar públicament.' },
                             { text: 'Demanant-li-ho per escrit al director de l\'institut.', correcta: false, explicacio: 'No cal! Pots fer-ho tu mateix directament des de la teua Vitrina d\'Insígnies.' },
                             { text: 'No es pot fer, les insígnies són secretes i ningú les pot veure.', correcta: false, explicacio: 'Fals: la insígnia destacada és pública i visible per a tota la classe.' }
+                        ]
+                    },
+                    {
+                        pregunta: 'Com pots saber quines de les 28 tasques curriculars tens pendents i quines tens superades a la teua pàgina principal?',
+                        opcions: [
+                            { text: 'Al Panell de Seguiment de Tasques: les verdes amb ✓ són superades, les roges amb ✗ són tasques passades no aconseguides i les blaves pendents; en passar el ratolí veig el nom i detalls.', correcta: true, explicacio: 'Exacte! És una barra interactiva estil Aules que et mostra el progrés en temps real amb el codi de colors oficial.' },
+                            { text: 'Preguntant a secretaria cada matí abans d\'entrar a classe.', correcta: false, explicacio: 'No cal! La pròpia plataforma web t\'ho mostra actualitzat a la pàgina principal.' },
+                            { text: 'No es pot saber, les tasques són secretes.', correcta: false, explicacio: 'Fals: disposes d\'una barra amb les 28 caselles oficials del curs.' }
+                        ]
+                    },
+                    {
+                        pregunta: 'Com pots accedir a la nova Tenda de Recompenses Digitals i consultar el teu saldo de CiberCoins?',
+                        opcions: [
+                            { text: 'Clicant sobre l\'enllaç «🪙 Tenda» a la barra superior de navegació o polsant sobre el meu comptador de monedes al perfil.', correcta: true, explicacio: 'Molt bé! Està accessible amb un sol clic des del menú superior per a consultar les teues monedes i el catàleg en preparació.' },
+                            { text: 'Anant a una botiga del carrer a comprar amb diners reals.', correcta: false, explicacio: 'Totalment fals: la plataforma és 100% educativa, gratuïta i només usa monedes fictícies de classe.' },
+                            { text: 'No existeix cap tenda a la web.', correcta: false, explicacio: 'Fals: la Tenda té el seu apartat oficial al menú superior.' }
                         ]
                     },
                     {

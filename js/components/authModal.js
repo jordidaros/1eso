@@ -938,7 +938,7 @@ export function checkStudentLoginNews(student) {
 
     const allCatalog = [
         ...INSIGNIES,
-        ...NIVELLS.map(n => ({ id: n.codi, nom: `Rang Nivell ${n.nivell}: ${n.nom}`, imatge: n.imatge, punts: 0, descripcio: n.descripcio, categoria: 'RANG' }))
+        ...NIVELLS.map(n => ({ id: n.codi, nom: n.nom, imatge: n.imatge, punts: 0, descripcio: n.descripcio, categoria: 'RANG' }))
     ];
 
     const newBadges = newBadgeIds

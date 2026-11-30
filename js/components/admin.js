@@ -3,14 +3,21 @@ import { state } from '../state.js';
 import { BLOCS } from '../data/continguts.js';
 import { supabaseManager } from '../supabaseClient.js';
 import { sound } from '../audio.js';
-import { getLevelForXP, INSIGNIES } from '../data/gamificacio.js';
+import { getLevelForXP, INSIGNIES, CATEGORIES_INSIGNIA, CURRICULAR_TASKS, getSortableSurname } from '../data/gamificacio.js';
 import { AVATARS } from '../data/defaultStudents.js';
 
-let activeAdminTab = 'control'; // 'control', 'notes', 'respostes', 'supabase'
+let activeAdminTab = 'control'; // 'control', 'matriu', 'notes', 'respostes', 'supabase', 'usuaris', 'insignies'
 let selectedClasseForControl = null;
 let selectedClasseForNotes = 'TOTES_MEUES';
 let selectedGrupForNotes = 'TOTS';
+let selectedClasseForMatriu = 'TOTES_MEUES';
+let selectedGrupForMatriu = 'TOTS';
+let matriuSearchQuery = '';
+let matriuSortOrder = 'cognom_asc'; // Per defecte ordenat per cognom (A-Z)
+let showConfigPassadesModal = false;
 let searchQueryNotes = '';
+let insigniaSearchQuery = '';
+let insigniaFilterCat = 'ALL';
 
 export function renderAdmin() {
     const main = document.getElementById('main-content');
@@ -44,6 +51,9 @@ export function renderAdmin() {
             <button data-tab="control" class="btn-admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${activeAdminTab === 'control' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
                 🎛️ Control d'Aula (Obrir/Tancar)
             </button>
+            <button data-tab="matriu" class="btn-admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${activeAdminTab === 'matriu' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                📋 Matriu de Tasques (28)
+            </button>
             <button data-tab="notes" class="btn-admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${activeAdminTab === 'notes' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
                 📊 Qualificacions i CSV
             </button>
@@ -52,6 +62,9 @@ export function renderAdmin() {
             </button>
             <button data-tab="usuaris" class="btn-admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${activeAdminTab === 'usuaris' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
                 🔐 Usuaris i Accés
+            </button>
+            <button data-tab="insignies" class="btn-admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${activeAdminTab === 'insignies' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                🏅 Catàleg d'Insígnies
             </button>
             ${isAdmin ? `
             <button data-tab="supabase" class="btn-admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${activeAdminTab === 'supabase' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
@@ -64,21 +77,25 @@ export function renderAdmin() {
     let contentHtml = '';
     if (activeAdminTab === 'control') {
         contentHtml = renderControlTab();
+    } else if (activeAdminTab === 'matriu') {
+        contentHtml = renderMatriuTab();
     } else if (activeAdminTab === 'notes') {
         contentHtml = renderNotesTab();
     } else if (activeAdminTab === 'respostes') {
         contentHtml = renderRespostesTab();
     } else if (activeAdminTab === 'usuaris') {
         contentHtml = renderUsuarisTab();
+    } else if (activeAdminTab === 'insignies') {
+        contentHtml = renderInsigniesTab();
     } else if (activeAdminTab === 'supabase') {
         contentHtml = renderSupabaseTab();
     }
 
-    // Llista d'alumnes per a la previsualització ràpida
+    // Llista d'alumnes per a la previsualització ràpida (ordenada per cognoms)
     const previewStudents = state.students.filter(s => teacherClassIds.includes(s.classeId));
-    previewStudents.sort((a, b) => (a.nomReal || a.alies || '').localeCompare(b.nomReal || b.alies || ''));
+    previewStudents.sort((a, b) => getSortableSurname(a).localeCompare(getSortableSurname(b), 'ca', { sensitivity: 'base' }));
     const previewOptionsHtml = previewStudents.map(s => `
-        <option value="${s.id}">${s.nomReal || s.alies} (${s.classeId} - ${s.grupId})</option>
+        <option value="${s.id}">${getSortableSurname(s)} (${s.classeId} - ${s.grupId})</option>
     `).join('');
 
     main.innerHTML = `
@@ -281,6 +298,355 @@ function renderControlTab() {
     `;
 }
 
+function renderMatriuTab() {
+    const teacherClasses = state.getTeacherClasses();
+    const teacherClassIds = state.getTeacherClassIds();
+
+    // 1. Filtrar alumnes de les classes assignades al docent
+    let list = state.students.filter(s => teacherClassIds.includes(s.classeId));
+
+    // 2. Filtre per classe
+    if (selectedClasseForMatriu !== 'TOTES_MEUES') {
+        list = list.filter(s => s.classeId === selectedClasseForMatriu);
+    }
+
+    // 3. Obtenir grups disponibles per al filtre
+    const availableGrups = [...new Set(list.map(s => s.grupId).filter(Boolean))].sort();
+    if (selectedGrupForMatriu !== 'TOTS') {
+        list = list.filter(s => s.grupId === selectedGrupForMatriu);
+    }
+
+    // 4. Cerca per text (Nom, NIA o Àlies)
+    if (matriuSearchQuery.trim()) {
+        const q = matriuSearchQuery.trim().toLowerCase();
+        list = list.filter(s => 
+            (s.nomReal || '').toLowerCase().includes(q) ||
+            (s.alies || '').toLowerCase().includes(q) ||
+            (s.nia || '').toLowerCase().includes(q)
+        );
+    }
+
+    // 5. Càlcul de tasques per a cada alumne (Superada ✓, No superada / passada ✗, Pendent / futura)
+    const activeClasseTarget = selectedClasseForMatriu !== 'TOTES_MEUES' ? selectedClasseForMatriu : null;
+    const studentRows = list.map(student => {
+        const badges = state.getStudentBadges(student.id);
+        const tasks = CURRICULAR_TASKS.map(t => {
+            const isDone = badges.includes(t.id);
+            const isPast = state.isTascaPassada(t.id, student.classeId);
+            let status = 'pending';
+            if (isDone) status = 'done';
+            else if (isPast) status = 'failed';
+            return {
+                ...t,
+                isDone,
+                isPast,
+                status
+            };
+        });
+        const doneCount = tasks.filter(t => t.status === 'done').length;
+        const failedCount = tasks.filter(t => t.status === 'failed').length;
+        const pendingCount = tasks.filter(t => t.status === 'pending').length;
+        const totalCount = CURRICULAR_TASKS.length; // 28
+        const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+        return {
+            student,
+            tasks,
+            doneCount,
+            failedCount,
+            pendingCount,
+            totalCount,
+            pct
+        };
+    });
+
+    // 6. Ordenació (Per defecte: Per Cognom A-Z)
+    if (matriuSortOrder === 'cognom_asc') {
+        studentRows.sort((a, b) => {
+            const surA = getSortableSurname(a.student);
+            const surB = getSortableSurname(b.student);
+            return surA.localeCompare(surB, 'ca', { sensitivity: 'base' }) || (a.student.nomReal || '').localeCompare(b.student.nomReal || '');
+        });
+    } else if (matriuSortOrder === 'nom_asc') {
+        studentRows.sort((a, b) => (a.student.nomReal || a.student.alies || '').localeCompare(b.student.nomReal || b.student.alies || '', 'ca', { sensitivity: 'base' }));
+    } else if (matriuSortOrder === 'pct_desc') {
+        studentRows.sort((a, b) => b.pct - a.pct || getSortableSurname(a.student).localeCompare(getSortableSurname(b.student), 'ca', { sensitivity: 'base' }));
+    } else if (matriuSortOrder === 'pct_asc') {
+        studentRows.sort((a, b) => a.pct - b.pct || getSortableSurname(a.student).localeCompare(getSortableSurname(b.student), 'ca', { sensitivity: 'base' }));
+    } else if (matriuSortOrder === 'grup_asc') {
+        studentRows.sort((a, b) => (a.student.grupId || '').localeCompare(b.student.grupId || '') || getSortableSurname(a.student).localeCompare(getSortableSurname(b.student), 'ca', { sensitivity: 'base' }));
+    }
+
+    // Estadístiques resum
+    const totalCount = studentRows.length;
+    const avgPct = totalCount > 0 ? Math.round(studentRows.reduce((acc, r) => acc + r.pct, 0) / totalCount) : 0;
+    const completedAllCount = studentRows.filter(r => r.doneCount === r.totalCount).length;
+
+    // Nombre de tasques passades
+    const passedTasksCount = CURRICULAR_TASKS.filter(t => state.isTascaPassada(t.id, activeClasseTarget)).length;
+
+    // Selector de classes
+    const classButtons = [
+        { id: 'TOTES_MEUES', nom: 'Totes les meues classes' },
+        ...teacherClasses
+    ].map(c => `
+        <button data-matriu-classe="${c.id}" class="btn-sel-matriu-classe px-3.5 py-1.5 rounded-xl text-xs font-black transition ${c.id === selectedClasseForMatriu ? 'bg-purple-600 text-white shadow-md' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+            ${c.nom}
+        </button>
+    `).join('');
+
+    // Selector de grups
+    const grupButtons = [
+        'TOTS',
+        ...availableGrups
+    ].map(g => `
+        <button data-matriu-grup="${g}" class="btn-sel-matriu-grup px-2.5 py-1 rounded-lg text-xs font-bold transition ${g === selectedGrupForMatriu ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-400 hover:text-white'}">
+            ${g === 'TOTS' ? 'Tots els Grups' : `Grup ${g}`}
+        </button>
+    `).join('');
+
+    // Panell de configuració de tasques passades
+    const configPassadesHtml = showConfigPassadesModal ? `
+        <div class="p-5 rounded-3xl bg-amber-950/40 border border-amber-600/50 shadow-2xl space-y-4 animate-fade-in">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-amber-800/60">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xl">⚙️</span>
+                        <h4 class="text-base font-black text-amber-200">
+                            Configuració de Tasques Passades / Vençudes a Aules
+                        </h4>
+                        <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-amber-900/80 text-amber-300 border border-amber-500/50">
+                            ${passedTasksCount} de 28 passades
+                        </span>
+                    </div>
+                    <p class="text-xs text-amber-300/80 mt-1">
+                        Les tasques passades que un alumne <strong>no haja aconseguit</strong> apareixeran en <strong>roig (✗)</strong> tant a la matriu com al seu panell d'inici. Les pendents continuaran en blau. Clica qualsevol casella per alternar-la:
+                    </p>
+                </div>
+                <button id="btn-close-config-passades" class="text-xs text-amber-300 hover:text-white bg-amber-900/60 hover:bg-amber-800 px-3 py-1.5 rounded-xl border border-amber-600/60 font-bold transition">
+                    ✕ Tancar
+                </button>
+            </div>
+
+            <!-- Botons ràpids per blocs -->
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="text-slate-400 font-bold mr-1">Accions ràpides:</span>
+                <button data-quick-bloc="B1_AULES" class="btn-quick-passada px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold transition">
+                    ✓ Bloc 1 Aules (12 tasques)
+                </button>
+                <button data-quick-bloc="B1_TOT" class="btn-quick-passada px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold transition">
+                    ✓ Tot Bloc 1 (+ Tour i Escape)
+                </button>
+                <button data-quick-bloc="B2" class="btn-quick-passada px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold transition">
+                    ✓ Tot Bloc 2 (7)
+                </button>
+                <button data-quick-bloc="RESET_B1" class="btn-quick-passada px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-bold transition">
+                    ↺ Per defecte (Només Aules B1)
+                </button>
+            </div>
+
+            <!-- Graella de les 28 tasques individuals -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2 pt-2">
+                ${CURRICULAR_TASKS.map(t => {
+                    const isPast = state.isTascaPassada(t.id, activeClasseTarget);
+                    return `
+                        <button 
+                            data-toggle-task-id="${t.id}"
+                            class="btn-toggle-task-passada p-2 rounded-xl border text-left transition flex items-center justify-between text-xs cursor-pointer ${isPast ? 'bg-amber-950/80 border-amber-500/80 text-amber-200 shadow-sm' : 'bg-slate-900/80 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700'}"
+                            title="${t.nom} (${t.bloc} • ${t.xp} XP) - Clic per a alternar estat"
+                        >
+                            <span class="truncate font-bold">${t.nom.split(' - ')[0] || t.id}</span>
+                            <span class="font-mono text-[9px] ml-1 px-1.5 py-0.2 rounded ${isPast ? 'bg-amber-900 text-amber-300 font-black' : 'bg-slate-800 text-slate-500'}">
+                                ${isPast ? 'Passada' : 'Futura'}
+                            </span>
+                        </button>
+                    `;
+                }).join('')}
+            </div>
+        </div>
+    ` : '';
+
+    return `
+        <div class="space-y-6 animate-fade-in">
+            <!-- Capçalera i Estadístiques -->
+            <div class="p-6 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-900/40 text-purple-300 text-xs font-black mb-2 border border-purple-500/40">
+                        <span>📋</span> Matriu d'Aula Oficial • Seguiment Aules
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-black text-white">
+                        Panell de Progrés de Tasques Curriculars (28 Tasques)
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-xl">
+                        Vista global estil Moodle/Aules. Caselles verdes (<strong class="text-emerald-400">✓</strong>): tasques superades; caselles roges (<strong class="text-rose-400">✗</strong>): tasques passades no superades; caselles blaves: tasques pendents.
+                    </p>
+                </div>
+
+                <!-- Mètriques ràpides -->
+                <div class="grid grid-cols-3 gap-3 w-full lg:w-auto">
+                    <div class="bg-slate-950 p-3 rounded-2xl border border-slate-800 text-center min-w-[90px]">
+                        <span class="text-xs text-slate-400 font-bold block">Alumnat</span>
+                        <span class="text-xl font-black text-white">${totalCount}</span>
+                    </div>
+                    <div class="bg-slate-950 p-3 rounded-2xl border border-slate-800 text-center min-w-[90px]">
+                        <span class="text-xs text-slate-400 font-bold block">Mitjana</span>
+                        <span class="text-xl font-black ${avgPct >= 70 ? 'text-emerald-400' : 'text-amber-400'}">${avgPct}%</span>
+                    </div>
+                    <div class="bg-slate-950 p-3 rounded-2xl border border-slate-800 text-center min-w-[90px]">
+                        <span class="text-xs text-slate-400 font-bold block">100% Fet</span>
+                        <span class="text-xl font-black text-cyan-300">${completedAllCount}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filtres, Cerca i Configuració de Tasques Passades -->
+            <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        ${classButtons}
+                    </div>
+                    <div class="flex items-center gap-1 flex-wrap border-t sm:border-t-0 sm:border-l border-slate-800 pt-2 sm:pt-0 sm:pl-3">
+                        ${grupButtons}
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2.5 flex-wrap justify-end">
+                    <!-- Botó per a obrir configurador de tasques passades -->
+                    <button id="btn-toggle-config-passades" class="px-3 py-1.5 rounded-xl text-xs font-black transition flex items-center gap-1.5 whitespace-nowrap ${showConfigPassadesModal ? 'bg-amber-600 text-white shadow-md' : 'bg-slate-800 text-amber-300 hover:bg-slate-700 border border-amber-500/40'}" title="Configura quines tasques s'han impartit ja a classe i han de mostrar roig (✗) si no s'han aconseguit">
+                        <span>⚙️</span> Tasques Passades (${passedTasksCount}/28)
+                    </button>
+
+                    <!-- Cercador -->
+                    <div class="relative flex-1 sm:w-52">
+                        <input id="input-search-matriu" type="text" value="${matriuSearchQuery}" placeholder="Cerca alumne o NIA..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 pl-8" />
+                        <span class="absolute left-2.5 top-2 text-slate-500 text-xs">🔍</span>
+                    </div>
+
+                    <!-- Ordenació: Per defecte per cognom (A-Z) -->
+                    <select id="select-matriu-sort" class="bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-300 focus:outline-none focus:border-purple-500">
+                        <option value="cognom_asc" ${matriuSortOrder === 'cognom_asc' ? 'selected' : ''}>Per Cognom (A-Z) [Per defecte]</option>
+                        <option value="nom_asc" ${matriuSortOrder === 'nom_asc' ? 'selected' : ''}>Per Nom de pila (A-Z)</option>
+                        <option value="pct_desc" ${matriuSortOrder === 'pct_desc' ? 'selected' : ''}>Més completats primer</option>
+                        <option value="pct_asc" ${matriuSortOrder === 'pct_asc' ? 'selected' : ''}>Més pendents primer</option>
+                        <option value="grup_asc" ${matriuSortOrder === 'grup_asc' ? 'selected' : ''}>Per Grup</option>
+                    </select>
+                </div>
+            </div>
+
+            ${configPassadesHtml}
+
+            <!-- Capçalera Guia dels Blocs sobre la Matriu -->
+            <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 overflow-x-auto scrollbar-thin">
+                <div class="min-w-[850px] flex items-center justify-between text-xs font-black text-slate-400 mb-2 pb-2 border-b border-slate-800">
+                    <div class="w-64 shrink-0 flex items-center gap-1">
+                        <span>Alumne / Cognoms (A-Z)</span>
+                    </div>
+                    <div class="flex-1 flex items-center gap-1 px-2">
+                        <span class="text-center px-2 py-0.5 rounded bg-blue-950 text-blue-300 border border-blue-800" style="width: calc(14 * 100% / 28)">Bloc 1: Identitat (14 tasques)</span>
+                        <span class="text-center px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800" style="width: calc(7 * 100% / 28)">Bloc 2: Dispositius (7)</span>
+                        <span class="text-center px-2 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-800" style="width: calc(4 * 100% / 28)">B3: Cerca (4)</span>
+                        <span class="text-center px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800" style="width: calc(2 * 100% / 28)">B4 (2)</span>
+                        <span class="text-center px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800" style="width: calc(1 * 100% / 28)">B5 (1)</span>
+                    </div>
+                    <div class="w-24 text-right shrink-0">Progrés %</div>
+                </div>
+
+                <!-- Llegenda de colors de casella -->
+                <div class="min-w-[850px] flex items-center justify-between text-[11px] text-slate-400 mb-3 pb-2 border-b border-slate-800/80">
+                    <div class="flex items-center gap-4">
+                        <span class="flex items-center gap-1.5 text-emerald-400 font-semibold">
+                            <span class="w-3 h-3 rounded bg-[#5cb85c] inline-block border border-emerald-400"></span> Verd (✓): Superada (≥ 5)
+                        </span>
+                        <span class="flex items-center gap-1.5 text-rose-400 font-semibold">
+                            <span class="w-3 h-3 rounded bg-[#c9302c] inline-block border border-rose-500"></span> Roig (✗): Tasca passada no aconseguida
+                        </span>
+                        <span class="flex items-center gap-1.5 text-blue-300 font-semibold">
+                            <span class="w-3 h-3 rounded bg-[#004b87] inline-block border border-blue-900"></span> Blau: Tasca pendent (futura)
+                        </span>
+                    </div>
+                    <div class="text-[10px] text-slate-500">
+                        Total: <strong>28 activitats oficials</strong>
+                    </div>
+                </div>
+
+                <!-- Llistat de files d'alumnes -->
+                <div class="min-w-[850px] space-y-2">
+                    ${studentRows.map(r => {
+                        const avatarObj = AVATARS.find(a => a.id === r.student.avatar) || AVATARS[0];
+                        const studentSortedName = getSortableSurname(r.student);
+                        return `
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition">
+                                <!-- Columna Alumne (Cognom primer) -->
+                                <div class="w-64 shrink-0 flex items-center gap-2.5">
+                                    <span class="text-xl">${avatarObj.icon}</span>
+                                    <div class="min-w-0">
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="text-xs font-black text-white truncate max-w-[140px]" title="${studentSortedName}">
+                                                ${studentSortedName}
+                                            </span>
+                                            <span class="text-[9px] font-black px-1.5 py-0.2 rounded-full bg-blue-900/60 text-blue-300 border border-blue-700/50">
+                                                ${r.student.grupId || r.student.classeId}
+                                            </span>
+                                        </div>
+                                        <span class="text-[10px] text-slate-400 block truncate">
+                                            Àlies: <strong class="text-slate-300">${r.student.alies}</strong> • NIA: <code>${r.student.nia}</code>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- Columna de les 28 Caselles -->
+                                <div class="flex-1 flex items-center gap-1 px-2">
+                                    ${r.tasks.map((t, idx) => {
+                                        let cellClass = '';
+                                        let cellIcon = '';
+                                        let titleText = '';
+                                        if (t.status === 'done') {
+                                            cellClass = 'bg-[#5cb85c] text-white border border-emerald-400/80 shadow-sm';
+                                            cellIcon = '✓';
+                                            titleText = '✓ Superada';
+                                        } else if (t.status === 'failed') {
+                                            cellClass = 'bg-[#c9302c] text-white border border-rose-500/80 shadow-sm';
+                                            cellIcon = '✗';
+                                            titleText = '✗ No superada (Tasca passada a Aules)';
+                                        } else {
+                                            cellClass = 'bg-[#004b87] text-blue-400/20 border border-blue-900/60';
+                                            cellIcon = '';
+                                            titleText = '⏳ Pendent (Futura)';
+                                        }
+                                        return `
+                                            <div 
+                                                class="flex-1 h-7 rounded-sm flex items-center justify-center text-[10px] font-black transition cursor-pointer hover:scale-125 hover:z-20 ${cellClass}"
+                                                title="${studentSortedName} • ${t.nom} (${t.bloc} • ${t.xp} XP)\nEstat: ${titleText}"
+                                            >
+                                                ${cellIcon}
+                                            </div>
+                                        `;
+                                    }).join('')}
+                                </div>
+
+                                <!-- Columna Progrés -->
+                                <div class="w-24 text-right shrink-0">
+                                    <span class="text-xs font-black ${r.pct >= 80 ? 'text-emerald-400' : (r.pct >= 50 ? 'text-amber-400' : 'text-blue-400')}">
+                                        ${r.pct}%
+                                    </span>
+                                    <span class="text-[10px] text-slate-400 block">
+                                        ${r.doneCount}/${r.totalCount}
+                                    </span>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+
+                    ${studentRows.length === 0 ? `
+                        <div class="py-12 text-center text-slate-500 text-xs">
+                            No s'han trobat alumnes amb els filtres seleccionats.
+                        </div>
+                    ` : ''}
+                </div>
+            </div>
+        </div>
+    `;
+}
+
 function renderNotesTab() {
     const teacherClasses = state.getTeacherClasses();
     const teacherClassIds = state.getTeacherClassIds();
@@ -308,8 +674,8 @@ function renderNotesTab() {
         );
     }
 
-    // Ordenar per nom real o àlies
-    list.sort((a, b) => (a.nomReal || a.alies || '').localeCompare(b.nomReal || b.alies || ''));
+    // Ordenar per cognom per defecte (estàndard acadèmic Ítaca)
+    list.sort((a, b) => getSortableSurname(a).localeCompare(getSortableSurname(b), 'ca', { sensitivity: 'base' }));
 
     const totalPossiblesXP = 1100; // Puntuació base del curs
 
@@ -317,12 +683,12 @@ function renderNotesTab() {
     const totalAlumnes = list.length;
     const totalXPGeneral = list.reduce((sum, s) => sum + (s.punts || 0), 0);
     const mitjanaXP = totalAlumnes > 0 ? Math.round(totalXPGeneral / totalAlumnes) : 0;
-    const totalPuntsAules = list.reduce((sum, s) => sum + (state.getStudentPoints(s).aules), 0);
+    const totalPuntsInsignies = list.reduce((sum, s) => sum + (state.getStudentPoints(s).insignies), 0);
     const totalPuntsWeb = list.reduce((sum, s) => sum + (state.getStudentPoints(s).web), 0);
 
     const rowsHtml = list.length === 0 ? `
         <tr>
-            <td colspan="9" class="text-center py-10 text-slate-400 text-xs">
+            <td colspan="10" class="text-center py-10 text-slate-400 text-xs">
                 No hi ha cap alumne registrat amb els filtres seleccionats. Utilitza els botons superiors per a afegir o importar alumnes.
             </td>
         </tr>
@@ -352,12 +718,11 @@ function renderNotesTab() {
                     <span class="text-[10px] text-slate-500">(${s.classeId})</span>
                 </td>
                 
-                <!-- 1. Punts Aules (Bloc 1) amb edició inline -->
+                <!-- 1. Punts Insígnies (Automàtic per mèrits i tasques atorgades) -->
                 <td class="px-2.5 py-2 bg-amber-950/20 border-x border-amber-900/30 text-center whitespace-nowrap">
-                    <div class="inline-flex items-center gap-1 justify-center">
-                        <input type="number" min="0" max="2500" step="5" value="${pts.aules}" data-student-id="${s.id}" title="Prem Enter o canvia el valor per guardar automàticament" class="input-inline-aules w-16 bg-slate-950 border border-slate-700 hover:border-amber-500 focus:border-amber-400 rounded-lg px-2 py-1 text-center font-black text-amber-300 text-xs focus:outline-none transition shadow-inner" />
-                        <span class="text-[10px] text-slate-500 font-bold">XP</span>
-                    </div>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-amber-950/60 border border-amber-700/50 text-amber-300 font-black text-xs shadow-inner" title="${numBadges} insígnies atorgades">
+                        <span>🏅</span> ${pts.insignies} <span class="text-[10px] text-amber-500 font-bold">XP</span>
+                    </span>
                 </td>
 
                 <!-- 2. Punts Plataforma (Web) -->
@@ -370,10 +735,17 @@ function renderNotesTab() {
                     <span class="font-black text-amber-400 text-sm">⚡ ${pts.total}</span> <span class="text-[10px] text-slate-500 font-bold">XP</span>
                 </td>
 
+                <!-- 4. Monedes Digitals (CiberCoins) -->
+                <td class="px-2.5 py-2.5 text-center font-black text-yellow-300 whitespace-nowrap border-r border-slate-800">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-yellow-950/50 border border-yellow-700/40 text-yellow-300 font-black text-xs" title="${s.monedesAcumulades || s.monedes || 0} monedes acumulades en total">
+                        <span>🪙</span> ${s.monedes || 0}
+                    </span>
+                </td>
+
                 <!-- Nivell automàtic -->
                 <td class="px-2.5 py-2.5 whitespace-nowrap">
                     <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-black ${lvl.colorBadge || 'bg-slate-800 text-slate-200 border border-slate-700'}" title="${lvl.descripcio || ''}">
-                        <span>${lvl.emblema || '👑'}</span> N${lvl.nivell}: ${lvl.nom}
+                        <span>${lvl.emblema || '👑'}</span> ${lvl.nom}
                     </span>
                 </td>
 
@@ -421,8 +793,8 @@ function renderNotesTab() {
                     <span class="text-xl font-black text-white">${totalAlumnes}</span>
                 </div>
                 <div class="bg-amber-950/30 border border-amber-900/40 p-3.5 rounded-2xl">
-                    <span class="text-[10px] font-black uppercase tracking-wider text-amber-400 block">Punts Aules (Bloc 1)</span>
-                    <span class="text-xl font-black text-amber-300">${totalPuntsAules} <span class="text-xs font-semibold text-amber-500">XP</span></span>
+                    <span class="text-[10px] font-black uppercase tracking-wider text-amber-400 block">🏅 Punts Insígnies</span>
+                    <span class="text-xl font-black text-amber-300">${totalPuntsInsignies} <span class="text-xs font-semibold text-amber-500">XP</span></span>
                 </div>
                 <div class="bg-blue-950/30 border border-blue-900/40 p-3.5 rounded-2xl">
                     <span class="text-[10px] font-black uppercase tracking-wider text-cyan-400 block">Punts Plataforma (Web)</span>
@@ -485,9 +857,10 @@ function renderNotesTab() {
                             <th class="px-3 py-3">Nom i Cognoms (Privat)</th>
                             <th class="px-2.5 py-3">Àlies Públic</th>
                             <th class="px-2.5 py-3">Grup</th>
-                            <th class="px-2.5 py-3 bg-amber-950/30 text-amber-300 border-x border-amber-900/40 text-center">📁 Punts Aules (B1)</th>
+                            <th class="px-2.5 py-3 bg-amber-950/30 text-amber-300 border-x border-amber-900/40 text-center">🏅 Punts Insígnies</th>
                             <th class="px-2.5 py-3 bg-blue-950/30 text-cyan-300 border-r border-blue-900/40 text-center">💻 Punts Web</th>
                             <th class="px-2.5 py-3 bg-purple-950/30 text-amber-400 border-r border-purple-900/40 text-center">⚡ Total XP</th>
+                            <th class="px-2.5 py-3 text-center text-yellow-300 border-r border-slate-800">🪙 Monedes</th>
                             <th class="px-2.5 py-3">👑 Nivell</th>
                             <th class="px-2.5 py-3 text-center">Accions</th>
                         </tr>
@@ -498,7 +871,7 @@ function renderNotesTab() {
                 </table>
             </div>
             <p class="text-[11px] text-slate-500 mt-4 text-center">
-                💡 <strong>Edició ràpida de Punts d'Aules:</strong> Pots canviar el número de la columna taronja directament sobre la casella i prémer Enter. Es guardarà automàticament i recalcularà el Total XP i el Nivell!
+                💡 <strong>Punts d'Insígnies Automàtics:</strong> En atorgar qualsevol insígnia a un alumne (botó 🏅 Mèrits o 🏅 Insígnia en Bloc), se sumen automàticament els punts XP i les monedes sense necessitat d'introduir cap número manualment!
             </p>
         </div>
     `;
@@ -772,6 +1145,220 @@ function renderUsuarisTab() {
     `;
 }
 
+function renderInsigniesTab() {
+    const inactiveBadges = state.getInactiveBadges ? state.getInactiveBadges() : [];
+    const totalBadges = INSIGNIES.length;
+    const inactivesCount = inactiveBadges.length;
+    const activesCount = totalBadges - inactivesCount;
+
+    // Comptadors per categoria
+    const countBlocs = INSIGNIES.filter(b => b.categoria === 'PRO' || b.categoria === 'SUPERAT').length;
+    const countActivitats = INSIGNIES.filter(b => b.categoria === 'ACTIVITAT').length;
+    const countEspecials = INSIGNIES.filter(b => b.categoria === 'ESPECIAL').length;
+    const countKahoots = INSIGNIES.filter(b => b.categoria && b.categoria.startsWith('KAHOOT')).length;
+    const countPlati = INSIGNIES.filter(b => b.categoria === 'PLATINUM').length;
+    const countPenals = INSIGNIES.filter(b => b.categoria === 'PENALITZACIO').length;
+
+    // Filtre per text i per categoria
+    const q = (insigniaSearchQuery || '').toLowerCase().trim();
+    const filtered = INSIGNIES.filter(b => {
+        // Filtre categoria
+        if (insigniaFilterCat === 'BLOCS' && b.categoria !== 'PRO' && b.categoria !== 'SUPERAT') return false;
+        if (insigniaFilterCat === 'ACTIVITATS' && b.categoria !== 'ACTIVITAT') return false;
+        if (insigniaFilterCat === 'ESPECIALS' && b.categoria !== 'ESPECIAL') return false;
+        if (insigniaFilterCat === 'KAHOOT' && (!b.categoria || !b.categoria.startsWith('KAHOOT'))) return false;
+        if (insigniaFilterCat === 'PLATINUM' && b.categoria !== 'PLATINUM') return false;
+        if (insigniaFilterCat === 'PENALITZACIO' && b.categoria !== 'PENALITZACIO') return false;
+
+        // Filtre cerca
+        if (q) {
+            const idMatch = (b.id || '').toLowerCase().includes(q);
+            const nomMatch = (b.nom || '').toLowerCase().includes(q);
+            const descMatch = (b.descripcio || '').toLowerCase().includes(q);
+            if (!idMatch && !nomMatch && !descMatch) return false;
+        }
+        return true;
+    });
+
+    const cardsHtml = filtered.map(b => {
+        const isActive = !inactiveBadges.includes(b.id);
+        const catStyle = CATEGORIES_INSIGNIA[b.categoria] || CATEGORIES_INSIGNIA.ACTIVITAT;
+        const icon = catStyle.icon || '🎖️';
+        const isPlat = b.categoria === 'PLATINUM';
+
+        return `
+            <div class="relative p-4 rounded-2xl border transition-all duration-300 flex flex-col justify-between ${isActive ? 'bg-slate-900/90 border-slate-700/80 shadow-md' : 'bg-slate-950/60 border-amber-900/40 opacity-75'}">
+                <div>
+                    <!-- Capçalera targeta: Imatge + Codi + Categoria + Estat -->
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-14 h-14 rounded-xl bg-slate-950 border border-slate-800 p-1 flex items-center justify-center flex-shrink-0 relative overflow-hidden">
+                                <img src="${b.imatge}" alt="${b.nom}" class="w-full h-full object-contain ${!isActive ? 'grayscale opacity-50' : ''}" onerror="this.src='assets/insignies/Ins_Esp_01_Benvingut.jpg'" />
+                                ${!isActive ? `<div class="absolute inset-0 bg-slate-950/60 flex items-center justify-center text-xs">🔒</div>` : ''}
+                            </div>
+                            <div>
+                                <span class="font-mono text-[10px] text-slate-400 block">${b.id}</span>
+                                <h4 class="text-sm font-black text-white leading-tight ${isPlat ? 'text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-indigo-300' : ''}">${b.nom}</h4>
+                                <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full mt-1 border ${catStyle.badgePill}">
+                                    <span>${icon}</span> ${catStyle.nom}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Indicador d'estat -->
+                        <div>
+                            ${isActive ? `
+                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-black bg-emerald-950 border border-emerald-500/40 text-emerald-300">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Activa
+                                </span>
+                            ` : `
+                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-black bg-slate-800 border border-slate-700 text-slate-400">
+                                    ⚪ Amagada
+                                </span>
+                            `}
+                        </div>
+                    </div>
+
+                    <!-- Recompenses i Valors -->
+                    <div class="flex items-center gap-2 mb-2.5 text-xs font-bold">
+                        <span class="px-2 py-0.5 rounded-md ${b.punts > 0 ? 'bg-amber-950/60 border border-amber-600/40 text-amber-300' : (b.punts < 0 ? 'bg-rose-950/60 border border-rose-600/40 text-rose-300' : 'bg-slate-800 text-slate-400')}">
+                            ${b.punts > 0 ? `+${b.punts} XP` : (b.punts < 0 ? `${b.punts} XP` : '0 XP')}
+                        </span>
+                        ${b.monedes > 0 ? `
+                            <span class="px-2 py-0.5 rounded-md bg-yellow-950/60 border border-yellow-500/40 text-yellow-300 flex items-center gap-1 font-black">
+                                🪙 +${b.monedes} ${b.monedes === 1 ? 'Moneda' : 'Monedes'}
+                            </span>
+                        ` : ''}
+                        ${isPlat ? `
+                            <span class="px-2 py-0.5 rounded-md bg-cyan-950 border border-cyan-400/40 text-cyan-300 text-[10px] font-black">
+                                💎 Trofeu 100%
+                            </span>
+                        ` : ''}
+                    </div>
+
+                    <!-- Descripció -->
+                    <p class="text-xs text-slate-300 leading-relaxed bg-slate-950/50 p-2.5 rounded-xl border border-slate-800/80 mb-3 line-clamp-3" title="${b.descripcio || ''}">
+                        ${b.descripcio || 'Sense descripció'}
+                    </p>
+                </div>
+
+                <!-- Botó d'acció toggle -->
+                <div class="pt-2 border-t border-slate-800 flex items-center justify-between gap-2 mt-auto">
+                    <span class="text-[10px] ${isActive ? 'text-slate-400' : 'text-amber-400 font-semibold'}">
+                        ${isActive ? 'Visible a la Vitrina i suma al Platí' : '⚠️ Exclosa del recompte total i del Platí'}
+                    </span>
+                    <button data-toggle-insignia="${b.id}" class="btn-toggle-insignia px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all ${isActive ? 'bg-slate-800 hover:bg-rose-900/40 text-slate-300 hover:text-rose-200 border border-slate-700 hover:border-rose-500/50' : 'bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400 shadow-md shadow-emerald-950/50'}">
+                        ${isActive ? '⚪ Amagar' : '🟢 Activar'}
+                    </button>
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    return `
+        <div class="space-y-6 animate-fade-in">
+            <!-- Capçalera i KPIs de la Pestanya d'Insígnies -->
+            <div class="p-6 rounded-3xl bg-gradient-to-r from-indigo-950/60 via-slate-900 to-purple-950/40 border border-slate-800 shadow-xl">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-950 border border-purple-500/40 text-purple-300 text-xs font-black uppercase mb-2">
+                            <span>🏅</span> Gestió del Catàleg Oficial
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-black text-white">Configuració d'Insígnies Actives i Amagades</h2>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl leading-relaxed">
+                            Controla quines insígnies estan actives al curs. Pots amagar temporalment insígnies condicionades a activitats externes (com <strong class="text-white">«ESP - Visitant TIC»</strong> si no es fa l'excursió) perquè no perjudiquen el recompte ni impedisquen assolir la <strong class="text-cyan-300">Insígnia Platí (100%)</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Botó de Sincronització Núvol -->
+                    <button id="btn-sync-insignies-cloud" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-xs shadow-lg transition flex items-center gap-2 flex-shrink-0">
+                        <span>☁️</span> Sincronitzar amb Núvol
+                    </button>
+                </div>
+
+                <!-- 3 KPIs Resum -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-slate-900/90 border border-slate-800 p-4 rounded-2xl flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-xl bg-purple-950 border border-purple-600/40 flex items-center justify-center text-2xl">
+                            🎖️
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-black uppercase text-slate-400">Total Catàleg</span>
+                            <div class="text-2xl font-black text-white">${totalBadges}</div>
+                            <span class="text-[10px] text-slate-400">Insígnies definides</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900/90 border border-emerald-500/30 p-4 rounded-2xl flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-950 border border-emerald-500/50 flex items-center justify-center text-2xl">
+                            🟢
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-black uppercase text-emerald-400">Insígnies Actives</span>
+                            <div class="text-2xl font-black text-emerald-300">${activesCount}</div>
+                            <span class="text-[10px] text-slate-400">Compten a la Vitrina i al Platí</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900/90 border border-amber-500/30 p-4 rounded-2xl flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-xl bg-amber-950 border border-amber-500/50 flex items-center justify-center text-2xl">
+                            ⚪
+                        </div>
+                        <div>
+                            <span class="text-[11px] font-black uppercase text-amber-400">Amagades / Inactives</span>
+                            <div class="text-2xl font-black text-amber-300">${inactivesCount}</div>
+                            <span class="text-[10px] text-slate-400">Excloses del recompte</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra de Filtres i Cerca -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-slate-900/80 p-3 rounded-2xl border border-slate-800">
+                <!-- Filtres per Categoria -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-thin">
+                    <button data-cat="ALL" class="btn-filter-insignies-cat px-3 py-1.5 rounded-xl text-xs font-black transition ${insigniaFilterCat === 'ALL' ? 'bg-purple-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                        Totes (${totalBadges})
+                    </button>
+                    <button data-cat="PLATINUM" class="btn-filter-insignies-cat px-3 py-1.5 rounded-xl text-xs font-black transition ${insigniaFilterCat === 'PLATINUM' ? 'bg-cyan-600 text-white border border-cyan-400' : 'bg-slate-800 text-cyan-300 hover:bg-slate-700'}">
+                        💎 Trofeu Platí (${countPlati})
+                    </button>
+                    <button data-cat="BLOCS" class="btn-filter-insignies-cat px-3 py-1.5 rounded-xl text-xs font-black transition ${insigniaFilterCat === 'BLOCS' ? 'bg-amber-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                        🥇 Blocs i PRO (${countBlocs})
+                    </button>
+                    <button data-cat="ACTIVITATS" class="btn-filter-insignies-cat px-3 py-1.5 rounded-xl text-xs font-black transition ${insigniaFilterCat === 'ACTIVITATS' ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                        🔵 Reptes (${countActivitats})
+                    </button>
+                    <button data-cat="ESPECIALS" class="btn-filter-insignies-cat px-3 py-1.5 rounded-xl text-xs font-black transition ${insigniaFilterCat === 'ESPECIALS' ? 'bg-purple-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                        🟣 Especials (${countEspecials})
+                    </button>
+                    <button data-cat="KAHOOT" class="btn-filter-insignies-cat px-3 py-1.5 rounded-xl text-xs font-black transition ${insigniaFilterCat === 'KAHOOT' ? 'bg-yellow-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                        🏆 Kahoots (${countKahoots})
+                    </button>
+                    <button data-cat="PENALITZACIO" class="btn-filter-insignies-cat px-3 py-1.5 rounded-xl text-xs font-black transition ${insigniaFilterCat === 'PENALITZACIO' ? 'bg-rose-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                        🔴 Incidències (${countPenals})
+                    </button>
+                </div>
+
+                <!-- Input Cerca -->
+                <div class="relative sm:w-64">
+                    <input id="input-search-insignies" type="text" value="${insigniaSearchQuery}" placeholder="Cerca insígnia..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 pl-8" />
+                    <span class="absolute left-2.5 top-2 text-slate-500 text-xs">🔍</span>
+                </div>
+            </div>
+
+            <!-- Graella de Targetes d'Insígnies -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${cardsHtml.length > 0 ? cardsHtml : `
+                    <div class="col-span-full text-center py-12 text-slate-500 text-sm">
+                        No s'ha trobat cap insígnia amb els criteris seleccionats.
+                    </div>
+                `}
+            </div>
+        </div>
+    `;
+}
+
 function setupTabEvents() {
     // Control de classe a la pestanya de control
     document.querySelectorAll('.btn-sel-control-classe').forEach(btn => {
@@ -829,6 +1416,97 @@ function setupTabEvents() {
     document.getElementById('sel-notes-grup')?.addEventListener('change', (e) => {
         selectedGrupForNotes = e.target.value;
         renderAdmin();
+    });
+
+    // Esdeveniments de la Matriu de Tasques (Seguiment Curricular)
+    document.querySelectorAll('.btn-sel-matriu-classe').forEach(btn => {
+        btn.addEventListener('click', () => {
+            selectedClasseForMatriu = btn.getAttribute('data-matriu-classe');
+            sound.playClick();
+            renderAdmin();
+        });
+    });
+
+    document.querySelectorAll('.btn-sel-matriu-grup').forEach(btn => {
+        btn.addEventListener('click', () => {
+            selectedGrupForMatriu = btn.getAttribute('data-matriu-grup');
+            sound.playClick();
+            renderAdmin();
+        });
+    });
+
+    const matriuSearchInput = document.getElementById('input-search-matriu');
+    if (matriuSearchInput) {
+        matriuSearchInput.addEventListener('input', (e) => {
+            matriuSearchQuery = e.target.value;
+            renderAdmin();
+            const reInput = document.getElementById('input-search-matriu');
+            if (reInput) {
+                reInput.focus();
+                reInput.setSelectionRange(reInput.value.length, reInput.value.length);
+            }
+        });
+    }
+
+    document.getElementById('select-matriu-sort')?.addEventListener('change', (e) => {
+        matriuSortOrder = e.target.value;
+        sound.playClick();
+        renderAdmin();
+    });
+
+    // Controls del configurador de tasques passades
+    document.getElementById('btn-toggle-config-passades')?.addEventListener('click', () => {
+        showConfigPassadesModal = !showConfigPassadesModal;
+        sound.playClick();
+        renderAdmin();
+    });
+
+    document.getElementById('btn-close-config-passades')?.addEventListener('click', () => {
+        showConfigPassadesModal = false;
+        sound.playClick();
+        renderAdmin();
+    });
+
+    document.querySelectorAll('.btn-quick-passada').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const act = btn.getAttribute('data-quick-bloc');
+            const targetClass = selectedClasseForMatriu !== 'TOTES_MEUES' ? selectedClasseForMatriu : null;
+            sound.playClick();
+            if (act === 'RESET_B1' || act === 'B1_AULES') {
+                state.setBlocTasquesPassades('B1', true, targetClass, false); // Només les 12 d'Aules
+                state.setBlocTasquesPassades('B2', false, targetClass, true);
+                state.setBlocTasquesPassades('B3', false, targetClass, true);
+                state.setBlocTasquesPassades('B4', false, targetClass, true);
+                state.setBlocTasquesPassades('B5', false, targetClass, true);
+                // Assegurar que Tour i Escape Room queden expressament en blau
+                const list = targetClass && state.classConfig[targetClass] ? state.classConfig[targetClass].tasquesPassades : state.tasquesPassades;
+                ['B1_R0', 'B1_FINAL'].forEach(id => {
+                    const idx = list.indexOf(id);
+                    if (idx >= 0) list.splice(idx, 1);
+                });
+                if (targetClass && state.classConfig[targetClass]) state.saveClassConfig();
+                else state.saveTasquesPassades();
+            } else if (act === 'B1_TOT') {
+                state.setBlocTasquesPassades('B1', true, targetClass, true);
+            } else if (act === 'B2') {
+                state.setBlocTasquesPassades('B2', true, targetClass, true);
+            } else if (act === 'B3') {
+                state.setBlocTasquesPassades('B3', true, targetClass, true);
+            }
+            renderAdmin();
+        });
+    });
+
+    document.querySelectorAll('.btn-toggle-task-passada').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tId = btn.getAttribute('data-toggle-task-id');
+            const targetClass = selectedClasseForMatriu !== 'TOTES_MEUES' ? selectedClasseForMatriu : null;
+            if (tId) {
+                sound.playClick();
+                state.toggleTascaPassada(tId, targetClass);
+                renderAdmin();
+            }
+        });
     });
 
     // Busca en temps real a la taula de notes
@@ -1137,6 +1815,53 @@ function setupTabEvents() {
         alert('✅ Sincronització completada amb èxit! S\'han carregat les dades actuals del núvol.');
         renderAdmin();
     });
+
+    // Cerca en temps real al catàleg d'insígnies
+    const inputSearchInsignies = document.getElementById('input-search-insignies');
+    if (inputSearchInsignies) {
+        inputSearchInsignies.addEventListener('input', (e) => {
+            insigniaSearchQuery = e.target.value;
+            renderAdmin();
+            const reInput = document.getElementById('input-search-insignies');
+            if (reInput) {
+                reInput.focus();
+                reInput.setSelectionRange(reInput.value.length, reInput.value.length);
+            }
+        });
+    }
+
+    // Filtres de categoria per a les insígnies
+    document.querySelectorAll('.btn-filter-insignies-cat').forEach(btn => {
+        btn.addEventListener('click', () => {
+            insigniaFilterCat = btn.getAttribute('data-cat') || 'ALL';
+            sound.playClick();
+            renderAdmin();
+        });
+    });
+
+    // Toggle d'estat activa / amagada d'una insígnia
+    document.querySelectorAll('.btn-toggle-insignia').forEach(btn => {
+        btn.addEventListener('click', async () => {
+            const bId = btn.getAttribute('data-toggle-insignia');
+            if (!bId) return;
+            btn.disabled = true;
+            sound.playClick();
+            await state.toggleBadgeActive(bId);
+            renderAdmin();
+        });
+    });
+
+    // Sincronitzar insígnies amb el núvol
+    document.getElementById('btn-sync-insignies-cloud')?.addEventListener('click', async () => {
+        if (!supabaseManager.isCloudActive) {
+            alert('⚠️ Supabase no està connectat encara.');
+            return;
+        }
+        await state.syncWithCloud();
+        sound.playSuccess();
+        alert('✅ Catàleg d\'insígnies sincronitzat amb el núvol correctament!');
+        renderAdmin();
+    });
 }
 
 function exportToCSV() {
@@ -1150,13 +1875,13 @@ function exportToCSV() {
     list.sort((a, b) => (a.nomReal || a.alies || '').localeCompare(b.nomReal || b.alies || ''));
 
     let csvContent = 'data:text/csv;charset=utf-8,';
-    csvContent += 'Nom_Real,NIA,Alies,Classe,Grup,Contrasenya,Punts_Aules_B1,Punts_Plataforma_Web,Total_XP,Nivell,Nota_Sobre_10\n';
+    csvContent += 'Nom_Real,NIA,Alies,Classe,Grup,Contrasenya,Punts_Insignies,Punts_Plataforma_Web,Total_XP,Monedes,Nivell,Nota_Sobre_10\n';
 
     list.forEach(s => {
         const pts = state.getStudentPoints(s);
         const lvl = getLevelForXP(pts.total);
         const nota = Math.min(10, (pts.total / 1100) * 10).toFixed(1);
-        csvContent += `"${s.nomReal || ''}","${s.nia || ''}","${s.alies || ''}","${s.classeId}","${s.grupId || ''}","${s.password || s.pin || ''}","${pts.aules}","${pts.web}","${pts.total}","N${lvl.nivell} - ${lvl.nom}","${nota}"\n`;
+        csvContent += `"${s.nomReal || ''}","${s.nia || ''}","${s.alies || ''}","${s.classeId}","${s.grupId || ''}","${s.password || s.pin || ''}","${pts.insignies}","${pts.web}","${pts.total}","${s.monedes || 0}","${lvl.nom}","${nota}"\n`;
     });
 
     const encodedUri = encodeURI(csvContent);
@@ -1204,6 +1929,7 @@ export function showManageBadgesModal(studentId) {
                             <span class="text-[10px] font-black px-1.5 py-0.2 rounded-full ${b.punts > 0 ? 'bg-amber-950 text-amber-300 border border-amber-600' : (b.punts < 0 ? 'bg-rose-950 text-rose-300 border border-rose-600' : 'bg-slate-800 text-slate-300')}">
                                 ${b.punts > 0 ? `+${b.punts} XP` : (b.punts < 0 ? `${b.punts} XP` : '0 XP')}
                             </span>
+                            ${b.monedes ? `<span class="text-[10px] font-black px-1.5 py-0.2 rounded-full bg-yellow-950 text-yellow-300 border border-yellow-600 flex items-center gap-0.5">🪙 +${b.monedes}</span>` : ''}
                         </div>
                         <p class="text-[10px] text-slate-400 line-clamp-1 mt-0.5">${b.descripcio || b.criteri || ''}</p>
                     </div>
@@ -1239,7 +1965,7 @@ export function showManageBadgesModal(studentId) {
                             <span class="text-xs px-2 py-0.5 rounded-full bg-blue-900/60 text-blue-300 font-bold border border-blue-700/50">${student.grupId || student.classeId}</span>
                         </div>
                         <p class="text-xs text-slate-400 mt-0.5">
-                            NIA: <span class="font-mono text-cyan-300 font-bold">${student.nia || '-'}</span> • Total: <strong class="text-amber-400 font-black">${pts.total} XP</strong> • Nivell: <span class="text-purple-300 font-extrabold">N${lvl.nivell}: ${lvl.nom}</span>
+                            NIA: <span class="font-mono text-cyan-300 font-bold">${student.nia || '-'}</span> • Total: <strong class="text-amber-400 font-black">${pts.total} XP</strong> • Monedes: <strong class="text-yellow-400 font-black">🪙 ${student.monedes || 0}</strong> • Nivell: <span class="text-purple-300 font-extrabold">${lvl.nom}</span>
                         </p>
                     </div>
                 </div>
@@ -1279,13 +2005,6 @@ export function showManageBadgesModal(studentId) {
                     <!-- Insígnies de Convivència -->
                     <div>
                         <h4 class="text-xs font-black uppercase tracking-wider text-rose-300 mb-2.5 flex items-center gap-1.5">
-                            <span>⚠️</span> Convivència i Incidències d'Aula (-XP)
-                        </h4>
-                        <div class="space-y-2">
-                            ${penaltyBadges.map(renderBadgeItem).join('')}
-                        </div>
-                    </div>
-                </div>
                             <span>⚠️</span> Convivència i Incidències d'Aula (-XP)
                         </h4>
                         <div class="space-y-2">
@@ -1430,13 +2149,13 @@ export function showBulkBadgeModal() {
 
     const badgeOptionsHtml = `
         <optgroup label="⭐ Mèrits Especials i Podi Kahoot (+XP)">
-            ${specialBadges.map(b => `<option value="${b.id}" ${b.id === 'ESP_01' ? 'selected' : ''}>${b.nom} (${b.punts > 0 ? `+${b.punts}` : b.punts} XP)</option>`).join('')}
+            ${specialBadges.map(b => `<option value="${b.id}" ${b.id === 'ESP_01' ? 'selected' : ''}>${b.nom} (${b.punts > 0 ? `+${b.punts}` : b.punts} XP${b.monedes ? ` • +${b.monedes} 🪙` : ''})</option>`).join('')}
         </optgroup>
         <optgroup label="🥇 Insígnies de Bloc i PRO (+XP)">
-            ${blocBadges.map(b => `<option value="${b.id}">${b.nom} (${b.punts > 0 ? `+${b.punts}` : b.punts} XP)</option>`).join('')}
+            ${blocBadges.map(b => `<option value="${b.id}">${b.nom} (${b.punts > 0 ? `+${b.punts}` : b.punts} XP${b.monedes ? ` • +${b.monedes} 🪙` : ''})</option>`).join('')}
         </optgroup>
         <optgroup label="📘 Activitats i Reptes Curriculars (+XP)">
-            ${activitatBadges.map(b => `<option value="${b.id}">${b.nom} (${b.punts > 0 ? `+${b.punts}` : b.punts} XP)</option>`).join('')}
+            ${activitatBadges.map(b => `<option value="${b.id}">${b.nom} (${b.punts > 0 ? `+${b.punts}` : b.punts} XP${b.monedes ? ` • +${b.monedes} 🪙` : ''})</option>`).join('')}
         </optgroup>
         <optgroup label="⚠️ Incidències de Convivència (-XP)">
             ${penaltyBadges.map(b => `<option value="${b.id}">${b.nom} (${b.punts} XP)</option>`).join('')}

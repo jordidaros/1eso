@@ -9,7 +9,7 @@ export const NIVELLS = [
     {
         nivell: 1,
         codi: 'N1',
-        nom: 'Apagat',
+        nom: 'N1 - Apagat',
         minXP: 0,
         nextXP: 100,
         imatge: 'assets/insignies/Ins_Nivell_01_Apagat.jpg',
@@ -21,7 +21,7 @@ export const NIVELLS = [
     {
         nivell: 2,
         codi: 'N2',
-        nom: 'Encés',
+        nom: 'N2 - Encés',
         minXP: 100,
         nextXP: 300,
         imatge: 'assets/insignies/Ins_Nivell_02_Encés.jpg',
@@ -33,7 +33,7 @@ export const NIVELLS = [
     {
         nivell: 3,
         codi: 'N3',
-        nom: 'Usuari',
+        nom: 'N3 - Usuari',
         minXP: 300,
         nextXP: 600,
         imatge: 'assets/insignies/Ins_Nivell_03_Usuari.jpg',
@@ -45,7 +45,7 @@ export const NIVELLS = [
     {
         nivell: 4,
         codi: 'N4',
-        nom: 'Explorador de carpetes',
+        nom: 'N4 - Explorador de carpetes',
         minXP: 600,
         nextXP: 900,
         imatge: 'assets/insignies/Ins_Nivell_04_ExploradorCarpetes.jpg',
@@ -57,7 +57,7 @@ export const NIVELLS = [
     {
         nivell: 5,
         codi: 'N5',
-        nom: 'Programeta',
+        nom: 'N5 - Programeta',
         minXP: 900,
         nextXP: 1200,
         imatge: 'assets/insignies/Ins_Nivell_05_Programeta.jpg',
@@ -69,7 +69,7 @@ export const NIVELLS = [
     {
         nivell: 6,
         codi: 'N6',
-        nom: 'Admin Local',
+        nom: 'N6 - Admin Local',
         minXP: 1200,
         nextXP: 1550,
         imatge: 'assets/insignies/Ins_Nivell_06_AdminLocal.jpg',
@@ -81,7 +81,7 @@ export const NIVELLS = [
     {
         nivell: 7,
         codi: 'N7',
-        nom: 'Superusuari',
+        nom: 'N7 - Superusuari',
         minXP: 1550,
         nextXP: 1900,
         imatge: 'assets/insignies/Ins_Nivell_07_Superusuari.jpg',
@@ -93,7 +93,7 @@ export const NIVELLS = [
     {
         nivell: 8,
         codi: 'N8',
-        nom: 'Hacker ètic',
+        nom: 'N8 - Hacker ètic',
         minXP: 1900,
         nextXP: 2250,
         imatge: 'assets/insignies/Ins_Nivell_08_HackerEtic.jpg',
@@ -105,7 +105,7 @@ export const NIVELLS = [
     {
         nivell: 9,
         codi: 'N9',
-        nom: 'Mestre del Codi',
+        nom: 'N9 - Mestre del Codi',
         minXP: 2250,
         nextXP: 2600,
         imatge: 'assets/insignies/Ins_Nivell_09_MestreDelCodi.jpg',
@@ -117,7 +117,7 @@ export const NIVELLS = [
     {
         nivell: 10,
         codi: 'N10',
-        nom: 'Arquitecte de Sistemes',
+        nom: 'N10 - Arquitecte de Sistemes',
         minXP: 2600,
         nextXP: 2950,
         imatge: 'assets/insignies/Ins_Nivell_09_MestreDelCodi.jpg',
@@ -129,7 +129,7 @@ export const NIVELLS = [
     {
         nivell: 11,
         codi: 'N11',
-        nom: 'Ciberguardià Digital',
+        nom: 'N11 - Ciberguardià Digital',
         minXP: 2950,
         nextXP: 3300,
         imatge: 'assets/insignies/Ins_Nivell_09_MestreDelCodi.jpg',
@@ -141,7 +141,7 @@ export const NIVELLS = [
     {
         nivell: 12,
         codi: 'N12',
-        nom: 'Llegenda Digital',
+        nom: 'N12 - Llegenda Digital',
         minXP: 3300,
         nextXP: null,
         imatge: 'assets/insignies/Ins_Nivell_09_MestreDelCodi.jpg',
@@ -205,6 +205,13 @@ export const CATEGORIES_INSIGNIA = {
         badgePill: 'bg-amber-950/90 border-amber-700/60 text-amber-400',
         icon: '🥉'
     },
+    PLATINUM: {
+        nom: 'Trofeu Platí (100%)',
+        colorVora: 'border-cyan-300',
+        glow: 'hover:shadow-[0_0_20px_rgba(34,211,238,0.8)]',
+        badgePill: 'bg-cyan-950/90 border-cyan-400 text-cyan-200 animate-pulse',
+        icon: '💎'
+    },
     PENALITZACIO: {
         nom: 'Atenció / Incidència',
         colorVora: 'border-rose-600',
@@ -218,82 +225,84 @@ export const CATEGORIES_INSIGNIA = {
  * Catàleg Oficial de totes les Insígnies del Curs
  */
 export const INSIGNIES = [
-    // Bloc 1: Activitats Aules
-    { id: 'B1_R0', nom: 'Tour Virtual', categoria: 'ACTIVITAT', punts: 25, imatge: 'assets/insignies/Ins_Act_06_Connectat.jpg', descripcio: 'Exploració i reconeixement de la nova plataforma.' },
-    { id: 'B1_FINAL', nom: 'Escape Room B1', categoria: 'ESPECIAL', punts: 50, imatge: 'assets/insignies/Ins_Act_12_TestSuperat.jpg', descripcio: 'Superació amb èxit de les 4 fases de l\'Escape Room digital.' },
-    { id: 'B1_A1', nom: 'Envia Imatge', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_Act_01_Mailer.jpg', descripcio: 'Enviament d\'imatges per correu d\'estudiant.' },
-    { id: 'B1_A2', nom: 'Penja Imatge', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_Act_02_Auler.jpg', descripcio: 'Pujada de tasques multimèdia a Aules.' },
-    { id: 'B1_A3', nom: 'Canvia Perfil', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_Act_03_Perfilat.jpg', descripcio: 'Configuració inicial del perfil d\'usuari.' },
-    { id: 'B1_A4', nom: 'Carpetes OneDrive', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_Act_04_OneDriver.jpg', descripcio: 'Estructuració ordenada de carpetes al núvol.' },
-    { id: 'B1_A5', nom: 'Horari Digital', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_Act_05_HorariDigital.jpg', descripcio: 'Creació de taules d\'horari escolar a Word.' },
-    { id: 'B1_A6', nom: 'Connecta Aules-Microsoft', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_Act_06_Connectat.jpg', descripcio: 'Enllaç del compte educatiu GVA amb Aules.' },
-    { id: 'B1_A7', nom: 'Avatar Creat', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_Act_07_AvatarCreat.jpg', descripcio: 'Disseny d\'un avatar representatiu i segur.' },
-    { id: 'B1_A8', nom: 'Conceptes Identitat', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_Act_08_Investigador.jpg', descripcio: 'Diferenciació d\'empremta i reputació digital.' },
-    { id: 'B1_A9', nom: 'Cibersegur (Vídeo Virgínia)', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_Act_09_Cibersegur.jpg', descripcio: 'Prevenció de fraus i privadesa a xarxes.' },
-    { id: 'B1_A10', nom: 'Netiquetat', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_Act_10_Netiquetat.jpg', descripcio: 'Bones normes de convivència a la xarxa.' },
-    { id: 'B1_A11', nom: 'Influencer Responsable', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_Act_11_Influencer.jpg', descripcio: 'Anàlisi crítica dels missatges dels creadors.' },
-    { id: 'B1_A12', nom: 'Test B1 Superat', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_Act_12_TestSuperat.jpg', descripcio: 'Avaluació oficial del Bloc 1 superada.' },
+    // 💎 Màxim Guardó: Trofeu Platí (100% Insígnies Actives)
+    { id: 'TROFEU_PLATI', nom: 'Trofeu Platí (100%)', categoria: 'PLATINUM', punts: 0, monedes: 3, imatge: 'assets/insignies/Ins_Esp_07_Superador.jpg', descripcio: 'Atorgada automàticament a l\'alumnat que aconseguisca el 100% dels mèrits actius del curs: 10 de Bloc, 28 de Reptes Curriculars, 12 de Nivell, les Especials actives i almenys la Medalla d\'Or al Kahoot. Recompensa: 3 CiberCoins.' },
+
+    // Bloc 1: Activitats Aules i Web
+    { id: 'B1_R0', nom: 'B1 - Tour Virtual', categoria: 'ACTIVITAT', punts: 25, monedes: 0, imatge: 'assets/insignies/Ins_Act_06_Connectat.jpg', descripcio: 'Atorgada en completar el Tour Virtual interactiu i descobrir el funcionament de la plataforma web. Aporta 25 punts d\'experiència (XP).' },
+    { id: 'B1_A1', nom: 'B1 - Mailer', categoria: 'ACTIVITAT', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Act_01_Mailer.jpg', descripcio: 'Atorgada en completar i superar l\'activitat 1 (Envia correu amb imatge) del Bloc 1 (Identitat Digital) a Aules amb una qualificació igual o superior a 5. Aporta 50 punts d\'experiència (XP).' },
+    { id: 'B1_A2', nom: 'B1 - Auler', categoria: 'ACTIVITAT', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Act_02_Auler.jpg', descripcio: 'Atorgada en completar i superar l\'activitat 2 (Penja imatge a Aules) del Bloc 1 (Identitat Digital) a Aules amb una qualificació igual o superior a 5. Aporta 50 punts d\'experiència (XP).' },
+    { id: 'B1_A3', nom: 'B1 - Perfilat', categoria: 'ACTIVITAT', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Act_03_Perfilat.jpg', descripcio: 'Atorgada en completar i superar l\'activitat 3 (Canvia el perfil) del Bloc 1 (Identitat Digital) a Aules amb una qualificació igual o superior a 5. Aporta 50 punts d\'experiència (XP).' },
+    { id: 'B1_A4', nom: 'B1 - OneDriver', categoria: 'ACTIVITAT', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Act_04_OneDriver.jpg', descripcio: 'Atorgada en completar i superar l\'activitat 4 (Carpetes OneDrive) del Bloc 1 (Identitat Digital) a Aules amb una qualificació igual o superior a 5. Aporta 50 punts d\'experiència (XP).' },
+    { id: 'B1_A5', nom: 'B1 - Horari Digital', categoria: 'ACTIVITAT', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Act_05_HorariDigital.jpg', descripcio: 'Atorgada en completar i superar l\'activitat 5 (Horari digital a Word) del Bloc 1 (Identitat Digital) a Aules amb una qualificació igual o superior a 5. Aporta 50 punts d\'experiència (XP).' },
+    { id: 'B1_A6', nom: 'B1 - Connectat', categoria: 'ACTIVITAT', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Act_06_Connectat.jpg', descripcio: 'Atorgada en completar i superar l\'activitat 6 (Connecta Aules i Microsoft) del Bloc 1 (Identitat Digital) a Aules amb una qualificació igual o superior a 5. Aporta 50 punts d\'experiència (XP).' },
+    { id: 'B1_A7', nom: 'B1 - Avatar Creat', categoria: 'ACTIVITAT', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Act_07_AvatarCreat.jpg', descripcio: 'Atorgada en completar i superar l\'activitat 7 (Avatar digital) del Bloc 1 (Identitat Digital) a Aules amb una qualificació igual o superior a 5. Aporta 50 punts d\'experiència (XP).' },
+    { id: 'B1_A8', nom: 'B1 - Investigador', categoria: 'ACTIVITAT', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Act_08_Investigador.jpg', descripcio: 'Atorgada en completar i superar l\'activitat 8 (Conceptes d\'identitat digital) del Bloc 1 (Identitat Digital) a Aules amb una qualificació igual o superior a 5. Aporta 50 punts d\'experiència (XP).' },
+    { id: 'B1_A9', nom: 'B1 - Cibersegur', categoria: 'ACTIVITAT', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Act_09_Cibersegur.jpg', descripcio: 'Atorgada en completar i superar l\'activitat 9 (Vídeo de seguretat Virgínia) del Bloc 1 (Identitat Digital) a Aules amb una qualificació igual o superior a 5. Aporta 50 punts d\'experiència (XP).' },
+    { id: 'B1_A10', nom: 'B1 - Netiquetat', categoria: 'ACTIVITAT', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Act_10_Netiquetat.jpg', descripcio: 'Atorgada en completar i superar l\'activitat 10 (Normes de netiqueta) del Bloc 1 (Identitat Digital) a Aules amb una qualificació igual o superior a 5. Aporta 50 punts d\'experiència (XP).' },
+    { id: 'B1_A11', nom: 'B1 - Influencer', categoria: 'ACTIVITAT', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Act_11_Influencer.jpg', descripcio: 'Atorgada en completar i superar l\'activitat 11 (Influencer responsable) del Bloc 1 (Identitat Digital) a Aules amb una qualificació igual o superior a 5. Aporta 50 punts d\'experiència (XP).' },
+    { id: 'B1_A12', nom: 'B1 - Test Superat', categoria: 'ACTIVITAT', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Act_12_TestSuperat.jpg', descripcio: 'Atorgada en completar i superar l\'activitat 12 (Qüestionari d\'avaluació B1) del Bloc 1 (Identitat Digital) a Aules amb una qualificació igual o superior a 5. Aporta 50 punts d\'experiència (XP).' },
+    { id: 'B1_FINAL', nom: 'B1 - Escape Room', categoria: 'ACTIVITAT', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Act_12_TestSuperat.jpg', descripcio: 'Atorgada en resoldre amb èxit totes les fases de l\'Escape Room digital del Bloc 1 (Identitat Digital) a la web. Aporta 50 punts d\'experiència (XP).' },
 
     // Bloc 2: Tasques i Reptes d'Aules (Word / Pràctica)
-    { id: 'B2_R1', nom: 'Repte 1 - Estructura Bàsica', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_B2R1.png', descripcio: 'Informàtica, ordinador i dispositius digitals.' },
-    { id: 'B2_R2', nom: 'Repte 2 - Hardware', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_B2R2.png', descripcio: 'Components interns i perifèrics d\'un ordinador.' },
-    { id: 'B2_R3', nom: 'Repte 3 - Software', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_B2R3.png', descripcio: 'Sistemes operatius, fitxers i aplicacions.' },
-    { id: 'B2_R4', nom: 'Repte 4 - Xarxes', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_B2R4.png', descripcio: 'Internet, routers, adreces IP i connexions.' },
-    { id: 'B2_R5', nom: 'Repte 5 - Societat Digital', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_B2R5.png', descripcio: 'Obsolescència programada i petjada ecològica.' },
-    { id: 'B2_R6', nom: 'Repte 6 - Info Extra', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_B2R6.png', descripcio: 'Curiositats i avanços tecnològics.' },
-    { id: 'B2_R7', nom: 'Repte 7 - Comentari Personal', categoria: 'ACTIVITAT', punts: 50, imatge: 'assets/insignies/Ins_B2R7.png', descripcio: 'Reflexió sobre el futur de la tecnologia.' },
+    { id: 'B2_R1', nom: 'B2R1 - Estructura Bàsica', categoria: 'ACTIVITAT', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_B2R1.png', descripcio: 'Atorgada en completar i superar el Repte 1 (Estructura bàsica d\'un ordinador) del Bloc 2 (Dispositius Digitals) a Aules amb una qualificació igual o superior a 5. Aporta 50 punts d\'experiència (XP).' },
+    { id: 'B2_R2', nom: 'B2R2 - Hardware', categoria: 'ACTIVITAT', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_B2R2.png', descripcio: 'Atorgada en completar i superar el Repte 2 (Hardware i perifèrics) del Bloc 2 (Dispositius Digitals) a Aules amb una qualificació igual o superior a 5. Aporta 50 punts d\'experiència (XP).' },
+    { id: 'B2_R3', nom: 'B2R3 - Software', categoria: 'ACTIVITAT', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_B2R3.png', descripcio: 'Atorgada en completar i superar el Repte 3 (Software i sistemes operatius) del Bloc 2 (Dispositius Digitals) a Aules amb una qualificació igual o superior a 5. Aporta 50 punts d\'experiència (XP).' },
+    { id: 'B2_R4', nom: 'B2R4 - Xarxes', categoria: 'ACTIVITAT', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_B2R4.png', descripcio: 'Atorgada en completar i superar el Repte 4 (Xarxes i connexió a internet) del Bloc 2 (Dispositius Digitals) a Aules amb una qualificació igual o superior a 5. Aporta 50 punts d\'experiència (XP).' },
+    { id: 'B2_R5', nom: 'B2R5 - Societat Digital', categoria: 'ACTIVITAT', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_B2R5.png', descripcio: 'Atorgada en completar i superar el Repte 5 (Tecnologia i societat digital) del Bloc 2 (Dispositius Digitals) a Aules amb una qualificació igual o superior a 5. Aporta 50 punts d\'experiència (XP).' },
+    { id: 'B2_R6', nom: 'B2R6 - Info Extra', categoria: 'ACTIVITAT', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_B2R6.png', descripcio: 'Atorgada en completar i superar el Repte 6 (Informació extra i avanços TIC) del Bloc 2 (Dispositius Digitals) a Aules amb una qualificació igual o superior a 5. Aporta 50 punts d\'experiència (XP).' },
+    { id: 'B2_R7', nom: 'B2R7 - Comentari Personal', categoria: 'ACTIVITAT', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_B2R7.png', descripcio: 'Atorgada en completar i superar el Repte 7 (Comentari i reflexió personal) del Bloc 2 (Dispositius Digitals) a Aules amb una qualificació igual o superior a 5. Aporta 50 punts d\'experiència (XP).' },
 
-    // Bloc 3: Pràctiques de Busca a Aules
-    { id: 'B3_P1', nom: 'Com Buscar', categoria: 'ACTIVITAT', punts: 100, imatge: 'assets/insignies/Ins_B3_P1.jpg', descripcio: 'Buscadors avançats i filtres de busca.' },
-    { id: 'B3_P2', nom: 'Disney', categoria: 'ACTIVITAT', punts: 100, imatge: 'assets/insignies/Ins_B3_P2.jpg', descripcio: 'Busca guiada de fonts d\'informació.' },
-    { id: 'B3_P3', nom: '1945', categoria: 'ACTIVITAT', punts: 100, imatge: 'assets/insignies/Ins_B3_P3.jpg', descripcio: 'Verificació històrica i fiabilitat de dades.' },
-    { id: 'B3_P4', nom: 'Coneix La Vall', categoria: 'ACTIVITAT', punts: 100, imatge: 'assets/insignies/Ins_B3_P4.jpg', descripcio: 'Investigació local i síntesi de continguts.' },
+    // Bloc 3: Pràctiques de Cerca a Aules
+    { id: 'B3_P1', nom: 'B3 - Com Buscar', categoria: 'ACTIVITAT', punts: 100, monedes: 0, imatge: 'assets/insignies/Ins_B3_P1.jpg', descripcio: 'Atorgada en completar i superar la pràctica P1 (Com cercar a la xarxa) del Bloc 3 (Cerca i Navegació Web) a Aules amb una qualificació igual o superior a 5. Aporta 100 punts d\'experiència (XP).' },
+    { id: 'B3_P2', nom: 'B3 - Disney', categoria: 'ACTIVITAT', punts: 100, monedes: 0, imatge: 'assets/insignies/Ins_B3_P2.jpg', descripcio: 'Atorgada en completar i superar la pràctica P2 (Cerca guiada Disney) del Bloc 3 (Cerca i Navegació Web) a Aules amb una qualificació igual o superior a 5. Aporta 100 punts d\'experiència (XP).' },
+    { id: 'B3_P3', nom: 'B3 - 1945', categoria: 'ACTIVITAT', punts: 100, monedes: 0, imatge: 'assets/insignies/Ins_B3_P3.jpg', descripcio: 'Atorgada en completar i superar la pràctica P3 (Contrast històric 1945) del Bloc 3 (Cerca i Navegació Web) a Aules amb una qualificació igual o superior a 5. Aporta 100 punts d\'experiència (XP).' },
+    { id: 'B3_P4', nom: 'B3 - Coneix La Vall', categoria: 'ACTIVITAT', punts: 100, monedes: 0, imatge: 'assets/insignies/Ins_B3_P4.jpg', descripcio: 'Atorgada en completar i superar la pràctica P4 (Recerca local Coneix La Vall) del Bloc 3 (Cerca i Navegació Web) a Aules amb una qualificació igual o superior a 5. Aporta 100 punts d\'experiència (XP).' },
 
     // Bloc 4: Tasques de Presentacions Digitals a Aules
-    { id: 'B4_P1', nom: 'Presentació Meravelles', categoria: 'ACTIVITAT', punts: 100, imatge: 'assets/insignies/Ins_B4_PresentacionsDigitals.jpg', descripcio: 'Disseny responsable i exposició de les meravelles del món.' },
-    { id: 'B4_P2', nom: 'Presentació Pròpia', categoria: 'ACTIVITAT', punts: 300, imatge: 'assets/insignies/Ins_B4_PresentacionsDigitals.jpg', descripcio: 'Creació de presentació i exposició de tema lliure propi.' },
+    { id: 'B4_P1', nom: 'B4 - Presentació Meravelles', categoria: 'ACTIVITAT', punts: 100, monedes: 0, imatge: 'assets/insignies/Ins_B4_PresentacionsDigitals.jpg', descripcio: 'Atorgada en completar i superar la tasca Presentació Meravelles del Bloc 4 (Presentacions Digitals) a Aules amb una qualificació igual o superior a 5. Aporta 100 punts d\'experiència (XP).' },
+    { id: 'B4_P2', nom: 'B4 - Presentació Pròpia', categoria: 'ACTIVITAT', punts: 300, monedes: 0, imatge: 'assets/insignies/Ins_B4_PresentacionsDigitals.jpg', descripcio: 'Atorgada en completar i superar la tasca Presentació Pròpia del Bloc 4 (Presentacions Digitals) a Aules amb una qualificació igual o superior a 5. Aporta 300 punts d\'experiència (XP).' },
 
     // Bloc 5: Tasques de Pensament Computacional i Programació a Aules
-    { id: 'B5', nom: 'Code.org', categoria: 'ACTIVITAT', punts: 300, imatge: 'assets/insignies/Ins_B5A_Programacio.jpg', descripcio: 'Resolució dels reptes de pensament computacional a Code.org.' },
-    { id: 'B5_P1', nom: 'Code.org', categoria: 'ACTIVITAT', punts: 300, imatge: 'assets/insignies/Ins_B5A_Programacio.jpg', descripcio: 'Resolució dels reptes de pensament computacional a Code.org.' },
+    { id: 'B5_P1', nom: 'B5 - Code.org', categoria: 'ACTIVITAT', punts: 300, monedes: 0, imatge: 'assets/insignies/Ins_B5A_Programacio.jpg', descripcio: 'Atorgada en completar i superar els reptes de programació a Code.org del Bloc 5 (Pensament Computacional i Programació) amb una qualificació igual o superior a 5. Aporta 300 punts d\'experiència (XP).' },
 
     // Insígnies de Superació de Blocs (OK = Verd, PRO = Daurat)
-    { id: 'B1_OK', nom: 'Bloc 1 Superat', categoria: 'SUPERAT', punts: 0, imatge: 'assets/insignies/Ins_B1A_IdentitatDigital.jpg', descripcio: 'Identitat Digital completada amb èxit.' },
-    { id: 'B1_PRO', nom: 'Bloc 1 PRO (Excel·lència)', categoria: 'PRO', punts: 0, imatge: 'assets/insignies/Ins_B1B_IdentitatDigitalPRO.jpg', descripcio: 'Nota excel·lent (>= 9) al Bloc 1.' },
-    { id: 'B2_OK', nom: 'Bloc 2 Superat', categoria: 'SUPERAT', punts: 0, imatge: 'assets/insignies/Ins_B2A_DispositiusDigitals.jpg', descripcio: 'Dispositius Digitals completat amb èxit.' },
-    { id: 'B2_PRO', nom: 'Bloc 2 PRO (Excel·lència)', categoria: 'PRO', punts: 0, imatge: 'assets/insignies/Ins_B2B_DispositiusDigitalsPRO.jpg', descripcio: 'Nota excel·lent (>= 9) al Bloc 2.' },
-    { id: 'B3_OK', nom: 'Bloc 3 Superat', categoria: 'SUPERAT', punts: 0, imatge: 'assets/insignies/Ins_B3A_BuscadorsWeb.jpg', descripcio: 'Buscadors Web completat amb èxit.' },
-    { id: 'B3_PRO', nom: 'Bloc 3 PRO (Excel·lència)', categoria: 'PRO', punts: 0, imatge: 'assets/insignies/Ins_B3B_BuscadorsWebPRO.jpg', descripcio: 'Nota excel·lent (>= 9) al Bloc 3.' },
-    { id: 'B4_OK', nom: 'Bloc 4 Superat', categoria: 'SUPERAT', punts: 0, imatge: 'assets/insignies/Ins_B4_PresentacionsDigitals.jpg', descripcio: 'Presentacions Digitals completat amb èxit.' },
-    { id: 'B4_PRO', nom: 'Bloc 4 PRO (Excel·lència)', categoria: 'PRO', punts: 0, imatge: 'assets/insignies/Ins_B4B_PresentacionsDigitalsPRO.jpg', descripcio: 'Nota excel·lent (>= 9) al Bloc 4.' },
-    { id: 'B5_OK', nom: 'Bloc 5 Superat', categoria: 'SUPERAT', punts: 0, imatge: 'assets/insignies/Ins_B5A_Programacio.jpg', descripcio: 'Programació completada amb èxit.' },
-    { id: 'B5_PRO', nom: 'Bloc 5 PRO (Excel·lència)', categoria: 'PRO', punts: 0, imatge: 'assets/insignies/Ins_B5B_ProgramacioPRO.jpg', descripcio: 'Nota excel·lent (>= 9) al Bloc 5.' },
+    { id: 'B1_OK', nom: 'Bloc 1 Superat', categoria: 'SUPERAT', punts: 0, monedes: 0, imatge: 'assets/insignies/Ins_B1A_IdentitatDigital.jpg', descripcio: 'Insígnia atorgada a l\'alumnat que supere els continguts del Bloc 1 (Identitat Digital) amb una qualificació igual o superior a 5. No atorga punts d\'XP.' },
+    { id: 'B1_PRO', nom: 'Bloc 1 PRO', categoria: 'PRO', punts: 0, monedes: 1, imatge: 'assets/insignies/Ins_B1B_IdentitatDigitalPRO.jpg', descripcio: 'Insígnia d\'excel·lència atorgada a l\'alumnat que supere els continguts del Bloc 1 (Identitat Digital) amb una qualificació igual o superior a 9. La recepció d\'esta insígnia atorga 1 CiberCoin (moneda digital).' },
+    { id: 'B2_OK', nom: 'Bloc 2 Superat', categoria: 'SUPERAT', punts: 0, monedes: 0, imatge: 'assets/insignies/Ins_B2A_DispositiusDigitals.jpg', descripcio: 'Insígnia atorgada a l\'alumnat que supere els continguts del Bloc 2 (Dispositius Digitals) amb una qualificació igual o superior a 5. No atorga punts d\'XP.' },
+    { id: 'B2_PRO', nom: 'Bloc 2 PRO', categoria: 'PRO', punts: 0, monedes: 1, imatge: 'assets/insignies/Ins_B2B_DispositiusDigitalsPRO.jpg', descripcio: 'Insígnia d\'excel·lència atorgada a l\'alumnat que supere els continguts del Bloc 2 (Dispositius Digitals) amb una qualificació igual o superior a 9. La recepció d\'esta insígnia atorga 1 CiberCoin (moneda digital).' },
+    { id: 'B3_OK', nom: 'Bloc 3 Superat', categoria: 'SUPERAT', punts: 0, monedes: 0, imatge: 'assets/insignies/Ins_B3A_BuscadorsWeb.jpg', descripcio: 'Insígnia atorgada a l\'alumnat que supere els continguts del Bloc 3 (Cerca i Navegació Web) amb una qualificació igual o superior a 5. No atorga punts d\'XP.' },
+    { id: 'B3_PRO', nom: 'Bloc 3 PRO', categoria: 'PRO', punts: 0, monedes: 1, imatge: 'assets/insignies/Ins_B3B_BuscadorsWebPRO.jpg', descripcio: 'Insígnia d\'excel·lència atorgada a l\'alumnat que supere els continguts del Bloc 3 (Cerca i Navegació Web) amb una qualificació igual o superior a 9. La recepció d\'esta insígnia atorga 1 CiberCoin (moneda digital).' },
+    { id: 'B4_OK', nom: 'Bloc 4 Superat', categoria: 'SUPERAT', punts: 0, monedes: 0, imatge: 'assets/insignies/Ins_B4_PresentacionsDigitals.jpg', descripcio: 'Insígnia atorgada a l\'alumnat que supere els continguts del Bloc 4 (Presentacions Digitals) amb una qualificació igual o superior a 5. No atorga punts d\'XP.' },
+    { id: 'B4_PRO', nom: 'Bloc 4 PRO', categoria: 'PRO', punts: 0, monedes: 1, imatge: 'assets/insignies/Ins_B4B_PresentacionsDigitalsPRO.jpg', descripcio: 'Insígnia d\'excel·lència atorgada a l\'alumnat que supere els continguts del Bloc 4 (Presentacions Digitals) amb una qualificació igual o superior a 9. La recepció d\'esta insígnia atorga 1 CiberCoin (moneda digital).' },
+    { id: 'B5_OK', nom: 'Bloc 5 Superat', categoria: 'SUPERAT', punts: 0, monedes: 0, imatge: 'assets/insignies/Ins_B5A_Programacio.jpg', descripcio: 'Insígnia atorgada a l\'alumnat que supere els continguts del Bloc 5 (Pensament Computacional i Programació) amb una qualificació igual o superior a 5. No atorga punts d\'XP.' },
+    { id: 'B5_PRO', nom: 'Bloc 5 PRO', categoria: 'PRO', punts: 0, monedes: 1, imatge: 'assets/insignies/Ins_B5B_ProgramacioPRO.jpg', descripcio: 'Insígnia d\'excel·lència atorgada a l\'alumnat que supere els continguts del Bloc 5 (Pensament Computacional i Programació) amb una qualificació igual o superior a 9. La recepció d\'esta insígnia atorga 1 CiberCoin (moneda digital).' },
 
-    // Especials
-    { id: 'ESP_01', nom: 'Benvingut', categoria: 'ESPECIAL', punts: 0, imatge: 'assets/insignies/Ins_Esp_01_Benvingut.jpg', descripcio: 'Primera presa de contacte amb el curs.' },
-    { id: 'ESP_02', nom: 'Mentor Digital', categoria: 'ESPECIAL', punts: 50, imatge: 'assets/insignies/Ins_Esp_02_MentorDigital.jpg', descripcio: 'Ajuda desinteressada a un company a l\'aula.' },
-    { id: 'ESP_03', nom: 'Velocista Digital', categoria: 'ESPECIAL', punts: 50, imatge: 'assets/insignies/Ins_Esp_03_VelocistaDigital.jpg', descripcio: 'Ràpida resolució amb qualitat.' },
-    { id: 'ESP_04', nom: 'Explorador de Recursos', categoria: 'ESPECIAL', punts: 50, imatge: 'assets/insignies/Ins_Esp_04_ExploradorRecursos.jpg', descripcio: 'Aprofitament de materials complementaris.' },
-    { id: 'ESP_05', nom: 'Debugger', categoria: 'ESPECIAL', punts: 50, imatge: 'assets/insignies/Ins_Esp_05_Debugger.jpg', descripcio: 'Localització i correcció d\'errors a l\'ordinador.' },
-    { id: 'ESP_06', nom: 'Guardonat en Equip', categoria: 'ESPECIAL', punts: 50, imatge: 'assets/insignies/Ins_Esp_06_GuardonatEquip.jpg', descripcio: 'Treball cooperatiu exemplar.' },
-    { id: 'ESP_07', nom: 'Superador', categoria: 'ESPECIAL', punts: 50, imatge: 'assets/insignies/Ins_Esp_07_Superador.jpg', descripcio: 'Constància davant una tasca complexa.' },
-    { id: 'ESP_08', nom: 'Visitant TIC', categoria: 'ESPECIAL', punts: 50, imatge: 'assets/insignies/Ins_Esp_08_VisitantTIC.jpg', descripcio: 'Participació activa a les sessions pràctiques.' },
-    { id: 'ESP_09', nom: 'Scratcher', categoria: 'ESPECIAL', punts: 50, imatge: 'assets/insignies/Ins_Esp_09_Scratcher.jpg', descripcio: 'Bona lògica en blocs de programació.' },
-    { id: 'ESP_10', nom: 'Investigador Expert', categoria: 'ESPECIAL', punts: 50, imatge: 'assets/insignies/Ins_Esp_10_InvestigadorExpert.jpg', descripcio: 'Comprovació rigorosa de la veracitat a internet.' },
-    { id: 'ESP_11', nom: 'Presentador', categoria: 'ESPECIAL', punts: 50, imatge: 'assets/insignies/Ins_Esp_11_Presentador.jpg', descripcio: 'Bona exposició oral del projecte.' },
-    { id: 'ESP_12', nom: 'Busca-Paraules', categoria: 'ESPECIAL', punts: 50, imatge: 'assets/insignies/Ins_Esp_12_BuscaParaules.png', descripcio: 'Habilitat amb paraules clau i operadors booleans.' },
+    // Especials i Mèrits
+    { id: 'ESP_01', nom: 'ESP - Benvingut', categoria: 'ESPECIAL', punts: 0, monedes: 0, imatge: 'assets/insignies/Ins_Esp_01_Benvingut.jpg', descripcio: 'Primera connexió i exploració inicial de la plataforma del curs.' },
+    { id: 'ESP_02', nom: 'ESP - Mentor Digital', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_02_MentorDigital.jpg', descripcio: 'Ajuda solidària i suport tècnic desinteressat a un company o companya a l\'aula.' },
+    { id: 'ESP_03', nom: 'ESP - Velocista Digital', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_03_VelocistaDigital.jpg', descripcio: 'Resolució ràpida de la tasca amb un nivell excel·lent de qualitat i cura.' },
+    { id: 'ESP_04', nom: 'ESP - Explorador de Recursos', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_04_ExploradorRecursos.jpg', descripcio: 'Consulta i aprofitament actiu dels materials i recursos complementaris.' },
+    { id: 'ESP_05', nom: 'ESP - Debugger', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_05_Debugger.jpg', descripcio: 'Detecció, diagnòstic i correcció eficaç d\'errors de programari o maquinari.' },
+    { id: 'ESP_06', nom: 'ESP - Guardonat en Equip', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_06_GuardonatEquip.jpg', descripcio: 'Treball cooperatiu exemplar, respectuós i coordinat a les sessions d\'aula.' },
+    { id: 'ESP_07', nom: 'ESP - Superador', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_07_Superador.jpg', descripcio: 'Constància, perseverança i esperit de superació davant una tasca complexa.' },
+    { id: 'ESP_08', nom: 'ESP - Visitant TIC', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_08_VisitantTIC.jpg', descripcio: 'Participació activa, curiositat i bona iniciativa a les sessions pràctiques.' },
+    { id: 'ESP_09', nom: 'ESP - Scratcher', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_09_Scratcher.jpg', descripcio: 'Bona lògica i creativitat en la resolució d\'algorismes i blocs de programació.' },
+    { id: 'ESP_10', nom: 'ESP - Investigador Expert', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_10_InvestigadorExpert.jpg', descripcio: 'Rigor extrem en la comprovació de fonts, contrast de dades i veracitat a internet.' },
+    { id: 'ESP_11', nom: 'ESP - Presentador', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_11_Presentador.jpg', descripcio: 'Exposició oral clara, entenedora i dinàmica davant la classe.' },
+    { id: 'ESP_12', nom: 'ESP - Busca-Paraules', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_12_BuscaParaules.png', descripcio: 'Habilitat i destresa en l\'ús de paraules clau i operadors booleans de cerca.' },
 
-    // Kahoots (Podi)
-    { id: 'ESP_13', nom: 'Guanyador Kahoot (1r)', categoria: 'KAHOOT_1', punts: 100, imatge: 'assets/insignies/ins_kahoot_1.jpg', descripcio: 'Primer lloc al repàs competitiu de Kahoot.' },
-    { id: 'ESP_14', nom: 'Segon al Kahoot (2n)', categoria: 'KAHOOT_2', punts: 50, imatge: 'assets/insignies/ins_kahoot_2.jpg', descripcio: 'Segon lloc al repàs competitiu de Kahoot.' },
-    { id: 'ESP_15', nom: 'Tercer al Kahoot (3r)', categoria: 'KAHOOT_3', punts: 25, imatge: 'assets/insignies/ins_kahoot_3.jpg', descripcio: 'Tercer lloc al repàs competitiu de Kahoot.' },
+    // Kahoots (Podi d'Aula)
+    { id: 'KHT_01', nom: 'KHT - Guanyador de Kahoot', categoria: 'KAHOOT_1', punts: 100, monedes: 1, imatge: 'assets/insignies/ins_kahoot_1.jpg', descripcio: 'Primer lloc (Medalla d\'Or) al repàs competitiu de Kahoot a l\'aula. Atorga 100 XP i 1 CiberCoin.' },
+    { id: 'KHT_02', nom: 'KHT - Plata al Kahoot', categoria: 'KAHOOT_2', punts: 50, monedes: 0, imatge: 'assets/insignies/ins_kahoot_2.jpg', descripcio: 'Segon lloc (Medalla de Plata) al repàs competitiu de Kahoot a l\'aula. Atorga 50 XP.' },
+    { id: 'KHT_03', nom: 'KHT - Bronze al Kahoot', categoria: 'KAHOOT_3', punts: 25, monedes: 0, imatge: 'assets/insignies/ins_kahoot_3.jpg', descripcio: 'Tercer lloc (Medalla de Bronze) al repàs competitiu de Kahoot a l\'aula. Atorga 25 XP.' },
 
-    // Penalitzacions / Atenció
-    { id: 'EN_01', nom: 'Absent', categoria: 'PENALITZACIO', punts: -50, imatge: 'assets/insignies/Ins_Neg_05_Absent.jpg', descripcio: 'Falta injustificada o no aprofitament de la sessió.' },
-    { id: 'EN_02', nom: 'El Pessat', categoria: 'PENALITZACIO', punts: -50, imatge: 'assets/insignies/Ins_Neg_02_ElPessatl.jpg', descripcio: 'Distracció reiterada als companys de classe.' },
-    { id: 'EN_03', nom: 'El Troll', categoria: 'PENALITZACIO', punts: -100, imatge: 'assets/insignies/Ins_Neg_01_ElTroll.jpg', descripcio: 'Conducta inadequada o comentaris nocius a la xarxa.' },
-    { id: 'EN_04', nom: 'Escapista', categoria: 'PENALITZACIO', punts: -50, imatge: 'assets/insignies/Ins_Neg_04_Escapista.jpg', descripcio: 'Obertura de jocs o continguts fora de la tasca encomanada.' },
-    { id: 'EN_05', nom: 'Mòbilmaníac', categoria: 'PENALITZACIO', punts: -50, imatge: 'assets/insignies/Ins_Neg_03_Mòbilmaníac.jpg', descripcio: 'Ús indegut del dispositiu mòbil a l\'aula.' }
+    // Convivència i Incidències d'Aula (Penalitzacions)
+    { id: 'EN_01', nom: 'Absent', categoria: 'PENALITZACIO', punts: -50, monedes: 0, imatge: 'assets/insignies/Ins_Neg_05_Absent.jpg', descripcio: 'Falta injustificada o no aprofitament del temps de treball a la sessió.' },
+    { id: 'EN_02', nom: 'El Pessat', categoria: 'PENALITZACIO', punts: -50, monedes: 0, imatge: 'assets/insignies/Ins_Neg_02_ElPessatl.jpg', descripcio: 'Interrupció o distracció continuada del treball dels companys i companyes de classe.' },
+    { id: 'EN_03', nom: 'El Troll', categoria: 'PENALITZACIO', punts: -100, monedes: 0, imatge: 'assets/insignies/Ins_Neg_01_ElTroll.jpg', descripcio: 'Comentari inadequat, falta de netiqueta o conducta irrespectuosa a l\'entorn digital.' },
+    { id: 'EN_04', nom: 'Escapista', categoria: 'PENALITZACIO', punts: -50, monedes: 0, imatge: 'assets/insignies/Ins_Neg_04_Escapista.jpg', descripcio: 'Navegació per jocs o pàgines alienes a la tasca encomanada pel professor.' },
+    { id: 'EN_05', nom: 'Mòbilmaníac', categoria: 'PENALITZACIO', punts: -50, monedes: 0, imatge: 'assets/insignies/Ins_Neg_03_Mòbilmaníac.jpg', descripcio: 'Ús no autoritzat del dispositiu mòbil a l\'aula durant la sessió de classe.' }
 ];
 
 /**
@@ -351,6 +360,69 @@ export function getBadgeCategoryStyle(categoria) {
  * Retorna la informació d'una insígnia pel seu identificador
  */
 export function getBadgeById(id) {
+    if (!id) return null;
     return INSIGNIES.find(b => b.id === id) || null;
 }
+
+/**
+ * Llista oficial de les 28 Tasques i Reptes Curriculars (Blocs 1 a 5)
+ * Utilitzada per al seguiment de tasques de l'alumnat i la matriu d'aula docent
+ */
+export const CURRICULAR_TASKS = INSIGNIES.filter(b => b.categoria === 'ACTIVITAT').map(b => {
+    let bloc = 'Bloc 1: Identitat Digital';
+    let blocCurt = 'B1';
+    let short = b.id;
+    if (b.id.startsWith('B1_')) {
+        bloc = 'Bloc 1: Identitat Digital';
+        blocCurt = 'B1';
+        short = b.id === 'B1_R0' ? 'Tour' : (b.id === 'B1_FINAL' ? 'Esc' : b.id.replace('B1_', ''));
+    } else if (b.id.startsWith('B2_')) {
+        bloc = 'Bloc 2: Dispositius Digitals';
+        blocCurt = 'B2';
+        short = b.id.replace('B2_', '');
+    } else if (b.id.startsWith('B3_')) {
+        bloc = 'Bloc 3: Cerca i Navegació Web';
+        blocCurt = 'B3';
+        short = b.id.replace('B3_', '');
+    } else if (b.id.startsWith('B4_')) {
+        bloc = 'Bloc 4: Presentacions Digitals';
+        blocCurt = 'B4';
+        short = b.id.replace('B4_', '');
+    } else if (b.id.startsWith('B5_')) {
+        bloc = 'Bloc 5: Pensament Computacional';
+        blocCurt = 'B5';
+        short = 'Code';
+    }
+    return {
+        id: b.id,
+        codi: b.id,
+        nom: b.nom,
+        bloc,
+        blocCurt,
+        short,
+        xp: b.punts,
+        imatge: b.imatge,
+        descripcio: b.descripcio
+    };
+});
+
+/**
+ * Utilitat d'ordenació per cognom (estàndard acadèmic Ítaca / Aules)
+ * Converteix "Nom Cognom1 Cognom2" en "Cognom1 Cognom2, Nom"
+ */
+export function getSortableSurname(studentOrName) {
+    if (!studentOrName) return '';
+    const raw = typeof studentOrName === 'string' 
+        ? studentOrName.trim() 
+        : ((studentOrName.nomReal || studentOrName.alies || '').trim());
+    if (!raw) return '';
+    if (raw.includes(',')) return raw;
+    const parts = raw.split(/\s+/);
+    if (parts.length > 1) {
+        return parts.slice(1).join(' ') + ', ' + parts[0];
+    }
+    return raw;
+}
+
+
 

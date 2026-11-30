@@ -62,7 +62,7 @@ export function renderRanquing() {
                         <div class="flex items-center gap-1.5 flex-wrap">
                             <span class="text-sm font-bold text-white">${s.alies}</span>
                             ${isCurrent ? '<span class="text-[9px] bg-blue-600 text-white px-1.5 py-0.2 rounded-full font-black">Tu</span>' : ''}
-                            <span class="text-[9px] font-black px-1.5 py-0.2 rounded ${sLvl.colorBadge} border border-slate-700" title="Nivell ${sLvl.nivell}: ${sLvl.nom}">
+                            <span class="text-[9px] font-black px-1.5 py-0.2 rounded ${sLvl.colorBadge} border border-slate-700" title="${sLvl.nom}">
                                 ${sLvl.codi}
                             </span>
                             ${sDestacada ? `
