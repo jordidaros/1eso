@@ -50,9 +50,10 @@ export function renderVitrina() {
             nom: n.nom,
             categoria: 'NIVELL',
             punts: 0,
+            monedes: n.monedes || 0,
             minXP: n.minXP,
             imatge: n.imatge,
-            descripcio: `Assolit automàticament en arribar a ${n.minXP} punts XP acumulats.`,
+            descripcio: n.descripcio || `Assolit automàticament en arribar a ${n.minXP} punts XP acumulats.`,
             esNivell: true,
             nivellNum: n.nivell
         })),
@@ -75,7 +76,9 @@ export function renderVitrina() {
     const countPlati = collectibleBadges.filter(b => b.categoria === 'PLATINUM').length;
 
     // 2. RENDERITZADOR DE TARGETA INDIVIDUAL D'INSÍGNIA
-    function renderBadgeCard(b) {
+    function renderBadgeCard(b, customOptions = {}) {
+        const opts = (typeof customOptions === 'object' && customOptions !== null) ? customOptions : {};
+        const isLarge = !!opts.isLarge;
         const isUnlocked = unlockedIds.includes(b.id);
         const isDestacada = destacadaId === b.id;
         const isLevel = b.categoria === 'NIVELL';
@@ -108,13 +111,58 @@ export function renderVitrina() {
             }
         }
 
+        // Monedes en joc per a reptes especials (ESP_04 i ESP_10)
+        const studentClass = student ? student.classeId : (state.currentTeacher?.classes?.[0] || null);
+        const relevantStudents = studentClass ? state.students.filter(s => s.classeId === studentClass) : state.students;
+
+        let coinBountyBadgeHtml = '';
+        let coinBountyPillHtml = '';
+        if (b.id === 'ESP_04') {
+            const hasWinner = relevantStudents.some(s => (s.insignies || []).includes('ESP_04'));
+            if (!hasWinner) {
+                coinBountyPillHtml = `<span class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-amber-500/20 text-yellow-300 border border-amber-500/50 flex items-center gap-0.5 animate-pulse" title="1 CiberCoin per al primer alumne de la classe que la demane!">🪙 1 en joc!</span>`;
+                coinBountyBadgeHtml = `
+                    <div class="absolute -top-2 -right-1 px-1.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-black text-[9px] shadow flex items-center gap-0.5 z-10 animate-bounce" title="Hi ha 1 CiberCoin en joc per a la teua classe!">
+                        🪙 1 en joc
+                    </div>
+                `;
+            } else {
+                coinBountyPillHtml = `<span class="text-[9px] font-bold text-slate-500 flex items-center gap-0.5" title="La CiberCoin ja ha sigut guanyada pel primer alumne de la classe">🪙 Reclamada</span>`;
+            }
+        } else if (b.id === 'ESP_05') {
+            const hasWinner = relevantStudents.some(s => (s.insignies || []).includes('ESP_05'));
+            if (!hasWinner) {
+                coinBountyPillHtml = `<span class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-amber-500/20 text-yellow-300 border border-amber-500/50 flex items-center gap-0.5 animate-pulse" title="1 CiberCoin per al primer alumne de la classe que reporte una errada!">🪙 1 en joc!</span>`;
+                coinBountyBadgeHtml = `
+                    <div class="absolute -top-2 -right-1 px-1.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-black text-[9px] shadow flex items-center gap-0.5 z-10 animate-bounce" title="Hi ha 1 CiberCoin en joc per a qui reporte una errada!">
+                        🪙 1 en joc
+                    </div>
+                `;
+            } else {
+                coinBountyPillHtml = `<span class="text-[9px] font-bold text-slate-500 flex items-center gap-0.5" title="La CiberCoin ja ha sigut guanyada a la teua classe">🪙 Reclamada</span>`;
+            }
+        } else if (b.id === 'ESP_10') {
+            const winnersCount = relevantStudents.filter(s => (s.insignies || []).includes('ESP_10')).length;
+            const remaining = Math.max(0, 2 - winnersCount);
+            if (remaining > 0) {
+                coinBountyPillHtml = `<span class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-amber-500/20 text-yellow-300 border border-amber-500/50 flex items-center gap-0.5 animate-pulse" title="${remaining} CiberCoins en joc (Pregunta 1 i Pregunta 7)!">🪙 ${remaining === 2 ? '🪙 2 en joc!' : '1 en joc!'}</span>`;
+                coinBountyBadgeHtml = `
+                    <div class="absolute -top-2 -right-1 px-1.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-black text-[9px] shadow flex items-center gap-0.5 z-10 animate-bounce" title="Hi ha 2 CiberCoins en joc per classe (Pregunta 1 i Pregunta 7)!">
+                        ${remaining === 2 ? '🪙🪙 2 en joc' : '🪙 1 en joc'}
+                    </div>
+                `;
+            } else {
+                coinBountyPillHtml = `<span class="text-[9px] font-bold text-slate-500 flex items-center gap-0.5" title="Les 2 CiberCoins ja han sigut reclamades a la classe">🪙 Reclamades</span>`;
+            }
+        }
+
         return `
-            <div data-badge-click="${b.id}" class="card-insignia cursor-pointer relative p-3 sm:p-4 rounded-2xl border transition-all duration-300 flex flex-col justify-between hover:scale-[1.03] shadow-lg ${cardBg} ${cardBorder} ${auraEffect}">
+            <div data-badge-click="${b.id}" class="card-insignia cursor-pointer relative ${isLarge ? 'p-3.5 sm:p-5' : 'p-3 sm:p-4'} rounded-2xl border transition-all duration-300 flex flex-col justify-between hover:scale-[1.03] shadow-lg ${cardBg} ${cardBorder} ${auraEffect}">
                 ${isDestacada ? `
                     <div class="absolute -top-2.5 -right-2 px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-black text-[9px] shadow-md flex items-center gap-1 z-10 animate-pulse">
                         <span>⭐</span> Destacada
                     </div>
-                ` : ''}
+                ` : coinBountyBadgeHtml}
 
                 ${isLevel ? `
                     <div class="mb-2 flex items-center justify-between">
@@ -129,7 +177,7 @@ export function renderVitrina() {
 
                 <div>
                     <!-- Emblema de la Insígnia -->
-                    <div class="relative w-full aspect-square max-w-[110px] sm:max-w-[125px] mx-auto mb-2 flex items-center justify-center">
+                    <div class="relative w-full aspect-square ${isLarge ? 'max-w-[125px] sm:max-w-[145px]' : 'max-w-[110px] sm:max-w-[125px]'} mx-auto mb-2 flex items-center justify-center">
                         <img 
                             src="${b.imatge}" 
                             alt="${b.nom}" 
@@ -139,7 +187,7 @@ export function renderVitrina() {
                         />
                         ${!isUnlocked ? `
                             <div class="absolute inset-0 rounded-2xl flex items-center justify-center bg-slate-950/50 backdrop-blur-[1px]">
-                                <span class="text-2xl filter drop-shadow">🔒</span>
+                                <span class="${isLarge ? 'text-3xl' : 'text-2xl'} filter drop-shadow">🔒</span>
                             </div>
                         ` : ''}
                     </div>
@@ -150,13 +198,15 @@ export function renderVitrina() {
                             ${badgeIcon} ${isLevel ? 'RANG' : b.categoria}
                         </span>
                         ${isLevel ? `
-                            <span class="text-[10px] font-black text-indigo-300 whitespace-nowrap">
-                                ${b.minXP != null ? `${b.minXP} XP` : '0 XP'}
+                            <span class="text-[10px] font-black text-indigo-300 whitespace-nowrap flex items-center gap-1">
+                                <span>${b.minXP != null ? `${b.minXP} XP` : '0 XP'}</span>
+                                ${b.monedes ? `<span class="text-yellow-300 font-black bg-amber-500/20 px-1 py-0.5 rounded border border-amber-500/30">🪙+${b.monedes}</span>` : ''}
                             </span>
-                        ` : (b.punts !== 0 || b.monedes ? `
+                        ` : (b.punts !== 0 || b.monedes || coinBountyPillHtml ? `
                             <span class="text-[10px] font-black ${b.punts > 0 ? 'text-amber-400' : (b.punts < 0 ? 'text-rose-400' : 'text-yellow-400')} whitespace-nowrap flex items-center gap-1">
                                 ${b.punts > 0 ? `+${b.punts} XP` : (b.punts < 0 ? `${b.punts} XP` : '')}
                                 ${b.monedes ? `<span class="text-yellow-300">🪙+${b.monedes}</span>` : ''}
+                                ${coinBountyPillHtml}
                             </span>
                         ` : '')}
                     </div>
@@ -189,14 +239,14 @@ export function renderVitrina() {
         `;
     }
 
-    // 3. ORGANITZACIÓ PER FILES I SECCIONS DEMANADES
-    // Fila 1: Platí (soles en una fila)
+    // 3. ORGANITZACIÓ PER SECCIONS DE LA VITRINA
+    // Secció Platí
     const platiList = collectibleBadges.filter(b => b.categoria === 'PLATINUM');
 
-    // Després 2 files en les de nivells (N1 a N12 -> 2 files de 6)
+    // Secció Nivells (N1 a N12)
     const nivellsList = collectibleBadges.filter(b => b.categoria === 'NIVELL');
 
-    // Després les 10 de Blocs (5 Superats a la fila superior + 5 PRO a la fila inferior)
+    // Secció Blocs (Superats i PRO)
     const blocOkIds = ['B1_OK', 'B2_OK', 'B3_OK', 'B4_OK', 'B5_OK'];
     const blocProIds = ['B1_PRO', 'B2_PRO', 'B3_PRO', 'B4_PRO', 'B5_PRO'];
     const blocOkBadges = blocOkIds.map(id => collectibleBadges.find(b => b.id === id)).filter(Boolean);
@@ -209,13 +259,13 @@ export function renderVitrina() {
         }
     });
 
-    // Començant en una fila nova totes les curriculars (28 activitats)
+    // Secció Curriculars (activitats i reptes)
     const curricularsList = collectibleBadges.filter(b => b.categoria === 'ACTIVITAT');
 
-    // Una fila nova per a les especials (12 insígnies)
+    // Secció Especials
     const especialsList = collectibleBadges.filter(b => b.categoria === 'ESPECIAL');
 
-    // Una fila nova per a les de Kahoot (3 insígnies de podi)
+    // Secció Kahoot
     const kahootsList = collectibleBadges.filter(b => b.categoria && b.categoria.startsWith('KAHOOT'));
 
     // Filtre d'ajuda
@@ -244,7 +294,7 @@ export function renderVitrina() {
                         <span class="text-xl">💎</span>
                         <div>
                             <h3 class="text-base sm:text-lg font-black text-cyan-200">Trofeu Màxim: Platí (100% del Curs)</h3>
-                            <p class="text-[11px] sm:text-xs text-slate-400">Fila única: màxim guardó per assolir tots els mèrits curriculars, nivells i especials actius.</p>
+                            <p class="text-[11px] sm:text-xs text-slate-400">Màxim guardó d'excel·lència per assolir el 100% de les insígnies actives del curs.</p>
                         </div>
                     </div>
                     <span class="text-xs font-black px-2.5 py-1 rounded-full bg-cyan-950 border border-cyan-500/50 text-cyan-300">
@@ -272,7 +322,7 @@ export function renderVitrina() {
                         <span class="text-xl">👑</span>
                         <div>
                             <h3 class="text-base sm:text-lg font-black text-indigo-200">Nivells de Rang (1 a 12)</h3>
-                            <p class="text-[11px] sm:text-xs text-slate-400">Escala oficial d'experiència XP del curs organitzada en 2 files de 6 nivells.</p>
+                            <p class="text-[11px] sm:text-xs text-slate-400">Escala de rang i progressió d'experiència (XP) al llarg del curs. Els 3 últims nivells (N10 a N12) atorguen 1 CiberCoin!</p>
                         </div>
                     </div>
                     <span class="text-xs font-black px-2.5 py-1 rounded-full bg-indigo-950 border border-indigo-500/50 text-indigo-300">
@@ -298,7 +348,7 @@ export function renderVitrina() {
                         <span class="text-xl">🥇</span>
                         <div>
                             <h3 class="text-base sm:text-lg font-black text-amber-200">Insígnies de Superació de Blocs (10)</h3>
-                            <p class="text-[11px] sm:text-xs text-slate-400">Començant en fila pròpia: fila superior de Blocs Superats (nota ≥ 5) i fila inferior d'excel·lència PRO (nota ≥ 9, 1 CiberCoin).</p>
+                            <p class="text-[11px] sm:text-xs text-slate-400">Reconeixement de superació de continguts (nota ≥ 5) i excel·lència PRO (nota ≥ 9, 1 CiberCoin).</p>
                         </div>
                     </div>
                     <span class="text-xs font-black px-2.5 py-1 rounded-full bg-amber-950 border border-amber-500/50 text-amber-300">
@@ -324,7 +374,7 @@ export function renderVitrina() {
                         <span class="text-xl">🔵</span>
                         <div>
                             <h3 class="text-base sm:text-lg font-black text-blue-200">Reptes i Activitats Curriculars (${displayCurriculars.length})</h3>
-                            <p class="text-[11px] sm:text-xs text-slate-400">Començant en una fila nova: totes les tasques i activitats dels Blocs 1 a 5 (Aules i Escape Room).</p>
+                            <p class="text-[11px] sm:text-xs text-slate-400">Tasques, activitats d'Aules i reptes pràctics dels Blocs 1 a 5.</p>
                         </div>
                     </div>
                     <span class="text-xs font-black px-2.5 py-1 rounded-full bg-blue-950 border border-blue-500/50 text-blue-300">
@@ -338,11 +388,28 @@ export function renderVitrina() {
         `;
     }
 
-    // Secció 5: Especials (12 en fila nova)
+    // Secció 5: Especials (Tamany i columnes adaptatius segons el nombre d'actives)
     let especialsSectionHtml = '';
     const displayEspecials = filterGroup(especialsList);
     if (shouldShow('especials') && displayEspecials.length > 0) {
         const countUnlocked = displayEspecials.filter(b => unlockedIds.includes(b.id)).length;
+        const totalActiveEspecials = especialsList.length;
+
+        // Configuració dinàmica: si hi ha <= 10 actives (com ara que n'hi ha 10), 5 per fila en 2 files i targetes més amples; si en són 11 o 12+, 6 per fila.
+        let especialsGridClass = 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6';
+        let isSpecialLarge = false;
+
+        if (totalActiveEspecials <= 5) {
+            especialsGridClass = 'grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-5 max-w-5xl mx-auto';
+            isSpecialLarge = true;
+        } else if (totalActiveEspecials <= 10) {
+            especialsGridClass = 'grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-5';
+            isSpecialLarge = true;
+        } else {
+            especialsGridClass = 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6';
+            isSpecialLarge = false;
+        }
+
         especialsSectionHtml = `
             <section class="mb-10">
                 <div class="flex items-center justify-between border-b border-purple-500/30 pb-3 mb-4">
@@ -350,15 +417,15 @@ export function renderVitrina() {
                         <span class="text-xl">🟣</span>
                         <div>
                             <h3 class="text-base sm:text-lg font-black text-purple-200">Insígnies Especials de Mèrit (${displayEspecials.length})</h3>
-                            <p class="text-[11px] sm:text-xs text-slate-400">Començant en una fila nova: reconeixements individuals per treball cooperatiu, mentoria, perseverança i netiqueta.</p>
+                            <p class="text-[11px] sm:text-xs text-slate-400">Reconeixements per actitud, treball cooperatiu, mentoria, perseverança i iniciativa TIC.</p>
                         </div>
                     </div>
                     <span class="text-xs font-black px-2.5 py-1 rounded-full bg-purple-950 border border-purple-500/50 text-purple-300">
                         ${countUnlocked} / ${displayEspecials.length}
                     </span>
                 </div>
-                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
-                    ${displayEspecials.map(renderBadgeCard).join('')}
+                <div class="grid ${especialsGridClass} gap-3 sm:gap-4">
+                    ${displayEspecials.map(b => renderBadgeCard(b, { isLarge: isSpecialLarge })).join('')}
                 </div>
             </section>
         `;
@@ -375,8 +442,8 @@ export function renderVitrina() {
                     <div class="flex items-center gap-2.5">
                         <span class="text-xl">🏆</span>
                         <div>
-                            <h3 class="text-base sm:text-lg font-black text-yellow-200">Podi de Repàs Kahoot</h3>
-                            <p class="text-[11px] sm:text-xs text-slate-400">Començant en una fila nova: medalles oficials d'aula (Or, Plata i Bronze) obtingudes als tornejos Kahoot.</p>
+                            <h3 class="text-base sm:text-lg font-black text-yellow-200">Podi Kahoot</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400">Medalles oficials de podi (Or, Plata i Bronze) obtingudes a les partides i tornejos de Kahoot a l'aula.</p>
                         </div>
                     </div>
                     <span class="text-xs font-black px-2.5 py-1 rounded-full bg-yellow-950 border border-yellow-500/50 text-yellow-300">
@@ -672,6 +739,58 @@ function showBadgeDetailModal(badge, isUnlocked, isDestacada) {
         badgePill = 'bg-indigo-950/90 text-indigo-200 border-indigo-400/60';
     }
 
+    const activeStudentClass = state.currentStudent ? state.currentStudent.classeId : (state.currentTeacher?.classes?.[0] || null);
+    const relevantStudentsModal = activeStudentClass ? state.students.filter(s => s.classeId === activeStudentClass) : state.students;
+
+    let specialBountyModalHtml = '';
+    if (badge.id === 'ESP_04') {
+        const hasWinner = relevantStudentsModal.some(s => (s.insignies || []).includes('ESP_04'));
+        specialBountyModalHtml = `
+            <div class="p-3 rounded-2xl ${hasWinner ? 'bg-slate-950/80 border-slate-800 text-slate-400' : 'bg-amber-950/50 border-amber-500/60 text-amber-300'} border text-xs mb-4 flex items-center gap-2.5 text-left">
+                <span class="text-2xl shrink-0">🪙</span>
+                <div>
+                    <strong class="text-white block font-black mb-0.5">Premi Especial: 1 CiberCoin per al primer alumne</strong>
+                    <p class="text-[11px] leading-tight">
+                        ${hasWinner 
+                            ? '⚠️ La CiberCoin d\'este repte ja ha sigut atorgada al primer alumne de la teua classe. Rebràs els 50 XP en demanar la insígnia!' 
+                            : '✨ <strong>CiberCoin encara en joc!</strong> El primer alumne de la classe que demane la insígnia s\'emportarà 1 CiberCoin extra!'}
+                    </p>
+                </div>
+            </div>
+        `;
+    } else if (badge.id === 'ESP_05') {
+        const hasWinner = relevantStudentsModal.some(s => (s.insignies || []).includes('ESP_05'));
+        specialBountyModalHtml = `
+            <div class="p-3 rounded-2xl ${hasWinner ? 'bg-slate-950/80 border-slate-800 text-slate-400' : 'bg-amber-950/50 border-amber-500/60 text-amber-300'} border text-xs mb-4 flex items-center gap-2.5 text-left">
+                <span class="text-2xl shrink-0">🪙</span>
+                <div>
+                    <strong class="text-white block font-black mb-0.5">Premi Especial: 1 CiberCoin per al primer alumne</strong>
+                    <p class="text-[11px] leading-tight">
+                        ${hasWinner 
+                            ? '⚠️ La CiberCoin d\'este repte ja ha sigut atorgada al primer alumne de la teua classe que va detectar una errada. Rebràs els 50 XP en aconseguir la insígnia!' 
+                            : '✨ <strong>CiberCoin encara en joc!</strong> El primer alumne de la classe que detecte i reporte una errada als materials guanyarà 1 CiberCoin extra!'}
+                    </p>
+                </div>
+            </div>
+        `;
+    } else if (badge.id === 'ESP_10') {
+        const winnersCount = relevantStudentsModal.filter(s => (s.insignies || []).includes('ESP_10')).length;
+        const remaining = Math.max(0, 2 - winnersCount);
+        specialBountyModalHtml = `
+            <div class="p-3 rounded-2xl ${remaining === 0 ? 'bg-slate-950/80 border-slate-800 text-slate-400' : 'bg-amber-950/50 border-amber-500/60 text-amber-300'} border text-xs mb-4 flex items-center gap-2.5 text-left">
+                <span class="text-2xl shrink-0">🪙🪙</span>
+                <div>
+                    <strong class="text-white block font-black mb-0.5">Premi Especial: 2 CiberCoins en joc (P1 i P7)</strong>
+                    <p class="text-[11px] leading-tight">
+                        ${remaining > 0 
+                            ? `✨ <strong>Hi ha ${remaining} CiberCoin${remaining > 1 ? 's' : ''} en joc!</strong> (1 per a qui trobe la resposta a la P1 i 1 per a qui trobe la P7 sense ajuda).` 
+                            : '⚠️ Les 2 CiberCoins ja han sigut reclamades a la teua classe. Igualment rebràs els 50 XP en superar-ho!'}
+                    </p>
+                </div>
+            </div>
+        `;
+    }
+
     container.innerHTML = `
         <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in">
             <div class="bg-slate-900 border ${isLevel ? 'border-indigo-400/80' : catStyle.colorVora} rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative text-slate-100">
@@ -695,7 +814,10 @@ function showBadgeDetailModal(badge, isUnlocked, isDestacada) {
                     
                     <div class="flex items-center justify-center gap-3 text-xs font-bold mb-4">
                         ${isLevel ? `
-                            <span class="text-indigo-300 font-black">👑 Requereix ${badge.minXP != null ? badge.minXP : 0} XP Acumulats</span>
+                            <span class="text-indigo-300 font-black flex items-center gap-1.5">
+                                <span>👑 Requereix ${badge.minXP != null ? badge.minXP : 0} XP Acumulats</span>
+                                ${badge.monedes ? `<span class="text-yellow-300 font-extrabold bg-amber-500/20 px-2 py-0.5 rounded-full border border-amber-500/40">🪙 +${badge.monedes} CiberCoin</span>` : ''}
+                            </span>
                         ` : (badge.punts !== 0 || badge.monedes ? `
                             <span class="${badge.punts > 0 ? 'text-amber-400' : (badge.punts < 0 ? 'text-rose-400' : 'text-yellow-400')} flex items-center gap-1.5">
                                 ${badge.punts > 0 ? `+${badge.punts} XP Recompensa` : (badge.punts < 0 ? `${badge.punts} XP` : '')}
@@ -707,6 +829,8 @@ function showBadgeDetailModal(badge, isUnlocked, isDestacada) {
                             ${isUnlocked ? '✓ Aconseguida' : '🔒 Pendent d\'aconseguir'}
                         </span>
                     </div>
+
+                    ${specialBountyModalHtml}
 
                     <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800/80 text-left mb-6">
                         <h5 class="text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1.5">Descripció i Criteris d'Aules:</h5>

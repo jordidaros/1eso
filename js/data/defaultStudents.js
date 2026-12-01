@@ -54,6 +54,327 @@ export const AVATARS = [
     { id: 'gamer-1', icon: '🎮', nom: 'Pixel Gamer' }
 ];
 
+// Insígnies oficials atorgades pel professorat per a la Classe FG (1r ESO F i 1r ESO G)
+export const OFFICIAL_FG_BADGES = [
+    {
+        id: 's-fg-01',
+        pattern: ['albalat', 'dario'],
+        nomReal: 'Albalat Crisán, Dario',
+        classeId: 'FG',
+        grupId: '1F',
+        avatar: 'robot-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-fg-02',
+        pattern: ['belmonte', 'martina'],
+        nomReal: 'Belmonte Cepeda, Martina',
+        classeId: 'FG',
+        grupId: '1F',
+        avatar: 'cat-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-fg-04',
+        pattern: ['berzosa', 'alan'],
+        nomReal: 'Berzosa Alfaro, Alan',
+        classeId: 'FG',
+        grupId: '1F',
+        avatar: 'gamer-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A7', 'B1_A12']
+    },
+    {
+        id: 's-fg-05',
+        pattern: ['forner', 'carlos'],
+        nomReal: 'Forner Vicente, Carlos',
+        classeId: 'FG',
+        grupId: '1F',
+        avatar: 'fox-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-fg-06',
+        pattern: ['garcia', 'carles'],
+        nomReal: 'García de la Fuente, Carles',
+        classeId: 'FG',
+        grupId: '1F',
+        avatar: 'dragon-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-fg-07',
+        pattern: ['garvi', 'alba'],
+        nomReal: 'Garví Viñas, Alba',
+        classeId: 'FG',
+        grupId: '1F',
+        avatar: 'owl-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-fg-08',
+        pattern: ['gor', 'gonzalo'],
+        nomReal: 'Gor García, Gonzalo',
+        classeId: 'FG',
+        grupId: '1F',
+        avatar: 'rocket-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A12']
+    },
+    {
+        id: 's-fg-09',
+        pattern: ['loaiza', 'luciana'],
+        nomReal: 'Loaiza Osorio, Luciana',
+        classeId: 'FG',
+        grupId: '1F',
+        avatar: 'cat-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-fg-10',
+        pattern: ['lopez', 'chloe'],
+        nomReal: 'López Hernández, Chloe',
+        classeId: 'FG',
+        grupId: '1G',
+        avatar: 'star-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11']
+    },
+    {
+        id: 's-fg-11',
+        pattern: ['monfort', 'marc'],
+        nomReal: 'Monfort Hidalgo, Marc',
+        classeId: 'FG',
+        grupId: '1G',
+        avatar: 'robot-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11']
+    },
+    {
+        id: 's-fg-12',
+        pattern: ['puertas', 'thais'],
+        nomReal: 'Puertas Beltrán, Thais',
+        classeId: 'FG',
+        grupId: '1G',
+        avatar: 'fox-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A12']
+    },
+    {
+        id: 's-fg-13',
+        pattern: ['rodriguez', 'alex'],
+        nomReal: 'Rodríguez Cabañero, Àlex',
+        classeId: 'FG',
+        grupId: '1G',
+        avatar: 'gamer-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-fg-14',
+        pattern: ['rogla', 'roi'],
+        nomReal: 'Roglá Rovira, Roi',
+        classeId: 'FG',
+        grupId: '1G',
+        avatar: 'rocket-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-fg-15',
+        pattern: ['serra', 'marc'],
+        nomReal: 'Serra Villa, Marc',
+        classeId: 'FG',
+        grupId: '1G',
+        avatar: 'dragon-1',
+        badges: ['B1_A2', 'B1_A3', 'B1_A4', 'B1_A6', 'B1_A7', 'B1_A12']
+    },
+    {
+        id: 's-fg-16',
+        pattern: ['torres', 'juan pablo'],
+        nomReal: 'Torres Barberá, Juan Pablo',
+        classeId: 'FG',
+        grupId: '1G',
+        avatar: 'owl-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-fg-17',
+        pattern: ['villena', 'mateo'],
+        nomReal: 'Villena Mechó, Mateo',
+        classeId: 'FG',
+        grupId: '1G',
+        avatar: 'fox-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-fg-18',
+        pattern: ['vivas', 'julen'],
+        nomReal: 'Vivas Mascarós, Julen',
+        classeId: 'FG',
+        grupId: '1G',
+        avatar: 'robot-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    }
+];
+
+// Insígnies oficials atorgades pel professorat per a la Classe BCE (1r ESO B, 1r ESO C i 1r ESO E)
+export const OFFICIAL_BCE_BADGES = [
+    {
+        id: 's-bce-01',
+        pattern: ['almela', 'aran'],
+        nomReal: 'Almela Moya, Àran',
+        nia: '11529252',
+        classeId: 'BCE',
+        grupId: '1C',
+        avatar: 'robot-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-bce-02',
+        pattern: ['alonso', 'chitu'],
+        nomReal: 'Alonso Chitu, Joaquín Albert (Ximo)',
+        nia: '11446376',
+        classeId: 'BCE',
+        grupId: '1B',
+        avatar: 'gamer-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8']
+    },
+    {
+        id: 's-bce-03',
+        pattern: ['andreu', 'julen'],
+        nomReal: 'Andreu Esteve, Julen',
+        nia: '11456272',
+        classeId: 'BCE',
+        grupId: '1B',
+        avatar: 'rocket-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-bce-04',
+        pattern: ['aouache', 'nour'],
+        nomReal: 'Aouache Hallil, Nour',
+        nia: '11449213',
+        classeId: 'BCE',
+        grupId: '1C',
+        avatar: 'cat-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-bce-05',
+        pattern: ['arnau', 'marc'],
+        nomReal: 'Arnau Ferreres, Marc',
+        nia: '11512454',
+        classeId: 'BCE',
+        grupId: '1C',
+        avatar: 'fox-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-bce-06',
+        pattern: ['berenguer', 'danna'],
+        nomReal: 'Berenguer Casares, Danna',
+        nia: '11530352',
+        classeId: 'BCE',
+        grupId: '1E',
+        avatar: 'star-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-bce-07',
+        pattern: ['callau', 'manuel'],
+        nomReal: 'Callau Cabezudo, Manuel',
+        nia: '11508493',
+        classeId: 'BCE',
+        grupId: '1C',
+        avatar: 'owl-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-bce-08',
+        pattern: ['campos', 'josep'],
+        nomReal: 'Campos Segarra, Josep',
+        nia: '11495076',
+        classeId: 'BCE',
+        grupId: '1B',
+        avatar: 'dragon-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A5', 'B1_A7', 'B1_A12']
+    },
+    {
+        id: 's-bce-09',
+        pattern: ['espinosa', 'erik'],
+        nomReal: 'Espinosa Monzonís, Erik',
+        nia: '11546499',
+        classeId: 'BCE',
+        grupId: '1C',
+        avatar: 'gamer-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9']
+    },
+    {
+        id: 's-bce-10',
+        pattern: ['galindo', 'unai'],
+        nomReal: 'Galindo Ventura, Unai',
+        nia: '11541217',
+        classeId: 'BCE',
+        grupId: '1E',
+        avatar: 'robot-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-bce-11',
+        pattern: ['munoz', 'yeray'],
+        nomReal: 'Muñoz Silvestre, Yeray',
+        nia: '11530599',
+        classeId: 'BCE',
+        grupId: '1B',
+        avatar: 'rocket-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-bce-12',
+        pattern: ['nikolaus', 'vega'],
+        nomReal: 'Nikolaus Hervás, Vega',
+        nia: '11495095',
+        classeId: 'BCE',
+        grupId: '1B',
+        avatar: 'cat-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-bce-13',
+        pattern: ['plaza', 'hector'],
+        nomReal: 'Plaza Hernández, Héctor',
+        nia: '11538548',
+        classeId: 'BCE',
+        grupId: '1E',
+        avatar: 'owl-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-bce-14',
+        pattern: ['saez', 'joan'],
+        nomReal: 'Sáez Reolid, Joan',
+        nia: '11517614',
+        classeId: 'BCE',
+        grupId: '1E',
+        avatar: 'fox-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-bce-15',
+        pattern: ['serrano', 'ruben'],
+        nomReal: 'Serrano Sánchez, Rubén',
+        nia: '11495521',
+        classeId: 'BCE',
+        grupId: '1E',
+        avatar: 'dragon-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8']
+    },
+    {
+        id: 's-bce-16',
+        pattern: ['traves', 'anna'],
+        nomReal: 'Través Gaspar, Anna',
+        nia: '11515864',
+        classeId: 'BCE',
+        grupId: '1E',
+        avatar: 'star-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    }
+];
+
 export const DEFAULT_STUDENTS = [
     // Alumne de Prova per a test i revisió del sistema
     { 
@@ -63,124 +384,54 @@ export const DEFAULT_STUDENTS = [
         insigniaDestacada: 'KHT_01',
         mecaStats: { maxLevel: 5, records: { 'mec-1': { maxPpm: 42, bestPrecisio: 98, completions: 3 } } }
     },
-    // Classe BCE (Professor: Jordi Daròs)
-    { 
-        id: 's-b-01', nomReal: 'Àlex Martínez Soler', nia: '10821001', password: 'ies1234', pin: '1234', alies: 'CiberÀlex', classeId: 'BCE', grupId: '1B', avatar: 'robot-1', onboardingCompletat: true, punts: 450,
-        mecaStats: {
-            maxLevel: 4,
-            records: {
-                'mec-1': { maxPpm: 38, bestPrecisio: 97, completions: 3 },
-                'mec-2': { maxPpm: 35, bestPrecisio: 95, completions: 2 },
-                'mec-3': { maxPpm: 32, bestPrecisio: 92, completions: 1 },
-                'mec-4': { maxPpm: 29, bestPrecisio: 91, completions: 1 }
-            }
-        }
-    },
-    { 
-        id: 's-b-02', nomReal: 'Martina Gómez Beltrán', nia: '10821002', password: 'ies1234', pin: '1234', alies: 'Neomartina', classeId: 'BCE', grupId: '1B', avatar: 'cat-1', onboardingCompletat: true, punts: 380,
-        mecaStats: {
-            maxLevel: 3,
-            records: {
-                'mec-1': { maxPpm: 32, bestPrecisio: 94, completions: 2 },
-                'mec-2': { maxPpm: 28, bestPrecisio: 93, completions: 1 },
-                'mec-3': { maxPpm: 26, bestPrecisio: 90, completions: 1 }
-            }
-        }
-    },
-    { 
-        id: 's-c-01', nomReal: 'Lucas Romero Cardona', nia: '10821003', password: 'ies1234', pin: '1234', alies: 'LucasByte', classeId: 'BCE', grupId: '1C', avatar: 'rocket-1', onboardingCompletat: true, punts: 520,
-        mecaStats: {
-            maxLevel: 6,
-            records: {
-                'mec-1': { maxPpm: 45, bestPrecisio: 98, completions: 4 },
-                'mec-2': { maxPpm: 42, bestPrecisio: 96, completions: 3 },
-                'mec-3': { maxPpm: 39, bestPrecisio: 95, completions: 2 },
-                'mec-4': { maxPpm: 36, bestPrecisio: 93, completions: 2 },
-                'mec-5': { maxPpm: 34, bestPrecisio: 91, completions: 1 },
-                'mec-6': { maxPpm: 31, bestPrecisio: 90, completions: 1 }
-            }
-        }
-    },
-    { 
-        id: 's-c-02', nomReal: 'Sara Vicent Franch', nia: '10821004', password: 'ies1234', pin: '1234', alies: 'SaraPixel', classeId: 'BCE', grupId: '1C', avatar: 'star-1', onboardingCompletat: true, punts: 490,
-        mecaStats: {
-            maxLevel: 5,
-            records: {
-                'mec-1': { maxPpm: 41, bestPrecisio: 99, completions: 3 },
-                'mec-2': { maxPpm: 39, bestPrecisio: 98, completions: 2 },
-                'mec-3': { maxPpm: 37, bestPrecisio: 97, completions: 2 },
-                'mec-4': { maxPpm: 34, bestPrecisio: 96, completions: 1 },
-                'mec-5': { maxPpm: 32, bestPrecisio: 95, completions: 1 }
-            }
-        }
-    },
-    { 
-        id: 's-e-01', nomReal: 'Marc Sebastià Pitarch', nia: '10821005', password: 'ies1234', pin: '1234', alies: 'MarcCode', classeId: 'BCE', grupId: '1E', avatar: 'dragon-1', onboardingCompletat: true, punts: 310,
-        mecaStats: {
-            maxLevel: 2,
-            records: {
-                'mec-1': { maxPpm: 26, bestPrecisio: 91, completions: 1 },
-                'mec-2': { maxPpm: 24, bestPrecisio: 89, completions: 1 }
-            }
-        }
-    },
-    // Alumne nou d'exemple per a provar el primer accés (Onboarding: establir àlies i avatar)
-    { 
-        id: 's-b-03', nomReal: 'Joan Ferrandis Ortells', nia: '10821099', password: 'ies1234', pin: '1234', alies: '', classeId: 'BCE', grupId: '1B', avatar: 'robot-1', onboardingCompletat: false, punts: 0,
-        mecaStats: { maxLevel: 0, records: {} }
-    },
     
-    // Classe FG (Professor: Jordi Daròs)
-    { 
-        id: 's-f-01', nomReal: 'Aina Miralles Valls', nia: '10821006', password: 'ies1234', pin: '1234', alies: 'AinaBit', classeId: 'FG', grupId: '1F', avatar: 'fox-1', onboardingCompletat: true, punts: 600,
-        mecaStats: {
-            maxLevel: 7,
-            records: {
-                'mec-1': { maxPpm: 52, bestPrecisio: 100, completions: 5 },
-                'mec-2': { maxPpm: 48, bestPrecisio: 99, completions: 3 },
-                'mec-3': { maxPpm: 46, bestPrecisio: 97, completions: 2 },
-                'mec-4': { maxPpm: 43, bestPrecisio: 96, completions: 2 },
-                'mec-5': { maxPpm: 40, bestPrecisio: 94, completions: 1 },
-                'mec-6': { maxPpm: 38, bestPrecisio: 93, completions: 1 },
-                'mec-7': { maxPpm: 35, bestPrecisio: 92, completions: 1 }
-            }
-        }
-    },
-    { 
-        id: 's-f-02', nomReal: 'Pau Fenollosa Bel', nia: '10821007', password: 'ies1234', pin: '1234', alies: 'PauWeb', classeId: 'FG', grupId: '1F', avatar: 'gamer-1', onboardingCompletat: true, punts: 430,
-        mecaStats: {
-            maxLevel: 4,
-            records: {
-                'mec-1': { maxPpm: 40, bestPrecisio: 93, completions: 2 },
-                'mec-2': { maxPpm: 37, bestPrecisio: 92, completions: 2 },
-                'mec-3': { maxPpm: 34, bestPrecisio: 90, completions: 1 },
-                'mec-4': { maxPpm: 31, bestPrecisio: 88, completions: 1 }
-            }
-        }
-    },
-    { 
-        id: 's-g-01', nomReal: 'Laia Arnau Nebot', nia: '10821008', password: 'ies1234', pin: '1234', alies: 'LaiaWifi', classeId: 'FG', grupId: '1G', avatar: 'owl-1', onboardingCompletat: true, punts: 510,
-        mecaStats: {
-            maxLevel: 5,
-            records: {
-                'mec-1': { maxPpm: 43, bestPrecisio: 100, completions: 4 },
-                'mec-2': { maxPpm: 40, bestPrecisio: 99, completions: 3 },
-                'mec-3': { maxPpm: 38, bestPrecisio: 98, completions: 2 },
-                'mec-4': { maxPpm: 36, bestPrecisio: 97, completions: 1 },
-                'mec-5': { maxPpm: 33, bestPrecisio: 96, completions: 1 }
-            }
-        }
-    },
-    { 
-        id: 's-g-02', nomReal: 'Sergi Forner Roig', nia: '10821009', password: 'ies1234', pin: '1234', alies: 'SergiChip', classeId: 'FG', grupId: '1G', avatar: 'robot-1', onboardingCompletat: true, punts: 290,
-        mecaStats: {
-            maxLevel: 2,
-            records: {
-                'mec-1': { maxPpm: 27, bestPrecisio: 89, completions: 1 },
-                'mec-2': { maxPpm: 23, bestPrecisio: 87, completions: 1 }
-            }
-        }
-    },
+    // Classe BCE (Professor: Jordi Daròs - 1r ESO B, 1r ESO C i 1r ESO E - Alumnat Oficial amb insígnies assignades)
+    ...OFFICIAL_BCE_BADGES.map(s => {
+        const pts = s.badges.length * 50;
+        const curLvl = pts >= 600 ? 4 : (pts >= 300 ? 3 : (pts >= 100 ? 2 : 1));
+        const levelBadges = [];
+        for (let i = 1; i <= curLvl; i++) levelBadges.push(`N${i}`);
+        return {
+            id: s.id,
+            nomReal: s.nomReal,
+            nia: s.nia,
+            password: 'ies1234',
+            pin: '1234',
+            alies: '',
+            classeId: s.classeId,
+            grupId: s.grupId,
+            avatar: s.avatar || 'robot-1',
+            onboardingCompletat: false,
+            punts: pts,
+            punts_aules: pts,
+            insignies: ['ESP_01', ...s.badges, ...levelBadges],
+            mecaStats: { maxLevel: 0, records: {} }
+        };
+    }),
+    
+    // Classe FG (Professor: Jordi Daròs - 1r ESO F i 1r ESO G - Alumnat Oficial amb insígnies assignades)
+    ...OFFICIAL_FG_BADGES.map((s, idx) => {
+        const pts = s.badges.length * 50;
+        const curLvl = pts >= 600 ? 4 : (pts >= 300 ? 3 : (pts >= 100 ? 2 : 1));
+        const levelBadges = [];
+        for (let i = 1; i <= curLvl; i++) levelBadges.push(`N${i}`);
+        return {
+            id: s.id,
+            nomReal: s.nomReal,
+            nia: '108220' + (idx < 9 ? '0' : '') + (idx + 1),
+            password: 'ies1234',
+            pin: '1234',
+            alies: '',
+            classeId: s.classeId,
+            grupId: s.grupId,
+            avatar: s.avatar || 'robot-1',
+            onboardingCompletat: false,
+            punts: pts,
+            punts_aules: pts,
+            insignies: ['ESP_01', ...s.badges, ...levelBadges],
+            mecaStats: { maxLevel: 0, records: {} }
+        };
+    }),
 
     // Classe AD (Professor: Alfonso)
     { 

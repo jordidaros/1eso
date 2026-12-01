@@ -16,7 +16,8 @@ export const NIVELLS = [
         emblema: '🔴',
         color: 'text-slate-400',
         colorBadge: 'bg-slate-900 border-slate-700 text-slate-300',
-        descripcio: 'El dispositiu encara no s\'ha iniciat.'
+        monedes: 0,
+        descripcio: 'Emblema de nivell: El dispositiu encara no s\'ha iniciat. Rang inicial del curs (0 XP).'
     },
     {
         nivell: 2,
@@ -28,7 +29,8 @@ export const NIVELLS = [
         emblema: '🟡',
         color: 'text-yellow-400',
         colorBadge: 'bg-yellow-950/50 border-yellow-700/60 text-yellow-300',
-        descripcio: 'Primers passos al món digital.'
+        monedes: 0,
+        descripcio: 'Emblema de nivell: Primers passos al món digital. Requereix 100 XP per a assolir-lo.'
     },
     {
         nivell: 3,
@@ -40,7 +42,8 @@ export const NIVELLS = [
         emblema: '🟢',
         color: 'text-emerald-400',
         colorBadge: 'bg-emerald-950/50 border-emerald-700/60 text-emerald-300',
-        descripcio: 'Maneig autònom de les eines bàsiques de classe.'
+        monedes: 0,
+        descripcio: 'Emblema de nivell: Maneig autònom de les eines bàsiques de classe. Requereix 300 XP per a assolir-lo.'
     },
     {
         nivell: 4,
@@ -52,7 +55,8 @@ export const NIVELLS = [
         emblema: '📁',
         color: 'text-blue-400',
         colorBadge: 'bg-blue-950/50 border-blue-700/60 text-blue-300',
-        descripcio: 'Organització impecable al núvol (OneDrive) i l\'ordinador.'
+        monedes: 0,
+        descripcio: 'Emblema de nivell: Organització impecable al núvol (OneDrive) i a l\'ordinador. Requereix 600 XP per a assolir-lo.'
     },
     {
         nivell: 5,
@@ -64,7 +68,8 @@ export const NIVELLS = [
         emblema: '💻',
         color: 'text-cyan-400',
         colorBadge: 'bg-cyan-950/50 border-cyan-700/60 text-cyan-300',
-        descripcio: 'Comprensió de com funcionen les aplicacions per dins.'
+        monedes: 0,
+        descripcio: 'Emblema de nivell: Comprensió de com funcionen les aplicacions per dins. Requereix 900 XP per a assolir-lo.'
     },
     {
         nivell: 6,
@@ -76,7 +81,8 @@ export const NIVELLS = [
         emblema: '🛡️',
         color: 'text-indigo-400',
         colorBadge: 'bg-indigo-950/50 border-indigo-700/60 text-indigo-300',
-        descripcio: 'Control dels dispositius, permisos i perifèrics.'
+        monedes: 0,
+        descripcio: 'Emblema de nivell: Control dels dispositius, permisos i perifèrics. Requereix 1.200 XP per a assolir-lo.'
     },
     {
         nivell: 7,
@@ -88,7 +94,8 @@ export const NIVELLS = [
         emblema: '⚡',
         color: 'text-purple-400',
         colorBadge: 'bg-purple-950/50 border-purple-700/60 text-purple-300',
-        descripcio: 'Velocitat, eficàcia i domini complet de l\'entorn TIC.'
+        monedes: 0,
+        descripcio: 'Emblema de nivell: Velocitat, eficàcia i domini complet de l\'entorn TIC. Requereix 1.550 XP per a assolir-lo.'
     },
     {
         nivell: 8,
@@ -100,7 +107,8 @@ export const NIVELLS = [
         emblema: '🕵️',
         color: 'text-pink-400',
         colorBadge: 'bg-pink-950/50 border-pink-700/60 text-pink-300',
-        descripcio: 'Utilització de la ciberseguretat per a ajudar i protegir.'
+        monedes: 0,
+        descripcio: 'Emblema de nivell: Utilització de la ciberseguretat per a ajudar i protegir. Requereix 1.900 XP per a assolir-lo.'
     },
     {
         nivell: 9,
@@ -112,7 +120,8 @@ export const NIVELLS = [
         emblema: '👑',
         color: 'text-amber-400',
         colorBadge: 'bg-amber-950/50 border-amber-700/60 text-amber-300',
-        descripcio: 'Creació de projectes propis de programació i algorismes.'
+        monedes: 0,
+        descripcio: 'Emblema de nivell: Creació de projectes propis de programació i algorismes. Requereix 2.250 XP per a assolir-lo.'
     },
     {
         nivell: 10,
@@ -124,7 +133,8 @@ export const NIVELLS = [
         emblema: '🏛️',
         color: 'text-teal-400',
         colorBadge: 'bg-teal-950/50 border-teal-700/60 text-teal-300',
-        descripcio: 'Disseny d\'estructures complexes, xarxes i fluxos digitals.'
+        monedes: 1,
+        descripcio: 'Emblema de nivell superior: Disseny d\'estructures complexes, xarxes i fluxos digitals. Requereix 2.600 XP per a assolir-lo. Recompensa: 1 CiberCoin!'
     },
     {
         nivell: 11,
@@ -136,7 +146,8 @@ export const NIVELLS = [
         emblema: '🛡️✨',
         color: 'text-violet-400',
         colorBadge: 'bg-violet-950/50 border-violet-700/60 text-violet-300',
-        descripcio: 'Líder en responsabilitat, seguretat i bones pràctiques a la xarxa.'
+        monedes: 1,
+        descripcio: 'Emblema de rang d\'elit: Líder en responsabilitat, seguretat i bones pràctiques a la xarxa. Requereix 2.950 XP per a assolir-lo. Recompensa: 1 CiberCoin!'
     },
     {
         nivell: 12,
@@ -148,7 +159,8 @@ export const NIVELLS = [
         emblema: '🌌',
         color: 'text-fuchsia-400',
         colorBadge: 'bg-fuchsia-950/50 border-fuchsia-600/70 text-fuchsia-200 animate-pulse',
-        descripcio: 'Màxim nivell d\'excel·lència i trajectòria en tot 1r d\'ESO.'
+        monedes: 1,
+        descripcio: 'Emblema de màxim rang: Màxim nivell d\'excel·lència i trajectòria en tot 1r d\'ESO. Requereix 3.300 XP per a assolir-lo. Recompensa: 1 CiberCoin!'
     }
 ];
 
@@ -279,23 +291,23 @@ export const INSIGNIES = [
     { id: 'B5_PRO', nom: 'Bloc 5 PRO', categoria: 'PRO', punts: 0, monedes: 1, imatge: 'assets/insignies/Ins_B5B_ProgramacioPRO.jpg', descripcio: 'Insígnia d\'excel·lència atorgada a l\'alumnat que supere els continguts del Bloc 5 (Pensament Computacional i Programació) amb una qualificació igual o superior a 9. La recepció d\'esta insígnia atorga 1 CiberCoin (moneda digital).' },
 
     // Especials i Mèrits
-    { id: 'ESP_01', nom: 'ESP - Benvingut', categoria: 'ESPECIAL', punts: 0, monedes: 0, imatge: 'assets/insignies/Ins_Esp_01_Benvingut.jpg', descripcio: 'Primera connexió i exploració inicial de la plataforma del curs.' },
-    { id: 'ESP_02', nom: 'ESP - Mentor Digital', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_02_MentorDigital.jpg', descripcio: 'Ajuda solidària i suport tècnic desinteressat a un company o companya a l\'aula.' },
-    { id: 'ESP_03', nom: 'ESP - Velocista Digital', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_03_VelocistaDigital.jpg', descripcio: 'Resolució ràpida de la tasca amb un nivell excel·lent de qualitat i cura.' },
-    { id: 'ESP_04', nom: 'ESP - Explorador de Recursos', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_04_ExploradorRecursos.jpg', descripcio: 'Consulta i aprofitament actiu dels materials i recursos complementaris.' },
-    { id: 'ESP_05', nom: 'ESP - Debugger', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_05_Debugger.jpg', descripcio: 'Detecció, diagnòstic i correcció eficaç d\'errors de programari o maquinari.' },
-    { id: 'ESP_06', nom: 'ESP - Guardonat en Equip', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_06_GuardonatEquip.jpg', descripcio: 'Treball cooperatiu exemplar, respectuós i coordinat a les sessions d\'aula.' },
-    { id: 'ESP_07', nom: 'ESP - Superador', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_07_Superador.jpg', descripcio: 'Constància, perseverança i esperit de superació davant una tasca complexa.' },
-    { id: 'ESP_08', nom: 'ESP - Visitant TIC', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_08_VisitantTIC.jpg', descripcio: 'Participació activa, curiositat i bona iniciativa a les sessions pràctiques.' },
-    { id: 'ESP_09', nom: 'ESP - Scratcher', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_09_Scratcher.jpg', descripcio: 'Bona lògica i creativitat en la resolució d\'algorismes i blocs de programació.' },
-    { id: 'ESP_10', nom: 'ESP - Investigador Expert', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_10_InvestigadorExpert.jpg', descripcio: 'Rigor extrem en la comprovació de fonts, contrast de dades i veracitat a internet.' },
-    { id: 'ESP_11', nom: 'ESP - Presentador', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_11_Presentador.jpg', descripcio: 'Exposició oral clara, entenedora i dinàmica davant la classe.' },
-    { id: 'ESP_12', nom: 'ESP - Busca-Paraules', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_12_BuscaParaules.png', descripcio: 'Habilitat i destresa en l\'ús de paraules clau i operadors booleans de cerca.' },
+    { id: 'ESP_01', nom: 'ESP - Benvingut', categoria: 'ESPECIAL', punts: 0, monedes: 0, imatge: 'assets/insignies/Ins_Esp_01_Benvingut.jpg', descripcio: 'Insígnia especial atorgada per la primera connexió i exploració inicial de la plataforma del curs.' },
+    { id: 'ESP_02', nom: 'ESP - Mentor Digital', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_02_MentorDigital.jpg', descripcio: 'Insígnia especial atorgada quan l\'alumnat ajuda regularment i de manera solidària als companys a fer les tasques una vegada ha acabat la seua faena. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
+    { id: 'ESP_03', nom: 'ESP - Velocista Digital', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_03_VelocistaDigital.jpg', descripcio: 'Insígnia especial atorgada quan l\'alumnat acaba regularment les tasques de forma ràpida, autònoma i amb un nivell excel·lent de qualitat i cura. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
+    { id: 'ESP_04', nom: 'ESP - Explorador de Recursos', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_04_ExploradorRecursos.jpg', descripcio: 'Insígnia especial: Si has vist este missatge has d\'avisar al professor per tal que t\'assigne la insígnia «Explorador de recursos». Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP) i, a més, si eres el primer de la teua classe a descobrir-ho, una CiberCoin extra!' },
+    { id: 'ESP_05', nom: 'ESP - Debugger', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_05_Debugger.jpg', descripcio: 'Insígnia especial atorgada pel professorat a l\'alumnat que detecte, diagnostique o comunique alguna errada als materials i recursos utilitzats durant el curs. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP) i, a més, el primer alumne de la classe a reportar una errada s\'emportarà 1 CiberCoin extra!' },
+    { id: 'ESP_06', nom: 'ESP - Guardonat en Equip', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_06_GuardonatEquip.jpg', descripcio: 'Insígnia especial atorgada pel professorat a l\'alumnat que en les tasques realitzades en equip demostre un treball cooperatiu exemplar, respectuós i coordinat. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
+    { id: 'ESP_07', nom: 'ESP - Superador', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_07_Superador.jpg', descripcio: 'Insígnia especial atorgada quan l\'alumnat fa i supera una tasca opcional proposada a classe, demostrant constància i superació. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
+    { id: 'ESP_08', nom: 'ESP - Visitant TIC', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_08_VisitantTIC.jpg', descripcio: 'Insígnia especial atorgada pel professorat a l\'alumnat que realitze la visita formativa al Museu de la Informàtica de la UPV. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
+    { id: 'ESP_09', nom: 'ESP - Scratcher', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_09_Scratcher.jpg', descripcio: 'Insígnia especial atorgada pel professorat a l\'alumnat que realitze el taller d\'Scratch (a l\'excursió planificada a la UPV o a l\'aula en cas de no fer-se l\'eixida). Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
+    { id: 'ESP_10', nom: 'ESP - Investigador Expert', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_10_InvestigadorExpert.jpg', descripcio: 'Insígnia especial atorgada a l\'alumnat que siga capaç de trobar sense ajuda la resposta a la pregunta 1 o a la pregunta 7 de la pràctica «Coneix La Vall» durant el Bloc de Cerca Web. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP). A més, hi ha 2 CiberCoins en joc per classe: 1 per al primer que responga la pregunta 1 i 1 per al primer que responga la 7 sense ajuda.' },
+    { id: 'ESP_11', nom: 'ESP - Presentador', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_11_Presentador.jpg', descripcio: 'Insígnia especial atorgada a l\'alumnat que realitze una exposició oral clara, entenedora i de bon nivell davant la resta de la classe durant el Bloc de Presentacions Digitals. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
+    { id: 'ESP_12', nom: 'ESP - Busca-Paraules', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_12_BuscaParaules.png', descripcio: 'Insígnia especial atorgada quan l\'alumnat resol i entrega la tasca opcional de la sopa de lletres de conceptes digitals. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
 
     // Kahoots (Podi d'Aula)
-    { id: 'KHT_01', nom: 'KHT - Guanyador de Kahoot', categoria: 'KAHOOT_1', punts: 100, monedes: 1, imatge: 'assets/insignies/ins_kahoot_1.jpg', descripcio: 'Primer lloc (Medalla d\'Or) al repàs competitiu de Kahoot a l\'aula. Atorga 100 XP i 1 CiberCoin.' },
-    { id: 'KHT_02', nom: 'KHT - Plata al Kahoot', categoria: 'KAHOOT_2', punts: 50, monedes: 0, imatge: 'assets/insignies/ins_kahoot_2.jpg', descripcio: 'Segon lloc (Medalla de Plata) al repàs competitiu de Kahoot a l\'aula. Atorga 50 XP.' },
-    { id: 'KHT_03', nom: 'KHT - Bronze al Kahoot', categoria: 'KAHOOT_3', punts: 25, monedes: 0, imatge: 'assets/insignies/ins_kahoot_3.jpg', descripcio: 'Tercer lloc (Medalla de Bronze) al repàs competitiu de Kahoot a l\'aula. Atorga 25 XP.' },
+    { id: 'KHT_01', nom: 'KHT - Guanyador de Kahoot', categoria: 'KAHOOT_1', punts: 100, monedes: 1, imatge: 'assets/insignies/ins_kahoot_1.jpg', descripcio: 'Primer lloc (Medalla d\'Or) a la partida o torneig competitiu de Kahoot a l\'aula. Atorga 100 XP i 1 CiberCoin.' },
+    { id: 'KHT_02', nom: 'KHT - Plata al Kahoot', categoria: 'KAHOOT_2', punts: 50, monedes: 0, imatge: 'assets/insignies/ins_kahoot_2.jpg', descripcio: 'Segon lloc (Medalla de Plata) a la partida o torneig competitiu de Kahoot a l\'aula. Atorga 50 XP.' },
+    { id: 'KHT_03', nom: 'KHT - Bronze al Kahoot', categoria: 'KAHOOT_3', punts: 25, monedes: 0, imatge: 'assets/insignies/ins_kahoot_3.jpg', descripcio: 'Tercer lloc (Medalla de Bronze) a la partida o torneig competitiu de Kahoot a l\'aula. Atorga 25 XP.' },
 
     // Convivència i Incidències d'Aula (Penalitzacions)
     { id: 'EN_01', nom: 'Absent', categoria: 'PENALITZACIO', punts: -50, monedes: 0, imatge: 'assets/insignies/Ins_Neg_05_Absent.jpg', descripcio: 'Falta injustificada o no aprofitament del temps de treball a la sessió.' },

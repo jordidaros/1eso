@@ -30,6 +30,13 @@ export function renderRepteEngine() {
         return;
     }
 
+    // Comprovar si el repte està obert per a l'alumne actual (o mode professor)
+    if (!state.isRepteUnlocked(repteId)) {
+        sound.playError();
+        state.setView('dashboard');
+        return;
+    }
+
     // Si és el Tour Virtual o l'Escape Room Digital, delegar a motors especialitzats
     if (currentRepte.tipus === 'tour_virtual') {
         renderTourVirtual(main, currentBloc, currentRepte);
@@ -1109,13 +1116,13 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                                 <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
                                     <div class="flex items-center gap-2">
                                         <span class="text-base">🏆</span>
-                                        <span class="text-xs font-bold text-white">Proposar un Kahoot especial de repàs</span>
+                                        <span class="text-xs font-bold text-white">Proposar una partida especial de Kahoot</span>
                                     </div>
                                     <span class="px-2 py-0.5 rounded-lg bg-amber-950 text-amber-300 font-black text-xs border border-amber-600">🪙 2 monedes</span>
                                 </div>
                             </div>
                             <p class="text-[10px] text-amber-300/80 mt-2 text-center">
-                                ⭐ Les monedes són poques i preuades. S'aconsegueixen d'una en una (Blocs PRO, Kahoot Or, Platí) i els beneficis costen 1 o 2!
+                                ⭐ Les monedes són poques i preuades. S'aconsegueixen d'una en una (Blocs PRO, Kahoot Or, 3 últims nivells N10-N12, reptes especials i Trofeu Platí) i els beneficis costen 1 o 2!
                             </p>
                         </div>
                     </div>
@@ -1643,37 +1650,98 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
         }).join('');
         const isMenusDone = menusCorrectCount === menusList.length;
 
-        // Dreceres de teclat
+        // Dreceres de teclat (Estació 3: Emparellar interactiu)
         const dreceresKey = `rdr_escape_dreceres_${studentId}`;
         let currentDreceres = {};
         try { currentDreceres = JSON.parse(localStorage.getItem(dreceresKey) || '{}'); } catch(e) {}
 
         const dreceresList = f2Data.dreceresTeclat?.parelles || [];
-        let dreceresCorrectCount = 0;
-        const dreceresHtml = dreceresList.map((d, dIdx) => {
-            const chosen = currentDreceres[dIdx];
-            const isCorrect = chosen === d.funcio;
-            if (isCorrect) dreceresCorrectCount++;
+        const shuffledFuncs = [
+            { funcio: 'Desfer l\'última acció si m\'equivoque', drecera: 'Ctrl + Z' },
+            { funcio: 'Apegar / Pegar allò que hem copiat', drecera: 'Ctrl + V' },
+            { funcio: 'Tallar (llevar d\'un lloc per a moure\'l a un altre)', drecera: 'Ctrl + X' },
+            { funcio: 'Copiar el text o imatge seleccionat', drecera: 'Ctrl + C' }
+        ];
 
-            return `
-                <div class="p-3.5 rounded-2xl bg-slate-900/80 border ${isCorrect ? 'border-emerald-500/60 bg-emerald-950/20' : 'border-slate-800'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="flex items-center gap-2">
-                        <kbd class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-600 text-amber-300 font-mono text-xs font-black shadow-sm">${d.drecera}</kbd>
-                        <span class="text-xs text-slate-300 font-semibold">${d.funcio}</span>
+        let dreceresCorrectCount = 0;
+        dreceresList.forEach(p => {
+            if (currentDreceres[p.drecera] === p.funcio) {
+                dreceresCorrectCount++;
+            }
+        });
+        const isDreceresDone = dreceresCorrectCount === dreceresList.length;
+
+        const dreceresKeysHtml = dreceresList.map(p => {
+            const isMatched = currentDreceres[p.drecera] === p.funcio;
+            if (isMatched) {
+                return `
+                    <div class="p-3 rounded-xl bg-emerald-950/70 border border-emerald-500/80 text-emerald-200 text-xs font-bold flex items-center justify-between shadow-sm">
+                        <span class="flex items-center gap-2">
+                            <kbd class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-emerald-500/70 text-emerald-300 font-mono text-xs font-black shadow-inner">${p.drecera}</kbd>
+                            <span class="text-[11px] text-emerald-300/90 font-medium">Emparellada</span>
+                        </span>
+                        <span class="text-emerald-400 font-black text-sm">✓</span>
                     </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        ${isCorrect ? `
-                            <span class="text-xs font-bold text-emerald-400 bg-emerald-950 border border-emerald-700/60 px-3 py-1 rounded-xl">✓ Associat</span>
-                        ` : `
-                            <button data-drecera-idx="${dIdx}" class="btn-drecera-confirm text-xs px-3 py-1.5 rounded-xl bg-blue-600/30 border border-blue-500/50 text-blue-300 hover:bg-blue-600 hover:text-white transition font-bold">
-                                Clica per a confirmar
-                            </button>
-                        `}
+                `;
+            } else {
+                return `
+                    <button type="button" data-drecera-key="${p.drecera}" class="btn-drecera-key w-full p-3 rounded-xl bg-slate-900 border border-slate-700 hover:border-amber-400 text-left transition flex items-center justify-between cursor-pointer group">
+                        <kbd class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-600 text-amber-300 font-mono text-xs font-black shadow-sm group-hover:bg-slate-700">${p.drecera}</kbd>
+                        <span class="text-[11px] text-slate-400 font-bold group-hover:text-amber-300 transition flex items-center gap-1">
+                            <span class="drecera-status-text">Tria funció</span>
+                            <span>➔</span>
+                        </span>
+                    </button>
+                `;
+            }
+        }).join('');
+
+        const dreceresFuncsHtml = shuffledFuncs.map(f => {
+            const isMatched = currentDreceres[f.drecera] === f.funcio;
+            if (isMatched) {
+                return `
+                    <div class="p-3 rounded-xl bg-emerald-950/70 border border-emerald-500/80 text-emerald-200 text-xs font-bold flex items-center justify-between shadow-sm">
+                        <span class="text-xs text-emerald-200">${f.funcio}</span>
+                        <span class="text-emerald-400 font-black text-sm ml-2 shrink-0">✓</span>
+                    </div>
+                `;
+            } else {
+                return `
+                    <button type="button" data-drecera-func="${f.funcio}" data-expected-key="${f.drecera}" class="btn-drecera-func w-full p-3 rounded-xl bg-slate-900 border border-slate-700 hover:border-blue-400 text-left text-xs font-semibold text-slate-200 transition cursor-pointer hover:bg-slate-800">
+                        ${f.funcio}
+                    </button>
+                `;
+            }
+        }).join('');
+
+        const dreceresHtml = `
+            <div class="space-y-3">
+                <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 text-[11px] text-amber-300/90 font-medium flex items-center gap-2">
+                    <span>💡</span>
+                    <span>Clica primer sobre una drecera (a l'esquerra) i després sobre la seua funció corresponent (a la dreta):</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    <div class="space-y-2">
+                        <div class="text-[10px] font-black uppercase tracking-wider text-slate-400 px-1">Combinació de Tecles</div>
+                        ${dreceresKeysHtml}
+                    </div>
+                    <div class="space-y-2">
+                        <div class="text-[10px] font-black uppercase tracking-wider text-slate-400 px-1">Funció / Acció de Word</div>
+                        ${dreceresFuncsHtml}
                     </div>
                 </div>
-            `;
-        }).join('');
-        const isDreceresDone = dreceresCorrectCount === dreceresList.length;
+                ${isDreceresDone ? `
+                    <div class="mt-2 p-2.5 rounded-xl bg-emerald-950/60 border border-emerald-500/60 text-emerald-300 text-xs font-bold flex items-center justify-between">
+                        <span>🎉 Totes les 4 dreceres de teclat emparellades correctament!</span>
+                        <button type="button" id="btn-reset-dreceres" class="text-[10px] text-emerald-400 hover:text-white underline cursor-pointer">Reiniciar</button>
+                    </div>
+                ` : (dreceresCorrectCount > 0 ? `
+                    <div class="flex justify-end">
+                        <button type="button" id="btn-reset-dreceres" class="text-[11px] text-slate-400 hover:text-amber-300 underline cursor-pointer">Reiniciar dreceres</button>
+                    </div>
+                ` : '')}
+            </div>
+        `;
 
         // Noms de fitxers
         const bonesKey = `rdr_escape_bones_${studentId}`;
@@ -1742,11 +1810,16 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
 
                 <!-- 3. Dreceres de Teclat -->
                 <div class="p-5 rounded-2xl bg-slate-950 border border-slate-800">
-                    <h4 class="text-sm font-black text-white mb-1.5">${f2Data.dreceresTeclat?.titol}</h4>
-                    <p class="text-xs text-slate-400 mb-3.5">${f2Data.dreceresTeclat?.instruccions}</p>
-                    <div class="space-y-2.5">
-                        ${dreceresHtml}
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <div>
+                            <h4 class="text-sm font-black text-white">${f2Data.dreceresTeclat?.titol}</h4>
+                            <p class="text-xs text-slate-400">${f2Data.dreceresTeclat?.instruccions}</p>
+                        </div>
+                        <span class="text-xs font-black px-2.5 py-1 rounded-full ${isDreceresDone ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-amber-400 border border-slate-700'}">
+                            ${dreceresCorrectCount} / 4 Parelles
+                        </span>
                     </div>
+                    ${dreceresHtml}
                 </div>
 
                 <!-- 4. Bones pràctiques -->
@@ -1778,7 +1851,7 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
 
     // --- FASE 3: EL GRAN CLASSIFICADOR ---
     else if (activePhase === 3) {
-        // HW vs SW
+        // 1. HW vs SW
         const hwKey = `rdr_escape_hw_${studentId}`;
         let currentHw = {};
         try { currentHw = JSON.parse(localStorage.getItem(hwKey) || '{}'); } catch(e) {}
@@ -1794,10 +1867,10 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                 <div class="p-3 rounded-xl bg-slate-900 border ${isCorrect ? 'border-emerald-500/60' : 'border-slate-800'} flex items-center justify-between gap-2">
                     <span class="text-xs font-bold text-slate-200">${item.nom}</span>
                     <div class="flex items-center gap-1.5 shrink-0">
-                        <button data-hw-idx="${idx}" data-hw-val="Hardware (Físic)" class="btn-hw-opt text-[11px] font-bold px-2.5 py-1 rounded-lg border transition ${chosen === 'Hardware (Físic)' ? (isCorrect ? 'bg-emerald-600 border-emerald-400 text-white' : 'bg-rose-900 border-rose-600 text-rose-200') : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'}">
+                        <button type="button" data-hw-idx="${idx}" data-hw-val="Hardware (Físic)" class="btn-hw-opt text-[11px] font-bold px-2.5 py-1 rounded-lg border transition cursor-pointer ${chosen === 'Hardware (Físic)' ? (isCorrect ? 'bg-emerald-600 border-emerald-400 text-white' : 'bg-rose-900 border-rose-600 text-rose-200') : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'}">
                             🖥️ HW
                         </button>
-                        <button data-hw-idx="${idx}" data-hw-val="Software (Programes)" class="btn-hw-opt text-[11px] font-bold px-2.5 py-1 rounded-lg border transition ${chosen === 'Software (Programes)' ? (isCorrect ? 'bg-emerald-600 border-emerald-400 text-white' : 'bg-rose-900 border-rose-600 text-rose-200') : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'}">
+                        <button type="button" data-hw-idx="${idx}" data-hw-val="Software (Programes)" class="btn-hw-opt text-[11px] font-bold px-2.5 py-1 rounded-lg border transition cursor-pointer ${chosen === 'Software (Programes)' ? (isCorrect ? 'bg-emerald-600 border-emerald-400 text-white' : 'bg-rose-900 border-rose-600 text-rose-200') : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'}">
                             💾 SW
                         </button>
                     </div>
@@ -1805,7 +1878,7 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
             `;
         }).join('');
 
-        // SSOO vs Apps
+        // 2. SSOO vs Apps
         const ssooKey = `rdr_escape_ssoo_${studentId}`;
         let currentSsoo = {};
         try { currentSsoo = JSON.parse(localStorage.getItem(ssooKey) || '{}'); } catch(e) {}
@@ -1821,10 +1894,10 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                 <div class="p-3 rounded-xl bg-slate-900 border ${isCorrect ? 'border-emerald-500/60' : 'border-slate-800'} flex items-center justify-between gap-2">
                     <span class="text-xs font-bold text-slate-200">${item.nom}</span>
                     <div class="flex items-center gap-1.5 shrink-0">
-                        <button data-ssoo-idx="${idx}" data-ssoo-val="Sistema Operatiu (SSOO)" class="btn-ssoo-opt text-[11px] font-bold px-2.5 py-1 rounded-lg border transition ${chosen === 'Sistema Operatiu (SSOO)' ? (isCorrect ? 'bg-emerald-600 border-emerald-400 text-white' : 'bg-rose-900 border-rose-600 text-rose-200') : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'}">
+                        <button type="button" data-ssoo-idx="${idx}" data-ssoo-val="Sistema Operatiu (SSOO)" class="btn-ssoo-opt text-[11px] font-bold px-2.5 py-1 rounded-lg border transition cursor-pointer ${chosen === 'Sistema Operatiu (SSOO)' ? (isCorrect ? 'bg-emerald-600 border-emerald-400 text-white' : 'bg-rose-900 border-rose-600 text-rose-200') : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'}">
                             ⚙️ SSOO
                         </button>
-                        <button data-ssoo-idx="${idx}" data-ssoo-val="Aplicació (App)" class="btn-ssoo-opt text-[11px] font-bold px-2.5 py-1 rounded-lg border transition ${chosen === 'Aplicació (App)' ? (isCorrect ? 'bg-emerald-600 border-emerald-400 text-white' : 'bg-rose-900 border-rose-600 text-rose-200') : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'}">
+                        <button type="button" data-ssoo-idx="${idx}" data-ssoo-val="Aplicació (App)" class="btn-ssoo-opt text-[11px] font-bold px-2.5 py-1 rounded-lg border transition cursor-pointer ${chosen === 'Aplicació (App)' ? (isCorrect ? 'bg-emerald-600 border-emerald-400 text-white' : 'bg-rose-900 border-rose-600 text-rose-200') : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'}">
                             📱 App
                         </button>
                     </div>
@@ -1832,7 +1905,42 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
             `;
         }).join('');
 
-        const allF3Done = hwCorrectCount === hwList.length && ssooCorrectCount === ssooList.length;
+        // 3. Perifèrics: Entrada, Eixida i Mixtes
+        const periKey = `rdr_escape_peri_${studentId}`;
+        let currentPeri = {};
+        try { currentPeri = JSON.parse(localStorage.getItem(periKey) || '{}'); } catch(e) {}
+        const periList = f3Data.classificadorPeriferics?.elements || [];
+        let periCorrectCount = 0;
+
+        const periHtml = periList.map((item, idx) => {
+            const chosen = currentPeri[idx];
+            const isCorrect = chosen === item.cat;
+            if (isCorrect) periCorrectCount++;
+
+            return `
+                <div class="p-3.5 rounded-xl bg-slate-900 border ${isCorrect ? 'border-emerald-500/60 bg-emerald-950/20' : 'border-slate-800'} flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <div>
+                        <span class="text-xs font-bold text-slate-200 block">${item.nom}</span>
+                        ${item.desc ? `<span class="text-[10px] text-slate-400">${item.desc}</span>` : ''}
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+                        <button type="button" data-peri-idx="${idx}" data-peri-val="Entrada" class="btn-peri-opt text-[11px] font-bold px-2.5 py-1 rounded-lg border transition cursor-pointer ${chosen === 'Entrada' ? (isCorrect ? 'bg-emerald-600 border-emerald-400 text-white' : 'bg-rose-900 border-rose-600 text-rose-200') : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'}">
+                            📥 Entrada
+                        </button>
+                        <button type="button" data-peri-idx="${idx}" data-peri-val="Eixida" class="btn-peri-opt text-[11px] font-bold px-2.5 py-1 rounded-lg border transition cursor-pointer ${chosen === 'Eixida' ? (isCorrect ? 'bg-emerald-600 border-emerald-400 text-white' : 'bg-rose-900 border-rose-600 text-rose-200') : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'}">
+                            📤 Eixida
+                        </button>
+                        <button type="button" data-peri-idx="${idx}" data-peri-val="Mixtes" class="btn-peri-opt text-[11px] font-bold px-2.5 py-1 rounded-lg border transition cursor-pointer ${chosen === 'Mixtes' ? (isCorrect ? 'bg-emerald-600 border-emerald-400 text-white' : 'bg-rose-900 border-rose-600 text-rose-200') : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'}">
+                            🔄 Mixt
+                        </button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        const totalF3Items = hwList.length + ssooList.length + periList.length;
+        const totalF3Correct = hwCorrectCount + ssooCorrectCount + periCorrectCount;
+        const allF3Done = hwCorrectCount === hwList.length && ssooCorrectCount === ssooList.length && periCorrectCount === periList.length;
 
         phaseContentHtml = `
             <div class="p-6 sm:p-7 rounded-3xl bg-slate-900/90 border border-indigo-500/40 shadow-xl space-y-7">
@@ -1845,7 +1953,7 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                         </div>
                     </div>
                     <span class="text-xs font-black px-3 py-1.5 rounded-xl ${allF3Done ? 'bg-emerald-950 border border-emerald-600 text-emerald-300' : 'bg-slate-800 border border-slate-700 text-indigo-300'}">
-                        ${hwCorrectCount + ssooCorrectCount} / 16 encertats
+                        ${totalF3Correct} / ${totalF3Items} encertats
                     </span>
                 </div>
 
@@ -1871,6 +1979,17 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                     </div>
                 </div>
 
+                <!-- 3. Perifèrics: Entrada, Eixida i Mixtes -->
+                <div class="p-5 rounded-2xl bg-slate-950 border border-slate-800">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <h4 class="text-sm font-black text-white">${f3Data.classificadorPeriferics?.titol || '3. Perifèrics'}</h4>
+                        <span class="text-xs font-bold text-amber-400">${periCorrectCount} / ${periList.length}</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
+                        ${periHtml}
+                    </div>
+                </div>
+
                 ${allF3Done ? `
                     <div class="mt-6 pt-5 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 bg-emerald-950/30 border border-emerald-600/40 p-4 rounded-2xl">
                         <div class="flex items-center gap-3">
@@ -1880,7 +1999,7 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                                 <p class="text-xs text-slate-300">Classificació 100% impecable. Ja pots accedir al Test de Mestria Final per a guanyar els teus +50 XP!</p>
                             </div>
                         </div>
-                        <button id="btn-next-phase-3" class="px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-extrabold text-xs shadow-lg transition">
+                        <button type="button" id="btn-next-phase-3" class="px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-extrabold text-xs shadow-lg transition cursor-pointer">
                             Avançar a la Fase 4 (Test Final +50 XP) ➔
                         </button>
                     </div>
@@ -2147,16 +2266,68 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
         let currentDreceres = {};
         try { currentDreceres = JSON.parse(localStorage.getItem(dreceresKey) || '{}'); } catch(e) {}
 
-        document.querySelectorAll('.btn-drecera-confirm').forEach(btn => {
+        let selectedDreceraKey = null;
+        const keyBtns = document.querySelectorAll('.btn-drecera-key');
+        const funcBtns = document.querySelectorAll('.btn-drecera-func');
+
+        keyBtns.forEach(btn => {
             btn.addEventListener('click', () => {
-                const dIdx = parseInt(btn.getAttribute('data-drecera-idx'), 10);
-                const pair = f2Data.dreceresTeclat?.parelles[dIdx];
-                if (pair) {
-                    currentDreceres[dIdx] = pair.funcio;
-                    localStorage.setItem(dreceresKey, JSON.stringify(currentDreceres));
-                    sound.playClick();
-                    renderEscapeRoom(main, currentBloc, currentRepte);
+                const key = btn.getAttribute('data-drecera-key');
+                sound.playClick();
+                if (selectedDreceraKey === key) {
+                    selectedDreceraKey = null;
+                    btn.classList.remove('ring-2', 'ring-amber-400', 'bg-amber-950/60', 'border-amber-400');
+                    const label = btn.querySelector('.drecera-status-text');
+                    if (label) label.textContent = 'Tria funció';
+                } else {
+                    selectedDreceraKey = key;
+                    keyBtns.forEach(b => {
+                        b.classList.remove('ring-2', 'ring-amber-400', 'bg-amber-950/60', 'border-amber-400');
+                        const label = b.querySelector('.drecera-status-text');
+                        if (label) label.textContent = 'Tria funció';
+                    });
+                    btn.classList.add('ring-2', 'ring-amber-400', 'bg-amber-950/60', 'border-amber-400');
+                    const label = btn.querySelector('.drecera-status-text');
+                    if (label) label.textContent = '👉 Seleccionada';
                 }
+            });
+        });
+
+        funcBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const expectedKey = btn.getAttribute('data-expected-key');
+                const funcVal = btn.getAttribute('data-drecera-func');
+
+                if (!selectedDreceraKey) {
+                    sound.playError();
+                    btn.classList.add('ring-2', 'ring-rose-500', 'border-rose-500');
+                    setTimeout(() => {
+                        btn.classList.remove('ring-2', 'ring-rose-500', 'border-rose-500');
+                    }, 500);
+                    return;
+                }
+
+                if (selectedDreceraKey === expectedKey) {
+                    currentDreceres[selectedDreceraKey] = funcVal;
+                    localStorage.setItem(dreceresKey, JSON.stringify(currentDreceres));
+                    sound.playSuccess();
+                    selectedDreceraKey = null;
+                    renderEscapeRoom(main, currentBloc, currentRepte);
+                } else {
+                    sound.playError();
+                    btn.classList.add('bg-rose-950/80', 'border-rose-500', 'text-rose-200');
+                    setTimeout(() => {
+                        btn.classList.remove('bg-rose-950/80', 'border-rose-500', 'text-rose-200');
+                    }, 700);
+                }
+            });
+        });
+
+        document.querySelectorAll('#btn-reset-dreceres').forEach(btn => {
+            btn.addEventListener('click', () => {
+                sound.playClick();
+                localStorage.removeItem(dreceresKey);
+                renderEscapeRoom(main, currentBloc, currentRepte);
             });
         });
 
@@ -2208,6 +2379,21 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                 const val = btn.getAttribute('data-ssoo-val');
                 currentSsoo[idx] = val;
                 localStorage.setItem(ssooKey, JSON.stringify(currentSsoo));
+                sound.playClick();
+                renderEscapeRoom(main, currentBloc, currentRepte);
+            });
+        });
+
+        const periKey = `rdr_escape_peri_${studentId}`;
+        let currentPeri = {};
+        try { currentPeri = JSON.parse(localStorage.getItem(periKey) || '{}'); } catch(e) {}
+
+        document.querySelectorAll('.btn-peri-opt').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const idx = btn.getAttribute('data-peri-idx');
+                const val = btn.getAttribute('data-peri-val');
+                currentPeri[idx] = val;
+                localStorage.setItem(periKey, JSON.stringify(currentPeri));
                 sound.playClick();
                 renderEscapeRoom(main, currentBloc, currentRepte);
             });

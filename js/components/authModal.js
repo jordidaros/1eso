@@ -907,13 +907,23 @@ function closeModal() {
  */
 export function checkStudentLoginNews(student) {
     if (!student) return null;
+    state.checkAndAwardLevelCoins(student);
     const pts = state.getStudentPoints(student);
     const curLevelObj = getLevelForXP(pts.total);
     const curLevel = curLevelObj.nivell;
 
+    // Si estem en mode simulació docent (previewStudent), volem mostrar sempre la previsualització completa
+    const isPreview = !!(state.previewStudent && (state.previewStudent.id === student.id || student.isVirtualDemo));
+
     // 1. Comprovació de pujada de nivell
     let levelUp = null;
-    if (typeof student.ultimNivellNotificat === 'number') {
+    if (isPreview) {
+        levelUp = {
+            oldLevel: Math.max(1, curLevel - 1),
+            newLevel: curLevel,
+            levelObj: curLevelObj
+        };
+    } else if (typeof student.ultimNivellNotificat === 'number') {
         if (curLevel > student.ultimNivellNotificat) {
             levelUp = {
                 oldLevel: student.ultimNivellNotificat,
@@ -922,7 +932,14 @@ export function checkStudentLoginNews(student) {
             };
         }
     } else {
-        student.ultimNivellNotificat = curLevel;
+        student.ultimNivellNotificat = 1;
+        if (curLevel > 1) {
+            levelUp = {
+                oldLevel: 1,
+                newLevel: curLevel,
+                levelObj: curLevelObj
+            };
+        }
     }
 
     // 2. Comprovació de noves insígnies
@@ -930,7 +947,9 @@ export function checkStudentLoginNews(student) {
     const notifiedBadges = Array.isArray(student.insigniesNotificades) ? student.insigniesNotificades : null;
 
     let newBadgeIds = [];
-    if (notifiedBadges === null) {
+    if (isPreview) {
+        newBadgeIds = [...currentBadges];
+    } else if (notifiedBadges === null) {
         newBadgeIds = [...currentBadges];
     } else {
         newBadgeIds = currentBadges.filter(id => !notifiedBadges.includes(id));
@@ -938,14 +957,14 @@ export function checkStudentLoginNews(student) {
 
     const allCatalog = [
         ...INSIGNIES,
-        ...NIVELLS.map(n => ({ id: n.codi, nom: n.nom, imatge: n.imatge, punts: 0, descripcio: n.descripcio, categoria: 'RANG' }))
+        ...NIVELLS.map(n => ({ id: n.codi, nom: n.nom, imatge: n.imatge, punts: 0, monedes: n.monedes || 0, descripcio: n.descripcio, categoria: 'RANG' }))
     ];
 
     const newBadges = newBadgeIds
         .map(id => allCatalog.find(b => b.id === id))
         .filter(b => !!b);
 
-    if (!levelUp && newBadges.length === 0) {
+    if (!levelUp && newBadges.length === 0 && (!student.monedes || student.monedes === 0)) {
         return null;
     }
 
@@ -966,11 +985,48 @@ export function showStudentNewsModal(newsData) {
     if (!container) return;
 
     const { student, levelUp, newBadges } = newsData;
+    const totalStudentCoins = student.monedes || 0;
+
+    // Calcular monedes obtingudes de les noves insígnies
+    const badgesWithCoins = (newBadges || []).filter(b => b.monedes > 0);
+    const coinsFromBadges = badgesWithCoins.reduce((sum, b) => sum + (b.monedes || 0), 0);
+    const coinsFromLevel = (levelUp && levelUp.levelObj && levelUp.levelObj.monedes) ? levelUp.levelObj.monedes : 0;
+    const totalCoinsEarned = coinsFromBadges + coinsFromLevel;
+
+    // Banner destacat de Monedes Digitals (CiberCoins)
+    let coinsBannerHtml = '';
+    if (totalStudentCoins > 0 || totalCoinsEarned > 0) {
+        coinsBannerHtml = `
+            <div class="p-4 rounded-2xl bg-gradient-to-r from-amber-950/90 via-yellow-950/80 to-slate-900 border-2 border-amber-400 shadow-xl shadow-amber-500/25 mb-4 flex items-center justify-between gap-3 animate-fade-in">
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 via-yellow-400 to-amber-600 flex items-center justify-center text-3xl shadow-lg shadow-amber-500/50 flex-shrink-0 animate-bounce">
+                        🪙
+                    </div>
+                    <div class="min-w-0">
+                        <span class="text-[10px] font-black uppercase tracking-wider text-amber-300 flex items-center gap-1">
+                            <span>✨</span> RECOMPENSA DE MONEDES DIGITALS
+                        </span>
+                        <h4 class="text-sm sm:text-base font-black text-white leading-snug truncate">
+                            ${totalCoinsEarned > 0 ? `+${totalCoinsEarned} CiberCoin${totalCoinsEarned > 1 ? 's' : ''} guanyada${totalCoinsEarned > 1 ? 'es' : ''}!` : `Tens ${totalStudentCoins} CiberCoin${totalStudentCoins > 1 ? 's' : ''} disponibles!`}
+                        </h4>
+                        <p class="text-[11px] text-amber-200/90 mt-0.5 line-clamp-1">
+                            Saldo total: <strong class="text-yellow-300 font-black">${totalStudentCoins} 🪙 CiberCoins</strong> • Bescanvia-les a la <strong>🪙 Tenda</strong> per privilegis d'aula!
+                        </p>
+                    </div>
+                </div>
+                <div class="flex-shrink-0 text-right">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/30 border border-amber-400 text-yellow-300 font-black text-base sm:text-lg shadow-inner">
+                        <span>🪙</span> ${totalStudentCoins}
+                    </span>
+                </div>
+            </div>
+        `;
+    }
 
     let levelUpHtml = '';
     if (levelUp) {
         levelUpHtml = `
-            <div class="p-4 rounded-2xl bg-gradient-to-r from-amber-950/80 via-purple-950/70 to-indigo-950/80 border-2 border-amber-400/90 shadow-xl flex items-center gap-4 mb-4">
+            <div class="p-4 rounded-2xl bg-gradient-to-r from-indigo-950/80 via-purple-950/70 to-slate-900 border-2 border-indigo-400/90 shadow-xl flex items-center gap-4 mb-4">
                 <div class="relative flex-shrink-0">
                     <img src="${levelUp.levelObj.imatge}" alt="${levelUp.levelObj.nom}" class="w-16 h-16 rounded-2xl object-cover border-2 border-amber-400 shadow-md" />
                     <span class="absolute -bottom-1 -right-1 text-xs px-1.5 py-0.5 rounded bg-slate-950 font-black text-amber-300 border border-amber-500">N${levelUp.newLevel}</span>
@@ -983,7 +1039,16 @@ export function showStudentNewsModal(newsData) {
                         Has assolit el Nivell ${levelUp.newLevel}: <span class="text-amber-300">${levelUp.levelObj.nom}</span>!
                     </h3>
                     <p class="text-xs text-slate-300 mt-0.5">${levelUp.levelObj.descripcio || ''}</p>
-                    <span class="text-[11px] font-bold text-amber-400 mt-1 inline-block">⚡ ${student.punts || 0} XP Acumulats</span>
+                    <div class="flex items-center gap-2 mt-2 flex-wrap">
+                        <span class="text-[11px] font-bold text-amber-300 bg-amber-950/80 border border-amber-500/60 px-2.5 py-0.5 rounded-full inline-block">
+                            ⚡ ${student.punts || 0} XP Acumulats
+                        </span>
+                        ${totalStudentCoins > 0 ? `
+                            <span class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-amber-500/25 text-yellow-300 border border-amber-400/80 inline-flex items-center gap-1 animate-pulse shadow-sm">
+                                🪙 ${totalStudentCoins} CiberCoin${totalStudentCoins === 1 ? '' : 's'}
+                            </span>
+                        ` : ''}
+                    </div>
                 </div>
             </div>
         `;
@@ -1006,11 +1071,16 @@ export function showStudentNewsModal(newsData) {
                                 <div class="flex items-center gap-3 p-3 rounded-2xl bg-purple-950/40 border border-purple-500/50 shadow-sm">
                                     <img src="${b.imatge}" alt="${b.nom}" class="w-12 h-12 rounded-xl object-contain bg-slate-950 border border-amber-400/80 shadow flex-shrink-0" />
                                     <div class="flex-1 min-w-0">
-                                        <div class="flex items-center gap-2">
+                                        <div class="flex items-center gap-2 flex-wrap">
                                             <span class="text-xs sm:text-sm font-black text-white truncate">${b.nom}</span>
                                             <span class="text-[10px] font-black px-1.5 py-0.2 rounded-full bg-amber-950 text-amber-300 border border-amber-600 flex-shrink-0">
                                                 ${b.punts > 0 ? `+${b.punts} XP` : '0 XP'}
                                             </span>
+                                            ${b.monedes > 0 ? `
+                                                <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-600 to-yellow-600 text-white border border-yellow-300 shadow-md flex-shrink-0 flex items-center gap-1 animate-pulse">
+                                                    <span>🪙</span> +${b.monedes} CiberCoin${b.monedes > 1 ? 's' : ''}!
+                                                </span>
+                                            ` : ''}
                                         </div>
                                         <p class="text-[11px] text-purple-200/80 mt-0.5 line-clamp-2">${b.criteri || b.descripcio || 'Medalla atorgada pel professor'}</p>
                                     </div>
@@ -1061,6 +1131,7 @@ export function showStudentNewsModal(newsData) {
                 </div>
 
                 <div class="overflow-y-auto pr-1 flex-1">
+                    ${coinsBannerHtml}
                     ${levelUpHtml}
                     ${badgesHtml}
                 </div>
@@ -1072,6 +1143,11 @@ export function showStudentNewsModal(newsData) {
                     <button id="btn-ack-news-vitrina" type="button" class="w-full bg-gradient-to-r from-amber-600 via-purple-600 to-indigo-600 hover:from-amber-500 hover:to-purple-500 text-white font-extrabold text-xs sm:text-sm py-3.5 px-4 rounded-2xl shadow-xl hover:scale-[1.02] transition-all flex items-center justify-center gap-2 cursor-pointer border border-amber-400/50">
                         <span>🏆</span> Veure la Vitrina
                     </button>
+                    ${totalStudentCoins > 0 ? `
+                        <button id="btn-ack-news-tenda" type="button" class="col-span-1 sm:col-span-2 w-full bg-gradient-to-r from-amber-600 via-yellow-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-extrabold text-xs sm:text-sm py-2.5 px-4 rounded-xl shadow-lg hover:scale-[1.01] transition-all flex items-center justify-center gap-2 cursor-pointer border border-yellow-300/60">
+                            <span>🪙</span> Anar a la Tenda a veure els Privilegis (${totalStudentCoins} CiberCoin${totalStudentCoins > 1 ? 's' : ''})
+                        </button>
+                    ` : ''}
                 </div>
             </div>
         </div>
@@ -1114,6 +1190,7 @@ export function showStudentNewsModal(newsData) {
     document.getElementById('modal-close-news')?.addEventListener('click', () => markAsNotified('dashboard'));
     document.getElementById('btn-ack-news-mission')?.addEventListener('click', () => markAsNotified('dashboard'));
     document.getElementById('btn-ack-news-vitrina')?.addEventListener('click', () => markAsNotified('vitrina'));
+    document.getElementById('btn-ack-news-tenda')?.addEventListener('click', () => markAsNotified('tenda'));
     document.getElementById('modal-news-backdrop')?.addEventListener('click', (e) => {
         if (e.target.id === 'modal-news-backdrop') markAsNotified('dashboard');
     });

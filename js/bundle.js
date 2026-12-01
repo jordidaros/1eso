@@ -59,6 +59,327 @@ const AVATARS = [
     { id: 'gamer-1', icon: '🎮', nom: 'Pixel Gamer' }
 ];
 
+// Insígnies oficials atorgades pel professorat per a la Classe FG (1r ESO F i 1r ESO G)
+const OFFICIAL_FG_BADGES = [
+    {
+        id: 's-fg-01',
+        pattern: ['albalat', 'dario'],
+        nomReal: 'Albalat Crisán, Dario',
+        classeId: 'FG',
+        grupId: '1F',
+        avatar: 'robot-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-fg-02',
+        pattern: ['belmonte', 'martina'],
+        nomReal: 'Belmonte Cepeda, Martina',
+        classeId: 'FG',
+        grupId: '1F',
+        avatar: 'cat-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-fg-04',
+        pattern: ['berzosa', 'alan'],
+        nomReal: 'Berzosa Alfaro, Alan',
+        classeId: 'FG',
+        grupId: '1F',
+        avatar: 'gamer-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A7', 'B1_A12']
+    },
+    {
+        id: 's-fg-05',
+        pattern: ['forner', 'carlos'],
+        nomReal: 'Forner Vicente, Carlos',
+        classeId: 'FG',
+        grupId: '1F',
+        avatar: 'fox-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-fg-06',
+        pattern: ['garcia', 'carles'],
+        nomReal: 'García de la Fuente, Carles',
+        classeId: 'FG',
+        grupId: '1F',
+        avatar: 'dragon-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-fg-07',
+        pattern: ['garvi', 'alba'],
+        nomReal: 'Garví Viñas, Alba',
+        classeId: 'FG',
+        grupId: '1F',
+        avatar: 'owl-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-fg-08',
+        pattern: ['gor', 'gonzalo'],
+        nomReal: 'Gor García, Gonzalo',
+        classeId: 'FG',
+        grupId: '1F',
+        avatar: 'rocket-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A12']
+    },
+    {
+        id: 's-fg-09',
+        pattern: ['loaiza', 'luciana'],
+        nomReal: 'Loaiza Osorio, Luciana',
+        classeId: 'FG',
+        grupId: '1F',
+        avatar: 'cat-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-fg-10',
+        pattern: ['lopez', 'chloe'],
+        nomReal: 'López Hernández, Chloe',
+        classeId: 'FG',
+        grupId: '1G',
+        avatar: 'star-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11']
+    },
+    {
+        id: 's-fg-11',
+        pattern: ['monfort', 'marc'],
+        nomReal: 'Monfort Hidalgo, Marc',
+        classeId: 'FG',
+        grupId: '1G',
+        avatar: 'robot-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11']
+    },
+    {
+        id: 's-fg-12',
+        pattern: ['puertas', 'thais'],
+        nomReal: 'Puertas Beltrán, Thais',
+        classeId: 'FG',
+        grupId: '1G',
+        avatar: 'fox-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A12']
+    },
+    {
+        id: 's-fg-13',
+        pattern: ['rodriguez', 'alex'],
+        nomReal: 'Rodríguez Cabañero, Àlex',
+        classeId: 'FG',
+        grupId: '1G',
+        avatar: 'gamer-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-fg-14',
+        pattern: ['rogla', 'roi'],
+        nomReal: 'Roglá Rovira, Roi',
+        classeId: 'FG',
+        grupId: '1G',
+        avatar: 'rocket-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-fg-15',
+        pattern: ['serra', 'marc'],
+        nomReal: 'Serra Villa, Marc',
+        classeId: 'FG',
+        grupId: '1G',
+        avatar: 'dragon-1',
+        badges: ['B1_A2', 'B1_A3', 'B1_A4', 'B1_A6', 'B1_A7', 'B1_A12']
+    },
+    {
+        id: 's-fg-16',
+        pattern: ['torres', 'juan pablo'],
+        nomReal: 'Torres Barberá, Juan Pablo',
+        classeId: 'FG',
+        grupId: '1G',
+        avatar: 'owl-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-fg-17',
+        pattern: ['villena', 'mateo'],
+        nomReal: 'Villena Mechó, Mateo',
+        classeId: 'FG',
+        grupId: '1G',
+        avatar: 'fox-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-fg-18',
+        pattern: ['vivas', 'julen'],
+        nomReal: 'Vivas Mascarós, Julen',
+        classeId: 'FG',
+        grupId: '1G',
+        avatar: 'robot-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    }
+];
+
+// Insígnies oficials atorgades pel professorat per a la Classe BCE (1r ESO B, 1r ESO C i 1r ESO E)
+const OFFICIAL_BCE_BADGES = [
+    {
+        id: 's-bce-01',
+        pattern: ['almela', 'aran'],
+        nomReal: 'Almela Moya, Àran',
+        nia: '11529252',
+        classeId: 'BCE',
+        grupId: '1C',
+        avatar: 'robot-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-bce-02',
+        pattern: ['alonso', 'chitu'],
+        nomReal: 'Alonso Chitu, Joaquín Albert (Ximo)',
+        nia: '11446376',
+        classeId: 'BCE',
+        grupId: '1B',
+        avatar: 'gamer-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8']
+    },
+    {
+        id: 's-bce-03',
+        pattern: ['andreu', 'julen'],
+        nomReal: 'Andreu Esteve, Julen',
+        nia: '11456272',
+        classeId: 'BCE',
+        grupId: '1B',
+        avatar: 'rocket-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-bce-04',
+        pattern: ['aouache', 'nour'],
+        nomReal: 'Aouache Hallil, Nour',
+        nia: '11449213',
+        classeId: 'BCE',
+        grupId: '1C',
+        avatar: 'cat-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-bce-05',
+        pattern: ['arnau', 'marc'],
+        nomReal: 'Arnau Ferreres, Marc',
+        nia: '11512454',
+        classeId: 'BCE',
+        grupId: '1C',
+        avatar: 'fox-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-bce-06',
+        pattern: ['berenguer', 'danna'],
+        nomReal: 'Berenguer Casares, Danna',
+        nia: '11530352',
+        classeId: 'BCE',
+        grupId: '1E',
+        avatar: 'star-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-bce-07',
+        pattern: ['callau', 'manuel'],
+        nomReal: 'Callau Cabezudo, Manuel',
+        nia: '11508493',
+        classeId: 'BCE',
+        grupId: '1C',
+        avatar: 'owl-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-bce-08',
+        pattern: ['campos', 'josep'],
+        nomReal: 'Campos Segarra, Josep',
+        nia: '11495076',
+        classeId: 'BCE',
+        grupId: '1B',
+        avatar: 'dragon-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A5', 'B1_A7', 'B1_A12']
+    },
+    {
+        id: 's-bce-09',
+        pattern: ['espinosa', 'erik'],
+        nomReal: 'Espinosa Monzonís, Erik',
+        nia: '11546499',
+        classeId: 'BCE',
+        grupId: '1C',
+        avatar: 'gamer-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9']
+    },
+    {
+        id: 's-bce-10',
+        pattern: ['galindo', 'unai'],
+        nomReal: 'Galindo Ventura, Unai',
+        nia: '11541217',
+        classeId: 'BCE',
+        grupId: '1E',
+        avatar: 'robot-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-bce-11',
+        pattern: ['munoz', 'yeray'],
+        nomReal: 'Muñoz Silvestre, Yeray',
+        nia: '11530599',
+        classeId: 'BCE',
+        grupId: '1B',
+        avatar: 'rocket-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-bce-12',
+        pattern: ['nikolaus', 'vega'],
+        nomReal: 'Nikolaus Hervás, Vega',
+        nia: '11495095',
+        classeId: 'BCE',
+        grupId: '1B',
+        avatar: 'cat-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-bce-13',
+        pattern: ['plaza', 'hector'],
+        nomReal: 'Plaza Hernández, Héctor',
+        nia: '11538548',
+        classeId: 'BCE',
+        grupId: '1E',
+        avatar: 'owl-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-bce-14',
+        pattern: ['saez', 'joan'],
+        nomReal: 'Sáez Reolid, Joan',
+        nia: '11517614',
+        classeId: 'BCE',
+        grupId: '1E',
+        avatar: 'fox-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    },
+    {
+        id: 's-bce-15',
+        pattern: ['serrano', 'ruben'],
+        nomReal: 'Serrano Sánchez, Rubén',
+        nia: '11495521',
+        classeId: 'BCE',
+        grupId: '1E',
+        avatar: 'dragon-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8']
+    },
+    {
+        id: 's-bce-16',
+        pattern: ['traves', 'anna'],
+        nomReal: 'Través Gaspar, Anna',
+        nia: '11515864',
+        classeId: 'BCE',
+        grupId: '1E',
+        avatar: 'star-1',
+        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
+    }
+];
+
 const DEFAULT_STUDENTS = [
     // Alumne de Prova per a test i revisió del sistema
     { 
@@ -68,124 +389,54 @@ const DEFAULT_STUDENTS = [
         insigniaDestacada: 'KHT_01',
         mecaStats: { maxLevel: 5, records: { 'mec-1': { maxPpm: 42, bestPrecisio: 98, completions: 3 } } }
     },
-    // Classe BCE (Professor: Jordi Daròs)
-    { 
-        id: 's-b-01', nomReal: 'Àlex Martínez Soler', nia: '10821001', password: 'ies1234', pin: '1234', alies: 'CiberÀlex', classeId: 'BCE', grupId: '1B', avatar: 'robot-1', onboardingCompletat: true, punts: 450,
-        mecaStats: {
-            maxLevel: 4,
-            records: {
-                'mec-1': { maxPpm: 38, bestPrecisio: 97, completions: 3 },
-                'mec-2': { maxPpm: 35, bestPrecisio: 95, completions: 2 },
-                'mec-3': { maxPpm: 32, bestPrecisio: 92, completions: 1 },
-                'mec-4': { maxPpm: 29, bestPrecisio: 91, completions: 1 }
-            }
-        }
-    },
-    { 
-        id: 's-b-02', nomReal: 'Martina Gómez Beltrán', nia: '10821002', password: 'ies1234', pin: '1234', alies: 'Neomartina', classeId: 'BCE', grupId: '1B', avatar: 'cat-1', onboardingCompletat: true, punts: 380,
-        mecaStats: {
-            maxLevel: 3,
-            records: {
-                'mec-1': { maxPpm: 32, bestPrecisio: 94, completions: 2 },
-                'mec-2': { maxPpm: 28, bestPrecisio: 93, completions: 1 },
-                'mec-3': { maxPpm: 26, bestPrecisio: 90, completions: 1 }
-            }
-        }
-    },
-    { 
-        id: 's-c-01', nomReal: 'Lucas Romero Cardona', nia: '10821003', password: 'ies1234', pin: '1234', alies: 'LucasByte', classeId: 'BCE', grupId: '1C', avatar: 'rocket-1', onboardingCompletat: true, punts: 520,
-        mecaStats: {
-            maxLevel: 6,
-            records: {
-                'mec-1': { maxPpm: 45, bestPrecisio: 98, completions: 4 },
-                'mec-2': { maxPpm: 42, bestPrecisio: 96, completions: 3 },
-                'mec-3': { maxPpm: 39, bestPrecisio: 95, completions: 2 },
-                'mec-4': { maxPpm: 36, bestPrecisio: 93, completions: 2 },
-                'mec-5': { maxPpm: 34, bestPrecisio: 91, completions: 1 },
-                'mec-6': { maxPpm: 31, bestPrecisio: 90, completions: 1 }
-            }
-        }
-    },
-    { 
-        id: 's-c-02', nomReal: 'Sara Vicent Franch', nia: '10821004', password: 'ies1234', pin: '1234', alies: 'SaraPixel', classeId: 'BCE', grupId: '1C', avatar: 'star-1', onboardingCompletat: true, punts: 490,
-        mecaStats: {
-            maxLevel: 5,
-            records: {
-                'mec-1': { maxPpm: 41, bestPrecisio: 99, completions: 3 },
-                'mec-2': { maxPpm: 39, bestPrecisio: 98, completions: 2 },
-                'mec-3': { maxPpm: 37, bestPrecisio: 97, completions: 2 },
-                'mec-4': { maxPpm: 34, bestPrecisio: 96, completions: 1 },
-                'mec-5': { maxPpm: 32, bestPrecisio: 95, completions: 1 }
-            }
-        }
-    },
-    { 
-        id: 's-e-01', nomReal: 'Marc Sebastià Pitarch', nia: '10821005', password: 'ies1234', pin: '1234', alies: 'MarcCode', classeId: 'BCE', grupId: '1E', avatar: 'dragon-1', onboardingCompletat: true, punts: 310,
-        mecaStats: {
-            maxLevel: 2,
-            records: {
-                'mec-1': { maxPpm: 26, bestPrecisio: 91, completions: 1 },
-                'mec-2': { maxPpm: 24, bestPrecisio: 89, completions: 1 }
-            }
-        }
-    },
-    // Alumne nou d'exemple per a provar el primer accés (Onboarding: establir àlies i avatar)
-    { 
-        id: 's-b-03', nomReal: 'Joan Ferrandis Ortells', nia: '10821099', password: 'ies1234', pin: '1234', alies: '', classeId: 'BCE', grupId: '1B', avatar: 'robot-1', onboardingCompletat: false, punts: 0,
-        mecaStats: { maxLevel: 0, records: {} }
-    },
     
-    // Classe FG (Professor: Jordi Daròs)
-    { 
-        id: 's-f-01', nomReal: 'Aina Miralles Valls', nia: '10821006', password: 'ies1234', pin: '1234', alies: 'AinaBit', classeId: 'FG', grupId: '1F', avatar: 'fox-1', onboardingCompletat: true, punts: 600,
-        mecaStats: {
-            maxLevel: 7,
-            records: {
-                'mec-1': { maxPpm: 52, bestPrecisio: 100, completions: 5 },
-                'mec-2': { maxPpm: 48, bestPrecisio: 99, completions: 3 },
-                'mec-3': { maxPpm: 46, bestPrecisio: 97, completions: 2 },
-                'mec-4': { maxPpm: 43, bestPrecisio: 96, completions: 2 },
-                'mec-5': { maxPpm: 40, bestPrecisio: 94, completions: 1 },
-                'mec-6': { maxPpm: 38, bestPrecisio: 93, completions: 1 },
-                'mec-7': { maxPpm: 35, bestPrecisio: 92, completions: 1 }
-            }
-        }
-    },
-    { 
-        id: 's-f-02', nomReal: 'Pau Fenollosa Bel', nia: '10821007', password: 'ies1234', pin: '1234', alies: 'PauWeb', classeId: 'FG', grupId: '1F', avatar: 'gamer-1', onboardingCompletat: true, punts: 430,
-        mecaStats: {
-            maxLevel: 4,
-            records: {
-                'mec-1': { maxPpm: 40, bestPrecisio: 93, completions: 2 },
-                'mec-2': { maxPpm: 37, bestPrecisio: 92, completions: 2 },
-                'mec-3': { maxPpm: 34, bestPrecisio: 90, completions: 1 },
-                'mec-4': { maxPpm: 31, bestPrecisio: 88, completions: 1 }
-            }
-        }
-    },
-    { 
-        id: 's-g-01', nomReal: 'Laia Arnau Nebot', nia: '10821008', password: 'ies1234', pin: '1234', alies: 'LaiaWifi', classeId: 'FG', grupId: '1G', avatar: 'owl-1', onboardingCompletat: true, punts: 510,
-        mecaStats: {
-            maxLevel: 5,
-            records: {
-                'mec-1': { maxPpm: 43, bestPrecisio: 100, completions: 4 },
-                'mec-2': { maxPpm: 40, bestPrecisio: 99, completions: 3 },
-                'mec-3': { maxPpm: 38, bestPrecisio: 98, completions: 2 },
-                'mec-4': { maxPpm: 36, bestPrecisio: 97, completions: 1 },
-                'mec-5': { maxPpm: 33, bestPrecisio: 96, completions: 1 }
-            }
-        }
-    },
-    { 
-        id: 's-g-02', nomReal: 'Sergi Forner Roig', nia: '10821009', password: 'ies1234', pin: '1234', alies: 'SergiChip', classeId: 'FG', grupId: '1G', avatar: 'robot-1', onboardingCompletat: true, punts: 290,
-        mecaStats: {
-            maxLevel: 2,
-            records: {
-                'mec-1': { maxPpm: 27, bestPrecisio: 89, completions: 1 },
-                'mec-2': { maxPpm: 23, bestPrecisio: 87, completions: 1 }
-            }
-        }
-    },
+    // Classe BCE (Professor: Jordi Daròs - 1r ESO B, 1r ESO C i 1r ESO E - Alumnat Oficial amb insígnies assignades)
+    ...OFFICIAL_BCE_BADGES.map(s => {
+        const pts = s.badges.length * 50;
+        const curLvl = pts >= 600 ? 4 : (pts >= 300 ? 3 : (pts >= 100 ? 2 : 1));
+        const levelBadges = [];
+        for (let i = 1; i <= curLvl; i++) levelBadges.push(`N${i}`);
+        return {
+            id: s.id,
+            nomReal: s.nomReal,
+            nia: s.nia,
+            password: 'ies1234',
+            pin: '1234',
+            alies: '',
+            classeId: s.classeId,
+            grupId: s.grupId,
+            avatar: s.avatar || 'robot-1',
+            onboardingCompletat: false,
+            punts: pts,
+            punts_aules: pts,
+            insignies: ['ESP_01', ...s.badges, ...levelBadges],
+            mecaStats: { maxLevel: 0, records: {} }
+        };
+    }),
+    
+    // Classe FG (Professor: Jordi Daròs - 1r ESO F i 1r ESO G - Alumnat Oficial amb insígnies assignades)
+    ...OFFICIAL_FG_BADGES.map((s, idx) => {
+        const pts = s.badges.length * 50;
+        const curLvl = pts >= 600 ? 4 : (pts >= 300 ? 3 : (pts >= 100 ? 2 : 1));
+        const levelBadges = [];
+        for (let i = 1; i <= curLvl; i++) levelBadges.push(`N${i}`);
+        return {
+            id: s.id,
+            nomReal: s.nomReal,
+            nia: '108220' + (idx < 9 ? '0' : '') + (idx + 1),
+            password: 'ies1234',
+            pin: '1234',
+            alies: '',
+            classeId: s.classeId,
+            grupId: s.grupId,
+            avatar: s.avatar || 'robot-1',
+            onboardingCompletat: false,
+            punts: pts,
+            punts_aules: pts,
+            insignies: ['ESP_01', ...s.badges, ...levelBadges],
+            mecaStats: { maxLevel: 0, records: {} }
+        };
+    }),
 
     // Classe AD (Professor: Alfonso)
     { 
@@ -531,7 +782,7 @@ const BLOCS = [
                         titol: 'La Tenda de Recompenses (🪙 Tenda) i les Monedes Digitals',
                         icon: '🪙',
                         color: 'from-yellow-500 to-amber-600',
-                        desc: 'S\'accedeix clicant a «🪙 Tenda» a la barra superior o polsant sobre el teu comptador de monedes. A la Tenda trobaràs el teu saldo de Monedes Digitals (CiberCoins), guanyades per superar Blocs PRO (9+ a Aules), guanyar Kahoots o assolir el Trofeu Platí. Actualment la tenda està en construcció i preparació pel professorat, però molt prompte podràs bescanviar-les per privilegis d\'aula com triar lloc (1 🪙), música ambiental (1 🪙), demanar un Kahoot (2 🪙) o comodins de revisió (2 🪙). PRINCIPI SAGRAT: Les monedes mai resten punts XP ni fan baixar de rang!'
+                        desc: 'S\'accedeix clicant a «🪙 Tenda» a la barra superior o polsant sobre el teu comptador de monedes. A la Tenda trobaràs el teu saldo de Monedes Digitals (CiberCoins), guanyades per superar Blocs PRO (9+ a Aules), guanyar Kahoots, aconseguir els 3 últims nivells de rang (N10 a N12), reptes especials i bounties, o assolir el Trofeu Platí. A la tenda pots bescanviar-les per privilegis d\'aula com triar lloc (1 🪙), música ambiental (1 🪙), demanar un Kahoot (2 🪙) o comodins de revisió (2 🪙). PRINCIPI SAGRAT: Les monedes mai resten punts XP ni fan baixar de rang!'
                     }
                 ],
                 quizTour: [
@@ -734,33 +985,48 @@ const BLOCS = [
                         fase: 3,
                         titol: 'Fase 3: El Gran Classificador (Pont al Bloc 2)',
                         icon: '⚡',
-                        descripcio: 'Demostra que ja estàs a punt per al Bloc 2: classifica els elements entre físic (Hardware) o lògic (Software), i distingeix un Sistema Operatiu d\'una Aplicació:',
+                        descripcio: 'Demostra que ja estàs a punt per al Bloc 2: classifica Hardware vs Software, Sistemes Operatius vs Apps, i Perifèrics d\'Entrada, Eixida i Mixtes:',
                         classificadorHW_SW: {
                             titol: '1. Hardware (Part Física Tangible) vs Software (Programes i Lògica)',
                             categories: ['Hardware (Físic)', 'Software (Programes)'],
                             elements: [
+                                { nom: 'Navegador Web (Edge / Chrome)', cat: 'Software (Programes)' },
                                 { nom: 'Microprocessador (CPU)', cat: 'Hardware (Físic)' },
-                                { nom: 'Microsoft Word', cat: 'Software (Programes)' },
                                 { nom: 'Memòria RAM', cat: 'Hardware (Físic)' },
                                 { nom: 'Sistema Operatiu LliureX', cat: 'Software (Programes)' },
-                                { nom: 'Monitor / Pantalla', cat: 'Hardware (Físic)' },
                                 { nom: 'Ratolí òptic', cat: 'Hardware (Físic)' },
-                                { nom: 'Navegador Web (Edge / Chrome)', cat: 'Software (Programes)' },
-                                { nom: 'Disc dur sòlid (SSD)', cat: 'Hardware (Físic)' }
+                                { nom: 'Disc dur sòlid (SSD)', cat: 'Hardware (Físic)' },
+                                { nom: 'Microsoft Word', cat: 'Software (Programes)' },
+                                { nom: 'Monitor / Pantalla', cat: 'Hardware (Físic)' }
                             ]
                         },
                         classificadorSSOO_Apps: {
                             titol: '2. Sistemes Operatius (La Base) vs Aplicacions (Eines Concretes)',
                             categories: ['Sistema Operatiu (SSOO)', 'Aplicació (App)'],
                             elements: [
-                                { nom: 'Windows 11', cat: 'Sistema Operatiu (SSOO)' },
-                                { nom: 'Spotify', cat: 'Aplicació (App)' },
+                                { nom: 'Spotify (Música en streaming)', cat: 'Aplicació (App)' },
                                 { nom: 'LliureX (Linux de la Generalitat)', cat: 'Sistema Operatiu (SSOO)' },
+                                { nom: 'Windows 11 (Microsoft)', cat: 'Sistema Operatiu (SSOO)' },
                                 { nom: 'Microsoft Teams', cat: 'Aplicació (App)' },
-                                { nom: 'Android (Google)', cat: 'Sistema Operatiu (SSOO)' },
                                 { nom: 'Videojoc Minecraft', cat: 'Aplicació (App)' },
+                                { nom: 'Android (Google per a mòbils)', cat: 'Sistema Operatiu (SSOO)' },
                                 { nom: 'iOS (Apple per a iPhone)', cat: 'Sistema Operatiu (SSOO)' },
-                                { nom: 'Calculadora de Windows', cat: 'Aplicació (App)' }
+                                { nom: 'Calculadora de l\'ordinador', cat: 'Aplicació (App)' }
+                            ]
+                        },
+                        classificadorPeriferics: {
+                            titol: '3. Perifèrics: Entrada (📥), Eixida (📤) i Mixtes (🔄)',
+                            categories: ['Entrada', 'Eixida', 'Mixtes'],
+                            elements: [
+                                { nom: '⌨️ Teclat d\'ordinador', cat: 'Entrada', desc: 'Introdueix caràcters i ordres al sistema' },
+                                { nom: '🔊 Altaveus de so', cat: 'Eixida', desc: 'Reprodueixen àudio i música cap a l\'exterior' },
+                                { nom: '📱 Pantalla tàctil (mòbil / tauleta)', cat: 'Mixtes', desc: 'Mostra imatges (eixida) i rep pulsacions (entrada)' },
+                                { nom: '📽️ Projector d\'aula', cat: 'Eixida', desc: 'Projecta la imatge de l\'ordinador a la paret' },
+                                { nom: '🖱️ Ratolí òptic (Mouse)', cat: 'Entrada', desc: 'Envia la posició del cursor i els clics' },
+                                { nom: '🖨️ Impressora multifunció (amb escàner)', cat: 'Mixtes', desc: 'Imprimeix documents (eixida) i digitalitza fulls (entrada)' },
+                                { nom: '🎙️ Micròfon', cat: 'Entrada', desc: 'Capta el so i la veu per a enviar-los a l\'ordinador' },
+                                { nom: '📄 Impressora làser estàndard', cat: 'Eixida', desc: 'Trau els documents impresos en paper' },
+                                { nom: '🎧 Auriculars amb micròfon (Headset)', cat: 'Mixtes', desc: 'Reprodueixen so (eixida) i capten veu (entrada)' }
                             ]
                         }
                     },
@@ -773,17 +1039,17 @@ const BLOCS = [
                             {
                                 p: '1. Quina és la teua Identitat Digital oficial per a accedir a les plataformes de la Conselleria d\'Educació?',
                                 opcions: [
-                                    { text: 'El meu correu d\'estudiant acabat en @alu.edu.gva.es.', correcta: true, exp: 'Molt bé! És el compte institucional que et dona accés a Aules, Teams, OneDrive i Office.' },
                                     { text: 'El meu compte privat de Gmail o de TikTok.', correcta: false, exp: 'Els comptes privats no serveixen per a l\'entorn oficial de la Conselleria.' },
+                                    { text: 'El meu correu d\'estudiant acabat en @alu.edu.gva.es.', correcta: true, exp: 'Molt bé! És el compte institucional que et dona accés a Aules, Teams, OneDrive i Office.' },
                                     { text: 'El número de telèfon mòbil dels meus pares.', correcta: false, exp: 'No, l\'alumnat té la seua pròpia ID digital.' }
                                 ]
                             },
                             {
                                 p: '2. Per a què s\'utilitza la plataforma Aules a l\'institut?',
                                 opcions: [
-                                    { text: 'Per a rebre explicacions dels professors, consultar tasques, entregar treballs i veure notes.', correcta: true, exp: 'Exacte! És l\'entorn virtual d\'aprenentatge oficial.' },
                                     { text: 'Per a descarregar jocs pirata i pel·lícules.', correcta: false, exp: 'En absolut, és una plataforma exclusivament educativa.' },
-                                    { text: 'Per a comprar material escolar en línia.', correcta: false, exp: 'Aules no és una botiga.' }
+                                    { text: 'Per a comprar material escolar en línia.', correcta: false, exp: 'Aules no és una botiga.' },
+                                    { text: 'Per a rebre explicacions dels professors, consultar tasques, entregar treballs i veure notes.', correcta: true, exp: 'Exacte! És l\'entorn virtual d\'aprenentatge oficial.' }
                                 ]
                             },
                             {
@@ -797,24 +1063,24 @@ const BLOCS = [
                             {
                                 p: '4. Què significa el concepte de «Netiqueta»?',
                                 opcions: [
-                                    { text: 'El conjunt de normes de respecte, cortesia i convivència positiva quan ens comuniquem a la xarxa.', correcta: true, exp: 'Molt bé! Tractar els altres a internet com ens agradaria que ens tractaren a nosaltres.' },
                                     { text: 'L\'etiqueta del preu que porten els ordinadors.', correcta: false, exp: 'No té res a veure amb els preus.' },
+                                    { text: 'El conjunt de normes de respecte, cortesia i convivència positiva quan ens comuniquem a la xarxa.', correcta: true, exp: 'Molt bé! Tractar els altres a internet com ens agradaria que ens tractaren a nosaltres.' },
                                     { text: 'El nom que es posa als ordinadors de l\'institut.', correcta: false, exp: 'Això és el nom d\'equip o host.' }
                                 ]
                             },
                             {
                                 p: '5. Per què és molt recomanable utilitzar un Avatar i un Àlies en comptes de fotos personals reals?',
                                 opcions: [
-                                    { text: 'Perquè protegeix la nostra privadesa, intimitat i imatge enfront de desconeguts a la xarxa.', correcta: true, exp: 'Molt bé! Mantindre la privadesa és la clau de la seguretat digital.' },
                                     { text: 'Perquè és obligatori per llei no tindre cara.', correcta: false, exp: 'No és obligatori, però sí una recomanació essencial de seguretat per a menors.' },
-                                    { text: 'Perquè així podem insultar sense que ens enxampen.', correcta: false, exp: 'L\'anonimat mai s\'ha d\'usar per a fer mal; a més, el rastre digital sempre es pot investigar.' }
+                                    { text: 'Perquè així podem insultar sense que ens enxampen.', correcta: false, exp: 'L\'anonimat mai s\'ha d\'usar per a fer mal; a més, el rastre digital sempre es pot investigar.' },
+                                    { text: 'Perquè protegeix la nostra privadesa, intimitat i imatge enfront de desconeguts a la xarxa.', correcta: true, exp: 'Molt bé! Mantindre la privadesa és la clau de la seguretat digital.' }
                                 ]
                             },
                             {
                                 p: '6. A Microsoft Word, quina drecera de teclat fem servir per a DESFER una acció si ens equivoquem?',
                                 opcions: [
-                                    { text: 'Ctrl + Z', correcta: true, exp: 'Exacte! Ctrl + Z és la teua xarxa de seguretat màgica a qualsevol programa.' },
                                     { text: 'Ctrl + C', correcta: false, exp: 'Ctrl + C serveix per a Copiar.' },
+                                    { text: 'Ctrl + Z', correcta: true, exp: 'Exacte! Ctrl + Z és la teua xarxa de seguretat màgica a qualsevol programa.' },
                                     { text: 'Ctrl + V', correcta: false, exp: 'Ctrl + V serveix per a Apegar/Pegar.' }
                                 ]
                             },
@@ -829,16 +1095,16 @@ const BLOCS = [
                             {
                                 p: '8. Quina és la diferència fonamental entre Hardware i Software?',
                                 opcions: [
-                                    { text: 'El Hardware és la part física que es pot tocar (peces, cables, pantalla) i el Software són els programes i dades.', correcta: true, exp: 'Perfecte! Sense maquinari el programari no té on executar-se, i sense programari el maquinari és una caixa inútil.' },
                                     { text: 'El Hardware és d\'ordinadors xicotets i el Software és d\'ordinadors gegants.', correcta: false, exp: 'No, tots els ordinadors tenen tant Hardware com Software.' },
-                                    { text: 'Són dos paraules en anglés que signifiquen exactament el mateix.', correcta: false, exp: 'No, són conceptes oposats i complementaris.' }
+                                    { text: 'Són dos paraules en anglés que signifiquen exactament el mateix.', correcta: false, exp: 'No, són conceptes oposats i complementaris.' },
+                                    { text: 'El Hardware és la part física que es pot tocar (peces, cables, pantalla) i el Software són els programes i dades.', correcta: true, exp: 'Perfecte! Sense maquinari el programari no té on executar-se, i sense programari el maquinari és una caixa inútil.' }
                                 ]
                             },
                             {
                                 p: '9. Quin d\'estos elements és un SISTEMA OPERATIU (el programa base que gestiona tot l\'ordinador)?',
                                 opcions: [
-                                    { text: 'LliureX / Windows 11.', correcta: true, exp: 'Molt bé! Són els sistemes operatius que fan d\'intermediaris entre les peces físiques i tu.' },
                                     { text: 'Spotify.', correcta: false, exp: 'Spotify és una aplicació per a escoltar música.' },
+                                    { text: 'LliureX / Windows 11.', correcta: true, exp: 'Molt bé! Són els sistemes operatius que fan d\'intermediaris entre les peces físiques i tu.' },
                                     { text: 'Microsoft Word.', correcta: false, exp: 'Word és una aplicació de processament de text.' }
                                 ]
                             },
@@ -2213,7 +2479,7 @@ class SupabaseManager {
                 const configMap = {};
                 data.forEach(c => {
                     configMap[c.classe_id] = {
-                        reptesOberts: c.reptes_oberts || ['B1_R0', 'B1_FINAL'],
+                        reptesOberts: Array.isArray(c.reptes_oberts) ? c.reptes_oberts : ['B1_R0', 'B1_FINAL'],
                         mecanografiaOberta: !!c.mecanografia_oberta,
                         mecaMaxLevel: typeof c.meca_max_level === 'number' ? c.meca_max_level : 0,
                         botigaOberta: !!c.botiga_oberta,
@@ -2293,7 +2559,8 @@ const NIVELLS = [
         emblema: '🔴',
         color: 'text-slate-400',
         colorBadge: 'bg-slate-900 border-slate-700 text-slate-300',
-        descripcio: 'El dispositiu encara no s\'ha iniciat.'
+        monedes: 0,
+        descripcio: 'Emblema de nivell: El dispositiu encara no s\'ha iniciat. Rang inicial del curs (0 XP).'
     },
     {
         nivell: 2,
@@ -2305,7 +2572,8 @@ const NIVELLS = [
         emblema: '🟡',
         color: 'text-yellow-400',
         colorBadge: 'bg-yellow-950/50 border-yellow-700/60 text-yellow-300',
-        descripcio: 'Primers passos al món digital.'
+        monedes: 0,
+        descripcio: 'Emblema de nivell: Primers passos al món digital. Requereix 100 XP per a assolir-lo.'
     },
     {
         nivell: 3,
@@ -2317,7 +2585,8 @@ const NIVELLS = [
         emblema: '🟢',
         color: 'text-emerald-400',
         colorBadge: 'bg-emerald-950/50 border-emerald-700/60 text-emerald-300',
-        descripcio: 'Maneig autònom de les eines bàsiques de classe.'
+        monedes: 0,
+        descripcio: 'Emblema de nivell: Maneig autònom de les eines bàsiques de classe. Requereix 300 XP per a assolir-lo.'
     },
     {
         nivell: 4,
@@ -2329,7 +2598,8 @@ const NIVELLS = [
         emblema: '📁',
         color: 'text-blue-400',
         colorBadge: 'bg-blue-950/50 border-blue-700/60 text-blue-300',
-        descripcio: 'Organització impecable al núvol (OneDrive) i l\'ordinador.'
+        monedes: 0,
+        descripcio: 'Emblema de nivell: Organització impecable al núvol (OneDrive) i a l\'ordinador. Requereix 600 XP per a assolir-lo.'
     },
     {
         nivell: 5,
@@ -2341,7 +2611,8 @@ const NIVELLS = [
         emblema: '💻',
         color: 'text-cyan-400',
         colorBadge: 'bg-cyan-950/50 border-cyan-700/60 text-cyan-300',
-        descripcio: 'Comprensió de com funcionen les aplicacions per dins.'
+        monedes: 0,
+        descripcio: 'Emblema de nivell: Comprensió de com funcionen les aplicacions per dins. Requereix 900 XP per a assolir-lo.'
     },
     {
         nivell: 6,
@@ -2353,7 +2624,8 @@ const NIVELLS = [
         emblema: '🛡️',
         color: 'text-indigo-400',
         colorBadge: 'bg-indigo-950/50 border-indigo-700/60 text-indigo-300',
-        descripcio: 'Control dels dispositius, permisos i perifèrics.'
+        monedes: 0,
+        descripcio: 'Emblema de nivell: Control dels dispositius, permisos i perifèrics. Requereix 1.200 XP per a assolir-lo.'
     },
     {
         nivell: 7,
@@ -2365,7 +2637,8 @@ const NIVELLS = [
         emblema: '⚡',
         color: 'text-purple-400',
         colorBadge: 'bg-purple-950/50 border-purple-700/60 text-purple-300',
-        descripcio: 'Velocitat, eficàcia i domini complet de l\'entorn TIC.'
+        monedes: 0,
+        descripcio: 'Emblema de nivell: Velocitat, eficàcia i domini complet de l\'entorn TIC. Requereix 1.550 XP per a assolir-lo.'
     },
     {
         nivell: 8,
@@ -2377,7 +2650,8 @@ const NIVELLS = [
         emblema: '🕵️',
         color: 'text-pink-400',
         colorBadge: 'bg-pink-950/50 border-pink-700/60 text-pink-300',
-        descripcio: 'Utilització de la ciberseguretat per a ajudar i protegir.'
+        monedes: 0,
+        descripcio: 'Emblema de nivell: Utilització de la ciberseguretat per a ajudar i protegir. Requereix 1.900 XP per a assolir-lo.'
     },
     {
         nivell: 9,
@@ -2389,7 +2663,8 @@ const NIVELLS = [
         emblema: '👑',
         color: 'text-amber-400',
         colorBadge: 'bg-amber-950/50 border-amber-700/60 text-amber-300',
-        descripcio: 'Creació de projectes propis de programació i algorismes.'
+        monedes: 0,
+        descripcio: 'Emblema de nivell: Creació de projectes propis de programació i algorismes. Requereix 2.250 XP per a assolir-lo.'
     },
     {
         nivell: 10,
@@ -2401,7 +2676,8 @@ const NIVELLS = [
         emblema: '🏛️',
         color: 'text-teal-400',
         colorBadge: 'bg-teal-950/50 border-teal-700/60 text-teal-300',
-        descripcio: 'Disseny d\'estructures complexes, xarxes i fluxos digitals.'
+        monedes: 1,
+        descripcio: 'Emblema de nivell superior: Disseny d\'estructures complexes, xarxes i fluxos digitals. Requereix 2.600 XP per a assolir-lo. Recompensa: 1 CiberCoin!'
     },
     {
         nivell: 11,
@@ -2413,7 +2689,8 @@ const NIVELLS = [
         emblema: '🛡️✨',
         color: 'text-violet-400',
         colorBadge: 'bg-violet-950/50 border-violet-700/60 text-violet-300',
-        descripcio: 'Líder en responsabilitat, seguretat i bones pràctiques a la xarxa.'
+        monedes: 1,
+        descripcio: 'Emblema de rang d\'elit: Líder en responsabilitat, seguretat i bones pràctiques a la xarxa. Requereix 2.950 XP per a assolir-lo. Recompensa: 1 CiberCoin!'
     },
     {
         nivell: 12,
@@ -2425,7 +2702,8 @@ const NIVELLS = [
         emblema: '🌌',
         color: 'text-fuchsia-400',
         colorBadge: 'bg-fuchsia-950/50 border-fuchsia-600/70 text-fuchsia-200 animate-pulse',
-        descripcio: 'Màxim nivell d\'excel·lència i trajectòria en tot 1r d\'ESO.'
+        monedes: 1,
+        descripcio: 'Emblema de màxim rang: Màxim nivell d\'excel·lència i trajectòria en tot 1r d\'ESO. Requereix 3.300 XP per a assolir-lo. Recompensa: 1 CiberCoin!'
     }
 ];
 
@@ -2556,23 +2834,23 @@ const INSIGNIES = [
     { id: 'B5_PRO', nom: 'Bloc 5 PRO', categoria: 'PRO', punts: 0, monedes: 1, imatge: 'assets/insignies/Ins_B5B_ProgramacioPRO.jpg', descripcio: 'Insígnia d\'excel·lència atorgada a l\'alumnat que supere els continguts del Bloc 5 (Pensament Computacional i Programació) amb una qualificació igual o superior a 9. La recepció d\'esta insígnia atorga 1 CiberCoin (moneda digital).' },
 
     // Especials i Mèrits
-    { id: 'ESP_01', nom: 'ESP - Benvingut', categoria: 'ESPECIAL', punts: 0, monedes: 0, imatge: 'assets/insignies/Ins_Esp_01_Benvingut.jpg', descripcio: 'Primera connexió i exploració inicial de la plataforma del curs.' },
-    { id: 'ESP_02', nom: 'ESP - Mentor Digital', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_02_MentorDigital.jpg', descripcio: 'Ajuda solidària i suport tècnic desinteressat a un company o companya a l\'aula.' },
-    { id: 'ESP_03', nom: 'ESP - Velocista Digital', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_03_VelocistaDigital.jpg', descripcio: 'Resolució ràpida de la tasca amb un nivell excel·lent de qualitat i cura.' },
-    { id: 'ESP_04', nom: 'ESP - Explorador de Recursos', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_04_ExploradorRecursos.jpg', descripcio: 'Consulta i aprofitament actiu dels materials i recursos complementaris.' },
-    { id: 'ESP_05', nom: 'ESP - Debugger', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_05_Debugger.jpg', descripcio: 'Detecció, diagnòstic i correcció eficaç d\'errors de programari o maquinari.' },
-    { id: 'ESP_06', nom: 'ESP - Guardonat en Equip', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_06_GuardonatEquip.jpg', descripcio: 'Treball cooperatiu exemplar, respectuós i coordinat a les sessions d\'aula.' },
-    { id: 'ESP_07', nom: 'ESP - Superador', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_07_Superador.jpg', descripcio: 'Constància, perseverança i esperit de superació davant una tasca complexa.' },
-    { id: 'ESP_08', nom: 'ESP - Visitant TIC', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_08_VisitantTIC.jpg', descripcio: 'Participació activa, curiositat i bona iniciativa a les sessions pràctiques.' },
-    { id: 'ESP_09', nom: 'ESP - Scratcher', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_09_Scratcher.jpg', descripcio: 'Bona lògica i creativitat en la resolució d\'algorismes i blocs de programació.' },
-    { id: 'ESP_10', nom: 'ESP - Investigador Expert', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_10_InvestigadorExpert.jpg', descripcio: 'Rigor extrem en la comprovació de fonts, contrast de dades i veracitat a internet.' },
-    { id: 'ESP_11', nom: 'ESP - Presentador', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_11_Presentador.jpg', descripcio: 'Exposició oral clara, entenedora i dinàmica davant la classe.' },
-    { id: 'ESP_12', nom: 'ESP - Busca-Paraules', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_12_BuscaParaules.png', descripcio: 'Habilitat i destresa en l\'ús de paraules clau i operadors booleans de cerca.' },
+    { id: 'ESP_01', nom: 'ESP - Benvingut', categoria: 'ESPECIAL', punts: 0, monedes: 0, imatge: 'assets/insignies/Ins_Esp_01_Benvingut.jpg', descripcio: 'Insígnia especial atorgada per la primera connexió i exploració inicial de la plataforma del curs.' },
+    { id: 'ESP_02', nom: 'ESP - Mentor Digital', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_02_MentorDigital.jpg', descripcio: 'Insígnia especial atorgada quan l\'alumnat ajuda regularment i de manera solidària als companys a fer les tasques una vegada ha acabat la seua faena. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
+    { id: 'ESP_03', nom: 'ESP - Velocista Digital', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_03_VelocistaDigital.jpg', descripcio: 'Insígnia especial atorgada quan l\'alumnat acaba regularment les tasques de forma ràpida, autònoma i amb un nivell excel·lent de qualitat i cura. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
+    { id: 'ESP_04', nom: 'ESP - Explorador de Recursos', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_04_ExploradorRecursos.jpg', descripcio: 'Insígnia especial: Si has vist este missatge has d\'avisar al professor per tal que t\'assigne la insígnia «Explorador de recursos». Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP) i, a més, si eres el primer de la teua classe a descobrir-ho, una CiberCoin extra!' },
+    { id: 'ESP_05', nom: 'ESP - Debugger', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_05_Debugger.jpg', descripcio: 'Insígnia especial atorgada pel professorat a l\'alumnat que detecte, diagnostique o comunique alguna errada als materials i recursos utilitzats durant el curs. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP) i, a més, el primer alumne de la classe a reportar una errada s\'emportarà 1 CiberCoin extra!' },
+    { id: 'ESP_06', nom: 'ESP - Guardonat en Equip', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_06_GuardonatEquip.jpg', descripcio: 'Insígnia especial atorgada pel professorat a l\'alumnat que en les tasques realitzades en equip demostre un treball cooperatiu exemplar, respectuós i coordinat. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
+    { id: 'ESP_07', nom: 'ESP - Superador', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_07_Superador.jpg', descripcio: 'Insígnia especial atorgada quan l\'alumnat fa i supera una tasca opcional proposada a classe, demostrant constància i superació. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
+    { id: 'ESP_08', nom: 'ESP - Visitant TIC', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_08_VisitantTIC.jpg', descripcio: 'Insígnia especial atorgada pel professorat a l\'alumnat que realitze la visita formativa al Museu de la Informàtica de la UPV. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
+    { id: 'ESP_09', nom: 'ESP - Scratcher', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_09_Scratcher.jpg', descripcio: 'Insígnia especial atorgada pel professorat a l\'alumnat que realitze el taller d\'Scratch (a l\'excursió planificada a la UPV o a l\'aula en cas de no fer-se l\'eixida). Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
+    { id: 'ESP_10', nom: 'ESP - Investigador Expert', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_10_InvestigadorExpert.jpg', descripcio: 'Insígnia especial atorgada a l\'alumnat que siga capaç de trobar sense ajuda la resposta a la pregunta 1 o a la pregunta 7 de la pràctica «Coneix La Vall» durant el Bloc de Cerca Web. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP). A més, hi ha 2 CiberCoins en joc per classe: 1 per al primer que responga la pregunta 1 i 1 per al primer que responga la 7 sense ajuda.' },
+    { id: 'ESP_11', nom: 'ESP - Presentador', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_11_Presentador.jpg', descripcio: 'Insígnia especial atorgada a l\'alumnat que realitze una exposició oral clara, entenedora i de bon nivell davant la resta de la classe durant el Bloc de Presentacions Digitals. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
+    { id: 'ESP_12', nom: 'ESP - Busca-Paraules', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_12_BuscaParaules.png', descripcio: 'Insígnia especial atorgada quan l\'alumnat resol i entrega la tasca opcional de la sopa de lletres de conceptes digitals. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
 
     // Kahoots (Podi d'Aula)
-    { id: 'KHT_01', nom: 'KHT - Guanyador de Kahoot', categoria: 'KAHOOT_1', punts: 100, monedes: 1, imatge: 'assets/insignies/ins_kahoot_1.jpg', descripcio: 'Primer lloc (Medalla d\'Or) al repàs competitiu de Kahoot a l\'aula. Atorga 100 XP i 1 CiberCoin.' },
-    { id: 'KHT_02', nom: 'KHT - Plata al Kahoot', categoria: 'KAHOOT_2', punts: 50, monedes: 0, imatge: 'assets/insignies/ins_kahoot_2.jpg', descripcio: 'Segon lloc (Medalla de Plata) al repàs competitiu de Kahoot a l\'aula. Atorga 50 XP.' },
-    { id: 'KHT_03', nom: 'KHT - Bronze al Kahoot', categoria: 'KAHOOT_3', punts: 25, monedes: 0, imatge: 'assets/insignies/ins_kahoot_3.jpg', descripcio: 'Tercer lloc (Medalla de Bronze) al repàs competitiu de Kahoot a l\'aula. Atorga 25 XP.' },
+    { id: 'KHT_01', nom: 'KHT - Guanyador de Kahoot', categoria: 'KAHOOT_1', punts: 100, monedes: 1, imatge: 'assets/insignies/ins_kahoot_1.jpg', descripcio: 'Primer lloc (Medalla d\'Or) a la partida o torneig competitiu de Kahoot a l\'aula. Atorga 100 XP i 1 CiberCoin.' },
+    { id: 'KHT_02', nom: 'KHT - Plata al Kahoot', categoria: 'KAHOOT_2', punts: 50, monedes: 0, imatge: 'assets/insignies/ins_kahoot_2.jpg', descripcio: 'Segon lloc (Medalla de Plata) a la partida o torneig competitiu de Kahoot a l\'aula. Atorga 50 XP.' },
+    { id: 'KHT_03', nom: 'KHT - Bronze al Kahoot', categoria: 'KAHOOT_3', punts: 25, monedes: 0, imatge: 'assets/insignies/ins_kahoot_3.jpg', descripcio: 'Tercer lloc (Medalla de Bronze) a la partida o torneig competitiu de Kahoot a l\'aula. Atorga 25 XP.' },
 
     // Convivència i Incidències d'Aula (Penalitzacions)
     { id: 'EN_01', nom: 'Absent', categoria: 'PENALITZACIO', punts: -50, monedes: 0, imatge: 'assets/insignies/Ins_Neg_05_Absent.jpg', descripcio: 'Falta injustificada o no aprofitament del temps de treball a la sessió.' },
@@ -2745,8 +3023,9 @@ const VIRTUAL_DEMO_STUDENT = {
 
 class AppState {
     constructor() {
-        this.currentView = 'dashboard'; // 'dashboard', 'repte', 'mecanografia', 'ranquing', 'admin'
+        this.currentView = 'dashboard'; // 'dashboard', 'repte', 'mecanografia', 'ranquing', 'admin', 'vitrina', 'tenda'
         this.activeRepteId = null;
+        this._isNavigatingProgrammatically = false;
         this.currentStudent = null;
         this.currentTeacher = null;
         this.isTeacherMode = false;
@@ -2787,8 +3066,14 @@ class AppState {
         this.soundEnabled = localStorage.getItem('rdr_sound') !== 'false';
         sound.setEnabled(this.soundEnabled);
 
+        // Pestanya activa de blocs (per defecte sempre Bloc 1)
+        this.activeBlocTab = 'B1';
+
         // Subscriptors per a reactivitat
         this.listeners = [];
+
+        // Sincronització automàtica de les insígnies oficials atorgades pel professorat (Grups F i G)
+        this.syncOfficialBadges();
 
         // Comprovar sessió prèvia
         this.restoreSession();
@@ -2890,6 +3175,92 @@ class AppState {
         localStorage.setItem('rdr_students', JSON.stringify(clean));
     }
 
+    // Sincronitza les insígnies curriculars oficials atorgades pel professorat als grups de FG i BCE
+    syncOfficialBadges() {
+        if (!Array.isArray(this.students)) return;
+        let modified = false;
+
+        const allOfficials = [...OFFICIAL_FG_BADGES, ...OFFICIAL_BCE_BADGES];
+        allOfficials.forEach(official => {
+            // Cercar si l'alumne ja existeix (per coincidència dels termes clau del nom)
+            const student = this.students.find(s => {
+                if (s.isVirtualDemo) return false;
+                const norm = (s.nomReal || s.alies || '')
+                    .toLowerCase()
+                    .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+                return official.pattern.every(word => norm.includes(word));
+            });
+
+            if (student) {
+                student.insignies = student.insignies || [];
+                let studentModified = false;
+                official.badges.forEach(bId => {
+                    if (!student.insignies.includes(bId)) {
+                        student.insignies.push(bId);
+                        studentModified = true;
+                    }
+                });
+
+                // Assegurar que els punts XP reflecteixen com a mínim les seues insígnies
+                const badgePts = this.getStudentBadgePoints(student);
+                if ((student.punts || 0) < badgePts) {
+                    student.punts = badgePts;
+                    studentModified = true;
+                }
+                if (studentModified) modified = true;
+            } else {
+                // Si encara no està creat a la base de dades local, afegir-lo com a alumne oficial
+                this.students.push({
+                    id: official.id,
+                    nomReal: official.nomReal,
+                    nia: official.nia || ('108220' + official.id.replace('s-fg-', '')),
+                    password: 'ies1234',
+                    pin: '1234',
+                    alies: '',
+                    classeId: official.classeId,
+                    grupId: official.grupId,
+                    avatar: official.avatar || 'robot-1',
+                    onboardingCompletat: false,
+                    punts: official.badges.length * 50,
+                    punts_aules: official.badges.length * 50,
+                    insignies: [...official.badges],
+                    mecaStats: { maxLevel: 0, records: {} }
+                });
+                modified = true;
+            }
+        });
+
+        // Assegurar automàticament les insígnies/emblemes de nivell (N1 fins a N{curLevel}) per a tot l'alumnat
+        this.students.forEach(student => {
+            if (student.isVirtualDemo) return;
+            if (this.ensureLevelBadges(student)) {
+                modified = true;
+            }
+        });
+
+        if (modified) {
+            this.saveStudents();
+        }
+    }
+
+    // Assegura que l'alumne tinga desbloquejats tots els emblemes d'insígnia de nivell (N1 a N{nivell}) segons els seus punts XP
+    ensureLevelBadges(student) {
+        if (!student) return false;
+        student.insignies = student.insignies || [];
+        const pts = student.punts || 0;
+        const curLevel = getLevelForXP(pts).nivell;
+        let modified = false;
+
+        for (let i = 1; i <= curLevel; i++) {
+            const badgeId = `N${i}`;
+            if (!student.insignies.includes(badgeId)) {
+                student.insignies.push(badgeId);
+                modified = true;
+            }
+        }
+        return modified;
+    }
+
     loadProgress() {
         const saved = localStorage.getItem('rdr_progress');
         if (saved) {
@@ -2929,7 +3300,7 @@ class AppState {
         return [
             { id: 'BEN_LLOC', nom: 'Triar lloc a l\'aula', descripcio: 'Tria el teu ordinador o company/a de treball durant una sessió acordada amb el professor.', icona: '🪑', cost_monedes: 1, tipus: 'individual', actiu: true },
             { id: 'BEN_MUSICA', nom: 'Música ambiental de treball', descripcio: 'Proposa una llista de música instrumental o relaxant per a la classe durant el treball autònom.', icona: '🎧', cost_monedes: 1, tipus: 'classe', actiu: true },
-            { id: 'BEN_KAHOOT', nom: 'Proposar un Kahoot de repàs', descripcio: 'Sol·licita una partida especial de Kahoot per a repassar el tema amb tota la classe.', icona: '🏆', cost_monedes: 2, tipus: 'classe', actiu: true },
+            { id: 'BEN_KAHOOT', nom: 'Proposar una partida de Kahoot', descripcio: 'Sol·licita una partida especial de Kahoot amb tota la classe.', icona: '🏆', cost_monedes: 2, tipus: 'classe', actiu: true },
             { id: 'BEN_JOCS', nom: 'Temps extra de jocs educatius', descripcio: 'Gaudeix de 10 minuts de jocs digitals educatius al final de la sessió en acabar la faena.', icona: '🎮', cost_monedes: 2, tipus: 'individual', actiu: true },
             { id: 'BEN_COMODI', nom: 'Comodí de revisió prèvia', descripcio: 'Revisió prèvia ràpida del professor abans d\'entregar una tasca d\'Aules per a polir detalls.', icona: '✨', cost_monedes: 2, tipus: 'individual', actiu: true }
         ];
@@ -3088,7 +3459,10 @@ class AppState {
                 const s = JSON.parse(savedStudent);
                 // Buscar l'estat actualitzat de l'alumne
                 const found = this.students.find(st => st.id === s.id || (st.nia && s.nia && st.nia === s.nia));
-                if (found) this.currentStudent = found;
+                if (found) {
+                    this.currentStudent = found;
+                    this.checkAndAwardLevelCoins(this.currentStudent);
+                }
             } catch(e) {}
         }
         const savedTeacher = localStorage.getItem('rdr_session_teacher');
@@ -3123,6 +3497,7 @@ class AppState {
             const cloudStudents = await supabaseManager.getAlumnes();
             if (Array.isArray(cloudStudents) && cloudStudents.length > 0) {
                 this.students = cloudStudents.filter(s => !s.isVirtualDemo && s.id !== VIRTUAL_DEMO_STUDENT.id);
+                this.syncOfficialBadges();
                 this.saveStudents();
                 // Actualitzar sessió activa d'alumne si n'hi ha (excepte simulació virtual)
                 if (this.currentStudent && !this.currentStudent.isVirtualDemo) {
@@ -3214,9 +3589,14 @@ class AppState {
             const hash = '#/' + view + (repteId ? '/' + repteId : '');
             if (window.location.hash !== hash) {
                 try {
+                    this._isNavigatingProgrammatically = true;
                     window.location.hash = hash;
+                    setTimeout(() => {
+                        this._isNavigatingProgrammatically = false;
+                    }, 120);
                 } catch(e) {
                     console.warn('Error modificant hash:', e);
+                    this._isNavigatingProgrammatically = false;
                 }
             }
         }
@@ -3246,8 +3626,12 @@ class AppState {
 
         // Escolta canvis d'historial (botó arrere/avant del navegador)
         window.addEventListener('hashchange', () => {
+            if (this._isNavigatingProgrammatically) {
+                this._isNavigatingProgrammatically = false;
+                return;
+            }
             const { view, repteId } = parseHash();
-            const validViews = ['dashboard', 'repte', 'mecanografia', 'ranquing', 'admin', 'vitrina'];
+            const validViews = ['dashboard', 'repte', 'mecanografia', 'ranquing', 'admin', 'vitrina', 'tenda'];
             if (validViews.includes(view)) {
                 this.setView(view, repteId, false);
             } else {
@@ -3257,7 +3641,8 @@ class AppState {
 
         // Ruta inicial si hi ha un hash al carregar la pàgina
         const initial = parseHash();
-        if (initial.view && initial.view !== 'dashboard') {
+        const validViews = ['dashboard', 'repte', 'mecanografia', 'ranquing', 'admin', 'vitrina', 'tenda'];
+        if (initial.view && initial.view !== 'dashboard' && validViews.includes(initial.view)) {
             this.currentView = initial.view;
             this.activeRepteId = initial.repteId;
         }
@@ -3420,16 +3805,23 @@ class AppState {
     // GESTIÓ D'INSÍGNIES ACTIVES / AMAGADES (CATÀLEG)
     // -------------------------------------------------------------------------
     loadInactiveBadges() {
-        try {
-            const saved = localStorage.getItem('rdr_inactive_badges');
-            if (saved) {
-                const parsed = JSON.parse(saved);
-                if (Array.isArray(parsed)) return parsed;
+        const isV2 = localStorage.getItem('rdr_inactive_badges_v2');
+        if (isV2) {
+            try {
+                const saved = localStorage.getItem('rdr_inactive_badges');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed)) return parsed;
+                }
+            } catch (e) {
+                console.warn('Error carregant insígnies inactives de localStorage:', e);
             }
-        } catch (e) {
-            console.warn('Error carregant insígnies inactives de localStorage:', e);
         }
-        return [];
+        // Per defecte: ESP_08 (Visitant TIC) i ESP_09 (Scratcher) comencen desactivades de moment
+        const defaults = ['ESP_08', 'ESP_09'];
+        localStorage.setItem('rdr_inactive_badges_v2', 'true');
+        localStorage.setItem('rdr_inactive_badges', JSON.stringify(defaults));
+        return defaults;
     }
 
     saveInactiveBadges() {
@@ -3913,6 +4305,10 @@ class AppState {
         student.punts_aules = this.getStudentBadgePoints(student);
         student.puntsAules = student.punts_aules;
 
+        // Comprovar i atorgar automàticament els emblemes de nivell assolits
+        this.ensureLevelBadges(student);
+        this.checkAndAwardLevelCoins(student);
+
         this.saveStudents();
         if (this.currentStudent && this.currentStudent.id === student.id) {
             this.currentStudent.insignies = [...student.insignies];
@@ -3983,6 +4379,10 @@ class AppState {
         // Sincronitzar punts_aules com a Punts Insígnies per compatibilitat amb Supabase
         student.punts_aules = this.getStudentBadgePoints(student);
         student.puntsAules = student.punts_aules;
+
+        // Comprovar i atorgar automàticament els emblemes de nivell assolits
+        this.ensureLevelBadges(student);
+        this.checkAndAwardLevelCoins(student);
 
         this.saveStudents();
         if (this.currentStudent && this.currentStudent.id === student.id) {
@@ -4066,6 +4466,8 @@ class AppState {
                     supabaseManager.registrarMovimentMonedes(student.id, monedesChange, 'insignia', `Recompensa insígnia en bloc: ${badge.nom}`, badgeId, teacherId);
                 }
                 count++;
+                this.ensureLevelBadges(student);
+                this.checkAndAwardLevelCoins(student);
             } else if (isRevoke && hasBadge) {
                 student.insignies = student.insignies.filter(id => id !== badgeId);
                 if (student.insigniaDestacada === badgeId) {
@@ -4156,11 +4558,9 @@ class AppState {
         this.isTeacherMode = false;
         sound.playClick();
         this.setView('dashboard');
-        if (!student.isVirtualDemo) {
-            setTimeout(() => {
-                window.dispatchEvent(new CustomEvent('check-student-news', { detail: { student } }));
-            }, 400);
-        }
+        setTimeout(() => {
+            window.dispatchEvent(new CustomEvent('check-student-news', { detail: { student } }));
+        }, 400);
         return true;
     }
 
@@ -4181,42 +4581,64 @@ class AppState {
 
     // Comprovar si un repte està obert per a l'alumne actual
     isRepteUnlocked(repteId) {
-        // Reptes universals oberts per defecte (Tour Virtual i Escape Room B1)
-        const universalReptes = ['B1_R0', 'B1_FINAL'];
-        if (universalReptes.includes(repteId)) return true;
+        // En mode professor directe (no en simulació d'alumne), tots els reptes estan oberts per a revisió docent
+        if (this.isTeacherMode && !this.previewStudent) return true;
 
-        if (this.previewStudent) {
-            const classeId = this.previewStudent.classeId || 'BCE';
-            const config = this.classConfig[classeId];
-            if (!config) return false;
+        // Mode simulació d'alumne o sessió d'alumne real
+        const student = this.previewStudent || this.currentStudent;
+        const classeId = student ? student.classeId : 'BCE';
+        const config = this.classConfig[classeId];
+
+        if (config && Array.isArray(config.reptesOberts)) {
             return config.reptesOberts.includes(repteId);
         }
-        if (this.isTeacherMode) return true;
-        const classeId = this.currentStudent ? this.currentStudent.classeId : 'BCE';
-        const config = this.classConfig[classeId];
-        if (!config) return false;
-        return config.reptesOberts.includes(repteId);
+
+        // Fallback de seguretat (si la configuració no s'ha carregat mai)
+        return repteId === 'B1_R0';
     }
 
     // Toggle d'obertura de repte per classe des del panell del professor
     toggleRepteForClass(classeId, repteId) {
-        if (!this.classConfig[classeId]) {
-            this.classConfig[classeId] = { reptesOberts: [], mecanografiaOberta: true };
+        const isAll = classeId === 'TOTES_MEUES' || !classeId;
+        const targetClasses = isAll ? this.getTeacherClassIds() : [classeId];
+
+        // Si és per a totes les classes, determinem si cal tancar o obrir per a totes uniformement
+        let shouldOpen = false;
+        if (isAll) {
+            const allOpen = targetClasses.every(cId => 
+                this.classConfig[cId] && Array.isArray(this.classConfig[cId].reptesOberts) && this.classConfig[cId].reptesOberts.includes(repteId)
+            );
+            shouldOpen = !allOpen;
         }
-        const list = this.classConfig[classeId].reptesOberts;
-        const idx = list.indexOf(repteId);
-        if (idx >= 0) {
-            list.splice(idx, 1);
-        } else {
-            list.push(repteId);
-        }
-        this.saveClassConfig();
-        supabaseManager.saveConfiguracioAula(classeId, list, this.classConfig[classeId].mecanografiaOberta, {
-            mecaMaxLevel: typeof this.classConfig[classeId].mecaMaxLevel === 'number'
-                ? this.classConfig[classeId].mecaMaxLevel
-                : this.mecaMaxUnlockedLevel,
-            botigaOberta: !!this.classConfig[classeId].botigaOberta
+
+        targetClasses.forEach(cId => {
+            if (!this.classConfig[cId]) {
+                this.classConfig[cId] = { reptesOberts: ['B1_R0', 'B1_FINAL'], mecanografiaOberta: false };
+            }
+            let list = this.classConfig[cId].reptesOberts;
+            if (isAll) {
+                if (shouldOpen) {
+                    if (!list.includes(repteId)) list.push(repteId);
+                } else {
+                    list = list.filter(id => id !== repteId);
+                    this.classConfig[cId].reptesOberts = list;
+                }
+            } else {
+                const idx = list.indexOf(repteId);
+                if (idx >= 0) {
+                    list.splice(idx, 1);
+                } else {
+                    list.push(repteId);
+                }
+            }
+            supabaseManager.saveConfiguracioAula(cId, this.classConfig[cId].reptesOberts, this.classConfig[cId].mecanografiaOberta, {
+                mecaMaxLevel: typeof this.classConfig[cId].mecaMaxLevel === 'number'
+                    ? this.classConfig[cId].mecaMaxLevel
+                    : this.mecaMaxUnlockedLevel,
+                botigaOberta: !!this.classConfig[cId].botigaOberta
+            });
         });
+        this.saveClassConfig();
         sound.playClick();
         this.notify();
     }
@@ -4263,6 +4685,7 @@ class AppState {
         if (puntsIncrement > 0) {
             supabaseManager.registrarMovimentPunts(sId, 'web', puntsIncrement, `Repte completat: ${repteId}`, repteId);
         }
+        this.checkAndAwardLevelCoins(this.currentStudent);
 
         sound.playBadge();
         this.notify();
@@ -4318,6 +4741,7 @@ class AppState {
         if (puntsGuanyats > 0) {
             supabaseManager.registrarMovimentPunts(this.currentStudent.id, 'mecanografia', puntsGuanyats, `Mecanografia ${llicoId} (${ppm} PPM, ${precisio}%)`, llicoId);
         }
+        this.checkAndAwardLevelCoins(this.currentStudent);
         sound.playSuccess();
         this.notify();
     }
@@ -4379,6 +4803,38 @@ class AppState {
         );
         this.notify();
         return { ok: true, monedes: student.monedes };
+    }
+
+    // Comprovar i atorgar automàticament 1 CiberCoin per assolir cadascun dels 3 últims nivells (N10, N11 i N12)
+    checkAndAwardLevelCoins(student) {
+        if (!student || student.isVirtualDemo) return 0;
+        const pts = this.getStudentPoints(student);
+        const lvl = getLevelForXP(pts.total);
+        student.nivellsMonedesAtorgades = student.nivellsMonedesAtorgades || [];
+
+        let coinsToAdd = 0;
+        [10, 11, 12].forEach(lvlNum => {
+            if (lvl.nivell >= lvlNum && !student.nivellsMonedesAtorgades.includes(lvlNum)) {
+                student.nivellsMonedesAtorgades.push(lvlNum);
+                coinsToAdd += 1;
+            }
+        });
+
+        if (coinsToAdd > 0) {
+            student.monedes = (student.monedes || 0) + coinsToAdd;
+            student.monedesAcumulades = (student.monedesAcumulades || 0) + coinsToAdd;
+            this.saveStudents();
+            if (this.currentStudent && this.currentStudent.id === student.id) {
+                this.currentStudent.monedes = student.monedes;
+                this.currentStudent.monedesAcumulades = student.monedesAcumulades;
+                this.currentStudent.nivellsMonedesAtorgades = student.nivellsMonedesAtorgades;
+                localStorage.setItem('rdr_session_student', JSON.stringify(this.currentStudent));
+            }
+            supabaseManager.saveAlumne(student);
+            supabaseManager.registrarMovimentMonedes(student.id, coinsToAdd, 'nivell', `Recompensa de rang (Nivell ${lvl.nivell})`, `N${lvl.nivell}`);
+            this.notify();
+        }
+        return coinsToAdd;
     }
 
     // Sol·licitar/adquirir un benefici de la Botiga amb CiberCoins (MAI resta XP)
@@ -4651,23 +5107,23 @@ function renderNavbar() {
 
                 <!-- Botons de navegació principals (1 única paraula per pestanya) -->
                 <div class="hidden md:flex items-center gap-1 bg-slate-900/80 p-1 rounded-2xl border border-slate-800 flex-shrink-0">
-                    <button id="nav-btn-dashboard" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${activeView === 'dashboard' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
+                    <button type="button" id="nav-btn-dashboard" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${activeView === 'dashboard' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
                         🗺️ Reptes
                     </button>
-                    <button id="nav-btn-mecanografia" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${activeView === 'mecanografia' ? 'bg-amber-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
+                    <button type="button" id="nav-btn-mecanografia" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${activeView === 'mecanografia' ? 'bg-amber-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
                         ⌨️ Gimnàs
                     </button>
-                    <button id="nav-btn-ranquing" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${activeView === 'ranquing' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
+                    <button type="button" id="nav-btn-ranquing" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${activeView === 'ranquing' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
                         🏆 Rànquing
                     </button>
-                    <button id="nav-btn-vitrina" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${activeView === 'vitrina' ? 'bg-purple-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
+                    <button type="button" id="nav-btn-vitrina" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${activeView === 'vitrina' ? 'bg-purple-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
                         🏅 Vitrina
                     </button>
-                    <button id="nav-btn-tenda" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${activeView === 'tenda' ? 'bg-amber-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
+                    <button type="button" id="nav-btn-tenda" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${activeView === 'tenda' ? 'bg-amber-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
                         🪙 Tenda
                     </button>
                     ${isTeacher ? `
-                        <button id="nav-btn-admin" class="px-3 py-1.5 rounded-xl text-xs font-black transition-all whitespace-nowrap ${activeView === 'admin' ? 'bg-purple-600 text-white shadow-md' : 'text-purple-300 hover:text-white hover:bg-purple-900/60'}">
+                        <button type="button" id="nav-btn-admin" class="px-3 py-1.5 rounded-xl text-xs font-black transition-all whitespace-nowrap cursor-pointer ${activeView === 'admin' ? 'bg-purple-600 text-white shadow-md' : 'text-purple-300 hover:text-white hover:bg-purple-900/60'}">
                             👨‍🏫 Panell Docent
                         </button>
                     ` : ''}
@@ -4696,17 +5152,45 @@ function renderNavbar() {
 
     // Connectar esdeveniments
     document.getElementById('nav-btn-back')?.addEventListener('click', () => {
+        sound.playClick();
         state.goBack();
     });
-    document.getElementById('nav-brand')?.addEventListener('click', () => state.setView('dashboard'));
-    document.getElementById('nav-btn-dashboard')?.addEventListener('click', () => state.setView('dashboard'));
-    document.getElementById('nav-btn-mecanografia')?.addEventListener('click', () => state.setView('mecanografia'));
-    document.getElementById('nav-btn-ranquing')?.addEventListener('click', () => state.setView('ranquing'));
-    document.getElementById('nav-btn-vitrina')?.addEventListener('click', () => state.setView('vitrina'));
-    document.getElementById('nav-btn-tenda')?.addEventListener('click', () => state.setView('tenda'));
-    document.getElementById('btn-nav-coins')?.addEventListener('click', () => state.setView('tenda'));
-    document.getElementById('btn-nav-level-badge')?.addEventListener('click', () => state.setView('vitrina'));
-    document.getElementById('btn-nav-destacada')?.addEventListener('click', () => state.setView('vitrina'));
+    document.getElementById('nav-brand')?.addEventListener('click', () => {
+        sound.playClick();
+        state.setView('dashboard');
+    });
+    document.getElementById('nav-btn-dashboard')?.addEventListener('click', () => {
+        sound.playClick();
+        state.setView('dashboard');
+    });
+    document.getElementById('nav-btn-mecanografia')?.addEventListener('click', () => {
+        sound.playClick();
+        state.setView('mecanografia');
+    });
+    document.getElementById('nav-btn-ranquing')?.addEventListener('click', () => {
+        sound.playClick();
+        state.setView('ranquing');
+    });
+    document.getElementById('nav-btn-vitrina')?.addEventListener('click', () => {
+        sound.playClick();
+        state.setView('vitrina');
+    });
+    document.getElementById('nav-btn-tenda')?.addEventListener('click', () => {
+        sound.playClick();
+        state.setView('tenda');
+    });
+    document.getElementById('btn-nav-coins')?.addEventListener('click', () => {
+        sound.playClick();
+        state.setView('tenda');
+    });
+    document.getElementById('btn-nav-level-badge')?.addEventListener('click', () => {
+        sound.playClick();
+        state.setView('vitrina');
+    });
+    document.getElementById('btn-nav-destacada')?.addEventListener('click', () => {
+        sound.playClick();
+        state.setView('vitrina');
+    });
 
     document.getElementById('btn-toggle-sound')?.addEventListener('click', () => state.toggleSound());
 
@@ -4751,22 +5235,28 @@ function renderDashboard() {
     const progress = student ? (state.progress[student.id] || {}) : {};
     const lvl = getLevelForXP(student ? student.punts : 0);
 
-    // Determinar dinàmicament el Bloc Actiu (quin té la tasca oberta més recent)
+    // Determinar dinàmicament el Bloc Actiu (per defecte sempre Bloc 1 de moment, com ha demanat el professor)
     const activeBlocId = (() => {
-        for (let i = BLOCS.length - 1; i >= 0; i--) {
-            const b = BLOCS[i];
-            if (b.reptes && b.reptes.some(r => state.isRepteUnlocked(r.id))) {
-                return b.id;
+        // En mode professor o si es consulta la classe, mirar la configuració real d'obertura de reptes de l'aula
+        const classeId = (state.currentStudent && state.currentStudent.classeId) || (state.previewStudent && state.previewStudent.classeId) || 'BCE';
+        const config = state.classConfig ? state.classConfig[classeId] : null;
+        if (config && Array.isArray(config.reptesOberts) && config.reptesOberts.length > 0) {
+            for (let i = BLOCS.length - 1; i >= 0; i--) {
+                const b = BLOCS[i];
+                // Ignorar Tour Virtual i Escape Room de B1 per a determinar el bloc curricular actiu
+                if (b.reptes && b.reptes.some(r => config.reptesOberts.includes(r.id) && r.id !== 'B1_R0' && r.id !== 'B1_FINAL')) {
+                    return b.id;
+                }
             }
         }
         return 'B1';
     })();
 
-    // Pestanya activa de blocs (per defecte el bloc actiu del curs)
+    // Pestanya activa de blocs (per defecte sempre ha d'eixir el Bloc 1 de moment)
     if (!state.activeBlocTab) {
-        state.activeBlocTab = activeBlocId;
+        state.activeBlocTab = 'B1';
     }
-    const currentBlocTab = state.activeBlocTab;
+    const currentBlocTab = state.activeBlocTab || 'B1';
 
     // Càlcul d'estadístiques globals
     let totalReptesCompletats = 0;
@@ -4786,12 +5276,12 @@ function renderDashboard() {
     const tourProg = progress['B1_R0'];
     const escapeProg = progress['B1_FINAL'];
 
-    if (!tourProg || !tourProg.completat) {
+    if ((!tourProg || !tourProg.completat) && state.isRepteUnlocked('B1_R0')) {
         activeRepteHui = bloc1?.reptes.find(r => r.id === 'B1_R0');
         heroBlocTitol = 'Bloc 1: Identitat Digital';
         heroBadgeText = 'Pas 1: Benvinguda (+25 XP)';
         heroButtonText = 'Començar el Tour Virtual 🚀';
-    } else if (!escapeProg || !escapeProg.completat) {
+    } else if ((!escapeProg || !escapeProg.completat) && state.isRepteUnlocked('B1_FINAL')) {
         activeRepteHui = bloc1?.reptes.find(r => r.id === 'B1_FINAL');
         heroBlocTitol = 'Bloc 1: Missió Especial';
         heroBadgeText = 'Pas 2: Escape Room (+50 XP)';
@@ -4803,15 +5293,31 @@ function renderDashboard() {
                 activeRepteHui = blocAct.reptes.find(r => state.isRepteUnlocked(r.id));
             }
         }
+        if (!activeRepteHui) {
+            for (const b of BLOCS) {
+                const candidate = b.reptes?.find(r => state.isRepteUnlocked(r.id) && !(progress[r.id] && progress[r.id].completat));
+                if (candidate) {
+                    activeRepteHui = candidate;
+                    heroBlocTitol = b.titol;
+                    break;
+                }
+            }
+        }
+        if (!activeRepteHui) {
+            for (const b of BLOCS) {
+                const candidate = b.reptes?.find(r => state.isRepteUnlocked(r.id));
+                if (candidate) {
+                    activeRepteHui = candidate;
+                    heroBlocTitol = b.titol;
+                    break;
+                }
+            }
+        }
         if (activeRepteHui) {
-            heroBlocTitol = `${blocAct.titol}`;
-            heroBadgeText = 'Repte Actiu a l\'Aula';
-            heroButtonText = `Començar ${activeRepteHui.titol} 🚀`;
-        } else {
-            heroBlocTitol = 'Bloc 1: Completat!';
-            heroBadgeText = '🏆 Missió Complerta';
-            heroButtonText = 'Revisar l\'Escape Room 🚀';
-            activeRepteHui = bloc1?.reptes.find(r => r.id === 'B1_FINAL');
+            const isCompleted = progress[activeRepteHui.id] && progress[activeRepteHui.id].completat;
+            heroBlocTitol = heroBlocTitol || blocAct.titol;
+            heroBadgeText = isCompleted ? 'Repte Superat (Revisió)' : 'Repte Actiu a l\'Aula';
+            heroButtonText = isCompleted ? 'Revisar Repte ➔' : `Començar ${activeRepteHui.titol} 🚀`;
         }
     }
 
@@ -5117,7 +5623,26 @@ function renderDashboard() {
                             <span>${isRepteHuiCompleted ? 'Revisar Repte ➔' : heroButtonText}</span>
                         </button>
                     </div>
-                ` : ''}
+                ` : `
+                    <div class="mt-6 pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-slate-900/60 border border-slate-800/80 p-4 sm:p-5 rounded-2xl">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-2xl bg-slate-800/90 border border-slate-700/80 flex items-center justify-center text-2xl flex-shrink-0">
+                                🔒
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700">
+                                    Reptes d'aula en pausa
+                                </span>
+                                <h3 class="text-sm sm:text-base font-bold text-slate-300 mt-1">
+                                    L'Escape Room i els reptes estan bloquejats pel docent
+                                </h3>
+                                <p class="text-xs text-slate-400 mt-0.5">
+                                    El professor obrirà l'accés des del panell de control quan siga el moment de començar a classe.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `}
 
                 <!-- Banner Fast-Finisher: Mecanografia -->
                 <div class="mt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-amber-950/20 border border-amber-900/30 p-3 sm:p-4 rounded-2xl">
@@ -5310,9 +5835,10 @@ function renderVitrina() {
             nom: n.nom,
             categoria: 'NIVELL',
             punts: 0,
+            monedes: n.monedes || 0,
             minXP: n.minXP,
             imatge: n.imatge,
-            descripcio: `Assolit automàticament en arribar a ${n.minXP} punts XP acumulats.`,
+            descripcio: n.descripcio || `Assolit automàticament en arribar a ${n.minXP} punts XP acumulats.`,
             esNivell: true,
             nivellNum: n.nivell
         })),
@@ -5335,7 +5861,9 @@ function renderVitrina() {
     const countPlati = collectibleBadges.filter(b => b.categoria === 'PLATINUM').length;
 
     // 2. RENDERITZADOR DE TARGETA INDIVIDUAL D'INSÍGNIA
-    function renderBadgeCard(b) {
+    function renderBadgeCard(b, customOptions = {}) {
+        const opts = (typeof customOptions === 'object' && customOptions !== null) ? customOptions : {};
+        const isLarge = !!opts.isLarge;
         const isUnlocked = unlockedIds.includes(b.id);
         const isDestacada = destacadaId === b.id;
         const isLevel = b.categoria === 'NIVELL';
@@ -5368,13 +5896,58 @@ function renderVitrina() {
             }
         }
 
+        // Monedes en joc per a reptes especials (ESP_04 i ESP_10)
+        const studentClass = student ? student.classeId : (state.currentTeacher?.classes?.[0] || null);
+        const relevantStudents = studentClass ? state.students.filter(s => s.classeId === studentClass) : state.students;
+
+        let coinBountyBadgeHtml = '';
+        let coinBountyPillHtml = '';
+        if (b.id === 'ESP_04') {
+            const hasWinner = relevantStudents.some(s => (s.insignies || []).includes('ESP_04'));
+            if (!hasWinner) {
+                coinBountyPillHtml = `<span class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-amber-500/20 text-yellow-300 border border-amber-500/50 flex items-center gap-0.5 animate-pulse" title="1 CiberCoin per al primer alumne de la classe que la demane!">🪙 1 en joc!</span>`;
+                coinBountyBadgeHtml = `
+                    <div class="absolute -top-2 -right-1 px-1.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-black text-[9px] shadow flex items-center gap-0.5 z-10 animate-bounce" title="Hi ha 1 CiberCoin en joc per a la teua classe!">
+                        🪙 1 en joc
+                    </div>
+                `;
+            } else {
+                coinBountyPillHtml = `<span class="text-[9px] font-bold text-slate-500 flex items-center gap-0.5" title="La CiberCoin ja ha sigut guanyada pel primer alumne de la classe">🪙 Reclamada</span>`;
+            }
+        } else if (b.id === 'ESP_05') {
+            const hasWinner = relevantStudents.some(s => (s.insignies || []).includes('ESP_05'));
+            if (!hasWinner) {
+                coinBountyPillHtml = `<span class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-amber-500/20 text-yellow-300 border border-amber-500/50 flex items-center gap-0.5 animate-pulse" title="1 CiberCoin per al primer alumne de la classe que reporte una errada!">🪙 1 en joc!</span>`;
+                coinBountyBadgeHtml = `
+                    <div class="absolute -top-2 -right-1 px-1.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-black text-[9px] shadow flex items-center gap-0.5 z-10 animate-bounce" title="Hi ha 1 CiberCoin en joc per a qui reporte una errada!">
+                        🪙 1 en joc
+                    </div>
+                `;
+            } else {
+                coinBountyPillHtml = `<span class="text-[9px] font-bold text-slate-500 flex items-center gap-0.5" title="La CiberCoin ja ha sigut guanyada a la teua classe">🪙 Reclamada</span>`;
+            }
+        } else if (b.id === 'ESP_10') {
+            const winnersCount = relevantStudents.filter(s => (s.insignies || []).includes('ESP_10')).length;
+            const remaining = Math.max(0, 2 - winnersCount);
+            if (remaining > 0) {
+                coinBountyPillHtml = `<span class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-amber-500/20 text-yellow-300 border border-amber-500/50 flex items-center gap-0.5 animate-pulse" title="${remaining} CiberCoins en joc (Pregunta 1 i Pregunta 7)!">🪙 ${remaining === 2 ? '🪙 2 en joc!' : '1 en joc!'}</span>`;
+                coinBountyBadgeHtml = `
+                    <div class="absolute -top-2 -right-1 px-1.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-black text-[9px] shadow flex items-center gap-0.5 z-10 animate-bounce" title="Hi ha 2 CiberCoins en joc per classe (Pregunta 1 i Pregunta 7)!">
+                        ${remaining === 2 ? '🪙🪙 2 en joc' : '🪙 1 en joc'}
+                    </div>
+                `;
+            } else {
+                coinBountyPillHtml = `<span class="text-[9px] font-bold text-slate-500 flex items-center gap-0.5" title="Les 2 CiberCoins ja han sigut reclamades a la classe">🪙 Reclamades</span>`;
+            }
+        }
+
         return `
-            <div data-badge-click="${b.id}" class="card-insignia cursor-pointer relative p-3 sm:p-4 rounded-2xl border transition-all duration-300 flex flex-col justify-between hover:scale-[1.03] shadow-lg ${cardBg} ${cardBorder} ${auraEffect}">
+            <div data-badge-click="${b.id}" class="card-insignia cursor-pointer relative ${isLarge ? 'p-3.5 sm:p-5' : 'p-3 sm:p-4'} rounded-2xl border transition-all duration-300 flex flex-col justify-between hover:scale-[1.03] shadow-lg ${cardBg} ${cardBorder} ${auraEffect}">
                 ${isDestacada ? `
                     <div class="absolute -top-2.5 -right-2 px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-black text-[9px] shadow-md flex items-center gap-1 z-10 animate-pulse">
                         <span>⭐</span> Destacada
                     </div>
-                ` : ''}
+                ` : coinBountyBadgeHtml}
 
                 ${isLevel ? `
                     <div class="mb-2 flex items-center justify-between">
@@ -5389,7 +5962,7 @@ function renderVitrina() {
 
                 <div>
                     <!-- Emblema de la Insígnia -->
-                    <div class="relative w-full aspect-square max-w-[110px] sm:max-w-[125px] mx-auto mb-2 flex items-center justify-center">
+                    <div class="relative w-full aspect-square ${isLarge ? 'max-w-[125px] sm:max-w-[145px]' : 'max-w-[110px] sm:max-w-[125px]'} mx-auto mb-2 flex items-center justify-center">
                         <img 
                             src="${b.imatge}" 
                             alt="${b.nom}" 
@@ -5399,7 +5972,7 @@ function renderVitrina() {
                         />
                         ${!isUnlocked ? `
                             <div class="absolute inset-0 rounded-2xl flex items-center justify-center bg-slate-950/50 backdrop-blur-[1px]">
-                                <span class="text-2xl filter drop-shadow">🔒</span>
+                                <span class="${isLarge ? 'text-3xl' : 'text-2xl'} filter drop-shadow">🔒</span>
                             </div>
                         ` : ''}
                     </div>
@@ -5410,13 +5983,15 @@ function renderVitrina() {
                             ${badgeIcon} ${isLevel ? 'RANG' : b.categoria}
                         </span>
                         ${isLevel ? `
-                            <span class="text-[10px] font-black text-indigo-300 whitespace-nowrap">
-                                ${b.minXP != null ? `${b.minXP} XP` : '0 XP'}
+                            <span class="text-[10px] font-black text-indigo-300 whitespace-nowrap flex items-center gap-1">
+                                <span>${b.minXP != null ? `${b.minXP} XP` : '0 XP'}</span>
+                                ${b.monedes ? `<span class="text-yellow-300 font-black bg-amber-500/20 px-1 py-0.5 rounded border border-amber-500/30">🪙+${b.monedes}</span>` : ''}
                             </span>
-                        ` : (b.punts !== 0 || b.monedes ? `
+                        ` : (b.punts !== 0 || b.monedes || coinBountyPillHtml ? `
                             <span class="text-[10px] font-black ${b.punts > 0 ? 'text-amber-400' : (b.punts < 0 ? 'text-rose-400' : 'text-yellow-400')} whitespace-nowrap flex items-center gap-1">
                                 ${b.punts > 0 ? `+${b.punts} XP` : (b.punts < 0 ? `${b.punts} XP` : '')}
                                 ${b.monedes ? `<span class="text-yellow-300">🪙+${b.monedes}</span>` : ''}
+                                ${coinBountyPillHtml}
                             </span>
                         ` : '')}
                     </div>
@@ -5449,14 +6024,14 @@ function renderVitrina() {
         `;
     }
 
-    // 3. ORGANITZACIÓ PER FILES I SECCIONS DEMANADES
-    // Fila 1: Platí (soles en una fila)
+    // 3. ORGANITZACIÓ PER SECCIONS DE LA VITRINA
+    // Secció Platí
     const platiList = collectibleBadges.filter(b => b.categoria === 'PLATINUM');
 
-    // Després 2 files en les de nivells (N1 a N12 -> 2 files de 6)
+    // Secció Nivells (N1 a N12)
     const nivellsList = collectibleBadges.filter(b => b.categoria === 'NIVELL');
 
-    // Després les 10 de Blocs (5 Superats a la fila superior + 5 PRO a la fila inferior)
+    // Secció Blocs (Superats i PRO)
     const blocOkIds = ['B1_OK', 'B2_OK', 'B3_OK', 'B4_OK', 'B5_OK'];
     const blocProIds = ['B1_PRO', 'B2_PRO', 'B3_PRO', 'B4_PRO', 'B5_PRO'];
     const blocOkBadges = blocOkIds.map(id => collectibleBadges.find(b => b.id === id)).filter(Boolean);
@@ -5469,13 +6044,13 @@ function renderVitrina() {
         }
     });
 
-    // Començant en una fila nova totes les curriculars (28 activitats)
+    // Secció Curriculars (activitats i reptes)
     const curricularsList = collectibleBadges.filter(b => b.categoria === 'ACTIVITAT');
 
-    // Una fila nova per a les especials (12 insígnies)
+    // Secció Especials
     const especialsList = collectibleBadges.filter(b => b.categoria === 'ESPECIAL');
 
-    // Una fila nova per a les de Kahoot (3 insígnies de podi)
+    // Secció Kahoot
     const kahootsList = collectibleBadges.filter(b => b.categoria && b.categoria.startsWith('KAHOOT'));
 
     // Filtre d'ajuda
@@ -5504,7 +6079,7 @@ function renderVitrina() {
                         <span class="text-xl">💎</span>
                         <div>
                             <h3 class="text-base sm:text-lg font-black text-cyan-200">Trofeu Màxim: Platí (100% del Curs)</h3>
-                            <p class="text-[11px] sm:text-xs text-slate-400">Fila única: màxim guardó per assolir tots els mèrits curriculars, nivells i especials actius.</p>
+                            <p class="text-[11px] sm:text-xs text-slate-400">Màxim guardó d'excel·lència per assolir el 100% de les insígnies actives del curs.</p>
                         </div>
                     </div>
                     <span class="text-xs font-black px-2.5 py-1 rounded-full bg-cyan-950 border border-cyan-500/50 text-cyan-300">
@@ -5532,7 +6107,7 @@ function renderVitrina() {
                         <span class="text-xl">👑</span>
                         <div>
                             <h3 class="text-base sm:text-lg font-black text-indigo-200">Nivells de Rang (1 a 12)</h3>
-                            <p class="text-[11px] sm:text-xs text-slate-400">Escala oficial d'experiència XP del curs organitzada en 2 files de 6 nivells.</p>
+                            <p class="text-[11px] sm:text-xs text-slate-400">Escala de rang i progressió d'experiència (XP) al llarg del curs. Els 3 últims nivells (N10 a N12) atorguen 1 CiberCoin!</p>
                         </div>
                     </div>
                     <span class="text-xs font-black px-2.5 py-1 rounded-full bg-indigo-950 border border-indigo-500/50 text-indigo-300">
@@ -5558,7 +6133,7 @@ function renderVitrina() {
                         <span class="text-xl">🥇</span>
                         <div>
                             <h3 class="text-base sm:text-lg font-black text-amber-200">Insígnies de Superació de Blocs (10)</h3>
-                            <p class="text-[11px] sm:text-xs text-slate-400">Començant en fila pròpia: fila superior de Blocs Superats (nota ≥ 5) i fila inferior d'excel·lència PRO (nota ≥ 9, 1 CiberCoin).</p>
+                            <p class="text-[11px] sm:text-xs text-slate-400">Reconeixement de superació de continguts (nota ≥ 5) i excel·lència PRO (nota ≥ 9, 1 CiberCoin).</p>
                         </div>
                     </div>
                     <span class="text-xs font-black px-2.5 py-1 rounded-full bg-amber-950 border border-amber-500/50 text-amber-300">
@@ -5584,7 +6159,7 @@ function renderVitrina() {
                         <span class="text-xl">🔵</span>
                         <div>
                             <h3 class="text-base sm:text-lg font-black text-blue-200">Reptes i Activitats Curriculars (${displayCurriculars.length})</h3>
-                            <p class="text-[11px] sm:text-xs text-slate-400">Començant en una fila nova: totes les tasques i activitats dels Blocs 1 a 5 (Aules i Escape Room).</p>
+                            <p class="text-[11px] sm:text-xs text-slate-400">Tasques, activitats d'Aules i reptes pràctics dels Blocs 1 a 5.</p>
                         </div>
                     </div>
                     <span class="text-xs font-black px-2.5 py-1 rounded-full bg-blue-950 border border-blue-500/50 text-blue-300">
@@ -5598,11 +6173,28 @@ function renderVitrina() {
         `;
     }
 
-    // Secció 5: Especials (12 en fila nova)
+    // Secció 5: Especials (Tamany i columnes adaptatius segons el nombre d'actives)
     let especialsSectionHtml = '';
     const displayEspecials = filterGroup(especialsList);
     if (shouldShow('especials') && displayEspecials.length > 0) {
         const countUnlocked = displayEspecials.filter(b => unlockedIds.includes(b.id)).length;
+        const totalActiveEspecials = especialsList.length;
+
+        // Configuració dinàmica: si hi ha <= 10 actives (com ara que n'hi ha 10), 5 per fila en 2 files i targetes més amples; si en són 11 o 12+, 6 per fila.
+        let especialsGridClass = 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6';
+        let isSpecialLarge = false;
+
+        if (totalActiveEspecials <= 5) {
+            especialsGridClass = 'grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-5 max-w-5xl mx-auto';
+            isSpecialLarge = true;
+        } else if (totalActiveEspecials <= 10) {
+            especialsGridClass = 'grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-5';
+            isSpecialLarge = true;
+        } else {
+            especialsGridClass = 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6';
+            isSpecialLarge = false;
+        }
+
         especialsSectionHtml = `
             <section class="mb-10">
                 <div class="flex items-center justify-between border-b border-purple-500/30 pb-3 mb-4">
@@ -5610,15 +6202,15 @@ function renderVitrina() {
                         <span class="text-xl">🟣</span>
                         <div>
                             <h3 class="text-base sm:text-lg font-black text-purple-200">Insígnies Especials de Mèrit (${displayEspecials.length})</h3>
-                            <p class="text-[11px] sm:text-xs text-slate-400">Començant en una fila nova: reconeixements individuals per treball cooperatiu, mentoria, perseverança i netiqueta.</p>
+                            <p class="text-[11px] sm:text-xs text-slate-400">Reconeixements per actitud, treball cooperatiu, mentoria, perseverança i iniciativa TIC.</p>
                         </div>
                     </div>
                     <span class="text-xs font-black px-2.5 py-1 rounded-full bg-purple-950 border border-purple-500/50 text-purple-300">
                         ${countUnlocked} / ${displayEspecials.length}
                     </span>
                 </div>
-                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-4">
-                    ${displayEspecials.map(renderBadgeCard).join('')}
+                <div class="grid ${especialsGridClass} gap-3 sm:gap-4">
+                    ${displayEspecials.map(b => renderBadgeCard(b, { isLarge: isSpecialLarge })).join('')}
                 </div>
             </section>
         `;
@@ -5635,8 +6227,8 @@ function renderVitrina() {
                     <div class="flex items-center gap-2.5">
                         <span class="text-xl">🏆</span>
                         <div>
-                            <h3 class="text-base sm:text-lg font-black text-yellow-200">Podi de Repàs Kahoot</h3>
-                            <p class="text-[11px] sm:text-xs text-slate-400">Començant en una fila nova: medalles oficials d'aula (Or, Plata i Bronze) obtingudes als tornejos Kahoot.</p>
+                            <h3 class="text-base sm:text-lg font-black text-yellow-200">Podi Kahoot</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400">Medalles oficials de podi (Or, Plata i Bronze) obtingudes a les partides i tornejos de Kahoot a l'aula.</p>
                         </div>
                     </div>
                     <span class="text-xs font-black px-2.5 py-1 rounded-full bg-yellow-950 border border-yellow-500/50 text-yellow-300">
@@ -5932,6 +6524,58 @@ function showBadgeDetailModal(badge, isUnlocked, isDestacada) {
         badgePill = 'bg-indigo-950/90 text-indigo-200 border-indigo-400/60';
     }
 
+    const activeStudentClass = state.currentStudent ? state.currentStudent.classeId : (state.currentTeacher?.classes?.[0] || null);
+    const relevantStudentsModal = activeStudentClass ? state.students.filter(s => s.classeId === activeStudentClass) : state.students;
+
+    let specialBountyModalHtml = '';
+    if (badge.id === 'ESP_04') {
+        const hasWinner = relevantStudentsModal.some(s => (s.insignies || []).includes('ESP_04'));
+        specialBountyModalHtml = `
+            <div class="p-3 rounded-2xl ${hasWinner ? 'bg-slate-950/80 border-slate-800 text-slate-400' : 'bg-amber-950/50 border-amber-500/60 text-amber-300'} border text-xs mb-4 flex items-center gap-2.5 text-left">
+                <span class="text-2xl shrink-0">🪙</span>
+                <div>
+                    <strong class="text-white block font-black mb-0.5">Premi Especial: 1 CiberCoin per al primer alumne</strong>
+                    <p class="text-[11px] leading-tight">
+                        ${hasWinner 
+                            ? '⚠️ La CiberCoin d\'este repte ja ha sigut atorgada al primer alumne de la teua classe. Rebràs els 50 XP en demanar la insígnia!' 
+                            : '✨ <strong>CiberCoin encara en joc!</strong> El primer alumne de la classe que demane la insígnia s\'emportarà 1 CiberCoin extra!'}
+                    </p>
+                </div>
+            </div>
+        `;
+    } else if (badge.id === 'ESP_05') {
+        const hasWinner = relevantStudentsModal.some(s => (s.insignies || []).includes('ESP_05'));
+        specialBountyModalHtml = `
+            <div class="p-3 rounded-2xl ${hasWinner ? 'bg-slate-950/80 border-slate-800 text-slate-400' : 'bg-amber-950/50 border-amber-500/60 text-amber-300'} border text-xs mb-4 flex items-center gap-2.5 text-left">
+                <span class="text-2xl shrink-0">🪙</span>
+                <div>
+                    <strong class="text-white block font-black mb-0.5">Premi Especial: 1 CiberCoin per al primer alumne</strong>
+                    <p class="text-[11px] leading-tight">
+                        ${hasWinner 
+                            ? '⚠️ La CiberCoin d\'este repte ja ha sigut atorgada al primer alumne de la teua classe que va detectar una errada. Rebràs els 50 XP en aconseguir la insígnia!' 
+                            : '✨ <strong>CiberCoin encara en joc!</strong> El primer alumne de la classe que detecte i reporte una errada als materials guanyarà 1 CiberCoin extra!'}
+                    </p>
+                </div>
+            </div>
+        `;
+    } else if (badge.id === 'ESP_10') {
+        const winnersCount = relevantStudentsModal.filter(s => (s.insignies || []).includes('ESP_10')).length;
+        const remaining = Math.max(0, 2 - winnersCount);
+        specialBountyModalHtml = `
+            <div class="p-3 rounded-2xl ${remaining === 0 ? 'bg-slate-950/80 border-slate-800 text-slate-400' : 'bg-amber-950/50 border-amber-500/60 text-amber-300'} border text-xs mb-4 flex items-center gap-2.5 text-left">
+                <span class="text-2xl shrink-0">🪙🪙</span>
+                <div>
+                    <strong class="text-white block font-black mb-0.5">Premi Especial: 2 CiberCoins en joc (P1 i P7)</strong>
+                    <p class="text-[11px] leading-tight">
+                        ${remaining > 0 
+                            ? `✨ <strong>Hi ha ${remaining} CiberCoin${remaining > 1 ? 's' : ''} en joc!</strong> (1 per a qui trobe la resposta a la P1 i 1 per a qui trobe la P7 sense ajuda).` 
+                            : '⚠️ Les 2 CiberCoins ja han sigut reclamades a la teua classe. Igualment rebràs els 50 XP en superar-ho!'}
+                    </p>
+                </div>
+            </div>
+        `;
+    }
+
     container.innerHTML = `
         <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in">
             <div class="bg-slate-900 border ${isLevel ? 'border-indigo-400/80' : catStyle.colorVora} rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative text-slate-100">
@@ -5955,7 +6599,10 @@ function showBadgeDetailModal(badge, isUnlocked, isDestacada) {
                     
                     <div class="flex items-center justify-center gap-3 text-xs font-bold mb-4">
                         ${isLevel ? `
-                            <span class="text-indigo-300 font-black">👑 Requereix ${badge.minXP != null ? badge.minXP : 0} XP Acumulats</span>
+                            <span class="text-indigo-300 font-black flex items-center gap-1.5">
+                                <span>👑 Requereix ${badge.minXP != null ? badge.minXP : 0} XP Acumulats</span>
+                                ${badge.monedes ? `<span class="text-yellow-300 font-extrabold bg-amber-500/20 px-2 py-0.5 rounded-full border border-amber-500/40">🪙 +${badge.monedes} CiberCoin</span>` : ''}
+                            </span>
                         ` : (badge.punts !== 0 || badge.monedes ? `
                             <span class="${badge.punts > 0 ? 'text-amber-400' : (badge.punts < 0 ? 'text-rose-400' : 'text-yellow-400')} flex items-center gap-1.5">
                                 ${badge.punts > 0 ? `+${badge.punts} XP Recompensa` : (badge.punts < 0 ? `${badge.punts} XP` : '')}
@@ -5967,6 +6614,8 @@ function showBadgeDetailModal(badge, isUnlocked, isDestacada) {
                             ${isUnlocked ? '✓ Aconseguida' : '🔒 Pendent d\'aconseguir'}
                         </span>
                     </div>
+
+                    ${specialBountyModalHtml}
 
                     <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800/80 text-left mb-6">
                         <h5 class="text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1.5">Descripció i Criteris d'Aules:</h5>
@@ -6054,8 +6703,8 @@ function renderTenda() {
         },
         {
             id: 'BEN_KAHOOT',
-            nom: 'Proposar un Kahoot de repàs',
-            descripcio: 'Sol·licita una partida especial de Kahoot per a repassar el tema amb tota la classe.',
+            nom: 'Proposar una partida de Kahoot',
+            descripcio: 'Sol·licita una partida especial de Kahoot amb tota la classe.',
             icona: '🏆',
             cost: 2,
             tipus: 'Col·lectiu'
@@ -6211,7 +6860,7 @@ function renderTenda() {
                 <h3 class="text-base font-black text-white flex items-center gap-2 mb-3">
                     <span>💡</span> Com s'aconsegueixen les CiberCoins a classe?
                 </h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 text-xs">
                     <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800/80 flex flex-col justify-between">
                         <div>
                             <span class="text-lg mb-1 block">🥇</span>
@@ -6226,7 +6875,25 @@ function renderTenda() {
                             <span class="text-lg mb-1 block">🏆</span>
                             <strong class="text-white block mb-1">Medalla d'Or al Kahoot (+1 🪙)</strong>
                             <p class="text-slate-400 text-[11px] leading-snug">
-                                Guanyar el 1r lloc al Kahoot competitiu de repàs a l'aula atorga la insígnia d'Or i 1 CiberCoin de prestigi.
+                                Guanyar el 1r lloc a una partida competitiva de Kahoot a l'aula atorga la insígnia d'Or i 1 CiberCoin de prestigi.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800/80 flex flex-col justify-between">
+                        <div>
+                            <span class="text-lg mb-1 block">👑</span>
+                            <strong class="text-white block mb-1">3 Últims Nivells N10-N12 (+1 🪙)</strong>
+                            <p class="text-slate-400 text-[11px] leading-snug">
+                                Aconseguir els 3 rangs més alts del curs (N10 Arquitecte de Sistemes - 2.600 XP, N11 Ciberguardià Digital - 2.950 XP i N12 Llegenda Digital - 3.300 XP) recompensa amb 1 CiberCoin en cadascun.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800/80 flex flex-col justify-between">
+                        <div>
+                            <span class="text-lg mb-1 block">🔍</span>
+                            <strong class="text-white block mb-1">Bounties i Reptes Secrets (+1 🪙)</strong>
+                            <p class="text-slate-400 text-[11px] leading-snug">
+                                Ser el 1r a explorar la vitrina, avisar d'errades als materials (Debugger) o trobar respostes secretes a la xarxa atorga 1 CiberCoin extra.
                             </p>
                         </div>
                     </div>
@@ -6236,15 +6903,6 @@ function renderTenda() {
                             <strong class="text-white block mb-1">Trofeu Platí 100% (+3 🪙)</strong>
                             <p class="text-slate-400 text-[11px] leading-snug">
                                 L'alumnat d'excel·lència que desbloquege tots els mèrits del curs rebrà el Trofeu Platí i 3 valuoses monedes.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800/80 flex flex-col justify-between">
-                        <div>
-                            <span class="text-lg mb-1 block">🌟</span>
-                            <strong class="text-white block mb-1">Mèrits i Ajuda Cooperativa</strong>
-                            <p class="text-slate-400 text-[11px] leading-snug">
-                                El professor pot atorgar monedes puntuals per conducta exemplar, suport tècnic als companys i lideratge positiu.
                             </p>
                         </div>
                     </div>
@@ -6292,6 +6950,13 @@ function renderRepteEngine() {
     }
 
     if (!currentRepte) {
+        state.setView('dashboard');
+        return;
+    }
+
+    // Comprovar si el repte està obert per a l'alumne actual (o mode professor)
+    if (!state.isRepteUnlocked(repteId)) {
+        sound.playError();
         state.setView('dashboard');
         return;
     }
@@ -7375,13 +8040,13 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                                 <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
                                     <div class="flex items-center gap-2">
                                         <span class="text-base">🏆</span>
-                                        <span class="text-xs font-bold text-white">Proposar un Kahoot especial de repàs</span>
+                                        <span class="text-xs font-bold text-white">Proposar una partida especial de Kahoot</span>
                                     </div>
                                     <span class="px-2 py-0.5 rounded-lg bg-amber-950 text-amber-300 font-black text-xs border border-amber-600">🪙 2 monedes</span>
                                 </div>
                             </div>
                             <p class="text-[10px] text-amber-300/80 mt-2 text-center">
-                                ⭐ Les monedes són poques i preuades. S'aconsegueixen d'una en una (Blocs PRO, Kahoot Or, Platí) i els beneficis costen 1 o 2!
+                                ⭐ Les monedes són poques i preuades. S'aconsegueixen d'una en una (Blocs PRO, Kahoot Or, 3 últims nivells N10-N12, reptes especials i Trofeu Platí) i els beneficis costen 1 o 2!
                             </p>
                         </div>
                     </div>
@@ -7909,37 +8574,98 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
         }).join('');
         const isMenusDone = menusCorrectCount === menusList.length;
 
-        // Dreceres de teclat
+        // Dreceres de teclat (Estació 3: Emparellar interactiu)
         const dreceresKey = `rdr_escape_dreceres_${studentId}`;
         let currentDreceres = {};
         try { currentDreceres = JSON.parse(localStorage.getItem(dreceresKey) || '{}'); } catch(e) {}
 
         const dreceresList = f2Data.dreceresTeclat?.parelles || [];
-        let dreceresCorrectCount = 0;
-        const dreceresHtml = dreceresList.map((d, dIdx) => {
-            const chosen = currentDreceres[dIdx];
-            const isCorrect = chosen === d.funcio;
-            if (isCorrect) dreceresCorrectCount++;
+        const shuffledFuncs = [
+            { funcio: 'Desfer l\'última acció si m\'equivoque', drecera: 'Ctrl + Z' },
+            { funcio: 'Apegar / Pegar allò que hem copiat', drecera: 'Ctrl + V' },
+            { funcio: 'Tallar (llevar d\'un lloc per a moure\'l a un altre)', drecera: 'Ctrl + X' },
+            { funcio: 'Copiar el text o imatge seleccionat', drecera: 'Ctrl + C' }
+        ];
 
-            return `
-                <div class="p-3.5 rounded-2xl bg-slate-900/80 border ${isCorrect ? 'border-emerald-500/60 bg-emerald-950/20' : 'border-slate-800'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="flex items-center gap-2">
-                        <kbd class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-600 text-amber-300 font-mono text-xs font-black shadow-sm">${d.drecera}</kbd>
-                        <span class="text-xs text-slate-300 font-semibold">${d.funcio}</span>
+        let dreceresCorrectCount = 0;
+        dreceresList.forEach(p => {
+            if (currentDreceres[p.drecera] === p.funcio) {
+                dreceresCorrectCount++;
+            }
+        });
+        const isDreceresDone = dreceresCorrectCount === dreceresList.length;
+
+        const dreceresKeysHtml = dreceresList.map(p => {
+            const isMatched = currentDreceres[p.drecera] === p.funcio;
+            if (isMatched) {
+                return `
+                    <div class="p-3 rounded-xl bg-emerald-950/70 border border-emerald-500/80 text-emerald-200 text-xs font-bold flex items-center justify-between shadow-sm">
+                        <span class="flex items-center gap-2">
+                            <kbd class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-emerald-500/70 text-emerald-300 font-mono text-xs font-black shadow-inner">${p.drecera}</kbd>
+                            <span class="text-[11px] text-emerald-300/90 font-medium">Emparellada</span>
+                        </span>
+                        <span class="text-emerald-400 font-black text-sm">✓</span>
                     </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        ${isCorrect ? `
-                            <span class="text-xs font-bold text-emerald-400 bg-emerald-950 border border-emerald-700/60 px-3 py-1 rounded-xl">✓ Associat</span>
-                        ` : `
-                            <button data-drecera-idx="${dIdx}" class="btn-drecera-confirm text-xs px-3 py-1.5 rounded-xl bg-blue-600/30 border border-blue-500/50 text-blue-300 hover:bg-blue-600 hover:text-white transition font-bold">
-                                Clica per a confirmar
-                            </button>
-                        `}
+                `;
+            } else {
+                return `
+                    <button type="button" data-drecera-key="${p.drecera}" class="btn-drecera-key w-full p-3 rounded-xl bg-slate-900 border border-slate-700 hover:border-amber-400 text-left transition flex items-center justify-between cursor-pointer group">
+                        <kbd class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-600 text-amber-300 font-mono text-xs font-black shadow-sm group-hover:bg-slate-700">${p.drecera}</kbd>
+                        <span class="text-[11px] text-slate-400 font-bold group-hover:text-amber-300 transition flex items-center gap-1">
+                            <span class="drecera-status-text">Tria funció</span>
+                            <span>➔</span>
+                        </span>
+                    </button>
+                `;
+            }
+        }).join('');
+
+        const dreceresFuncsHtml = shuffledFuncs.map(f => {
+            const isMatched = currentDreceres[f.drecera] === f.funcio;
+            if (isMatched) {
+                return `
+                    <div class="p-3 rounded-xl bg-emerald-950/70 border border-emerald-500/80 text-emerald-200 text-xs font-bold flex items-center justify-between shadow-sm">
+                        <span class="text-xs text-emerald-200">${f.funcio}</span>
+                        <span class="text-emerald-400 font-black text-sm ml-2 shrink-0">✓</span>
+                    </div>
+                `;
+            } else {
+                return `
+                    <button type="button" data-drecera-func="${f.funcio}" data-expected-key="${f.drecera}" class="btn-drecera-func w-full p-3 rounded-xl bg-slate-900 border border-slate-700 hover:border-blue-400 text-left text-xs font-semibold text-slate-200 transition cursor-pointer hover:bg-slate-800">
+                        ${f.funcio}
+                    </button>
+                `;
+            }
+        }).join('');
+
+        const dreceresHtml = `
+            <div class="space-y-3">
+                <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800 text-[11px] text-amber-300/90 font-medium flex items-center gap-2">
+                    <span>💡</span>
+                    <span>Clica primer sobre una drecera (a l'esquerra) i després sobre la seua funció corresponent (a la dreta):</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    <div class="space-y-2">
+                        <div class="text-[10px] font-black uppercase tracking-wider text-slate-400 px-1">Combinació de Tecles</div>
+                        ${dreceresKeysHtml}
+                    </div>
+                    <div class="space-y-2">
+                        <div class="text-[10px] font-black uppercase tracking-wider text-slate-400 px-1">Funció / Acció de Word</div>
+                        ${dreceresFuncsHtml}
                     </div>
                 </div>
-            `;
-        }).join('');
-        const isDreceresDone = dreceresCorrectCount === dreceresList.length;
+                ${isDreceresDone ? `
+                    <div class="mt-2 p-2.5 rounded-xl bg-emerald-950/60 border border-emerald-500/60 text-emerald-300 text-xs font-bold flex items-center justify-between">
+                        <span>🎉 Totes les 4 dreceres de teclat emparellades correctament!</span>
+                        <button type="button" id="btn-reset-dreceres" class="text-[10px] text-emerald-400 hover:text-white underline cursor-pointer">Reiniciar</button>
+                    </div>
+                ` : (dreceresCorrectCount > 0 ? `
+                    <div class="flex justify-end">
+                        <button type="button" id="btn-reset-dreceres" class="text-[11px] text-slate-400 hover:text-amber-300 underline cursor-pointer">Reiniciar dreceres</button>
+                    </div>
+                ` : '')}
+            </div>
+        `;
 
         // Noms de fitxers
         const bonesKey = `rdr_escape_bones_${studentId}`;
@@ -8008,11 +8734,16 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
 
                 <!-- 3. Dreceres de Teclat -->
                 <div class="p-5 rounded-2xl bg-slate-950 border border-slate-800">
-                    <h4 class="text-sm font-black text-white mb-1.5">${f2Data.dreceresTeclat?.titol}</h4>
-                    <p class="text-xs text-slate-400 mb-3.5">${f2Data.dreceresTeclat?.instruccions}</p>
-                    <div class="space-y-2.5">
-                        ${dreceresHtml}
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <div>
+                            <h4 class="text-sm font-black text-white">${f2Data.dreceresTeclat?.titol}</h4>
+                            <p class="text-xs text-slate-400">${f2Data.dreceresTeclat?.instruccions}</p>
+                        </div>
+                        <span class="text-xs font-black px-2.5 py-1 rounded-full ${isDreceresDone ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-amber-400 border border-slate-700'}">
+                            ${dreceresCorrectCount} / 4 Parelles
+                        </span>
                     </div>
+                    ${dreceresHtml}
                 </div>
 
                 <!-- 4. Bones pràctiques -->
@@ -8044,7 +8775,7 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
 
     // --- FASE 3: EL GRAN CLASSIFICADOR ---
     else if (activePhase === 3) {
-        // HW vs SW
+        // 1. HW vs SW
         const hwKey = `rdr_escape_hw_${studentId}`;
         let currentHw = {};
         try { currentHw = JSON.parse(localStorage.getItem(hwKey) || '{}'); } catch(e) {}
@@ -8060,10 +8791,10 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                 <div class="p-3 rounded-xl bg-slate-900 border ${isCorrect ? 'border-emerald-500/60' : 'border-slate-800'} flex items-center justify-between gap-2">
                     <span class="text-xs font-bold text-slate-200">${item.nom}</span>
                     <div class="flex items-center gap-1.5 shrink-0">
-                        <button data-hw-idx="${idx}" data-hw-val="Hardware (Físic)" class="btn-hw-opt text-[11px] font-bold px-2.5 py-1 rounded-lg border transition ${chosen === 'Hardware (Físic)' ? (isCorrect ? 'bg-emerald-600 border-emerald-400 text-white' : 'bg-rose-900 border-rose-600 text-rose-200') : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'}">
+                        <button type="button" data-hw-idx="${idx}" data-hw-val="Hardware (Físic)" class="btn-hw-opt text-[11px] font-bold px-2.5 py-1 rounded-lg border transition cursor-pointer ${chosen === 'Hardware (Físic)' ? (isCorrect ? 'bg-emerald-600 border-emerald-400 text-white' : 'bg-rose-900 border-rose-600 text-rose-200') : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'}">
                             🖥️ HW
                         </button>
-                        <button data-hw-idx="${idx}" data-hw-val="Software (Programes)" class="btn-hw-opt text-[11px] font-bold px-2.5 py-1 rounded-lg border transition ${chosen === 'Software (Programes)' ? (isCorrect ? 'bg-emerald-600 border-emerald-400 text-white' : 'bg-rose-900 border-rose-600 text-rose-200') : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'}">
+                        <button type="button" data-hw-idx="${idx}" data-hw-val="Software (Programes)" class="btn-hw-opt text-[11px] font-bold px-2.5 py-1 rounded-lg border transition cursor-pointer ${chosen === 'Software (Programes)' ? (isCorrect ? 'bg-emerald-600 border-emerald-400 text-white' : 'bg-rose-900 border-rose-600 text-rose-200') : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'}">
                             💾 SW
                         </button>
                     </div>
@@ -8071,7 +8802,7 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
             `;
         }).join('');
 
-        // SSOO vs Apps
+        // 2. SSOO vs Apps
         const ssooKey = `rdr_escape_ssoo_${studentId}`;
         let currentSsoo = {};
         try { currentSsoo = JSON.parse(localStorage.getItem(ssooKey) || '{}'); } catch(e) {}
@@ -8087,10 +8818,10 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                 <div class="p-3 rounded-xl bg-slate-900 border ${isCorrect ? 'border-emerald-500/60' : 'border-slate-800'} flex items-center justify-between gap-2">
                     <span class="text-xs font-bold text-slate-200">${item.nom}</span>
                     <div class="flex items-center gap-1.5 shrink-0">
-                        <button data-ssoo-idx="${idx}" data-ssoo-val="Sistema Operatiu (SSOO)" class="btn-ssoo-opt text-[11px] font-bold px-2.5 py-1 rounded-lg border transition ${chosen === 'Sistema Operatiu (SSOO)' ? (isCorrect ? 'bg-emerald-600 border-emerald-400 text-white' : 'bg-rose-900 border-rose-600 text-rose-200') : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'}">
+                        <button type="button" data-ssoo-idx="${idx}" data-ssoo-val="Sistema Operatiu (SSOO)" class="btn-ssoo-opt text-[11px] font-bold px-2.5 py-1 rounded-lg border transition cursor-pointer ${chosen === 'Sistema Operatiu (SSOO)' ? (isCorrect ? 'bg-emerald-600 border-emerald-400 text-white' : 'bg-rose-900 border-rose-600 text-rose-200') : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'}">
                             ⚙️ SSOO
                         </button>
-                        <button data-ssoo-idx="${idx}" data-ssoo-val="Aplicació (App)" class="btn-ssoo-opt text-[11px] font-bold px-2.5 py-1 rounded-lg border transition ${chosen === 'Aplicació (App)' ? (isCorrect ? 'bg-emerald-600 border-emerald-400 text-white' : 'bg-rose-900 border-rose-600 text-rose-200') : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'}">
+                        <button type="button" data-ssoo-idx="${idx}" data-ssoo-val="Aplicació (App)" class="btn-ssoo-opt text-[11px] font-bold px-2.5 py-1 rounded-lg border transition cursor-pointer ${chosen === 'Aplicació (App)' ? (isCorrect ? 'bg-emerald-600 border-emerald-400 text-white' : 'bg-rose-900 border-rose-600 text-rose-200') : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'}">
                             📱 App
                         </button>
                     </div>
@@ -8098,7 +8829,42 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
             `;
         }).join('');
 
-        const allF3Done = hwCorrectCount === hwList.length && ssooCorrectCount === ssooList.length;
+        // 3. Perifèrics: Entrada, Eixida i Mixtes
+        const periKey = `rdr_escape_peri_${studentId}`;
+        let currentPeri = {};
+        try { currentPeri = JSON.parse(localStorage.getItem(periKey) || '{}'); } catch(e) {}
+        const periList = f3Data.classificadorPeriferics?.elements || [];
+        let periCorrectCount = 0;
+
+        const periHtml = periList.map((item, idx) => {
+            const chosen = currentPeri[idx];
+            const isCorrect = chosen === item.cat;
+            if (isCorrect) periCorrectCount++;
+
+            return `
+                <div class="p-3.5 rounded-xl bg-slate-900 border ${isCorrect ? 'border-emerald-500/60 bg-emerald-950/20' : 'border-slate-800'} flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <div>
+                        <span class="text-xs font-bold text-slate-200 block">${item.nom}</span>
+                        ${item.desc ? `<span class="text-[10px] text-slate-400">${item.desc}</span>` : ''}
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+                        <button type="button" data-peri-idx="${idx}" data-peri-val="Entrada" class="btn-peri-opt text-[11px] font-bold px-2.5 py-1 rounded-lg border transition cursor-pointer ${chosen === 'Entrada' ? (isCorrect ? 'bg-emerald-600 border-emerald-400 text-white' : 'bg-rose-900 border-rose-600 text-rose-200') : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'}">
+                            📥 Entrada
+                        </button>
+                        <button type="button" data-peri-idx="${idx}" data-peri-val="Eixida" class="btn-peri-opt text-[11px] font-bold px-2.5 py-1 rounded-lg border transition cursor-pointer ${chosen === 'Eixida' ? (isCorrect ? 'bg-emerald-600 border-emerald-400 text-white' : 'bg-rose-900 border-rose-600 text-rose-200') : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'}">
+                            📤 Eixida
+                        </button>
+                        <button type="button" data-peri-idx="${idx}" data-peri-val="Mixtes" class="btn-peri-opt text-[11px] font-bold px-2.5 py-1 rounded-lg border transition cursor-pointer ${chosen === 'Mixtes' ? (isCorrect ? 'bg-emerald-600 border-emerald-400 text-white' : 'bg-rose-900 border-rose-600 text-rose-200') : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'}">
+                            🔄 Mixt
+                        </button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        const totalF3Items = hwList.length + ssooList.length + periList.length;
+        const totalF3Correct = hwCorrectCount + ssooCorrectCount + periCorrectCount;
+        const allF3Done = hwCorrectCount === hwList.length && ssooCorrectCount === ssooList.length && periCorrectCount === periList.length;
 
         phaseContentHtml = `
             <div class="p-6 sm:p-7 rounded-3xl bg-slate-900/90 border border-indigo-500/40 shadow-xl space-y-7">
@@ -8111,7 +8877,7 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                         </div>
                     </div>
                     <span class="text-xs font-black px-3 py-1.5 rounded-xl ${allF3Done ? 'bg-emerald-950 border border-emerald-600 text-emerald-300' : 'bg-slate-800 border border-slate-700 text-indigo-300'}">
-                        ${hwCorrectCount + ssooCorrectCount} / 16 encertats
+                        ${totalF3Correct} / ${totalF3Items} encertats
                     </span>
                 </div>
 
@@ -8137,6 +8903,17 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                     </div>
                 </div>
 
+                <!-- 3. Perifèrics: Entrada, Eixida i Mixtes -->
+                <div class="p-5 rounded-2xl bg-slate-950 border border-slate-800">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <h4 class="text-sm font-black text-white">${f3Data.classificadorPeriferics?.titol || '3. Perifèrics'}</h4>
+                        <span class="text-xs font-bold text-amber-400">${periCorrectCount} / ${periList.length}</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
+                        ${periHtml}
+                    </div>
+                </div>
+
                 ${allF3Done ? `
                     <div class="mt-6 pt-5 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 bg-emerald-950/30 border border-emerald-600/40 p-4 rounded-2xl">
                         <div class="flex items-center gap-3">
@@ -8146,7 +8923,7 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                                 <p class="text-xs text-slate-300">Classificació 100% impecable. Ja pots accedir al Test de Mestria Final per a guanyar els teus +50 XP!</p>
                             </div>
                         </div>
-                        <button id="btn-next-phase-3" class="px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-extrabold text-xs shadow-lg transition">
+                        <button type="button" id="btn-next-phase-3" class="px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-extrabold text-xs shadow-lg transition cursor-pointer">
                             Avançar a la Fase 4 (Test Final +50 XP) ➔
                         </button>
                     </div>
@@ -8413,16 +9190,68 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
         let currentDreceres = {};
         try { currentDreceres = JSON.parse(localStorage.getItem(dreceresKey) || '{}'); } catch(e) {}
 
-        document.querySelectorAll('.btn-drecera-confirm').forEach(btn => {
+        let selectedDreceraKey = null;
+        const keyBtns = document.querySelectorAll('.btn-drecera-key');
+        const funcBtns = document.querySelectorAll('.btn-drecera-func');
+
+        keyBtns.forEach(btn => {
             btn.addEventListener('click', () => {
-                const dIdx = parseInt(btn.getAttribute('data-drecera-idx'), 10);
-                const pair = f2Data.dreceresTeclat?.parelles[dIdx];
-                if (pair) {
-                    currentDreceres[dIdx] = pair.funcio;
-                    localStorage.setItem(dreceresKey, JSON.stringify(currentDreceres));
-                    sound.playClick();
-                    renderEscapeRoom(main, currentBloc, currentRepte);
+                const key = btn.getAttribute('data-drecera-key');
+                sound.playClick();
+                if (selectedDreceraKey === key) {
+                    selectedDreceraKey = null;
+                    btn.classList.remove('ring-2', 'ring-amber-400', 'bg-amber-950/60', 'border-amber-400');
+                    const label = btn.querySelector('.drecera-status-text');
+                    if (label) label.textContent = 'Tria funció';
+                } else {
+                    selectedDreceraKey = key;
+                    keyBtns.forEach(b => {
+                        b.classList.remove('ring-2', 'ring-amber-400', 'bg-amber-950/60', 'border-amber-400');
+                        const label = b.querySelector('.drecera-status-text');
+                        if (label) label.textContent = 'Tria funció';
+                    });
+                    btn.classList.add('ring-2', 'ring-amber-400', 'bg-amber-950/60', 'border-amber-400');
+                    const label = btn.querySelector('.drecera-status-text');
+                    if (label) label.textContent = '👉 Seleccionada';
                 }
+            });
+        });
+
+        funcBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const expectedKey = btn.getAttribute('data-expected-key');
+                const funcVal = btn.getAttribute('data-drecera-func');
+
+                if (!selectedDreceraKey) {
+                    sound.playError();
+                    btn.classList.add('ring-2', 'ring-rose-500', 'border-rose-500');
+                    setTimeout(() => {
+                        btn.classList.remove('ring-2', 'ring-rose-500', 'border-rose-500');
+                    }, 500);
+                    return;
+                }
+
+                if (selectedDreceraKey === expectedKey) {
+                    currentDreceres[selectedDreceraKey] = funcVal;
+                    localStorage.setItem(dreceresKey, JSON.stringify(currentDreceres));
+                    sound.playSuccess();
+                    selectedDreceraKey = null;
+                    renderEscapeRoom(main, currentBloc, currentRepte);
+                } else {
+                    sound.playError();
+                    btn.classList.add('bg-rose-950/80', 'border-rose-500', 'text-rose-200');
+                    setTimeout(() => {
+                        btn.classList.remove('bg-rose-950/80', 'border-rose-500', 'text-rose-200');
+                    }, 700);
+                }
+            });
+        });
+
+        document.querySelectorAll('#btn-reset-dreceres').forEach(btn => {
+            btn.addEventListener('click', () => {
+                sound.playClick();
+                localStorage.removeItem(dreceresKey);
+                renderEscapeRoom(main, currentBloc, currentRepte);
             });
         });
 
@@ -8474,6 +9303,21 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                 const val = btn.getAttribute('data-ssoo-val');
                 currentSsoo[idx] = val;
                 localStorage.setItem(ssooKey, JSON.stringify(currentSsoo));
+                sound.playClick();
+                renderEscapeRoom(main, currentBloc, currentRepte);
+            });
+        });
+
+        const periKey = `rdr_escape_peri_${studentId}`;
+        let currentPeri = {};
+        try { currentPeri = JSON.parse(localStorage.getItem(periKey) || '{}'); } catch(e) {}
+
+        document.querySelectorAll('.btn-peri-opt').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const idx = btn.getAttribute('data-peri-idx');
+                const val = btn.getAttribute('data-peri-val');
+                currentPeri[idx] = val;
+                localStorage.setItem(periKey, JSON.stringify(currentPeri));
                 sound.playClick();
                 renderEscapeRoom(main, currentBloc, currentRepte);
             });
@@ -8897,7 +9741,7 @@ function renderMecaRanquingView(main, navTabsHtml, student) {
             ${top2 ? `
                 <div class="bg-slate-900/90 border border-slate-700/60 rounded-2xl p-3 sm:p-4 text-center shadow-lg flex flex-col items-center">
                     <span class="text-3xl sm:text-4xl mb-1">🥈</span>
-                    <span class="text-xs sm:text-sm font-bold text-white truncate max-w-[90px] sm:max-w-[120px]">${top2.alies}</span>
+                    <span class="text-xs sm:text-sm font-bold text-white truncate max-w-[90px] sm:max-w-[120px]" title="${state.isTeacherMode ? (top2.nomReal || top2.alies) : (top2.alies || top2.nomReal)}">${state.isTeacherMode ? (top2.nomReal || top2.alies || `Alumne ${top2.nia || ''}`) : (top2.alies || top2.nomReal || `Alumne ${top2.nia || ''}`)}</span>
                     <span class="text-[11px] font-black text-amber-400 mt-1">${top2.summary.maxPpm} PPM</span>
                     <span class="text-[10px] text-emerald-400 font-bold">${top2.summary.avgPrecisio}% prec. mitjana</span>
                     <div class="w-full h-10 bg-slate-800 rounded-t-lg mt-2 flex items-center justify-center font-black text-xs text-slate-400">2n</div>
@@ -8908,7 +9752,7 @@ function renderMecaRanquingView(main, navTabsHtml, student) {
             ${top1 ? `
                 <div class="bg-gradient-to-b from-amber-950/70 to-slate-900 border-2 border-amber-500/80 rounded-2xl p-4 text-center shadow-2xl flex flex-col items-center scale-105">
                     <span class="text-4xl sm:text-5xl mb-1">🥇</span>
-                    <span class="text-xs sm:text-base font-black text-amber-300 truncate max-w-[100px] sm:max-w-[140px]">${top1.alies}</span>
+                    <span class="text-xs sm:text-base font-black text-amber-300 truncate max-w-[100px] sm:max-w-[140px]" title="${state.isTeacherMode ? (top1.nomReal || top1.alies) : (top1.alies || top1.nomReal)}">${state.isTeacherMode ? (top1.nomReal || top1.alies || `Alumne ${top1.nia || ''}`) : (top1.alies || top1.nomReal || `Alumne ${top1.nia || ''}`)}</span>
                     <span class="text-xs sm:text-sm font-black text-white mt-1">${top1.summary.maxPpm} PPM</span>
                     <span class="text-[10px] text-emerald-400 font-bold">Mitjana: ${top1.summary.avgPrecisio}% (Màx: ${top1.summary.bestPrecisio}%)</span>
                     <div class="w-full h-16 bg-gradient-to-t from-amber-600 to-amber-500 rounded-t-lg mt-2 flex items-center justify-center font-black text-sm text-slate-950 shadow-md">1r Campió</div>
@@ -8919,7 +9763,7 @@ function renderMecaRanquingView(main, navTabsHtml, student) {
             ${top3 ? `
                 <div class="bg-slate-900/90 border border-slate-700/60 rounded-2xl p-3 sm:p-4 text-center shadow-lg flex flex-col items-center">
                     <span class="text-3xl sm:text-4xl mb-1">🥉</span>
-                    <span class="text-xs sm:text-sm font-bold text-white truncate max-w-[90px] sm:max-w-[120px]">${top3.alies}</span>
+                    <span class="text-xs sm:text-sm font-bold text-white truncate max-w-[90px] sm:max-w-[120px]" title="${state.isTeacherMode ? (top3.nomReal || top3.alies) : (top3.alies || top3.nomReal)}">${state.isTeacherMode ? (top3.nomReal || top3.alies || `Alumne ${top3.nia || ''}`) : (top3.alies || top3.nomReal || `Alumne ${top3.nia || ''}`)}</span>
                     <span class="text-[11px] font-black text-amber-400 mt-1">${top3.summary.maxPpm} PPM</span>
                     <span class="text-[10px] text-emerald-400 font-bold">${top3.summary.avgPrecisio}% prec. mitjana</span>
                     <div class="w-full h-7 bg-slate-800 rounded-t-lg mt-2 flex items-center justify-center font-black text-xs text-slate-400">3r</div>
@@ -8947,6 +9791,18 @@ function renderMecaRanquingView(main, navTabsHtml, student) {
         else if (pos === 2) medal = '🥈';
         else if (pos === 3) medal = '🥉';
 
+        const displayName = state.isTeacherMode
+            ? (s.nomReal || s.alies || `Alumne ${s.nia || ''}`)
+            : (s.alies || s.nomReal || `Alumne ${s.nia || ''}`);
+
+        const aliasSubtext = (state.isTeacherMode && s.nomReal && s.alies)
+            ? `<span class="text-[10px] text-purple-300 font-semibold block">Àlies: «${s.alies}»</span>`
+            : (state.isTeacherMode && !s.alies ? `<span class="text-[10px] text-amber-400/90 italic block">Pendent d'àlies</span>` : '');
+
+        const niaBadge = (state.isTeacherMode && s.nia)
+            ? `<span class="text-[9px] font-mono text-cyan-300 bg-cyan-950/70 border border-cyan-800/60 px-1.5 py-0.2 rounded font-bold">NIA: ${s.nia}</span>`
+            : '';
+
         return `
             <tr class="border-b border-slate-800/80 transition-colors ${isCurrent ? 'bg-amber-950/30 text-amber-200 font-bold border-l-4 border-l-amber-500' : 'hover:bg-slate-800/40 text-slate-300'}">
                 <td class="px-3 sm:px-4 py-3.5 text-center text-sm font-black whitespace-nowrap">
@@ -8954,11 +9810,13 @@ function renderMecaRanquingView(main, navTabsHtml, student) {
                 </td>
                 <td class="px-3 sm:px-4 py-3.5 flex items-center gap-2.5">
                     <span class="text-2xl">${avatarObj.icon}</span>
-                    <div class="flex flex-col">
-                        <span class="text-xs sm:text-sm font-bold text-white flex items-center gap-1.5">
-                            ${s.alies}
+                    <div class="flex flex-col text-left">
+                        <span class="text-xs sm:text-sm font-bold text-white flex items-center gap-1.5 flex-wrap">
+                            ${displayName}
                             ${isCurrent ? '<span class="text-[10px] bg-amber-500 text-slate-950 font-black px-2 py-0.5 rounded-full">Tu</span>' : ''}
+                            ${niaBadge}
                         </span>
+                        ${aliasSubtext}
                         <span class="text-[10px] text-slate-400">
                             ${s.grupId ? `1r ${s.grupId.replace('1', '')}` : `Classe ${s.classeId}`}
                         </span>
@@ -9333,13 +10191,15 @@ function escapeChar(char) {
     // -------------------------------------------------------------
 // Classificació i Rànquing de l'alumnat
 
-let activeFilter = 'global'; // 'global', 'classe', 'grup'
+let activeFilter = 'global'; // 'global', 'classe', 'grup', o 'classe_ID'
 
 function renderRanquing() {
     const main = document.getElementById('main-content');
     if (!main) return;
 
     const student = state.currentStudent;
+    const isTeacher = state.isTeacherMode;
+    const teacherClasses = isTeacher ? state.getTeacherClasses() : [];
     const allStudents = [...state.students];
 
     // Ordenar per punts descendents
@@ -9351,6 +10211,9 @@ function renderRanquing() {
         filteredList = allStudents.filter(s => s.classeId === student.classeId);
     } else if (activeFilter === 'grup' && student && student.grupId) {
         filteredList = allStudents.filter(s => s.grupId === student.grupId);
+    } else if (isTeacher && activeFilter.startsWith('classe_')) {
+        const targetClasse = activeFilter.replace('classe_', '');
+        filteredList = allStudents.filter(s => s.classeId === targetClasse);
     }
 
     // Top 3 per al podi
@@ -9363,7 +10226,7 @@ function renderRanquing() {
         <tr>
             <td colspan="5" class="text-center py-12 text-slate-400">
                 <div class="text-3xl mb-2">🏆</div>
-                <p class="font-bold text-sm text-slate-300">Encara no hi ha cap alumne registrat a la base de dades.</p>
+                <p class="font-bold text-sm text-slate-300">Encara no hi ha cap alumne registrat en este filtre.</p>
                 <p class="text-xs text-slate-500 mt-1">Quan els alumnes entren amb el seu NIA i contrasenya, apareixeran ací ordenats per XP.</p>
             </td>
         </tr>
@@ -9380,6 +10243,16 @@ function renderRanquing() {
         else if (pos === 2) medal = '🥈';
         else if (pos === 3) medal = '🥉';
 
+        // Resolució de noms:
+        // En mode professor/admin es prioritza el Nom Real complet. En mode alumne, l'àlies públic (o nom real si encara no té àlies).
+        const primaryName = isTeacher
+            ? (s.nomReal || s.alies || `Alumne ${s.nia || ''}`)
+            : (s.alies || s.nomReal || `Alumne ${s.nia || ''}`);
+
+        const aliasSubtext = (isTeacher && s.nomReal && s.alies)
+            ? `<span class="text-[10px] text-purple-300 font-semibold">Àlies públic: «${s.alies}»</span>`
+            : (isTeacher && !s.alies ? `<span class="text-[10px] text-amber-400/90 italic">Sense àlies (pendent de primer accés)</span>` : '');
+
         return `
             <tr class="border-b border-slate-800/80 transition-colors ${isCurrent ? 'bg-blue-950/40 text-blue-200 font-extrabold border-l-4 border-l-blue-500' : 'hover:bg-slate-800/40 text-slate-300'}">
                 <td class="px-4 py-3.5 text-center text-sm font-black whitespace-nowrap">
@@ -9387,10 +10260,11 @@ function renderRanquing() {
                 </td>
                 <td class="px-4 py-3.5 flex items-center gap-2.5">
                     <span class="text-2xl">${avatarObj.icon}</span>
-                    <div class="flex flex-col">
+                    <div class="flex flex-col text-left">
                         <div class="flex items-center gap-1.5 flex-wrap">
-                            <span class="text-sm font-bold text-white">${s.alies}</span>
+                            <span class="text-sm font-bold text-white">${primaryName}</span>
                             ${isCurrent ? '<span class="text-[9px] bg-blue-600 text-white px-1.5 py-0.2 rounded-full font-black">Tu</span>' : ''}
+                            ${isTeacher && s.nia ? `<span class="text-[9px] font-mono text-cyan-300 bg-cyan-950/70 border border-cyan-800/60 px-1.5 py-0.2 rounded font-bold">NIA: ${s.nia}</span>` : ''}
                             <span class="text-[9px] font-black px-1.5 py-0.2 rounded ${sLvl.colorBadge} border border-slate-700" title="${sLvl.nom}">
                                 ${sLvl.codi}
                             </span>
@@ -9402,9 +10276,12 @@ function renderRanquing() {
                                 </span>
                             ` : ''}
                         </div>
-                        <span class="text-[10px] text-slate-400 sm:hidden">
-                            ${s.grupId || s.classeId}
-                        </span>
+                        <div class="flex items-center gap-2 mt-0.5">
+                            ${aliasSubtext}
+                            <span class="text-[10px] text-slate-400 sm:hidden">
+                                ${s.grupId || s.classeId}
+                            </span>
+                        </div>
                     </div>
                 </td>
                 <td class="px-4 py-3.5 text-xs text-slate-400 hidden sm:table-cell">
@@ -9420,11 +10297,41 @@ function renderRanquing() {
         `;
     }).join('');
 
+    let filterButtonsHtml = `
+        <button type="button" data-filter="global" class="btn-filter-rank px-4 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${activeFilter === 'global' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'}">
+            🌍 Global 1r d'ESO
+        </button>
+    `;
+
+    if (student) {
+        filterButtonsHtml += `
+            <button type="button" data-filter="classe" class="btn-filter-rank px-4 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${activeFilter === 'classe' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'}">
+                🏫 La meua Classe (${student.classeId})
+            </button>
+            <button type="button" data-filter="grup" class="btn-filter-rank px-4 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${activeFilter === 'grup' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'}">
+                👥 El meu Grup (${student.grupId || student.classeId})
+            </button>
+        `;
+    } else if (isTeacher && teacherClasses.length > 0) {
+        teacherClasses.forEach(c => {
+            const isSel = activeFilter === 'classe_' + c.id;
+            filterButtonsHtml += `
+                <button type="button" data-filter="classe_${c.id}" class="btn-filter-rank px-4 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${isSel ? 'bg-purple-600 text-white shadow-lg shadow-purple-600/30' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'}">
+                    🏫 Classe ${c.id} (${c.nom || c.id})
+                </button>
+            `;
+        });
+    }
+
+    const heroSubtitle = isTeacher
+        ? `<p class="text-xs sm:text-sm text-purple-200 mt-2 max-w-lg mx-auto"><strong>Mode Professorat:</strong> Visualitzant els noms reals oficials de l'alumnat, àlies i NIA per al seguiment docent.</p>`
+        : `<p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-lg mx-auto">Comprova com va la teua classe i el teu grup. Supera reptes i practica mecanografia per a pujar al podi!</p>`;
+
     main.innerHTML = `
         <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 animate-fade-in">
             <!-- Barra superior -->
             <div class="flex items-center justify-between gap-4 mb-6">
-                <button id="btn-back-dashboard" class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-700/80 px-3.5 py-2 rounded-xl border border-slate-700 transition">
+                <button type="button" id="btn-back-dashboard" class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-700/80 px-3.5 py-2 rounded-xl border border-slate-700 transition cursor-pointer">
                     ← Arrere
                 </button>
                 <span class="text-xs text-slate-400">
@@ -9440,23 +10347,11 @@ function renderRanquing() {
                 <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight">
                     Classificació de Punts XP
                 </h1>
-                <p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-lg mx-auto">
-                    Comprova com va la teua classe i el teu grup. Supera reptes i practica mecanografia per a pujar al podi!
-                </p>
+                ${heroSubtitle}
 
                 <!-- Selectors de filtre -->
                 <div class="flex flex-wrap items-center justify-center gap-2 mt-6">
-                    <button data-filter="global" class="btn-filter-rank px-4 py-2 rounded-xl text-xs font-extrabold transition-all ${activeFilter === 'global' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'}">
-                        🌍 Global 1r d'ESO
-                    </button>
-                    ${student ? `
-                        <button data-filter="classe" class="btn-filter-rank px-4 py-2 rounded-xl text-xs font-extrabold transition-all ${activeFilter === 'classe' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'}">
-                            🏫 La meua Classe (${student.classeId})
-                        </button>
-                        <button data-filter="grup" class="btn-filter-rank px-4 py-2 rounded-xl text-xs font-extrabold transition-all ${activeFilter === 'grup' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'}">
-                            👥 El meu Grup (${student.grupId || student.classeId})
-                        </button>
-                    ` : ''}
+                    ${filterButtonsHtml}
                 </div>
             </div>
 
@@ -9464,13 +10359,13 @@ function renderRanquing() {
             ${top1 ? `
                 <div class="grid grid-cols-3 gap-2.5 sm:gap-5 max-w-2xl mx-auto mb-8 items-end">
                     <!-- Segon lloc -->
-                    ${top2 ? renderPodiumCard(top2, 2, '🥈', 'min-h-[160px] sm:min-h-[180px] bg-slate-800/80 border-slate-700') : '<div></div>'}
+                    ${top2 ? renderPodiumCard(top2, 2, '🥈', 'min-h-[160px] sm:min-h-[180px] bg-slate-800/80 border-slate-700', isTeacher) : '<div></div>'}
                     
                     <!-- Primer lloc -->
-                    ${renderPodiumCard(top1, 1, '🥇', 'min-h-[185px] sm:min-h-[210px] bg-gradient-to-t from-amber-950/70 to-amber-900/50 border-2 border-amber-400 shadow-xl shadow-amber-500/20')}
+                    ${renderPodiumCard(top1, 1, '🥇', 'min-h-[185px] sm:min-h-[210px] bg-gradient-to-t from-amber-950/70 to-amber-900/50 border-2 border-amber-400 shadow-xl shadow-amber-500/20', isTeacher)}
                     
                     <!-- Tercer lloc -->
-                    ${top3 ? renderPodiumCard(top3, 3, '🥉', 'min-h-[150px] sm:min-h-[170px] bg-slate-800/70 border-slate-700') : '<div></div>'}
+                    ${top3 ? renderPodiumCard(top3, 3, '🥉', 'min-h-[150px] sm:min-h-[170px] bg-slate-800/70 border-slate-700', isTeacher) : '<div></div>'}
                 </div>
             ` : ''}
 
@@ -9481,7 +10376,7 @@ function renderRanquing() {
                         <thead>
                             <tr class="bg-slate-950/80 border-b border-slate-800 text-[11px] font-black uppercase tracking-wider text-slate-400">
                                 <th class="px-4 py-3 text-center w-16">Pos</th>
-                                <th class="px-4 py-3">Alumne (Àlies)</th>
+                                <th class="px-4 py-3">${isTeacher ? 'Alumne (Nom Real / Àlies)' : 'Alumne (Àlies)'}</th>
                                 <th class="px-4 py-3 hidden sm:table-cell">Grup</th>
                                 <th class="px-4 py-3 hidden md:table-cell">Classe</th>
                                 <th class="px-4 py-3 text-right">Punts XP</th>
@@ -9510,17 +10405,25 @@ function renderRanquing() {
     });
 }
 
-function renderPodiumCard(st, pos, medal, classes) {
+function renderPodiumCard(st, pos, medal, classes, isTeacher = false) {
     const avatarObj = AVATARS.find(a => a.id === st.avatar) || AVATARS[0];
     const sLvl = getLevelForXP(st.punts || 0);
+    const displayName = isTeacher
+        ? (st.nomReal || st.alies || `Alumne ${st.nia || ''}`)
+        : (st.alies || st.nomReal || `Alumne ${st.nia || ''}`);
+    const aliasInfo = (isTeacher && st.nomReal && st.alies)
+        ? `<span class="text-[10px] text-purple-300 font-semibold block truncate max-w-full">«${st.alies}»</span>`
+        : (isTeacher && !st.alies ? `<span class="text-[9px] text-amber-400/90 font-medium italic block truncate max-w-full">Pendent d'àlies</span>` : '');
+
     return `
         <div class="flex flex-col items-center justify-between p-3 sm:p-4 rounded-2xl border text-center shadow-lg transition-transform hover:scale-[1.02] ${classes}">
             <div class="flex flex-col items-center w-full">
                 <span class="text-2xl sm:text-3xl filter drop-shadow">${medal}</span>
                 <span class="text-3xl sm:text-4xl my-1.5 filter drop-shadow">${avatarObj.icon}</span>
-                <span class="text-xs sm:text-sm font-extrabold text-white truncate max-w-full px-1" title="${st.alies}">
-                    ${st.alies}
+                <span class="text-xs sm:text-sm font-extrabold text-white truncate max-w-full px-1" title="${displayName}">
+                    ${displayName}
                 </span>
+                ${aliasInfo}
                 <span class="text-[10px] font-bold text-slate-400 mt-0.5">
                     ${st.grupId || st.classeId} • Nivell ${sLvl.codi}
                 </span>
@@ -9572,7 +10475,7 @@ function renderAdmin() {
     }
 
     // Validar seleccions
-    if (!selectedClasseForControl || !teacherClassIds.includes(selectedClasseForControl)) {
+    if (!selectedClasseForControl || (!teacherClassIds.includes(selectedClasseForControl) && selectedClasseForControl !== 'TOTES_MEUES')) {
         selectedClasseForControl = teacherClassIds[0] || 'BCE';
     }
     if (selectedClasseForNotes !== 'TOTES_MEUES' && !teacherClassIds.includes(selectedClasseForNotes)) {
@@ -9710,20 +10613,32 @@ function renderAdmin() {
 
 function renderControlTab() {
     const teacherClasses = state.getTeacherClasses();
-    const config = state.classConfig[selectedClasseForControl] || { reptesOberts: [] };
+    const isAllClasses = selectedClasseForControl === 'TOTES_MEUES';
+    const config = !isAllClasses
+        ? (state.classConfig[selectedClasseForControl] || { reptesOberts: [] })
+        : { reptesOberts: [] };
 
-    // Selector de classe (només les classes del professor actual)
-    const classButtons = teacherClasses.map(c => `
-        <button data-sel-classe="${c.id}" class="btn-sel-control-classe px-4 py-2 rounded-xl text-xs font-extrabold transition-all ${c.id === selectedClasseForControl ? 'bg-purple-600 text-white shadow-md' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
-            ${c.nom} (${c.id})
-        </button>
-    `).join('');
+    // Selector de classe (només les classes del professor actual + Totes les meues classes)
+    const classButtons = [
+        ...teacherClasses.map(c => `
+            <button data-sel-classe="${c.id}" class="btn-sel-control-classe px-4 py-2 rounded-xl text-xs font-extrabold transition-all ${c.id === selectedClasseForControl ? 'bg-purple-600 text-white shadow-md' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                ${c.nom} (${c.id})
+            </button>
+        `),
+        ...(teacherClasses.length > 1 ? [`
+            <button data-sel-classe="TOTES_MEUES" class="btn-sel-control-classe px-4 py-2 rounded-xl text-xs font-extrabold transition-all ${isAllClasses ? 'bg-indigo-600 text-white shadow-md' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                👥 Totes les meues classes (${teacherClasses.map(c => c.id).join(' + ')})
+            </button>
+        `] : [])
+    ].join('');
 
     // Llistat de tots els reptes amb interruptor
     let reptesTogglesHtml = '';
     BLOCS.forEach(bloc => {
         const toggles = bloc.reptes.map(r => {
-            const isOpen = config.reptesOberts.includes(r.id);
+            const isOpen = isAllClasses
+                ? teacherClasses.every(c => (state.classConfig[c.id]?.reptesOberts || []).includes(r.id))
+                : config.reptesOberts.includes(r.id);
             return `
                 <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/80">
                     <div>
@@ -12790,13 +13705,23 @@ function closeModal() {
  */
 function checkStudentLoginNews(student) {
     if (!student) return null;
+    state.checkAndAwardLevelCoins(student);
     const pts = state.getStudentPoints(student);
     const curLevelObj = getLevelForXP(pts.total);
     const curLevel = curLevelObj.nivell;
 
+    // Si estem en mode simulació docent (previewStudent), volem mostrar sempre la previsualització completa
+    const isPreview = !!(state.previewStudent && (state.previewStudent.id === student.id || student.isVirtualDemo));
+
     // 1. Comprovació de pujada de nivell
     let levelUp = null;
-    if (typeof student.ultimNivellNotificat === 'number') {
+    if (isPreview) {
+        levelUp = {
+            oldLevel: Math.max(1, curLevel - 1),
+            newLevel: curLevel,
+            levelObj: curLevelObj
+        };
+    } else if (typeof student.ultimNivellNotificat === 'number') {
         if (curLevel > student.ultimNivellNotificat) {
             levelUp = {
                 oldLevel: student.ultimNivellNotificat,
@@ -12805,7 +13730,14 @@ function checkStudentLoginNews(student) {
             };
         }
     } else {
-        student.ultimNivellNotificat = curLevel;
+        student.ultimNivellNotificat = 1;
+        if (curLevel > 1) {
+            levelUp = {
+                oldLevel: 1,
+                newLevel: curLevel,
+                levelObj: curLevelObj
+            };
+        }
     }
 
     // 2. Comprovació de noves insígnies
@@ -12813,7 +13745,9 @@ function checkStudentLoginNews(student) {
     const notifiedBadges = Array.isArray(student.insigniesNotificades) ? student.insigniesNotificades : null;
 
     let newBadgeIds = [];
-    if (notifiedBadges === null) {
+    if (isPreview) {
+        newBadgeIds = [...currentBadges];
+    } else if (notifiedBadges === null) {
         newBadgeIds = [...currentBadges];
     } else {
         newBadgeIds = currentBadges.filter(id => !notifiedBadges.includes(id));
@@ -12821,14 +13755,14 @@ function checkStudentLoginNews(student) {
 
     const allCatalog = [
         ...INSIGNIES,
-        ...NIVELLS.map(n => ({ id: n.codi, nom: n.nom, imatge: n.imatge, punts: 0, descripcio: n.descripcio, categoria: 'RANG' }))
+        ...NIVELLS.map(n => ({ id: n.codi, nom: n.nom, imatge: n.imatge, punts: 0, monedes: n.monedes || 0, descripcio: n.descripcio, categoria: 'RANG' }))
     ];
 
     const newBadges = newBadgeIds
         .map(id => allCatalog.find(b => b.id === id))
         .filter(b => !!b);
 
-    if (!levelUp && newBadges.length === 0) {
+    if (!levelUp && newBadges.length === 0 && (!student.monedes || student.monedes === 0)) {
         return null;
     }
 
@@ -12849,11 +13783,48 @@ function showStudentNewsModal(newsData) {
     if (!container) return;
 
     const { student, levelUp, newBadges } = newsData;
+    const totalStudentCoins = student.monedes || 0;
+
+    // Calcular monedes obtingudes de les noves insígnies
+    const badgesWithCoins = (newBadges || []).filter(b => b.monedes > 0);
+    const coinsFromBadges = badgesWithCoins.reduce((sum, b) => sum + (b.monedes || 0), 0);
+    const coinsFromLevel = (levelUp && levelUp.levelObj && levelUp.levelObj.monedes) ? levelUp.levelObj.monedes : 0;
+    const totalCoinsEarned = coinsFromBadges + coinsFromLevel;
+
+    // Banner destacat de Monedes Digitals (CiberCoins)
+    let coinsBannerHtml = '';
+    if (totalStudentCoins > 0 || totalCoinsEarned > 0) {
+        coinsBannerHtml = `
+            <div class="p-4 rounded-2xl bg-gradient-to-r from-amber-950/90 via-yellow-950/80 to-slate-900 border-2 border-amber-400 shadow-xl shadow-amber-500/25 mb-4 flex items-center justify-between gap-3 animate-fade-in">
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 via-yellow-400 to-amber-600 flex items-center justify-center text-3xl shadow-lg shadow-amber-500/50 flex-shrink-0 animate-bounce">
+                        🪙
+                    </div>
+                    <div class="min-w-0">
+                        <span class="text-[10px] font-black uppercase tracking-wider text-amber-300 flex items-center gap-1">
+                            <span>✨</span> RECOMPENSA DE MONEDES DIGITALS
+                        </span>
+                        <h4 class="text-sm sm:text-base font-black text-white leading-snug truncate">
+                            ${totalCoinsEarned > 0 ? `+${totalCoinsEarned} CiberCoin${totalCoinsEarned > 1 ? 's' : ''} guanyada${totalCoinsEarned > 1 ? 'es' : ''}!` : `Tens ${totalStudentCoins} CiberCoin${totalStudentCoins > 1 ? 's' : ''} disponibles!`}
+                        </h4>
+                        <p class="text-[11px] text-amber-200/90 mt-0.5 line-clamp-1">
+                            Saldo total: <strong class="text-yellow-300 font-black">${totalStudentCoins} 🪙 CiberCoins</strong> • Bescanvia-les a la <strong>🪙 Tenda</strong> per privilegis d'aula!
+                        </p>
+                    </div>
+                </div>
+                <div class="flex-shrink-0 text-right">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/30 border border-amber-400 text-yellow-300 font-black text-base sm:text-lg shadow-inner">
+                        <span>🪙</span> ${totalStudentCoins}
+                    </span>
+                </div>
+            </div>
+        `;
+    }
 
     let levelUpHtml = '';
     if (levelUp) {
         levelUpHtml = `
-            <div class="p-4 rounded-2xl bg-gradient-to-r from-amber-950/80 via-purple-950/70 to-indigo-950/80 border-2 border-amber-400/90 shadow-xl flex items-center gap-4 mb-4">
+            <div class="p-4 rounded-2xl bg-gradient-to-r from-indigo-950/80 via-purple-950/70 to-slate-900 border-2 border-indigo-400/90 shadow-xl flex items-center gap-4 mb-4">
                 <div class="relative flex-shrink-0">
                     <img src="${levelUp.levelObj.imatge}" alt="${levelUp.levelObj.nom}" class="w-16 h-16 rounded-2xl object-cover border-2 border-amber-400 shadow-md" />
                     <span class="absolute -bottom-1 -right-1 text-xs px-1.5 py-0.5 rounded bg-slate-950 font-black text-amber-300 border border-amber-500">N${levelUp.newLevel}</span>
@@ -12866,7 +13837,16 @@ function showStudentNewsModal(newsData) {
                         Has assolit el Nivell ${levelUp.newLevel}: <span class="text-amber-300">${levelUp.levelObj.nom}</span>!
                     </h3>
                     <p class="text-xs text-slate-300 mt-0.5">${levelUp.levelObj.descripcio || ''}</p>
-                    <span class="text-[11px] font-bold text-amber-400 mt-1 inline-block">⚡ ${student.punts || 0} XP Acumulats</span>
+                    <div class="flex items-center gap-2 mt-2 flex-wrap">
+                        <span class="text-[11px] font-bold text-amber-300 bg-amber-950/80 border border-amber-500/60 px-2.5 py-0.5 rounded-full inline-block">
+                            ⚡ ${student.punts || 0} XP Acumulats
+                        </span>
+                        ${totalStudentCoins > 0 ? `
+                            <span class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-amber-500/25 text-yellow-300 border border-amber-400/80 inline-flex items-center gap-1 animate-pulse shadow-sm">
+                                🪙 ${totalStudentCoins} CiberCoin${totalStudentCoins === 1 ? '' : 's'}
+                            </span>
+                        ` : ''}
+                    </div>
                 </div>
             </div>
         `;
@@ -12889,11 +13869,16 @@ function showStudentNewsModal(newsData) {
                                 <div class="flex items-center gap-3 p-3 rounded-2xl bg-purple-950/40 border border-purple-500/50 shadow-sm">
                                     <img src="${b.imatge}" alt="${b.nom}" class="w-12 h-12 rounded-xl object-contain bg-slate-950 border border-amber-400/80 shadow flex-shrink-0" />
                                     <div class="flex-1 min-w-0">
-                                        <div class="flex items-center gap-2">
+                                        <div class="flex items-center gap-2 flex-wrap">
                                             <span class="text-xs sm:text-sm font-black text-white truncate">${b.nom}</span>
                                             <span class="text-[10px] font-black px-1.5 py-0.2 rounded-full bg-amber-950 text-amber-300 border border-amber-600 flex-shrink-0">
                                                 ${b.punts > 0 ? `+${b.punts} XP` : '0 XP'}
                                             </span>
+                                            ${b.monedes > 0 ? `
+                                                <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-600 to-yellow-600 text-white border border-yellow-300 shadow-md flex-shrink-0 flex items-center gap-1 animate-pulse">
+                                                    <span>🪙</span> +${b.monedes} CiberCoin${b.monedes > 1 ? 's' : ''}!
+                                                </span>
+                                            ` : ''}
                                         </div>
                                         <p class="text-[11px] text-purple-200/80 mt-0.5 line-clamp-2">${b.criteri || b.descripcio || 'Medalla atorgada pel professor'}</p>
                                     </div>
@@ -12944,6 +13929,7 @@ function showStudentNewsModal(newsData) {
                 </div>
 
                 <div class="overflow-y-auto pr-1 flex-1">
+                    ${coinsBannerHtml}
                     ${levelUpHtml}
                     ${badgesHtml}
                 </div>
@@ -12955,6 +13941,11 @@ function showStudentNewsModal(newsData) {
                     <button id="btn-ack-news-vitrina" type="button" class="w-full bg-gradient-to-r from-amber-600 via-purple-600 to-indigo-600 hover:from-amber-500 hover:to-purple-500 text-white font-extrabold text-xs sm:text-sm py-3.5 px-4 rounded-2xl shadow-xl hover:scale-[1.02] transition-all flex items-center justify-center gap-2 cursor-pointer border border-amber-400/50">
                         <span>🏆</span> Veure la Vitrina
                     </button>
+                    ${totalStudentCoins > 0 ? `
+                        <button id="btn-ack-news-tenda" type="button" class="col-span-1 sm:col-span-2 w-full bg-gradient-to-r from-amber-600 via-yellow-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-extrabold text-xs sm:text-sm py-2.5 px-4 rounded-xl shadow-lg hover:scale-[1.01] transition-all flex items-center justify-center gap-2 cursor-pointer border border-yellow-300/60">
+                            <span>🪙</span> Anar a la Tenda a veure els Privilegis (${totalStudentCoins} CiberCoin${totalStudentCoins > 1 ? 's' : ''})
+                        </button>
+                    ` : ''}
                 </div>
             </div>
         </div>
@@ -12997,6 +13988,7 @@ function showStudentNewsModal(newsData) {
     document.getElementById('modal-close-news')?.addEventListener('click', () => markAsNotified('dashboard'));
     document.getElementById('btn-ack-news-mission')?.addEventListener('click', () => markAsNotified('dashboard'));
     document.getElementById('btn-ack-news-vitrina')?.addEventListener('click', () => markAsNotified('vitrina'));
+    document.getElementById('btn-ack-news-tenda')?.addEventListener('click', () => markAsNotified('tenda'));
     document.getElementById('modal-news-backdrop')?.addEventListener('click', (e) => {
         if (e.target.id === 'modal-news-backdrop') markAsNotified('dashboard');
     });

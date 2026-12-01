@@ -39,7 +39,7 @@ export function renderAdmin() {
     }
 
     // Validar seleccions
-    if (!selectedClasseForControl || !teacherClassIds.includes(selectedClasseForControl)) {
+    if (!selectedClasseForControl || (!teacherClassIds.includes(selectedClasseForControl) && selectedClasseForControl !== 'TOTES_MEUES')) {
         selectedClasseForControl = teacherClassIds[0] || 'BCE';
     }
     if (selectedClasseForNotes !== 'TOTES_MEUES' && !teacherClassIds.includes(selectedClasseForNotes)) {
@@ -177,20 +177,32 @@ export function renderAdmin() {
 
 function renderControlTab() {
     const teacherClasses = state.getTeacherClasses();
-    const config = state.classConfig[selectedClasseForControl] || { reptesOberts: [] };
+    const isAllClasses = selectedClasseForControl === 'TOTES_MEUES';
+    const config = !isAllClasses
+        ? (state.classConfig[selectedClasseForControl] || { reptesOberts: [] })
+        : { reptesOberts: [] };
 
-    // Selector de classe (només les classes del professor actual)
-    const classButtons = teacherClasses.map(c => `
-        <button data-sel-classe="${c.id}" class="btn-sel-control-classe px-4 py-2 rounded-xl text-xs font-extrabold transition-all ${c.id === selectedClasseForControl ? 'bg-purple-600 text-white shadow-md' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
-            ${c.nom} (${c.id})
-        </button>
-    `).join('');
+    // Selector de classe (només les classes del professor actual + Totes les meues classes)
+    const classButtons = [
+        ...teacherClasses.map(c => `
+            <button data-sel-classe="${c.id}" class="btn-sel-control-classe px-4 py-2 rounded-xl text-xs font-extrabold transition-all ${c.id === selectedClasseForControl ? 'bg-purple-600 text-white shadow-md' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                ${c.nom} (${c.id})
+            </button>
+        `),
+        ...(teacherClasses.length > 1 ? [`
+            <button data-sel-classe="TOTES_MEUES" class="btn-sel-control-classe px-4 py-2 rounded-xl text-xs font-extrabold transition-all ${isAllClasses ? 'bg-indigo-600 text-white shadow-md' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                👥 Totes les meues classes (${teacherClasses.map(c => c.id).join(' + ')})
+            </button>
+        `] : [])
+    ].join('');
 
     // Llistat de tots els reptes amb interruptor
     let reptesTogglesHtml = '';
     BLOCS.forEach(bloc => {
         const toggles = bloc.reptes.map(r => {
-            const isOpen = config.reptesOberts.includes(r.id);
+            const isOpen = isAllClasses
+                ? teacherClasses.every(c => (state.classConfig[c.id]?.reptesOberts || []).includes(r.id))
+                : config.reptesOberts.includes(r.id);
             return `
                 <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/80">
                     <div>

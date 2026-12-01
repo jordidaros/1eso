@@ -53,8 +53,8 @@ export function renderTenda() {
         },
         {
             id: 'BEN_KAHOOT',
-            nom: 'Proposar un Kahoot de repàs',
-            descripcio: 'Sol·licita una partida especial de Kahoot per a repassar el tema amb tota la classe.',
+            nom: 'Proposar una partida de Kahoot',
+            descripcio: 'Sol·licita una partida especial de Kahoot amb tota la classe.',
             icona: '🏆',
             cost: 2,
             tipus: 'Col·lectiu'
@@ -210,7 +210,7 @@ export function renderTenda() {
                 <h3 class="text-base font-black text-white flex items-center gap-2 mb-3">
                     <span>💡</span> Com s'aconsegueixen les CiberCoins a classe?
                 </h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 text-xs">
                     <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800/80 flex flex-col justify-between">
                         <div>
                             <span class="text-lg mb-1 block">🥇</span>
@@ -225,7 +225,25 @@ export function renderTenda() {
                             <span class="text-lg mb-1 block">🏆</span>
                             <strong class="text-white block mb-1">Medalla d'Or al Kahoot (+1 🪙)</strong>
                             <p class="text-slate-400 text-[11px] leading-snug">
-                                Guanyar el 1r lloc al Kahoot competitiu de repàs a l'aula atorga la insígnia d'Or i 1 CiberCoin de prestigi.
+                                Guanyar el 1r lloc a una partida competitiva de Kahoot a l'aula atorga la insígnia d'Or i 1 CiberCoin de prestigi.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800/80 flex flex-col justify-between">
+                        <div>
+                            <span class="text-lg mb-1 block">👑</span>
+                            <strong class="text-white block mb-1">3 Últims Nivells N10-N12 (+1 🪙)</strong>
+                            <p class="text-slate-400 text-[11px] leading-snug">
+                                Aconseguir els 3 rangs més alts del curs (N10 Arquitecte de Sistemes - 2.600 XP, N11 Ciberguardià Digital - 2.950 XP i N12 Llegenda Digital - 3.300 XP) recompensa amb 1 CiberCoin en cadascun.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800/80 flex flex-col justify-between">
+                        <div>
+                            <span class="text-lg mb-1 block">🔍</span>
+                            <strong class="text-white block mb-1">Bounties i Reptes Secrets (+1 🪙)</strong>
+                            <p class="text-slate-400 text-[11px] leading-snug">
+                                Ser el 1r a explorar la vitrina, avisar d'errades als materials (Debugger) o trobar respostes secretes a la xarxa atorga 1 CiberCoin extra.
                             </p>
                         </div>
                     </div>
@@ -235,15 +253,6 @@ export function renderTenda() {
                             <strong class="text-white block mb-1">Trofeu Platí 100% (+3 🪙)</strong>
                             <p class="text-slate-400 text-[11px] leading-snug">
                                 L'alumnat d'excel·lència que desbloquege tots els mèrits del curs rebrà el Trofeu Platí i 3 valuoses monedes.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800/80 flex flex-col justify-between">
-                        <div>
-                            <span class="text-lg mb-1 block">🌟</span>
-                            <strong class="text-white block mb-1">Mèrits i Ajuda Cooperativa</strong>
-                            <p class="text-slate-400 text-[11px] leading-snug">
-                                El professor pot atorgar monedes puntuals per conducta exemplar, suport tècnic als companys i lideratge positiu.
                             </p>
                         </div>
                     </div>

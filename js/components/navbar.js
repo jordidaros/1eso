@@ -176,23 +176,23 @@ export function renderNavbar() {
 
                 <!-- Botons de navegació principals (1 única paraula per pestanya) -->
                 <div class="hidden md:flex items-center gap-1 bg-slate-900/80 p-1 rounded-2xl border border-slate-800 flex-shrink-0">
-                    <button id="nav-btn-dashboard" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${activeView === 'dashboard' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
+                    <button type="button" id="nav-btn-dashboard" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${activeView === 'dashboard' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
                         🗺️ Reptes
                     </button>
-                    <button id="nav-btn-mecanografia" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${activeView === 'mecanografia' ? 'bg-amber-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
+                    <button type="button" id="nav-btn-mecanografia" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${activeView === 'mecanografia' ? 'bg-amber-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
                         ⌨️ Gimnàs
                     </button>
-                    <button id="nav-btn-ranquing" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${activeView === 'ranquing' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
+                    <button type="button" id="nav-btn-ranquing" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${activeView === 'ranquing' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
                         🏆 Rànquing
                     </button>
-                    <button id="nav-btn-vitrina" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${activeView === 'vitrina' ? 'bg-purple-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
+                    <button type="button" id="nav-btn-vitrina" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${activeView === 'vitrina' ? 'bg-purple-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
                         🏅 Vitrina
                     </button>
-                    <button id="nav-btn-tenda" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${activeView === 'tenda' ? 'bg-amber-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
+                    <button type="button" id="nav-btn-tenda" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${activeView === 'tenda' ? 'bg-amber-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'}">
                         🪙 Tenda
                     </button>
                     ${isTeacher ? `
-                        <button id="nav-btn-admin" class="px-3 py-1.5 rounded-xl text-xs font-black transition-all whitespace-nowrap ${activeView === 'admin' ? 'bg-purple-600 text-white shadow-md' : 'text-purple-300 hover:text-white hover:bg-purple-900/60'}">
+                        <button type="button" id="nav-btn-admin" class="px-3 py-1.5 rounded-xl text-xs font-black transition-all whitespace-nowrap cursor-pointer ${activeView === 'admin' ? 'bg-purple-600 text-white shadow-md' : 'text-purple-300 hover:text-white hover:bg-purple-900/60'}">
                             👨‍🏫 Panell Docent
                         </button>
                     ` : ''}
@@ -221,17 +221,45 @@ export function renderNavbar() {
 
     // Connectar esdeveniments
     document.getElementById('nav-btn-back')?.addEventListener('click', () => {
+        sound.playClick();
         state.goBack();
     });
-    document.getElementById('nav-brand')?.addEventListener('click', () => state.setView('dashboard'));
-    document.getElementById('nav-btn-dashboard')?.addEventListener('click', () => state.setView('dashboard'));
-    document.getElementById('nav-btn-mecanografia')?.addEventListener('click', () => state.setView('mecanografia'));
-    document.getElementById('nav-btn-ranquing')?.addEventListener('click', () => state.setView('ranquing'));
-    document.getElementById('nav-btn-vitrina')?.addEventListener('click', () => state.setView('vitrina'));
-    document.getElementById('nav-btn-tenda')?.addEventListener('click', () => state.setView('tenda'));
-    document.getElementById('btn-nav-coins')?.addEventListener('click', () => state.setView('tenda'));
-    document.getElementById('btn-nav-level-badge')?.addEventListener('click', () => state.setView('vitrina'));
-    document.getElementById('btn-nav-destacada')?.addEventListener('click', () => state.setView('vitrina'));
+    document.getElementById('nav-brand')?.addEventListener('click', () => {
+        sound.playClick();
+        state.setView('dashboard');
+    });
+    document.getElementById('nav-btn-dashboard')?.addEventListener('click', () => {
+        sound.playClick();
+        state.setView('dashboard');
+    });
+    document.getElementById('nav-btn-mecanografia')?.addEventListener('click', () => {
+        sound.playClick();
+        state.setView('mecanografia');
+    });
+    document.getElementById('nav-btn-ranquing')?.addEventListener('click', () => {
+        sound.playClick();
+        state.setView('ranquing');
+    });
+    document.getElementById('nav-btn-vitrina')?.addEventListener('click', () => {
+        sound.playClick();
+        state.setView('vitrina');
+    });
+    document.getElementById('nav-btn-tenda')?.addEventListener('click', () => {
+        sound.playClick();
+        state.setView('tenda');
+    });
+    document.getElementById('btn-nav-coins')?.addEventListener('click', () => {
+        sound.playClick();
+        state.setView('tenda');
+    });
+    document.getElementById('btn-nav-level-badge')?.addEventListener('click', () => {
+        sound.playClick();
+        state.setView('vitrina');
+    });
+    document.getElementById('btn-nav-destacada')?.addEventListener('click', () => {
+        sound.playClick();
+        state.setView('vitrina');
+    });
 
     document.getElementById('btn-toggle-sound')?.addEventListener('click', () => state.toggleSound());
 

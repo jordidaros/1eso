@@ -58,7 +58,7 @@ export const BLOCS = [
                         titol: 'La Tenda de Recompenses (🪙 Tenda) i les Monedes Digitals',
                         icon: '🪙',
                         color: 'from-yellow-500 to-amber-600',
-                        desc: 'S\'accedeix clicant a «🪙 Tenda» a la barra superior o polsant sobre el teu comptador de monedes. A la Tenda trobaràs el teu saldo de Monedes Digitals (CiberCoins), guanyades per superar Blocs PRO (9+ a Aules), guanyar Kahoots o assolir el Trofeu Platí. Actualment la tenda està en construcció i preparació pel professorat, però molt prompte podràs bescanviar-les per privilegis d\'aula com triar lloc (1 🪙), música ambiental (1 🪙), demanar un Kahoot (2 🪙) o comodins de revisió (2 🪙). PRINCIPI SAGRAT: Les monedes mai resten punts XP ni fan baixar de rang!'
+                        desc: 'S\'accedeix clicant a «🪙 Tenda» a la barra superior o polsant sobre el teu comptador de monedes. A la Tenda trobaràs el teu saldo de Monedes Digitals (CiberCoins), guanyades per superar Blocs PRO (9+ a Aules), guanyar Kahoots, aconseguir els 3 últims nivells de rang (N10 a N12), reptes especials i bounties, o assolir el Trofeu Platí. A la tenda pots bescanviar-les per privilegis d\'aula com triar lloc (1 🪙), música ambiental (1 🪙), demanar un Kahoot (2 🪙) o comodins de revisió (2 🪙). PRINCIPI SAGRAT: Les monedes mai resten punts XP ni fan baixar de rang!'
                     }
                 ],
                 quizTour: [
@@ -261,33 +261,48 @@ export const BLOCS = [
                         fase: 3,
                         titol: 'Fase 3: El Gran Classificador (Pont al Bloc 2)',
                         icon: '⚡',
-                        descripcio: 'Demostra que ja estàs a punt per al Bloc 2: classifica els elements entre físic (Hardware) o lògic (Software), i distingeix un Sistema Operatiu d\'una Aplicació:',
+                        descripcio: 'Demostra que ja estàs a punt per al Bloc 2: classifica Hardware vs Software, Sistemes Operatius vs Apps, i Perifèrics d\'Entrada, Eixida i Mixtes:',
                         classificadorHW_SW: {
                             titol: '1. Hardware (Part Física Tangible) vs Software (Programes i Lògica)',
                             categories: ['Hardware (Físic)', 'Software (Programes)'],
                             elements: [
+                                { nom: 'Navegador Web (Edge / Chrome)', cat: 'Software (Programes)' },
                                 { nom: 'Microprocessador (CPU)', cat: 'Hardware (Físic)' },
-                                { nom: 'Microsoft Word', cat: 'Software (Programes)' },
                                 { nom: 'Memòria RAM', cat: 'Hardware (Físic)' },
                                 { nom: 'Sistema Operatiu LliureX', cat: 'Software (Programes)' },
-                                { nom: 'Monitor / Pantalla', cat: 'Hardware (Físic)' },
                                 { nom: 'Ratolí òptic', cat: 'Hardware (Físic)' },
-                                { nom: 'Navegador Web (Edge / Chrome)', cat: 'Software (Programes)' },
-                                { nom: 'Disc dur sòlid (SSD)', cat: 'Hardware (Físic)' }
+                                { nom: 'Disc dur sòlid (SSD)', cat: 'Hardware (Físic)' },
+                                { nom: 'Microsoft Word', cat: 'Software (Programes)' },
+                                { nom: 'Monitor / Pantalla', cat: 'Hardware (Físic)' }
                             ]
                         },
                         classificadorSSOO_Apps: {
                             titol: '2. Sistemes Operatius (La Base) vs Aplicacions (Eines Concretes)',
                             categories: ['Sistema Operatiu (SSOO)', 'Aplicació (App)'],
                             elements: [
-                                { nom: 'Windows 11', cat: 'Sistema Operatiu (SSOO)' },
-                                { nom: 'Spotify', cat: 'Aplicació (App)' },
+                                { nom: 'Spotify (Música en streaming)', cat: 'Aplicació (App)' },
                                 { nom: 'LliureX (Linux de la Generalitat)', cat: 'Sistema Operatiu (SSOO)' },
+                                { nom: 'Windows 11 (Microsoft)', cat: 'Sistema Operatiu (SSOO)' },
                                 { nom: 'Microsoft Teams', cat: 'Aplicació (App)' },
-                                { nom: 'Android (Google)', cat: 'Sistema Operatiu (SSOO)' },
                                 { nom: 'Videojoc Minecraft', cat: 'Aplicació (App)' },
+                                { nom: 'Android (Google per a mòbils)', cat: 'Sistema Operatiu (SSOO)' },
                                 { nom: 'iOS (Apple per a iPhone)', cat: 'Sistema Operatiu (SSOO)' },
-                                { nom: 'Calculadora de Windows', cat: 'Aplicació (App)' }
+                                { nom: 'Calculadora de l\'ordinador', cat: 'Aplicació (App)' }
+                            ]
+                        },
+                        classificadorPeriferics: {
+                            titol: '3. Perifèrics: Entrada (📥), Eixida (📤) i Mixtes (🔄)',
+                            categories: ['Entrada', 'Eixida', 'Mixtes'],
+                            elements: [
+                                { nom: '⌨️ Teclat d\'ordinador', cat: 'Entrada', desc: 'Introdueix caràcters i ordres al sistema' },
+                                { nom: '🔊 Altaveus de so', cat: 'Eixida', desc: 'Reprodueixen àudio i música cap a l\'exterior' },
+                                { nom: '📱 Pantalla tàctil (mòbil / tauleta)', cat: 'Mixtes', desc: 'Mostra imatges (eixida) i rep pulsacions (entrada)' },
+                                { nom: '📽️ Projector d\'aula', cat: 'Eixida', desc: 'Projecta la imatge de l\'ordinador a la paret' },
+                                { nom: '🖱️ Ratolí òptic (Mouse)', cat: 'Entrada', desc: 'Envia la posició del cursor i els clics' },
+                                { nom: '🖨️ Impressora multifunció (amb escàner)', cat: 'Mixtes', desc: 'Imprimeix documents (eixida) i digitalitza fulls (entrada)' },
+                                { nom: '🎙️ Micròfon', cat: 'Entrada', desc: 'Capta el so i la veu per a enviar-los a l\'ordinador' },
+                                { nom: '📄 Impressora làser estàndard', cat: 'Eixida', desc: 'Trau els documents impresos en paper' },
+                                { nom: '🎧 Auriculars amb micròfon (Headset)', cat: 'Mixtes', desc: 'Reprodueixen so (eixida) i capten veu (entrada)' }
                             ]
                         }
                     },
@@ -300,17 +315,17 @@ export const BLOCS = [
                             {
                                 p: '1. Quina és la teua Identitat Digital oficial per a accedir a les plataformes de la Conselleria d\'Educació?',
                                 opcions: [
-                                    { text: 'El meu correu d\'estudiant acabat en @alu.edu.gva.es.', correcta: true, exp: 'Molt bé! És el compte institucional que et dona accés a Aules, Teams, OneDrive i Office.' },
                                     { text: 'El meu compte privat de Gmail o de TikTok.', correcta: false, exp: 'Els comptes privats no serveixen per a l\'entorn oficial de la Conselleria.' },
+                                    { text: 'El meu correu d\'estudiant acabat en @alu.edu.gva.es.', correcta: true, exp: 'Molt bé! És el compte institucional que et dona accés a Aules, Teams, OneDrive i Office.' },
                                     { text: 'El número de telèfon mòbil dels meus pares.', correcta: false, exp: 'No, l\'alumnat té la seua pròpia ID digital.' }
                                 ]
                             },
                             {
                                 p: '2. Per a què s\'utilitza la plataforma Aules a l\'institut?',
                                 opcions: [
-                                    { text: 'Per a rebre explicacions dels professors, consultar tasques, entregar treballs i veure notes.', correcta: true, exp: 'Exacte! És l\'entorn virtual d\'aprenentatge oficial.' },
                                     { text: 'Per a descarregar jocs pirata i pel·lícules.', correcta: false, exp: 'En absolut, és una plataforma exclusivament educativa.' },
-                                    { text: 'Per a comprar material escolar en línia.', correcta: false, exp: 'Aules no és una botiga.' }
+                                    { text: 'Per a comprar material escolar en línia.', correcta: false, exp: 'Aules no és una botiga.' },
+                                    { text: 'Per a rebre explicacions dels professors, consultar tasques, entregar treballs i veure notes.', correcta: true, exp: 'Exacte! És l\'entorn virtual d\'aprenentatge oficial.' }
                                 ]
                             },
                             {
@@ -324,24 +339,24 @@ export const BLOCS = [
                             {
                                 p: '4. Què significa el concepte de «Netiqueta»?',
                                 opcions: [
-                                    { text: 'El conjunt de normes de respecte, cortesia i convivència positiva quan ens comuniquem a la xarxa.', correcta: true, exp: 'Molt bé! Tractar els altres a internet com ens agradaria que ens tractaren a nosaltres.' },
                                     { text: 'L\'etiqueta del preu que porten els ordinadors.', correcta: false, exp: 'No té res a veure amb els preus.' },
+                                    { text: 'El conjunt de normes de respecte, cortesia i convivència positiva quan ens comuniquem a la xarxa.', correcta: true, exp: 'Molt bé! Tractar els altres a internet com ens agradaria que ens tractaren a nosaltres.' },
                                     { text: 'El nom que es posa als ordinadors de l\'institut.', correcta: false, exp: 'Això és el nom d\'equip o host.' }
                                 ]
                             },
                             {
                                 p: '5. Per què és molt recomanable utilitzar un Avatar i un Àlies en comptes de fotos personals reals?',
                                 opcions: [
-                                    { text: 'Perquè protegeix la nostra privadesa, intimitat i imatge enfront de desconeguts a la xarxa.', correcta: true, exp: 'Molt bé! Mantindre la privadesa és la clau de la seguretat digital.' },
                                     { text: 'Perquè és obligatori per llei no tindre cara.', correcta: false, exp: 'No és obligatori, però sí una recomanació essencial de seguretat per a menors.' },
-                                    { text: 'Perquè així podem insultar sense que ens enxampen.', correcta: false, exp: 'L\'anonimat mai s\'ha d\'usar per a fer mal; a més, el rastre digital sempre es pot investigar.' }
+                                    { text: 'Perquè així podem insultar sense que ens enxampen.', correcta: false, exp: 'L\'anonimat mai s\'ha d\'usar per a fer mal; a més, el rastre digital sempre es pot investigar.' },
+                                    { text: 'Perquè protegeix la nostra privadesa, intimitat i imatge enfront de desconeguts a la xarxa.', correcta: true, exp: 'Molt bé! Mantindre la privadesa és la clau de la seguretat digital.' }
                                 ]
                             },
                             {
                                 p: '6. A Microsoft Word, quina drecera de teclat fem servir per a DESFER una acció si ens equivoquem?',
                                 opcions: [
-                                    { text: 'Ctrl + Z', correcta: true, exp: 'Exacte! Ctrl + Z és la teua xarxa de seguretat màgica a qualsevol programa.' },
                                     { text: 'Ctrl + C', correcta: false, exp: 'Ctrl + C serveix per a Copiar.' },
+                                    { text: 'Ctrl + Z', correcta: true, exp: 'Exacte! Ctrl + Z és la teua xarxa de seguretat màgica a qualsevol programa.' },
                                     { text: 'Ctrl + V', correcta: false, exp: 'Ctrl + V serveix per a Apegar/Pegar.' }
                                 ]
                             },
@@ -356,16 +371,16 @@ export const BLOCS = [
                             {
                                 p: '8. Quina és la diferència fonamental entre Hardware i Software?',
                                 opcions: [
-                                    { text: 'El Hardware és la part física que es pot tocar (peces, cables, pantalla) i el Software són els programes i dades.', correcta: true, exp: 'Perfecte! Sense maquinari el programari no té on executar-se, i sense programari el maquinari és una caixa inútil.' },
                                     { text: 'El Hardware és d\'ordinadors xicotets i el Software és d\'ordinadors gegants.', correcta: false, exp: 'No, tots els ordinadors tenen tant Hardware com Software.' },
-                                    { text: 'Són dos paraules en anglés que signifiquen exactament el mateix.', correcta: false, exp: 'No, són conceptes oposats i complementaris.' }
+                                    { text: 'Són dos paraules en anglés que signifiquen exactament el mateix.', correcta: false, exp: 'No, són conceptes oposats i complementaris.' },
+                                    { text: 'El Hardware és la part física que es pot tocar (peces, cables, pantalla) i el Software són els programes i dades.', correcta: true, exp: 'Perfecte! Sense maquinari el programari no té on executar-se, i sense programari el maquinari és una caixa inútil.' }
                                 ]
                             },
                             {
                                 p: '9. Quin d\'estos elements és un SISTEMA OPERATIU (el programa base que gestiona tot l\'ordinador)?',
                                 opcions: [
-                                    { text: 'LliureX / Windows 11.', correcta: true, exp: 'Molt bé! Són els sistemes operatius que fan d\'intermediaris entre les peces físiques i tu.' },
                                     { text: 'Spotify.', correcta: false, exp: 'Spotify és una aplicació per a escoltar música.' },
+                                    { text: 'LliureX / Windows 11.', correcta: true, exp: 'Molt bé! Són els sistemes operatius que fan d\'intermediaris entre les peces físiques i tu.' },
                                     { text: 'Microsoft Word.', correcta: false, exp: 'Word és una aplicació de processament de text.' }
                                 ]
                             },

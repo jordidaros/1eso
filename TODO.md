@@ -1,7 +1,7 @@
 # 📋 Llistat de Tasques Pendents (TODO)
 **Plataforma Interactiva: Taller de Relacions Digitals Responsables (1r d'ESO)**  
 **Centre:** IES Benigasló • **Professors:** Jordi Daròs i Alfonso  
-*Darrera actualització: 30 de novembre de 2026 (14:35)*
+*Darrera actualització: 1 de desembre de 2026 (01:20)*
 
 ---
 
@@ -21,32 +21,32 @@
 ## ☁️ 2. Base de Dades i Sincronització (Supabase)
 - [x] **2.1. Esquema complet v2.0 preparat (`supabase_schema.sql`, `supabaseClient.js`, `state.js`):**
   - Dissenyades i integrades 14 taules idempotents + vista resum (`vista_resum_alumnes`): `professors`, `classes`, `grups`, `alumnes` (amb XP Aules/Web/Total, monedes, insígnies, notificacions i estat Escape), `configuracio_aula` (amb `meca_max_level` i `botiga_oberta`), `progres_reptes`, `tasques_entregades`, `insignies_cataleg`, `alumne_insignies`, `punts_moviments`, `monedes_moviments`, `beneficis_cataleg`, `beneficis_adquirits` i `mecanografia_records`.
-  - Pendent només executar `supabase_schema.sql` a l'SQL Editor de Supabase (i més avant endurir polítiques RLS amb el Login Gate).
+- [x] **2.2. Sincronització de Qualificacions i Insígnies Reals del Bloc 1:**
+  - Importades les notes i atorgades les insígnies oficials a Supabase per als grups **BCE** (16 alumnes) i **FG** (17 alumnes). 589 registres d'insígnies actius.
+  - Emblemes de rang de nivell (`N1` a `N4`) desbloquejats automàticament en funció dels punts XP.
+  - Pendent: importar dades del grup **AD** (Alfonso) quan estiguen disponibles.
 
 ---
 
 ## 🎨 3. Tauler de l'Alumnat (UX / Estil Gerard - PIAR)
 - [x] **3.1. Botó d'Acció Immediata al Hero (*Zero Fricció*):**
-  - Banner destacat superior: `🚀 Començar el Repte de hui: B2_R1 ➔` per a començar a l'aula en 1 sol clic sense buscar.
+  - Banner destacat superior adaptatiu: proposa el repte actiu de hui o avisa clarament si els reptes estan pausats pel docent.
 - [x] **3.2. Selector de Blocs per Pestanyes (*Tabs*) i Detecció Dinàmica:**
   - Organitzar els blocs en pestanyes visuals sense scroll.
-  - **Bloc 1 (Identitat Digital)** actiu inicialment amb `B1_R0` (Tour) i `B1_FINAL` (Escape Room) oberts.
-  - **Tasca B2_R1 tancada inicialment** fins que el professor decidisca obrir-la des del panell docent.
+  - **Bloc 1 (Identitat Digital)** actiu inicialment per defecte.
   - Detecció automàtica del bloc actiu segons els reptes desbloquejats.
 - [x] **3.3. Indicador de Nivell a la Barra de Navegació i Perfil:**
   - Mostrar la insígnia/emblema del nivell màxim assolit al costat del nom i l'avatar (ex: `PixelMarc [Usuari]`).
   - Subtext amb barra de progrés: `[████████░░░░░░] 450 / 600 XP • Falten 150 punts per a ser Explorador de carpetes`.
-- [ ] **3.4. Panell de Tasques Pendents de l'Alumnat:**
-  - Vista o pestanya clara on cada alumne puga comprovar ràpidament el seu estat personal: quines tasques té lliurades i superades, i quines té pendents de completar (lliuraments de Word a Aules, qüestionaris web o activitats per fer).
+- [x] **3.4. Panell de Seguiment de les 28 Tasques Curriculars de l'Alumnat (Estil Moodle / Aules):**
+  - Barra interactiva de 28 caselles directament al tauler principal amb tres estats visuals: verd (superada amb insígnia), roig (tasca ja finalitzada a Aules sense superació) i blau/gris (pendent/futura).
 
 ---
 
 ## 🎮 4. Gamificació: Punts, 12 Nivells i Insígnies
 - [x] **4.1. Calibració de Punts per Repte i Activitats Oficials:**
   - Targeta del tauler dinàmica: visualització directa del total de punts en joc (`🏆 +75 XP`, `+125 XP`, `+325 XP`).
-  - Desglòs pedagògic dins del repte: punts d'Aules (Word/projecte: +50, +100 o +300 XP segons la tasca) + 25 punts addicionals automàtics a la plataforma pel qüestionari de resum.
-  - Sincronització exacta dels punts segons la nova distribució: Bloc 1 (600 XP), Bloc 2 (525 XP), Bloc 3 (500 XP: 4x100 Aules + 4x25 Web), Bloc 4 (450 XP: 100+300 Aules + 2x25 Web), Bloc 5 (400 XP: 300 Aules + 4x25 Web) = 2.475 XP bàsics.
-  - Gimnàs de Mecanografia ampliat a 500 XP (10 primers nivells a 25 XP + 5 últims a 50 XP).
+  - Desglòs pedagògic dins del repte: punts d'Aules + 25 punts addicionals automàtics a la plataforma pel qüestionari de resum.
   - Unificació en un sol fitxer mestre `SISTEMA_PUNTS_I_NIVELLS.xlsx` amb les 4 pestanyes sincronitzades.
 - [x] **4.2. Escala adaptable de 12 Nivells (Calibrada a 3.300+ XP):**
   - Nivells 1 a 4 blindats per respectar l'estat actual (N1: 0, N2: 100, N3: 300, N4: 600).
@@ -58,82 +58,82 @@
   - 🟣 **Morat:** Insígnies especials (Mentor, Velocista, Debugger...).
   - 🏆 **Podi (Or/Plata/Bronze):** Kahoots (1r, 2n i 3r lloc).
   - 🔴 **Roig:** Insígnies d'atenció / negatives (El Troll, Mòbilmaníac, etc.).
-- [ ] **4.4. Disseny específic dels Emblemes de Nivell:**
-  - Dissenyar els nivells amb forma d'emblema de rang/gemma/ales perquè es distingisquen a primer colp d'ull dels escuts d'activitat.
+- [x] **4.4. Disseny específic dels Emblemes de Nivell:**
+  - Emblemes de rang N1-N12 amb fons indi, etiqueta daurada i visualització nítida d'XP requerit.
 - [x] **4.5. Vitrina d'Insígnies al Perfil de l'Alumne:**
-  - Àlbum visual interactiu on l'alumnat pot veure totes les medalles que ha aconseguit (amb resplendor de categoria) i les pendents (cadenat i escala de grisos).
-  - Càlcul precís de la col·lecció: exclusivament sobre fites positives (60 medalles col·leccionables).
+  - Àlbum visual interactiu on l'alumnat pot veure totes les medalles aconseguides i pendents.
   - Filtres dinàmics per categories: Totes, Meues, Nivells (1-12), Blocs i PRO, Reptes Curriculars, Especials i Podi Kahoot.
-  - Modal interactiu de detall per a cada insígnia (nom, categoria, imatge ampliada, punts XP i criteris d'assoliment).
-  - Correcció i visualització nítida dels punts XP requerits per als 12 Nivells de Rang (sense valors undefined).
 - [x] **4.6. Insígnia destacada (Pública):**
-  - Sistema perquè l'alumnat puga triar amb un sol clic quina insígnia de la seua col·lecció vol destacar (`⭐ Destacar`).
-  - Visibilitat pública per a tota la classe: al Rànquing general, a la barra de navegació (Navbar) i a la taula docent.
+  - Selecció d'insígnia pública (`⭐ Destacar`) visible al Rànquing general, Navbar i Taula docent.
 - [x] **4.7. Secció de Convivència Digital i Registre d'Incidències:**
-  - Tractament separat i independent de les 5 insígnies de penalització (`EN_01` a `EN_05`), que no es barregen amb els trofeus col·leccionables.
-  - Targeta d'«Expedient Impecable» (0 incidències) si l'alumne no en té cap.
-  - Guia desplegable amb el reglament oficial de les penalitzacions a l'aula informàtica.
+  - Tractament separat de les 5 insígnies de penalització amb targeta d'Expedient Impecable.
 - [x] **4.8. Notificació de Novetats i Celebració en el Login de l'Alumne:**
-  - En iniciar sessió l'alumnat (amb NIA, accés directe o càrrega d'equip), el sistema comprova si des de l'última connexió ha rebut noves insígnies atorgades pel professor o ha pujat de nivell.
-  - Pop-up de celebració interactiu amb so arpegiat (`sound.playBadge()`), targeta destacada de pujada de rang (amb emblema, nivell i XP) i llistat detallat de medalles i mèrits guanyats (+XP).
-  - Marcador de notificacions guardat a Supabase i `localStorage` per a no repetir l'avís un cop acceptat.
+  - Finestra de celebració en iniciar sessió amb ressaltat daurat de CiberCoins guanyades, botó directe a la Tenda i llistat de noves insígnies.
 - [ ] **4.9. Integració de les descripcions oficials d'Aules per a cada insígnia:**
-  - Carregar la redacció exacta d'Aules dels criteris d'entrega i com s'aconsegueix cadascuna.
+  - Carregar la redacció exacta d'Aules dels criteris d'entrega de les activitats pendents.
 - [x] **4.10. Desbloqueig Progressiu dels Nivells de Mecanografia:**
-  - Control de desbloqueig des del Panell Docent en blocs de 5 en 5 (1 a 5, 1 a 10, 1 a 15) o pas a pas.
-  - Bloqueig actiu al Gimnàs amb avís pedagògic i cadenats en els nivells no autoritzats.
-- [ ] **4.11. Sistema de Privilegis Digitals / Bescanvi de Punts (Futur):**
-  - Permetre que l'alumnat puga utilitzar punts per a sol·licitar privilegis a l'aula (sol·licitar un dia de Kahoot, jugar a jocs digitals educatius, triar lloc a l'aula, etc.).
-  - Dissenyar un sistema de monedes o saldo bescanviable (*Coins / Tokens*) que s'acumule en paral·lel als punts d'experiència (*XP*), garantint que al consumir un privilegi mai es resten els punts d'XP ni es baixe de nivell ni de rang.
+  - Control des del Panell Docent en blocs de 5 en 5 o pas a pas (+1 / -1) amb bloqueig actiu al Gimnàs.
+- [x] **4.11. Sistema de Privilegis Digitals i Tenda de Recompenses (CiberCoins 🪙):**
+  - Catàleg de privilegis cooperatius d'aula bescanviables per monedes digitals sense restar XP ni baixar de nivell.
 
 ---
 
 ## 👨‍🏫 5. Panell de Gestió Docent (Admin)
 - [x] **5.1. Taula de qualificacions amb 3 columnes de punts:**
-  - Columna 1: **Punts Aules (Bloc 1)** amb edició inline directa sobre la mateixa casella.
-  - Columna 2: **Punts Plataforma (Web)** calculats automàticament.
-  - Columna 3: **Total Acumulat (XP)** amb emblema i càlcul automàtic del Nivell (N1 a N12).
-  - Targetes de resum superior (total alumnes, sumatoris de punts i mitjana XP) i cerca ràpida per Nom, NIA o Àlies.
-  - Exportació a CSV ampliada amb les 3 columnes, rang de nivell i nota sobre 10.
+  - Punts Insígnies, Punts Plataforma Web i Total Acumulat XP amb nivell automàtic.
 - [x] **5.2. Eina d'importació / edició de punts d'Aules:**
-  - Edició ràpida interactiva a la taula (canvi i desament automàtic en prémer Enter o eixir de la casella).
-  - Modal d'importació massiva per a enganxar des d'Excel o Aules (`NIA, Punts` o `Nom, Punts`).
+  - Edició interactiva inline i modal d'importació massiva per copiar i apegar des d'Excel.
 - [x] **5.3. Eina d'assignació d'insígnies manuals:**
-  - Botó `🏅 Mèrits` a cada fila d'alumne per a obrir el gestor interactiu d'insígnies.
-  - Atorgament i retirada d'insígnies especials de mèrit (+XP: *Mentor*, *Podi Kahoot*, *Velocista*, etc.) i d'incidències de convivència (-XP: *Absent*, *El Troll*, *Mòbilmaníac*, etc.).
-  - Suma i resta automàtica d'XP amb recàlcul immediat del nivell de l'alumne i sincronització.
+  - Modal per alumne per a atorgar/retirar insígnies de mèrit i incidències de convivència.
 - [x] **5.4. Mode «Previsualitzar com a alumne»:**
-  - Selector superior al panell docent per a simular la plataforma com a qualsevol alumne de les classes del professor (BCE, FG o AD).
-  - Botó d'accés ràpid `👁️ Simular` en cada fila d'alumne.
-  - Bloqueig i desbloqueig real de continguts segons la configuració vigent de la classe de l'alumne simulat.
-  - Banner superior fix d'avís de previsualització amb botó d'eixida immediata per a tornar al panell docent en 1 clic.
+  - Simulació d'alumnes reals de BCE, FG o virtual amb comprovació fidel de bloquejos d'aula.
 - [x] **5.5. Eina d'assignació d'insígnies amb checklist interactiva d'alumnat:**
-  - Botó `🏅 Insígnia en Bloc` a la barra d'eines de la taula docent.
-  - Modal interactiu amb catàleg complet d'insígnies (Especials/Kahoot, Blocs, Activitats, Convivència).
-  - Filtre dinàmic per classe (`1r ESO BCE`, `1r ESO FG`, etc.) o per grup (`1r ESO B`, etc.).
-  - Llistat d'alumnes amb caselles de selecció individual (tots marcats per defecte per a facilitar l'atorgament massiu excloent absents amb 1 sol clic).
-  - Botons ràpids de selecció `☑️ Tots` i `◻️ Cap`, comptador dinàmic en temps real i indicador visual `Ja la té` si l'alumne ja la posseeix.
-  - Càlcul automàtic de punts XP amb protecció contra duplicats, desament immediat i sincronització.
-- [x] **5.6. Optimització de la taula (sense scroll horitzontal) i navegació docent fluida:**
-  - Eliminació de la columna `Nota (10)` i integració subtil del `NIA` davall del Nom Real de l'alumne (`Nom Real \n NIA: 10821001`), eliminant completament l'scroll horitzontal a qualsevol pantalla d'aula estàndard.
-  - Paddings compactats a les cel·les (`px-2.5 py-2.5`) i estils nítids per a mantenir tota la informació visible d'un sol cop d'ull.
-  - Botó `👨‍🏫 Panell Docent` a la barra superior de navegació central per al professorat.
-  - Perfil de professor amb botó directe `🎛️ Panell` i avatar/nom clicable per a tornar al panell docent en qualsevol moment sense haver de tancar la sessió ni desloguejar-se.
-  - Ajust del botó d'eixida del panell docent (`← Tornar a la Vista d'Alumne`) per a navegar a la missió/reptes sense perdre la sessió docent.
-- [ ] **5.7. Migració de Punts i Insígnies actuals d'Aules:**
-  - Bolcar o registrar manualment a la plataforma les qualificacions i insígnies del Bloc 1 i tasques inicials que l'alumnat ja té assolides a Aules, per a sincronitzar el seu progrés real.
+  - Concessió en bloc amb filtres per classe/grup i caselles de verificació per excloure absents.
+- [x] **5.6. Control d'Aula per Classe i Totes les Classes alhora:**
+  - Interruptors individuals per a obrir/tancar reptes per classe o conjuntament amb el botó `👥 Totes les meues classes`.
+- [ ] **5.7. Migració del grup AD (Alfonso):**
+  - Bolcar l'alumnat i les notes del grup AD quan el docent les facilite.
+
+---
+
+## 📚 6. Continguts Pedagògics
+- [x] **6.0. Tour Virtual i Escape Room de Consolidació del Bloc 1:**
+  - **Tour Virtual (`B1_R0` - 🏆 +25 XP):** 6 estacions amb captures, mini-activitat d'emparellar la Navbar i qüestionari de 5 preguntes.
+  - **Escape Room Digital (`B1_FINAL` - 🏆 +50 XP):** 4 fases interactives depurades:
+    - *Fase 1:* Sopa de lletres interactiva (10x10) amb definicions oficials.
+    - *Fase 2:* OneDrive i Word (arbre de carpetes, dreceres de teclat i format).
+    - *Fase 3:* El Gran Classificador (HW vs SW, SSOO vs Apps i nova estació de Perifèrics d'Entrada/Eixida/Mixtes).
+    - *Fase 4:* Test de Mestria de 10 preguntes amb respostes heterogènies i equilibrades.
+- [ ] **6.1. Repte 2 del Bloc 2 (Maquinari / Hardware):**
+  - Desenvolupar seguint l'estructura d'èxit del Repte 1 (diagnòstic inicial + passos guiats de Word + targetes de conceptes + avaluació oficial sobre 10).
+- [ ] **6.2. Creació de les insígnies restants:**
+  - Dissenyar les insígnies pendents dels Blocs 4 i 5 seguint l'estil trofeu.
+- [ ] **6.3. Omplir els Continguts Interactius del Bloc 1 (Identitat Digital):**
+  - Desenvolupar les 12 activitats interactives a la web de cara al curs següent.
+
+---
+
+## 📱 7. Eines i Productivitat Docent
+- [x] **7.1. Configuració i Guia del Remote Controller d'Antigravity:**
+  - Supervisió de sessions i notificacions push mòbils via Web App `antigravity.google.com`.
+
+---
+
+## 🗣️ 8. Criteris Lingüístics i Vocabulari Valencià
+- [x] **8.1. Adaptació al Valencià d'Ús Habitual d'Aula:**
+  - Substituït **«lliurar»** per **«entregar»** (i derivats), **«cercar»** per **«buscar»** (i derivats), i formes valencianes unificades.
 
 ---
 
 ## 📚 6. Continguts Pedagògics
 - [x] **6.0. Tour Virtual i Escape Room de Consolidació del Bloc 1 (Primer Contacte a l'Aula):**
-  - **Tour Virtual (`B1_R0` - 🏆 +25 XP):** Recorregut guiat en 5 passos (Navbar/Perfil/Rangs, Tauler/Hero, Vitrina/⭐ Destacar, Rànquing cooperatiu i Mecanografia) + test de comprovació de 3 preguntes.
-  - **Escape Room Digital (`B1_FINAL` - 🏆 +50 XP):** 4 fases desbloquejables seqüencialment:
+  - **Tour Virtual (`B1_R0` - 🏆 +25 XP):** Recorregut guiat en 6 estacions (Navbar/Perfil/Rangs amb mini-activitat interactiva, Tauler/Hero, Vitrina/⭐ Destacar, Rànquing cooperatiu, Mecanografia i Monedes Digitals) + qüestionari de 5 preguntes.
+  - **Escape Room Digital (`B1_FINAL` - 🏆 +50 XP):** 4 fases interactives depurades:
     - *Fase 1:* Sopa de lletres interactiva (10x10) amb les 6 definicions oficials de la Conselleria (*Netiqueta*, *Avatar*, *OneDrive*, *Outlook*, *Aules*, *Àlies*).
     - *Fase 2:* Mestre de OneDrive i Word (Arbre de carpetes interactiu, menú *Inserir* vs *Inici*, dreceres de teclat *Ctrl+C/V/Z/X* i bones pràctiques).
-    - *Fase 3:* El Gran Classificador (8 elements HW vs SW i 8 elements SSOO vs Apps).
-    - *Fase 4:* Test de Mestria de 10 preguntes oficials amb avaluació sobre 10 i desament automàtic.
-  - **Hero dinàmic intel·ligent:** El botó superior guia l'alumne autònomament (Tour ➔ Escape Room ➔ Repte 1 del Bloc 2).
+    - *Fase 3:* El Gran Classificador (HW vs SW, SSOO vs Apps i nova estació interactiva de Perifèrics d'Entrada/Eixida/Mixtes amb posicions inicials aleatòries).
+    - *Fase 4:* Test de Mestria de 10 preguntes oficials amb repartiment heterogeni d'opcions correctes i desament automàtic.
+  - **Control d'accés estricte:** Desbloqueig fidel a l'estat d'aula de cada classe (amb avís pedagògic al Tauler si està tancat i escut de seguretat a `repteEngine`).
   - Sincronització dual completa a fitxers modulars i a `bundle.js`.
 - [ ] **6.1. Repte 2 del Bloc 2 (Maquinari / Hardware):**
   - Desenvolupar seguint l'estructura d'èxit del Repte 1 (diagnòstic inicial + passos guiats de Word amb caselles de verificació + targetes de conceptes + avaluació oficial sobre 10 a 1 sol intent).

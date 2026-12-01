@@ -632,7 +632,7 @@ export class SupabaseManager {
                 const configMap = {};
                 data.forEach(c => {
                     configMap[c.classe_id] = {
-                        reptesOberts: c.reptes_oberts || ['B1_R0', 'B1_FINAL'],
+                        reptesOberts: Array.isArray(c.reptes_oberts) ? c.reptes_oberts : ['B1_R0', 'B1_FINAL'],
                         mecanografiaOberta: !!c.mecanografia_oberta,
                         mecaMaxLevel: typeof c.meca_max_level === 'number' ? c.meca_max_level : 0,
                         botigaOberta: !!c.botiga_oberta,

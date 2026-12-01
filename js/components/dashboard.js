@@ -12,22 +12,28 @@ export function renderDashboard() {
     const progress = student ? (state.progress[student.id] || {}) : {};
     const lvl = getLevelForXP(student ? student.punts : 0);
 
-    // Determinar dinàmicament el Bloc Actiu (quin té la tasca oberta més recent)
+    // Determinar dinàmicament el Bloc Actiu (per defecte sempre Bloc 1 de moment, com ha demanat el professor)
     const activeBlocId = (() => {
-        for (let i = BLOCS.length - 1; i >= 0; i--) {
-            const b = BLOCS[i];
-            if (b.reptes && b.reptes.some(r => state.isRepteUnlocked(r.id))) {
-                return b.id;
+        // En mode professor o si es consulta la classe, mirar la configuració real d'obertura de reptes de l'aula
+        const classeId = (state.currentStudent && state.currentStudent.classeId) || (state.previewStudent && state.previewStudent.classeId) || 'BCE';
+        const config = state.classConfig ? state.classConfig[classeId] : null;
+        if (config && Array.isArray(config.reptesOberts) && config.reptesOberts.length > 0) {
+            for (let i = BLOCS.length - 1; i >= 0; i--) {
+                const b = BLOCS[i];
+                // Ignorar Tour Virtual i Escape Room de B1 per a determinar el bloc curricular actiu
+                if (b.reptes && b.reptes.some(r => config.reptesOberts.includes(r.id) && r.id !== 'B1_R0' && r.id !== 'B1_FINAL')) {
+                    return b.id;
+                }
             }
         }
         return 'B1';
     })();
 
-    // Pestanya activa de blocs (per defecte el bloc actiu del curs)
+    // Pestanya activa de blocs (per defecte sempre ha d'eixir el Bloc 1 de moment)
     if (!state.activeBlocTab) {
-        state.activeBlocTab = activeBlocId;
+        state.activeBlocTab = 'B1';
     }
-    const currentBlocTab = state.activeBlocTab;
+    const currentBlocTab = state.activeBlocTab || 'B1';
 
     // Càlcul d'estadístiques globals
     let totalReptesCompletats = 0;
@@ -47,12 +53,12 @@ export function renderDashboard() {
     const tourProg = progress['B1_R0'];
     const escapeProg = progress['B1_FINAL'];
 
-    if (!tourProg || !tourProg.completat) {
+    if ((!tourProg || !tourProg.completat) && state.isRepteUnlocked('B1_R0')) {
         activeRepteHui = bloc1?.reptes.find(r => r.id === 'B1_R0');
         heroBlocTitol = 'Bloc 1: Identitat Digital';
         heroBadgeText = 'Pas 1: Benvinguda (+25 XP)';
         heroButtonText = 'Començar el Tour Virtual 🚀';
-    } else if (!escapeProg || !escapeProg.completat) {
+    } else if ((!escapeProg || !escapeProg.completat) && state.isRepteUnlocked('B1_FINAL')) {
         activeRepteHui = bloc1?.reptes.find(r => r.id === 'B1_FINAL');
         heroBlocTitol = 'Bloc 1: Missió Especial';
         heroBadgeText = 'Pas 2: Escape Room (+50 XP)';
@@ -64,15 +70,31 @@ export function renderDashboard() {
                 activeRepteHui = blocAct.reptes.find(r => state.isRepteUnlocked(r.id));
             }
         }
+        if (!activeRepteHui) {
+            for (const b of BLOCS) {
+                const candidate = b.reptes?.find(r => state.isRepteUnlocked(r.id) && !(progress[r.id] && progress[r.id].completat));
+                if (candidate) {
+                    activeRepteHui = candidate;
+                    heroBlocTitol = b.titol;
+                    break;
+                }
+            }
+        }
+        if (!activeRepteHui) {
+            for (const b of BLOCS) {
+                const candidate = b.reptes?.find(r => state.isRepteUnlocked(r.id));
+                if (candidate) {
+                    activeRepteHui = candidate;
+                    heroBlocTitol = b.titol;
+                    break;
+                }
+            }
+        }
         if (activeRepteHui) {
-            heroBlocTitol = `${blocAct.titol}`;
-            heroBadgeText = 'Repte Actiu a l\'Aula';
-            heroButtonText = `Començar ${activeRepteHui.titol} 🚀`;
-        } else {
-            heroBlocTitol = 'Bloc 1: Completat!';
-            heroBadgeText = '🏆 Missió Complerta';
-            heroButtonText = 'Revisar l\'Escape Room 🚀';
-            activeRepteHui = bloc1?.reptes.find(r => r.id === 'B1_FINAL');
+            const isCompleted = progress[activeRepteHui.id] && progress[activeRepteHui.id].completat;
+            heroBlocTitol = heroBlocTitol || blocAct.titol;
+            heroBadgeText = isCompleted ? 'Repte Superat (Revisió)' : 'Repte Actiu a l\'Aula';
+            heroButtonText = isCompleted ? 'Revisar Repte ➔' : `Començar ${activeRepteHui.titol} 🚀`;
         }
     }
 
@@ -378,7 +400,26 @@ export function renderDashboard() {
                             <span>${isRepteHuiCompleted ? 'Revisar Repte ➔' : heroButtonText}</span>
                         </button>
                     </div>
-                ` : ''}
+                ` : `
+                    <div class="mt-6 pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-slate-900/60 border border-slate-800/80 p-4 sm:p-5 rounded-2xl">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-2xl bg-slate-800/90 border border-slate-700/80 flex items-center justify-center text-2xl flex-shrink-0">
+                                🔒
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700">
+                                    Reptes d'aula en pausa
+                                </span>
+                                <h3 class="text-sm sm:text-base font-bold text-slate-300 mt-1">
+                                    L'Escape Room i els reptes estan bloquejats pel docent
+                                </h3>
+                                <p class="text-xs text-slate-400 mt-0.5">
+                                    El professor obrirà l'accés des del panell de control quan siga el moment de començar a classe.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `}
 
                 <!-- Banner Fast-Finisher: Mecanografia -->
                 <div class="mt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-amber-950/20 border border-amber-900/30 p-3 sm:p-4 rounded-2xl">

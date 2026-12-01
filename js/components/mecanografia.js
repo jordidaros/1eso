@@ -316,7 +316,7 @@ function renderMecaRanquingView(main, navTabsHtml, student) {
             ${top2 ? `
                 <div class="bg-slate-900/90 border border-slate-700/60 rounded-2xl p-3 sm:p-4 text-center shadow-lg flex flex-col items-center">
                     <span class="text-3xl sm:text-4xl mb-1">🥈</span>
-                    <span class="text-xs sm:text-sm font-bold text-white truncate max-w-[90px] sm:max-w-[120px]">${top2.alies}</span>
+                    <span class="text-xs sm:text-sm font-bold text-white truncate max-w-[90px] sm:max-w-[120px]" title="${state.isTeacherMode ? (top2.nomReal || top2.alies) : (top2.alies || top2.nomReal)}">${state.isTeacherMode ? (top2.nomReal || top2.alies || `Alumne ${top2.nia || ''}`) : (top2.alies || top2.nomReal || `Alumne ${top2.nia || ''}`)}</span>
                     <span class="text-[11px] font-black text-amber-400 mt-1">${top2.summary.maxPpm} PPM</span>
                     <span class="text-[10px] text-emerald-400 font-bold">${top2.summary.avgPrecisio}% prec. mitjana</span>
                     <div class="w-full h-10 bg-slate-800 rounded-t-lg mt-2 flex items-center justify-center font-black text-xs text-slate-400">2n</div>
@@ -327,7 +327,7 @@ function renderMecaRanquingView(main, navTabsHtml, student) {
             ${top1 ? `
                 <div class="bg-gradient-to-b from-amber-950/70 to-slate-900 border-2 border-amber-500/80 rounded-2xl p-4 text-center shadow-2xl flex flex-col items-center scale-105">
                     <span class="text-4xl sm:text-5xl mb-1">🥇</span>
-                    <span class="text-xs sm:text-base font-black text-amber-300 truncate max-w-[100px] sm:max-w-[140px]">${top1.alies}</span>
+                    <span class="text-xs sm:text-base font-black text-amber-300 truncate max-w-[100px] sm:max-w-[140px]" title="${state.isTeacherMode ? (top1.nomReal || top1.alies) : (top1.alies || top1.nomReal)}">${state.isTeacherMode ? (top1.nomReal || top1.alies || `Alumne ${top1.nia || ''}`) : (top1.alies || top1.nomReal || `Alumne ${top1.nia || ''}`)}</span>
                     <span class="text-xs sm:text-sm font-black text-white mt-1">${top1.summary.maxPpm} PPM</span>
                     <span class="text-[10px] text-emerald-400 font-bold">Mitjana: ${top1.summary.avgPrecisio}% (Màx: ${top1.summary.bestPrecisio}%)</span>
                     <div class="w-full h-16 bg-gradient-to-t from-amber-600 to-amber-500 rounded-t-lg mt-2 flex items-center justify-center font-black text-sm text-slate-950 shadow-md">1r Campió</div>
@@ -338,7 +338,7 @@ function renderMecaRanquingView(main, navTabsHtml, student) {
             ${top3 ? `
                 <div class="bg-slate-900/90 border border-slate-700/60 rounded-2xl p-3 sm:p-4 text-center shadow-lg flex flex-col items-center">
                     <span class="text-3xl sm:text-4xl mb-1">🥉</span>
-                    <span class="text-xs sm:text-sm font-bold text-white truncate max-w-[90px] sm:max-w-[120px]">${top3.alies}</span>
+                    <span class="text-xs sm:text-sm font-bold text-white truncate max-w-[90px] sm:max-w-[120px]" title="${state.isTeacherMode ? (top3.nomReal || top3.alies) : (top3.alies || top3.nomReal)}">${state.isTeacherMode ? (top3.nomReal || top3.alies || `Alumne ${top3.nia || ''}`) : (top3.alies || top3.nomReal || `Alumne ${top3.nia || ''}`)}</span>
                     <span class="text-[11px] font-black text-amber-400 mt-1">${top3.summary.maxPpm} PPM</span>
                     <span class="text-[10px] text-emerald-400 font-bold">${top3.summary.avgPrecisio}% prec. mitjana</span>
                     <div class="w-full h-7 bg-slate-800 rounded-t-lg mt-2 flex items-center justify-center font-black text-xs text-slate-400">3r</div>
@@ -366,6 +366,18 @@ function renderMecaRanquingView(main, navTabsHtml, student) {
         else if (pos === 2) medal = '🥈';
         else if (pos === 3) medal = '🥉';
 
+        const displayName = state.isTeacherMode
+            ? (s.nomReal || s.alies || `Alumne ${s.nia || ''}`)
+            : (s.alies || s.nomReal || `Alumne ${s.nia || ''}`);
+
+        const aliasSubtext = (state.isTeacherMode && s.nomReal && s.alies)
+            ? `<span class="text-[10px] text-purple-300 font-semibold block">Àlies: «${s.alies}»</span>`
+            : (state.isTeacherMode && !s.alies ? `<span class="text-[10px] text-amber-400/90 italic block">Pendent d'àlies</span>` : '');
+
+        const niaBadge = (state.isTeacherMode && s.nia)
+            ? `<span class="text-[9px] font-mono text-cyan-300 bg-cyan-950/70 border border-cyan-800/60 px-1.5 py-0.2 rounded font-bold">NIA: ${s.nia}</span>`
+            : '';
+
         return `
             <tr class="border-b border-slate-800/80 transition-colors ${isCurrent ? 'bg-amber-950/30 text-amber-200 font-bold border-l-4 border-l-amber-500' : 'hover:bg-slate-800/40 text-slate-300'}">
                 <td class="px-3 sm:px-4 py-3.5 text-center text-sm font-black whitespace-nowrap">
@@ -373,11 +385,13 @@ function renderMecaRanquingView(main, navTabsHtml, student) {
                 </td>
                 <td class="px-3 sm:px-4 py-3.5 flex items-center gap-2.5">
                     <span class="text-2xl">${avatarObj.icon}</span>
-                    <div class="flex flex-col">
-                        <span class="text-xs sm:text-sm font-bold text-white flex items-center gap-1.5">
-                            ${s.alies}
+                    <div class="flex flex-col text-left">
+                        <span class="text-xs sm:text-sm font-bold text-white flex items-center gap-1.5 flex-wrap">
+                            ${displayName}
                             ${isCurrent ? '<span class="text-[10px] bg-amber-500 text-slate-950 font-black px-2 py-0.5 rounded-full">Tu</span>' : ''}
+                            ${niaBadge}
                         </span>
+                        ${aliasSubtext}
                         <span class="text-[10px] text-slate-400">
                             ${s.grupId ? `1r ${s.grupId.replace('1', '')}` : `Classe ${s.classeId}`}
                         </span>

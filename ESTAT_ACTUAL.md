@@ -3,13 +3,35 @@
 **Projecte:** Plataforma Web Educativa - *Taller de Relacions Digitals Responsables (1r ESO)*  
 **Centre:** IES Benigasló (Curs 2026-2027)  
 **Professors:** Jordi Daròs i Alfonso  
-**Data d'actualització:** 30 de novembre de 2026 (15:30)
+**Data d'actualització:** 1 de desembre de 2026 (01:20)
 
 ---
 
 ## 📌 Estat Actual de la Plataforma
 
-0. **Actualitzacions recents (30/11/2026 — Sessió de vesprada a casa):**
+0. **Actualitzacions recents (1 de desembre de 2026 — Sessió nocturna de tancament i sincronització):**
+   - **Control Estricte d'Obertura/Bloqueig de Reptes i Escape Room (`B1_FINAL`):**
+     - **Correcció del bloqueig universal:** Eliminada l'excepció rígida que tractava el Tour i l'Escape Room com a «universals sempre oberts», la qual impedia que el tancament des del panell s'aplicara a l'alumnat. Ara `isRepteUnlocked` respecta al 100% `config.reptesOberts` per a cada classe tant per a alumnes reals com en la simulació docent (`previewStudent`).
+     - **Banner Hero intel·ligent:** Si l'Escape Room està tancat pel professor, el tauler principal ja no el mostra com a acció disponible, sinó que mostra un avís pedagògic de pausa fins a l'inici de la sessió de classe.
+     - **Escut al motor de reptes (`repteEngine.js`):** Protecció que bloqueja qualsevol intent d'executar un repte tancat via URL o historial, redirigint directament al Dashboard.
+     - **Gestor conjunt per a docents (`👥 Totes les meues classes`):** Afegit un botó a la pestanya Control d'Aula per a poder obrir o tancar qualsevol repte a tots els grups del professor simultàniament amb un sol clic sense desincronitzacions.
+   - **Importació i Sincronització de Qualificacions d'Aules (Grups BCE i FG a Supabase):**
+     - Sincronitzats els 17 alumnes del grup FG (amb la correcció de Mateo amb nota 10 a la tasca 8 i sense comptar l'alumna Ari) i els 16 alumnes del grup BCE a la base de dades cloud de Supabase (`alumnes` i `alumne_insignies`).
+     - Criteri de superació aplicat rigorosament: qualificació inferior a 5 no rep insígnia.
+     - **Atorgament automàtic d'Emblemes de Nivell:** Tots els alumnes tenen garantits els seus emblemes de rang oficials (`N1`, `N2`, `N3`, `N4`) en funció dels punts XP acumulats. Auditades 589 assignacions d'insígnies a Supabase amb 0 discrepàncies.
+   - **Millores i Correccions a l'Escape Room Digital (`B1_FINAL`):**
+     - **Fase 2 (Estació 3):** Solucionat l'error que impedia interactuar amb l'associació de dreceres de teclat i accions de fitxers.
+     - **Fase 3 (El Gran Classificador):** Mesclades les posicions inicials dels elements de Hardware/Software i Sistemes Operatius/Apps per a evitar patrons predictibles, i afegida una **nova estació interactiva de classificació de perifèrics** (Entrada, Eixida i Mixtes).
+     - **Fase 4 (Test Final de Mestria):** Corregida la distribució de respostes correctes (que abans eren totes la 'A') amb un repartiment heterogeni i equilibrat d'opcions.
+   - **Tauler de l'Alumnat (Dashboard):**
+     - Pestanya del **Bloc 1 establerta per defecte** com a inicial en lloc del Bloc 5.
+     - **Ressaltat de CiberCoins:** Dissenyat un banner d'or brillant i píndoles destacades al modal de novetats del login per a destacar les monedes digitals guanyades i oferir accés directe a la Tenda de Recompenses.
+   - **Rànquing de l'Aula:**
+     - Corregida la visualització dels noms reals d'alumnes en accedir des del rol de professor o administrador.
+   - **Compilació i Cache:**
+     - `js/bundle.js` compilat i actualitzat el cache-buster a `index.html` (`bundle.js?v=20261201_0115`).
+
+1. **Actualitzacions prèvies de la vesprada (30/11/2026):**
    - **Nomenclatura i Ordre Oficial d'Insígnies Estandarditzat:**
      - **Reordenació de l'Escape Room (`B1_FINAL`):** Mogut a continuació de totes les activitats curriculars del Bloc 1 (després de `B1_A12`), tant a `gamificacio.js` com a `bundle.js` i a la fulla Excel `SISTEMA_PUNTS_I_NIVELLS.xlsx`.
      - **Prefixo de Bloc Unificat (`BX - Nom`):** Aplicat el format `B1 - Nom` (B1 - Mailer, B1 - Auler...), `B3 - Nom` (B3 - Com Buscar...), `B4 - Nom` (B4 - Presentació Meravelles...) i `B5 - Code.org`.
