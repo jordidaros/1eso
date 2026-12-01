@@ -1,7 +1,25 @@
 # 📋 Llistat de Tasques Pendents (TODO)
 **Plataforma Interactiva: Taller de Relacions Digitals Responsables (1r d'ESO)**  
 **Centre:** IES Benigasló • **Professors:** Jordi Daròs i Alfonso  
-*Darrera actualització: 1 de desembre de 2026 (01:20)*
+*Darrera actualització: 1 de desembre de 2026 (20:15)*
+
+---
+
+## 🎯 Resum Ràpid de Pendents (31 completades • 4 pendents)
+
+### 🔥 Prioritari per a deixar la web al 100%
+- [ ] **`6.2` Homogeneïtzació completa al 100% de les 80 insígnies en estil 3D fosc-neó (`23/80` definitives • `57` pendents en 5 tandes):**
+  - **✅ Ja definitives en 3D (23):** 12/12 Nivells (`N1`–`N12`), 3/3 Podi Kahoot (`KHT_01`–`KHT_03`) i 8/8 Negatives (`EN_01`–`EN_08`).
+  - **⏳ Tanda 2A (12 — a partir de les `00:05 h`):** 5 Mecanografia (`MEC_01`–`MEC_05`) + Trofeu Platí (`TROFEU_PLATI`) + 6 Especials (`ESP_01`–`ESP_06`). *(Ja tenen SVG provisional)*
+  - **⏳ Tanda 2B (12 — +5 h):** 7 Especials (`ESP_07`–`ESP_13`) + 5 Activitats sense imatge pròpia (`B1_R0`, `B1_FINAL`, `B4_P1`, `B4_P2`, `B5_P1`). *(Ja tenen SVG provisional)*
+  - **⏳ Tanda 3A (12 — +5 h):** Homogeneïtzar les 12 activitats del Bloc 1 (`B1_A1`–`B1_A12`).
+  - **⏳ Tanda 3B (11 — +5 h):** Homogeneïtzar les 7 activitats del Bloc 2 (`B2_R1`–`B2_R7`) + 4 del Bloc 3 (`B3_P1`–`B3_P4`).
+  - **⏳ Tanda 3C (10 — +5 h):** Homogeneïtzar els 5 Blocs Superats (`B1_OK`–`B5_OK`, verd esmeralda) + 5 Blocs PRO (`B1_PRO`–`B5_PRO`, or reial).
+
+### 📦 No Prioritari de Moment (Pròximes Fases / Futur)
+- [ ] **`5.7` Grup AD (Alfonso) i canvi de contrasenya d'`alfonso`** *(quan el docent facilite el llistat i notes)*.
+- [ ] **`6.1` Continguts del Bloc 2 (`B2_R2` a `B2_R7`) i Blocs 3, 4 i 5** *(es desenvoluparan a mesura que avance el curs)*.
+- [ ] **`6.4` Continguts interactius del Bloc 1** *(de cara al curs que ve)*.
 
 ---
 
@@ -12,7 +30,7 @@
 - [x] **1.2. Neteja de dades d'accés de prova:**
   - Eliminats tots els botons ràpids de demo (`btn-quick-teacher`, `btn-login-tester`), contrasenyes visibles i claus mestres de bypass.
   - Afegit botó `🧪 Demo Avançat` al Panell Docent per a simular un alumne virtual avançat (*CiberÀlex (Demo)*, 825 XP, Nivell 4) que MAI es guarda ni apareix als rànquings.
-  - Pendent només que `jordi`, `alfonso` i `admin` entren a la pestanya `🔐 Usuaris i Accés` per canviar la seua contrasenya inicial per una de privada (es guarda a Supabase).
+  - Contrasenyes de `jordi` i `admin` ja canviades a Supabase; pendent només que `alfonso` canvie la seua des de `🔐 Usuaris i Accés`.
 - [x] **1.3. Creació i Gestió d'Usuaris:**
   - Alta individual, importació massiva intel·ligent des d'Ítaca/Excel (detecció automàtica de NIA/grup i opció d'usar el NIA com a clau inicial), modal d'edició d'alumne (`✏️` nom, NIA, grup, contrasenya, àlies, monedes o baixa) i gestió de comptes docents a la pestanya `🔐 Usuaris i Accés`.
 
@@ -58,23 +76,27 @@
   - 🟣 **Morat:** Insígnies especials (Mentor, Velocista, Debugger...).
   - 🏆 **Podi (Or/Plata/Bronze):** Kahoots (1r, 2n i 3r lloc).
   - 🔴 **Roig:** Insígnies d'atenció / negatives (El Troll, Mòbilmaníac, etc.).
-- [x] **4.4. Disseny específic dels Emblemes de Nivell:**
-  - Emblemes de rang N1-N12 amb fons indi, etiqueta daurada i visualització nítida d'XP requerit.
+- [x] **4.4. Disseny específic dels Emblemes de Nivell (N1 a N12 — 100% definitius):**
+  - Redissenyats tots 12 emblemes de rang en estil gaming 3D metàl·lic amb resplendor neó sobre fons fosc (`#0b1120`), forma pròpia evolutiva (hexàgon -> galons -> ales -> corona) i sense text ni XP dins (tots 12 en JPG 512x512 optimitzat).
 - [x] **4.5. Vitrina d'Insígnies al Perfil de l'Alumne:**
   - Àlbum visual interactiu on l'alumnat pot veure totes les medalles aconseguides i pendents.
   - Filtres dinàmics per categories: Totes, Meues, Nivells (1-12), Blocs i PRO, Reptes Curriculars, Especials i Podi Kahoot.
 - [x] **4.6. Insígnia destacada (Pública):**
   - Selecció d'insígnia pública (`⭐ Destacar`) visible al Rànquing general, Navbar i Taula docent.
-- [x] **4.7. Secció de Convivència Digital i Registre d'Incidències:**
-  - Tractament separat de les 5 insígnies de penalització amb targeta d'Expedient Impecable.
+- [x] **4.7. Secció de Convivència Digital i Sistema de 8 Insígnies d'Atenció:**
+  - 4 **Progressives (5 avisos)**: *El Pesat* (`-10 XP`/avís), *Fora de Joc* (`-10 XP`/avís), *Trencacables* (`-10 XP`/avís) i *Mòbilmaníac* (`-20 XP`/avís). En arribar a `5/5`, atorga la insígnia i la bloqueja com a destacada **14 dies**.
+  - 4 **Directes**: *Absent*, *Escapista* i *El Fotocòpia* (`-50 XP`, bloqueig destacada **7 dies**) i *El Troll* (`-100 XP`, bloqueig destacada **tot el curs**).
+  - Reglament complet visible per defecte al peu de la Vitrina + Estació 7 al Tour Virtual + botons `+1/-1` i `🔓 Desbloquejar destacada` al panell docent.
 - [x] **4.8. Notificació de Novetats i Celebració en el Login de l'Alumne:**
   - Finestra de celebració en iniciar sessió amb ressaltat daurat de CiberCoins guanyades, botó directe a la Tenda i llistat de noves insígnies.
-- [ ] **4.9. Integració de les descripcions oficials d'Aules per a cada insígnia:**
-  - Carregar la redacció exacta d'Aules dels criteris d'entrega de les activitats pendents.
-- [x] **4.10. Desbloqueig Progressiu dels Nivells de Mecanografia:**
-  - Control des del Panell Docent en blocs de 5 en 5 o pas a pas (+1 / -1) amb bloqueig actiu al Gimnàs.
-- [x] **4.11. Sistema de Privilegis Digitals i Tenda de Recompenses (CiberCoins 🪙):**
-  - Catàleg de privilegis cooperatius d'aula bescanviables per monedes digitals sense restar XP ni baixar de nivell.
+- [x] **4.9. Unificació de noms i descripcions oficials de totes les insígnies (Blocs 1 a 5):**
+  - Unificats els noms de rol i descripcions netes (una sola descripció clara per insígnia) per a Bloc 2 (`B2 - Estructurador Digital`, `Tècnic de Hardware`, `Especialista en Software`, `Enginyer de Xarxes`, `Ciutadà Digital`, `Expert en Bytes`, `Visionari Digital`), Bloc 3 (`B3 - Rastrejador Web`, `Detectiu Disney`, `Historiador Digital`, `Valler Expert`), Bloc 4 (`B4 - Creador de Meravelles`, `Director Creatiu`) i Bloc 5 (`B5 - Enginyer de Blocs`), corregint *"Cerca"* → *"Buscadors Web"* i sincronitzant tot amb Supabase.
+- [x] **4.10. Desbloqueig Progressiu dels Nivells de Mecanografia (Blindat):**
+  - Control real per classe des del Panell Docent (`0` = tancat totalment sense caixa d'escriptura), bloqueig actiu i atorgament d'XP **1 sola vegada per nivell superat**.
+- [x] **4.11. Tenda de Recompenses Operativa (17 Privilegis + Pack de 6 Avatars Exclusius 🪙):**
+  - Oberta i funcional a Supabase (`beneficis_cataleg`, `beneficis_adquirits`), modal de confirmació, historial de compres de l'alumne, desbloqueig automàtic del Pack de 6 Avatars (`1 🪙`), pestanya `🛍️ Compres Tenda` al panell docent i finestra emergent automàtica en temps real (cada 15 s) per al professor.
+- [x] **4.12. Suport funcional del Títol Personalitzat al Rànquing (`BEN_AVATAR_VIP`):**
+  - Desbloqueig automàtic en comprar-lo a la Tenda (`2 🪙`), editor interactiu al Perfil (etiqueta màx. 24 caràcters + 8 icones + 5 colors + vista prèvia), visualització al Rànquing (Podi i taula) i a la Navbar, persistència en directe a Supabase (`escapeEstat._titolVip`), compatible amb mode simulació i editable/moderable pel professorat des de la fitxa d'alumne.
 
 ---
 
@@ -85,61 +107,35 @@
   - Edició interactiva inline i modal d'importació massiva per copiar i apegar des d'Excel.
 - [x] **5.3. Eina d'assignació d'insígnies manuals:**
   - Modal per alumne per a atorgar/retirar insígnies de mèrit i incidències de convivència.
-- [x] **5.4. Mode «Previsualitzar com a alumne»:**
-  - Simulació d'alumnes reals de BCE, FG o virtual amb comprovació fidel de bloquejos d'aula.
-- [x] **5.5. Eina d'assignació d'insígnies amb checklist interactiva d'alumnat:**
-  - Concessió en bloc amb filtres per classe/grup i caselles de verificació per excloure absents.
-- [x] **5.6. Control d'Aula per Classe i Totes les Classes alhora:**
-  - Interruptors individuals per a obrir/tancar reptes per classe o conjuntament amb el botó `👥 Totes les meues classes`.
-- [ ] **5.7. Migració del grup AD (Alfonso):**
-  - Bolcar l'alumnat i les notes del grup AD quan el docent les facilite.
-
----
-
-## 📚 6. Continguts Pedagògics
-- [x] **6.0. Tour Virtual i Escape Room de Consolidació del Bloc 1:**
-  - **Tour Virtual (`B1_R0` - 🏆 +25 XP):** 6 estacions amb captures, mini-activitat d'emparellar la Navbar i qüestionari de 5 preguntes.
-  - **Escape Room Digital (`B1_FINAL` - 🏆 +50 XP):** 4 fases interactives depurades:
-    - *Fase 1:* Sopa de lletres interactiva (10x10) amb definicions oficials.
-    - *Fase 2:* OneDrive i Word (arbre de carpetes, dreceres de teclat i format).
-    - *Fase 3:* El Gran Classificador (HW vs SW, SSOO vs Apps i nova estació de Perifèrics d'Entrada/Eixida/Mixtes).
-    - *Fase 4:* Test de Mestria de 10 preguntes amb respostes heterogènies i equilibrades.
-- [ ] **6.1. Repte 2 del Bloc 2 (Maquinari / Hardware):**
-  - Desenvolupar seguint l'estructura d'èxit del Repte 1 (diagnòstic inicial + passos guiats de Word + targetes de conceptes + avaluació oficial sobre 10).
-- [ ] **6.2. Creació de les insígnies restants:**
-  - Dissenyar les insígnies pendents dels Blocs 4 i 5 seguint l'estil trofeu.
-- [ ] **6.3. Omplir els Continguts Interactius del Bloc 1 (Identitat Digital):**
-  - Desenvolupar les 12 activitats interactives a la web de cara al curs següent.
-
----
-
-## 📱 7. Eines i Productivitat Docent
-- [x] **7.1. Configuració i Guia del Remote Controller d'Antigravity:**
-  - Supervisió de sessions i notificacions push mòbils via Web App `antigravity.google.com`.
-
----
-
-## 🗣️ 8. Criteris Lingüístics i Vocabulari Valencià
-- [x] **8.1. Adaptació al Valencià d'Ús Habitual d'Aula:**
-  - Substituït **«lliurar»** per **«entregar»** (i derivats), **«cercar»** per **«buscar»** (i derivats), i formes valencianes unificades.
+- [x] **5.4. Mode «Previsualitzar com a alumne» (100% aïllat):**
+  - Simulació aïllada (clon en memòria) d'alumnes reals de BCE, FG o `🧪 Demo Avançat` (amb insígnies negatives/progressives d'exemple), sense guardar mai res a `localStorage` ni a Supabase, i neteja neta en tornar al docent.
+- [x] **5.5. Eina d'assignació d'insígnies en bloc i Consulta per Insígnia:**
+  - Concessió en bloc amb checklist i nova vista clicable al `🏅 Catàleg d'Insígnies` (filtrada per classe i grup, recompte `✓ 16/16` en verd al 100%, i modal amb tots els alumnes que la tenen o estan pendents).
+- [x] **5.6. Control d'Aula, Filtres per Classe per Defecte i Refresc en Directe:**
+  - Interruptors per classe o `👥 Totes les meues classes` (reptes, mecanografia i Tenda), filtres per defecte per classe a Rànquings/Matriu/Qualificacions/Insígnies, taula de qualificacions compactada (àlies sota el nom sense NIA) i botons `🔄 Actualitzar` en directe.
+- [ ] **5.7. Migració del grup AD (Alfonso) i canvi de contrasenya d'Alfonso *(No prioritari de moment)*:**
+  - Bolcar l'alumnat i les notes del grup AD quan el docent les facilite, i canviar la contrasenya inicial del compte `alfonso`.
 
 ---
 
 ## 📚 6. Continguts Pedagògics
 - [x] **6.0. Tour Virtual i Escape Room de Consolidació del Bloc 1 (Primer Contacte a l'Aula):**
-  - **Tour Virtual (`B1_R0` - 🏆 +25 XP):** Recorregut guiat en 6 estacions (Navbar/Perfil/Rangs amb mini-activitat interactiva, Tauler/Hero, Vitrina/⭐ Destacar, Rànquing cooperatiu, Mecanografia i Monedes Digitals) + qüestionari de 5 preguntes.
-  - **Escape Room Digital (`B1_FINAL` - 🏆 +50 XP):** 4 fases interactives depurades:
-    - *Fase 1:* Sopa de lletres interactiva (10x10) amb les 6 definicions oficials de la Conselleria (*Netiqueta*, *Avatar*, *OneDrive*, *Outlook*, *Aules*, *Àlies*).
-    - *Fase 2:* Mestre de OneDrive i Word (Arbre de carpetes interactiu, menú *Inserir* vs *Inici*, dreceres de teclat *Ctrl+C/V/Z/X* i bones pràctiques).
-    - *Fase 3:* El Gran Classificador (HW vs SW, SSOO vs Apps i nova estació interactiva de Perifèrics d'Entrada/Eixida/Mixtes amb posicions inicials aleatòries).
-    - *Fase 4:* Test de Mestria de 10 preguntes oficials amb repartiment heterogeni d'opcions correctes i desament automàtic.
-  - **Control d'accés estricte:** Desbloqueig fidel a l'estat d'aula de cada classe (amb avís pedagògic al Tauler si està tancat i escut de seguretat a `repteEngine`).
-  - Sincronització dual completa a fitxers modulars i a `bundle.js`.
-- [ ] **6.1. Repte 2 del Bloc 2 (Maquinari / Hardware):**
-  - Desenvolupar seguint l'estructura d'èxit del Repte 1 (diagnòstic inicial + passos guiats de Word amb caselles de verificació + targetes de conceptes + avaluació oficial sobre 10 a 1 sol intent).
-- [ ] **6.2. Creació de les insígnies restants:**
-  - Dissenyar les insígnies dels Blocs 4 i 5 (`B4_P1`, `B4_P2`, `B5 - Code.org`) seguint el mateix estil visual.
-- [ ] **6.3. Omplir els Continguts Interactius del Bloc 1 (Identitat Digital):**
+  - **Tour Virtual (`B1_R0` - 🏆 +25 XP):** Recorregut guiat en 7 estacions (incloent la nova Estació 7 del Reglament de Convivència) + qüestionari de 7 preguntes amb respostes equilibrades (`B, C, A, B, C, B, A`) i persistència en `localStorage` perquè mai s'esborren les seleccions.
+  - **Escape Room Digital (`B1_FINAL` - 🏆 +50 XP):** 4 fases interactives depurades i control d'accés estricte per classe.
+- [ ] **6.1. Continguts del Bloc 2 (a partir del Repte 2: Maquinari / Hardware) i següents Blocs (3, 4 i 5) *(No prioritari de moment)*:**
+  - Desenvolupar el Repte 2 (`B2_R2`) fins al Repte 7 (`B2_R7`) seguint l'estructura d'èxit del Repte 1, i posteriorment els reptes dels Blocs 3, 4 i 5.
+- [ ] **6.2. Disseny i redisseny gràfic d'insígnies (en curs — Tanda 1 completada + 24 SVG provisionals llestos!):**
+  - ~~**Tanda 1 (12 imatges — COMPLETADA ✅):** `N11 - Ciberguardià Digital` 3D definitiva (12/12 nivells complets!), **3 de Podi Kahoot** (medalles circulars amb llorer i `1`/`2`/`3`) i **8 Negatives / Convivència** (octògons d'alerta neó roig, *El Troll* blindat amb punxes; eliminats tots els SVG provisionals i fitxers antics).~~
+  - ~~**Fase Intermèdia SVG (24 imatges — COMPLETADA ✅):** Generats 24 SVG vectorials 512×512 en estil fosc-neó (`#0b1120`, sense text ni emojis) per a `MEC_01`–`MEC_05`, `TROFEU_PLATI`, `ESP_01`–`ESP_13`, `B1_R0`, `B1_FINAL`, `B4_P1`, `B4_P2` i `B5_P1`, sincronitzats a Supabase i a la Vitrina (`rounded-2xl`).~~
+  - **Tanda 2A (12 imatges 3D — finestra a partir de les `00:05 h`):** `MEC_01`–`MEC_05` (5) + `TROFEU_PLATI` (1) + `ESP_01`–`ESP_06` (6).
+  - **Tanda 2B (12 imatges 3D — +5 h):** `ESP_07`–`ESP_13` (7) + `B1_R0`, `B1_FINAL`, `B4_P1`, `B4_P2`, `B5_P1` (5).
+  - **Tanda 3A (12 imatges 3D — +5 h):** Homogeneïtzació de les 12 activitats del Bloc 1 (`B1_A1`–`B1_A12`, escut cibernètic blau/cian).
+  - **Tanda 3B (11 imatges 3D — +5 h):** Homogeneïtzació de les 7 activitats del Bloc 2 (`B2_R1`–`B2_R7`) i les 4 del Bloc 3 (`B3_P1`–`B3_P4`).
+  - **Tanda 3C (10 imatges 3D — +5 h):** Homogeneïtzació dels 5 Blocs Superats (`B1_OK`–`B5_OK`, verd esmeralda) i els 5 Blocs PRO (`B1_PRO`–`B5_PRO`, or reial). Total final: **80/80 insígnies 100% homogènies!**
+- [x] **6.3. Nou Gimnàs de Mecanografia (estil AgileFingers — 25 Lliçons en 5 Blocs de 5):**
+  - 25 lliçons progressives × 3 fases obligatòries (75 exercicis de 120–260 caràcters), 500 XP exactes (15/25/30 XP), control de precisió/PPM mínims (88%→92%, 15→22 PPM), ordre seqüencial obligatori, teclat visual en directe i control docent de 5 blocs (`0 / 5 / 10 / 15 / 20 / 25`).
+  - Afegides 6 noves insígnies i categoria pròpia **`⌨️ MECANOGRAFIA`** a Vitrina, filtres, Catàleg Docent i Supabase: `MEC_01` (Bronze Blocs 1–3), `MEC_02` (Plata Bloc 4), `MEC_03` (Mestre del Teclat Bloc 5 + `1 🪙`), `MEC_04` (Precisió Quirúrgica 100%, +50 XP), `MEC_05` (Dit de Llamp ≥40 PPM i ≥95%, +50 XP) i `ESP_13` (Ciberciutadà Exemplar, desactivada per defecte a Supabase).
+- [ ] **6.4. Omplir els Continguts Interactius del Bloc 1 (Identitat Digital) *(No prioritari — curs que ve)*:**
   - Desenvolupar les 12 activitats interactives a la web corresponents a les tasques d'Aules del Bloc 1 de cara al curs que ve, per tal que tinguen el mateix format que el Bloc 2.
 
 ---

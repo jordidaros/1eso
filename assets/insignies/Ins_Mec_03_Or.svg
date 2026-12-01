@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="54%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0b1120" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="48%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#854d0e"/>
+    </linearGradient>
+    <linearGradient id="innerPlate" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#080d1a"/>
+    </linearGradient>
+    <linearGradient id="neonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" fill="#0b1120"/>
+  <rect width="512" height="512" fill="url(#bgGlow)"/>
+    <!-- Golden wings -->
+  <g fill="url(#metal)" stroke="#fde68a" stroke-width="2.5">
+    <polygon points="74,178 20,148 36,204 74,218"/>
+    <polygon points="74,228 18,224 40,268 74,268"/>
+    <polygon points="74,278 30,292 52,328 74,316"/>
+    <polygon points="438,178 492,148 476,204 438,218"/>
+    <polygon points="438,228 494,224 472,268 438,268"/>
+    <polygon points="438,278 482,292 460,328 438,316"/>
+  </g>
+  <!-- Top golden crown -->
+  <polygon points="198,74 214,34 242,56 256,22 270,56 298,34 314,74" fill="url(#metal)" stroke="#fef08a" stroke-width="3" stroke-linejoin="round" filter="url(#softGlow)"/>
+  <!-- Outer chamfered mechanical keycap silhouette -->
+  <polygon points="122,72 390,72 440,122 440,390 390,440 122,440 72,390 72,122"
+           fill="none" stroke="#f59e0b" stroke-width="7" opacity="0.7" filter="url(#glow)"/>
+  <polygon points="122,72 390,72 440,122 440,390 390,440 122,440 72,390 72,122"
+           fill="url(#metal)" stroke="#fef08a" stroke-width="3.5"/>
+  <!-- 3D keycap bevel facets -->
+  <polygon points="122,72 390,72 362,108 150,108" fill="#ffffff" opacity="0.22"/>
+  <polygon points="440,122 440,390 404,362 404,150" fill="#000000" opacity="0.28"/>
+  <polygon points="122,440 390,440 362,404 150,404" fill="#000000" opacity="0.42"/>
+  <polygon points="72,122 72,390 108,362 108,150" fill="#ffffff" opacity="0.10"/>
+  <!-- Inner sculpted keycap face -->
+  <polygon points="150,108 362,108 404,150 404,362 362,404 150,404 108,362 108,150"
+           fill="url(#innerPlate)" stroke="#fef08a" stroke-width="2.5" stroke-opacity="0.65"/>
+  <polygon points="160,120 352,120 392,160 392,352 352,392 160,392 120,352 120,160"
+           fill="none" stroke="#f59e0b" stroke-width="2" stroke-opacity="0.5"/>
+  <!-- Corner metallic bolts -->
+  <circle cx="144" cy="144" r="5" fill="#fef08a" opacity="0.7"/>
+  <circle cx="368" cy="144" r="5" fill="#fef08a" opacity="0.7"/>
+  <circle cx="144" cy="368" r="5" fill="#fef08a" opacity="0.7"/>
+  <circle cx="368" cy="368" r="5" fill="#fef08a" opacity="0.7"/>
+  <!-- Central icon -->
+  <g filter="url(#softGlow)">
+      <!-- Pedestal keycap -->
+  <polygon points="172,334 340,334 358,358 154,358" fill="#ca8a04" stroke="#fef08a" stroke-width="3"/>
+  <rect x="190" y="302" width="132" height="32" rx="8" fill="#1e293b" stroke="#facc15" stroke-width="4"/>
+  <!-- Glowing crystal switch core -->
+  <polygon points="256,140 318,216 256,292 194,216" fill="#f59e0b" fill-opacity="0.28" stroke="#fef08a" stroke-width="5"/>
+  <polygon points="256,162 296,216 256,270 216,216" fill="#facc15" fill-opacity="0.45" stroke="#ffffff" stroke-width="2.5"/>
+  <!-- Mechanical cross stem -->
+  <path d="M256,192 V240 M232,216 H280" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+  </g>
+</svg>

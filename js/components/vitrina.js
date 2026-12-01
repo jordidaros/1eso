@@ -4,7 +4,7 @@ import { INSIGNIES, NIVELLS, CATEGORIES_INSIGNIA, getLevelForXP } from '../data/
 import { sound } from '../audio.js';
 
 let currentFilter = 'totes'; // 'totes', 'desbloquejades', 'nivells', 'pro', 'activitats', 'especials', 'kahoots'
-let showPenaltiesGuide = false;
+let showPenaltiesGuide = true; // Visible per defecte perquè tot l'alumnat conega el reglament de convivència
 
 export function renderVitrina() {
     const main = document.getElementById('main-content');
@@ -72,6 +72,7 @@ export function renderVitrina() {
     const countPro = collectibleBadges.filter(b => b.categoria === 'PRO' || b.categoria === 'SUPERAT').length;
     const countActivitats = collectibleBadges.filter(b => b.categoria === 'ACTIVITAT').length;
     const countEspecials = collectibleBadges.filter(b => b.categoria === 'ESPECIAL').length;
+    const countMecanografia = collectibleBadges.filter(b => b.categoria === 'MECANOGRAFIA').length;
     const countKahoots = collectibleBadges.filter(b => b.categoria && b.categoria.startsWith('KAHOOT')).length;
     const countPlati = collectibleBadges.filter(b => b.categoria === 'PLATINUM').length;
 
@@ -181,7 +182,7 @@ export function renderVitrina() {
                         <img 
                             src="${b.imatge}" 
                             alt="${b.nom}" 
-                            class="w-full h-full object-contain transition-transform duration-300 hover:scale-105 ${!isUnlocked ? 'grayscale contrast-75' : ''}"
+                            class="w-full h-full object-contain ${(isLevel || isPlatinum || b.categoria === 'ESPECIAL' || b.categoria === 'MECANOGRAFIA' || (b.categoria && b.categoria.startsWith('KAHOOT')) || b.categoria === 'PENALITZACIO' || (b.imatge && b.imatge.endsWith('.svg'))) ? 'rounded-2xl border border-slate-700/40' : ''} transition-transform duration-300 hover:scale-105 ${!isUnlocked ? 'grayscale contrast-75' : ''}"
                             style="${isUnlocked ? (isLevel ? 'filter: drop-shadow(0 0 10px rgba(99,102,241,0.7));' : 'filter: drop-shadow(0 0 8px rgba(0,0,0,0.5));') : ''}"
                             loading="lazy"
                         />
@@ -212,7 +213,7 @@ export function renderVitrina() {
                     </div>
 
                     <!-- Títol -->
-                    <h4 class="text-xs sm:text-sm font-black text-white leading-snug mb-1 truncate text-center" title="${b.nom}">
+                    <h4 class="text-xs sm:text-[13px] font-black text-white leading-tight mb-1.5 text-center break-words min-h-[2.2rem] flex items-center justify-center" title="${b.nom}">
                         ${b.nom}
                     </h4>
                 </div>
@@ -264,6 +265,9 @@ export function renderVitrina() {
 
     // Secció Especials
     const especialsList = collectibleBadges.filter(b => b.categoria === 'ESPECIAL');
+
+    // Secció Mecanografia
+    const mecanografiaList = collectibleBadges.filter(b => b.categoria === 'MECANOGRAFIA');
 
     // Secció Kahoot
     const kahootsList = collectibleBadges.filter(b => b.categoria && b.categoria.startsWith('KAHOOT'));
@@ -431,7 +435,33 @@ export function renderVitrina() {
         `;
     }
 
-    // Secció 6: Kahoot (3 en fila nova)
+    // Secció 6: Gimnàs de Mecanografia (5 en una fila neta)
+    let mecanografiaSectionHtml = '';
+    const displayMecanografia = filterGroup(mecanografiaList);
+    if (shouldShow('mecanografia') && displayMecanografia.length > 0) {
+        const countUnlocked = displayMecanografia.filter(b => unlockedIds.includes(b.id)).length;
+        mecanografiaSectionHtml = `
+            <section class="mb-10">
+                <div class="flex items-center justify-between border-b border-orange-500/30 pb-3 mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-xl">⌨️</span>
+                        <div>
+                            <h3 class="text-base sm:text-lg font-black text-orange-200">Gimnàs de Mecanografia</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400">Medalles automàtiques per superar els blocs del curs de mecanografia, assolir 100% de precisió o batre els 40 PPM.</p>
+                        </div>
+                    </div>
+                    <span class="text-xs font-black px-2.5 py-1 rounded-full bg-orange-950 border border-orange-500/50 text-orange-300">
+                        ${countUnlocked} / ${displayMecanografia.length}
+                    </span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
+                    ${displayMecanografia.map(renderBadgeCard).join('')}
+                </div>
+            </section>
+        `;
+    }
+
+    // Secció 7: Kahoot (3 en fila nova)
     let kahootsSectionHtml = '';
     const displayKahoots = filterGroup(kahootsList);
     if (shouldShow('kahoots') && displayKahoots.length > 0) {
@@ -463,6 +493,7 @@ export function renderVitrina() {
         blocsSectionHtml,
         curricularsSectionHtml,
         especialsSectionHtml,
+        mecanografiaSectionHtml,
         kahootsSectionHtml
     ].filter(Boolean).join('');
 
@@ -474,13 +505,33 @@ export function renderVitrina() {
         </div>
     `;
 
-    // 3. TRACTAMENT SEPARAT DE LES INSÍGNIES NEGATIVES / INCIDÈNCIES
+    // 3. TRACTAMENT SEPARAT DE LES INSÍGNIES NEGATIVES / INCIDÈNCIES (DIRECTES I PROGRESSIVES 1/5..5/5)
     const negativeBadgesList = INSIGNIES.filter(i => i.categoria === 'PENALITZACIO');
+    const directNegList = negativeBadgesList.filter(i => i.tipusPenalitzacio !== 'progressiva');
+    const progressiveNegList = negativeBadgesList.filter(i => i.tipusPenalitzacio === 'progressiva');
+    const forcedPenaltyLock = student ? state.getActiveForcedPenaltyBadge(student) : null;
+
     const studentPenalties = negativeBadgesList.filter(b => unlockedIds.includes(b.id));
-    const totalPuntsRestats = studentPenalties.reduce((sum, b) => sum + Math.abs(b.punts), 0);
+    const warningsInProgress = student ? progressiveNegList.map(b => ({
+        badge: b,
+        count: state.getPenaltyWarningsCount(student, b.id),
+        max: b.maxAvisos || 5
+    })).filter(w => w.count > 0 && w.count < w.max) : [];
+
+    // Càlcul exacte d'XP restats (directes + tots els avisos acumulats en progressives)
+    const totalPuntsRestatsDirectes = directNegList
+        .filter(b => unlockedIds.includes(b.id))
+        .reduce((sum, b) => sum + Math.abs(b.punts || 0), 0);
+    const totalPuntsRestatsProgressives = student ? progressiveNegList.reduce((sum, b) => {
+        const c = state.getPenaltyWarningsCount(student, b.id);
+        return sum + (c * Math.abs(b.puntsPerAvis || 10));
+    }, 0) : 0;
+    const totalPuntsRestats = totalPuntsRestatsDirectes + totalPuntsRestatsProgressives;
+
+    const hasAnyConductIssue = studentPenalties.length > 0 || warningsInProgress.length > 0;
 
     let conductSectionHtml = '';
-    if (studentPenalties.length === 0) {
+    if (!hasAnyConductIssue) {
         conductSectionHtml = `
             <div class="p-6 rounded-3xl bg-slate-900/60 border border-emerald-500/30 backdrop-blur-sm shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
                 <div class="flex items-center gap-4">
@@ -493,7 +544,7 @@ export function renderVitrina() {
                         </div>
                         <h3 class="text-base font-black text-white">Expedient d'Aula Net (0 Incidències)</h3>
                         <p class="text-xs text-slate-400 max-w-xl">
-                            ${student ? `<strong class="text-slate-300">${student.nomReal || student.alies}</strong>` : 'L\'alumne/a'} no té cap advertència ni falta registrada a les sessions d'aula d'informàtica. Continua respectant la netiqueta i el treball en equip!
+                            ${student ? `<strong class="text-slate-300">${student.alies || student.nomReal}</strong>` : 'L\'alumne/a'} no té cap avís ni penalització registrada a les sessions d'aula d'informàtica. Continua així!
                         </p>
                     </div>
                 </div>
@@ -501,7 +552,7 @@ export function renderVitrina() {
                     <span class="px-3.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-black">
                         0 XP restats
                     </span>
-                    <button id="btn-toggle-penalties-guide" class="text-xs text-slate-400 hover:text-slate-200 underline font-medium">
+                    <button id="btn-toggle-penalties-guide" class="text-xs text-slate-400 hover:text-slate-200 underline font-medium cursor-pointer">
                         ${showPenaltiesGuide ? 'Amagar Reglament' : 'Veure Reglament ℹ️'}
                     </button>
                 </div>
@@ -509,16 +560,18 @@ export function renderVitrina() {
         `;
     } else {
         conductSectionHtml = `
-            <div class="p-6 rounded-3xl bg-rose-950/30 border border-rose-500/40 backdrop-blur-sm shadow-xl">
-                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4 pb-4 border-b border-rose-900/50">
+            <div class="p-6 rounded-3xl bg-rose-950/30 border border-rose-500/40 backdrop-blur-sm shadow-xl space-y-4">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-rose-900/50">
                     <div class="flex items-center gap-3">
                         <div class="w-12 h-12 rounded-2xl bg-rose-900/60 border border-rose-500/50 flex items-center justify-center text-2xl flex-shrink-0">
                             ⚠️
                         </div>
                         <div>
-                            <h3 class="text-base font-black text-rose-200">Avisos d'Actitud Registrats (${studentPenalties.length})</h3>
+                            <h3 class="text-base font-black text-rose-200">
+                                Incidències i Avisos Registrats (${studentPenalties.length} ${studentPenalties.length === 1 ? 'insígnia' : 'insígnies'}${warningsInProgress.length > 0 ? ` • ${warningsInProgress.length} en curs` : ''})
+                            </h3>
                             <p class="text-xs text-rose-300/80">
-                                Estes insígnies són assignades pel professorat quan no es respecten les normes de l'aula i resten punts XP.
+                                Les incidències resten XP i, en completar-se, bloquegen la teua insígnia destacada temporalment (o tot el curs en el cas d'El Troll).
                             </p>
                         </div>
                     </div>
@@ -526,48 +579,125 @@ export function renderVitrina() {
                         <span class="px-3.5 py-1.5 rounded-xl bg-rose-900/80 border border-rose-500/50 text-rose-200 text-xs font-black">
                             -${totalPuntsRestats} XP totals
                         </span>
-                        <button id="btn-toggle-penalties-guide" class="text-xs text-rose-300 hover:text-white underline font-medium">
+                        <button id="btn-toggle-penalties-guide" class="text-xs text-rose-300 hover:text-white underline font-medium cursor-pointer">
                             ${showPenaltiesGuide ? 'Amagar' : 'Reglament ℹ️'}
                         </button>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                    ${studentPenalties.map(p => `
-                        <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-rose-500/40 flex items-center gap-3 shadow-md">
-                            <img src="${p.imatge}" alt="${p.nom}" class="w-12 h-12 object-contain rounded-xl border border-rose-500/30 bg-rose-950/40" />
-                            <div class="flex-1 min-w-0">
-                                <div class="flex items-center justify-between gap-1">
-                                    <h5 class="text-xs font-black text-rose-300 truncate">${p.nom}</h5>
-                                    <span class="text-[10px] font-black text-rose-400 bg-rose-950 px-2 py-0.5 rounded-full border border-rose-800">${p.punts} XP</span>
-                                </div>
-                                <p class="text-[10px] text-slate-400 line-clamp-2 mt-0.5">${p.descripcio}</p>
-                            </div>
+                ${forcedPenaltyLock ? `
+                    <div class="p-3.5 rounded-2xl bg-rose-950/80 border-2 border-rose-500/80 flex items-center gap-3 text-xs">
+                        <span class="text-2xl flex-shrink-0">🔒</span>
+                        <div>
+                            <strong class="text-rose-200 block">Insígnia destacada bloquejada: ${forcedPenaltyLock.badge.nom}</strong>
+                            <span class="text-rose-300/90">${forcedPenaltyLock.textDurada}. No podràs canviar la medalla destacada al Rànquing fins que expire la sanció o la retire el professor.</span>
                         </div>
-                    `).join('')}
-                </div>
+                    </div>
+                ` : ''}
+
+                ${studentPenalties.length > 0 ? `
+                    <div>
+                        <span class="text-[10px] font-black uppercase tracking-wider text-rose-300 block mb-2">🔴 Insígnies de Penalització Actives:</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            ${studentPenalties.map(p => `
+                                <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-rose-500/50 flex items-center gap-3 shadow-md">
+                                    <img src="${p.imatge}" alt="${p.nom}" class="w-12 h-12 object-contain rounded-xl border border-rose-500/30 bg-rose-950/40" />
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex items-center justify-between gap-1">
+                                            <h5 class="text-xs font-black text-rose-300 truncate">${p.nom}</h5>
+                                            <span class="text-[10px] font-black text-rose-400 bg-rose-950 px-2 py-0.5 rounded-full border border-rose-800">${p.punts} XP</span>
+                                        </div>
+                                        <p class="text-[10px] text-slate-400 line-clamp-2 mt-0.5">${p.descripcio}</p>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                ` : ''}
+
+                ${warningsInProgress.length > 0 ? `
+                    <div>
+                        <span class="text-[10px] font-black uppercase tracking-wider text-amber-300 block mb-2">🟡 Avisos Progressius Acumulats (en arribar a 5/5 s'atorga la insígnia i es bloqueja 14 dies):</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            ${warningsInProgress.map(w => {
+                                const segs = Array.from({ length: w.max }, (_, idx) => `<span class="h-1.5 flex-1 rounded-full ${idx < w.count ? 'bg-amber-400' : 'bg-slate-800'}"></span>`).join('');
+                                return `
+                                    <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-amber-600/50 shadow-md">
+                                        <div class="flex items-center gap-3">
+                                            <img src="${w.badge.imatge}" alt="${w.badge.nom}" class="w-10 h-10 object-contain rounded-xl border border-amber-500/40 bg-slate-950 opacity-85" />
+                                            <div class="flex-1 min-w-0">
+                                                <div class="flex items-center justify-between gap-1">
+                                                    <h5 class="text-xs font-black text-amber-200 truncate">${w.badge.nom}</h5>
+                                                    <span class="text-[10px] font-black text-amber-300 bg-amber-950 px-2 py-0.5 rounded-full border border-amber-700">${w.count}/${w.max} (${w.count * (w.badge.puntsPerAvis || -10)} XP)</span>
+                                                </div>
+                                                <div class="flex items-center gap-1 mt-2">${segs}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                ` : ''}
             </div>
         `;
     }
 
     const penaltiesGuideHtml = showPenaltiesGuide ? `
-        <div class="mt-4 p-5 rounded-2xl bg-slate-900/95 border border-slate-800 shadow-2xl animate-fade-in">
-            <h4 class="text-xs font-black text-slate-300 uppercase tracking-wider mb-3 flex items-center gap-2">
-                <span>📋</span> Reglament Oficial de Conducta i Penalitzacions (IES Benigasló):
-            </h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-                ${negativeBadgesList.map(neg => `
-                    <div class="p-3 rounded-xl bg-slate-950/80 border border-rose-900/30 flex flex-col justify-between">
-                        <div class="flex items-center gap-2 mb-2">
-                            <img src="${neg.imatge}" alt="${neg.nom}" class="w-10 h-10 object-contain rounded-lg" />
-                            <div>
-                                <span class="text-xs font-bold text-white block leading-tight">${neg.nom}</span>
-                                <span class="text-[10px] font-black text-rose-400">${neg.punts} XP</span>
+        <div class="mt-4 p-5 sm:p-6 rounded-3xl bg-slate-900/95 border border-slate-800 shadow-2xl animate-fade-in space-y-5">
+            <div>
+                <h4 class="text-xs sm:text-sm font-black text-white uppercase tracking-wider mb-1.5 flex items-center gap-2">
+                    <span>📋</span> Reglament Oficial de Convivència i Insígnies d'Atenció (IES Benigasló)
+                </h4>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    A classe d'informàtica existeixen dos tipus d'incidències: <strong class="text-amber-300">Progressives</strong> (et donen marge de rectificació fins a 5 avisos, però cada avís resta XP) i <strong class="text-rose-300">Directes</strong> (s'apliquen immediatament). Quan reps una insígnia negativa completa, queda <strong class="text-white">bloquejada com a insígnia destacada</strong> al Rànquing i no te la podràs llevar fins que passe el temps de sanció!
+                </p>
+            </div>
+
+            <!-- Progressives -->
+            <div>
+                <div class="text-[11px] font-black uppercase tracking-wider text-amber-300 mb-2 flex items-center gap-1.5">
+                    <span>🟡</span> Progressives per Avisos (5/5 → Insígnia + Bloqueig 14 dies al Rànquing)
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    ${progressiveNegList.map(neg => `
+                        <div class="p-3.5 rounded-2xl bg-slate-950/85 border border-amber-900/40 flex flex-col justify-between">
+                            <div class="flex items-center gap-2.5 mb-2">
+                                <img src="${neg.imatge}" alt="${neg.nom}" class="w-11 h-11 object-contain rounded-xl bg-slate-900 border border-slate-800 flex-shrink-0" />
+                                <div>
+                                    <span class="text-xs font-black text-white block leading-tight">${neg.nom}</span>
+                                    <span class="text-[10px] font-black text-amber-300 block">${neg.puntsPerAvis} XP/avís (5 = ${neg.punts} XP)</span>
+                                    <span class="text-[9px] text-rose-400 font-bold">🔒 14 dies al 5/5</span>
+                                </div>
                             </div>
+                            <p class="text-[10px] text-slate-400 leading-snug">${neg.descripcio}</p>
                         </div>
-                        <p class="text-[10px] text-slate-400 leading-snug">${neg.descripcio}</p>
-                    </div>
-                `).join('')}
+                    `).join('')}
+                </div>
+            </div>
+
+            <!-- Directes -->
+            <div>
+                <div class="text-[11px] font-black uppercase tracking-wider text-rose-300 mb-2 flex items-center gap-1.5">
+                    <span>🔴</span> Directes (Aplicació immediata · 7 dies de bloqueig · El Troll: TOT EL CURS)
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    ${directNegList.map(neg => `
+                        <div class="p-3.5 rounded-2xl bg-slate-950/85 border ${neg.bloqueigPermanent ? 'border-rose-500/70 shadow-md shadow-rose-950/50' : 'border-rose-900/40'} flex flex-col justify-between">
+                            <div class="flex items-center gap-2.5 mb-2">
+                                <img src="${neg.imatge}" alt="${neg.nom}" class="w-11 h-11 object-contain rounded-xl bg-slate-900 border border-slate-800 flex-shrink-0" />
+                                <div>
+                                    <span class="text-xs font-black text-white block leading-tight">${neg.nom}</span>
+                                    <span class="text-[10px] font-black text-rose-400 block">${neg.punts} XP directa</span>
+                                    <span class="text-[9px] font-black ${neg.bloqueigPermanent ? 'text-rose-300 bg-rose-950 px-1.5 py-0.2 rounded border border-rose-600' : 'text-rose-400'}">
+                                        ${neg.bloqueigPermanent ? '🔒 TOT EL CURS' : `🔒 ${neg.bloqueigDies || 7} dies`}
+                                    </span>
+                                </div>
+                            </div>
+                            <p class="text-[10px] text-slate-400 leading-snug">${neg.descripcio}</p>
+                        </div>
+                    `).join('')}
+                </div>
             </div>
         </div>
     ` : '';
@@ -652,6 +782,9 @@ export function renderVitrina() {
                 <button data-filter="especials" class="btn-filter px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${currentFilter === 'especials' ? 'bg-purple-600 text-white border-purple-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">
                     🟣 Especials de Mèrit (${countEspecials})
                 </button>
+                <button data-filter="mecanografia" class="btn-filter px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${currentFilter === 'mecanografia' ? 'bg-orange-600 text-white border-orange-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">
+                    ⌨️ Mecanografia (${countMecanografia})
+                </button>
                 <button data-filter="kahoots" class="btn-filter px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${currentFilter === 'kahoots' ? 'bg-yellow-600 text-white border-yellow-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">
                     🏆 Podi Kahoot (${countKahoots})
                 </button>
@@ -706,6 +839,12 @@ export function renderVitrina() {
             e.stopPropagation();
             const bId = btn.getAttribute('data-badge-id');
             if (bId && student) {
+                const locked = state.getActiveForcedPenaltyBadge(student);
+                if (locked) {
+                    sound.playError();
+                    alert(`🔒 Tens la insígnia destacada bloquejada per la sanció «${locked.badge.nom}» (${locked.textDurada}). No la pots canviar fins que finalitze la sanció.`);
+                    return;
+                }
                 sound.playClick();
                 state.setInsigniaDestacada(bId);
                 renderVitrina();
@@ -798,7 +937,7 @@ function showBadgeDetailModal(badge, isUnlocked, isDestacada) {
 
                 <div class="text-center">
                     <div class="relative w-36 h-36 mx-auto mb-4 flex items-center justify-center">
-                        <img src="${badge.imatge}" alt="${badge.nom}" class="w-full h-full object-contain ${!isUnlocked ? 'grayscale contrast-75' : ''}" style="${isUnlocked ? (isLevel ? 'filter: drop-shadow(0 0 16px rgba(99,102,241,0.8));' : 'filter: drop-shadow(0 0 12px rgba(0,0,0,0.6));') : ''}" />
+                        <img src="${badge.imatge}" alt="${badge.nom}" class="w-full h-full object-contain ${(isLevel || badge.categoria === 'MECANOGRAFIA' || (badge.categoria && badge.categoria.startsWith('KAHOOT')) || badge.categoria === 'PENALITZACIO') ? 'rounded-2xl border border-slate-700/50' : ''} ${!isUnlocked ? 'grayscale contrast-75' : ''}" style="${isUnlocked ? (isLevel ? 'filter: drop-shadow(0 0 16px rgba(99,102,241,0.8));' : 'filter: drop-shadow(0 0 12px rgba(0,0,0,0.6));') : ''}" />
                         ${!isUnlocked ? `
                             <div class="absolute inset-0 bg-slate-950/60 rounded-2xl flex items-center justify-center backdrop-blur-[1px]">
                                 <span class="text-4xl filter drop-shadow">🔒</span>
@@ -833,7 +972,7 @@ function showBadgeDetailModal(badge, isUnlocked, isDestacada) {
                     ${specialBountyModalHtml}
 
                     <div class="p-4 rounded-2xl bg-slate-950/80 border border-slate-800/80 text-left mb-6">
-                        <h5 class="text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1.5">Descripció i Criteris d'Aules:</h5>
+                        <h5 class="text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1.5">Descripció i Criteris:</h5>
                         <p class="text-xs text-slate-300 leading-relaxed">${badge.descripcio || 'Sense descripció disponible.'}</p>
                     </div>
 

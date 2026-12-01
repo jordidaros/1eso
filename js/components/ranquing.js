@@ -4,15 +4,39 @@ import { AVATARS } from '../data/defaultStudents.js';
 import { getLevelForXP, INSIGNIES, NIVELLS } from '../data/gamificacio.js';
 import { sound } from '../audio.js';
 
-let activeFilter = 'global'; // 'global', 'classe', 'grup', o 'classe_ID'
+let activeFilter = null; // S'inicialitza automàticament a la classe de l'alumne o primera classe del docent
+let ranquingFilterOwnerKey = null;
+
+function ensureDefaultRanquingFilter(student, isTeacher, teacherClasses) {
+    const ownerKey = (state.previewStudent?.id || student?.id || state.currentTeacher?.id || 'anon') + '_' + (isTeacher && !state.previewStudent ? 'T' : 'S');
+    if (ranquingFilterOwnerKey !== ownerKey || !activeFilter) {
+        ranquingFilterOwnerKey = ownerKey;
+        if (student) {
+            activeFilter = 'classe'; // Per defecte la seua classe (BCE o FG)
+        } else if (isTeacher && teacherClasses.length > 0) {
+            activeFilter = 'classe_' + teacherClasses[0].id; // Per defecte la primera classe del professor
+        } else {
+            activeFilter = 'global';
+        }
+    }
+}
+
+function triggerRanquingRefresh(force = false) {
+    state.refreshStudentsFromCloud(force).then(changed => {
+        if (changed && state.currentView === 'ranquing') {
+            renderRanquing();
+        }
+    });
+}
 
 export function renderRanquing() {
     const main = document.getElementById('main-content');
     if (!main) return;
 
     const student = state.currentStudent;
-    const isTeacher = state.isTeacherMode;
+    const isTeacher = state.isTeacherMode && !state.previewStudent;
     const teacherClasses = isTeacher ? state.getTeacherClasses() : [];
+    ensureDefaultRanquingFilter(student, isTeacher, teacherClasses);
     const allStudents = [...state.students];
 
     // Ordenar per punts descendents
@@ -49,7 +73,11 @@ export function renderRanquing() {
         const pos = idx + 1;
         const sLvl = getLevelForXP(s.punts || 0);
         const allBadgesCatalog = [...INSIGNIES, ...NIVELLS.map(n => ({ id: n.codi, nom: n.nom, imatge: n.imatge }))];
-        const sDestacada = s.insigniaDestacada ? allBadgesCatalog.find(b => b.id === s.insigniaDestacada) : null;
+        const sForced = state.getActiveForcedPenaltyBadge(s);
+        const sDestacada = sForced
+            ? sForced.badge
+            : (s.insigniaDestacada ? allBadgesCatalog.find(b => b.id === s.insigniaDestacada) : null);
+        const isSForced = !!sForced;
 
         let medal = `#${pos}`;
         if (pos === 1) medal = '🥇';
@@ -66,6 +94,8 @@ export function renderRanquing() {
             ? `<span class="text-[10px] text-purple-300 font-semibold">Àlies públic: «${s.alies}»</span>`
             : (isTeacher && !s.alies ? `<span class="text-[10px] text-amber-400/90 italic">Sense àlies (pendent de primer accés)</span>` : '');
 
+        const sVipPill = state.renderVipTitlePillHtml(s, false);
+
         return `
             <tr class="border-b border-slate-800/80 transition-colors ${isCurrent ? 'bg-blue-950/40 text-blue-200 font-extrabold border-l-4 border-l-blue-500' : 'hover:bg-slate-800/40 text-slate-300'}">
                 <td class="px-4 py-3.5 text-center text-sm font-black whitespace-nowrap">
@@ -76,16 +106,17 @@ export function renderRanquing() {
                     <div class="flex flex-col text-left">
                         <div class="flex items-center gap-1.5 flex-wrap">
                             <span class="text-sm font-bold text-white">${primaryName}</span>
+                            ${sVipPill}
                             ${isCurrent ? '<span class="text-[9px] bg-blue-600 text-white px-1.5 py-0.2 rounded-full font-black">Tu</span>' : ''}
                             ${isTeacher && s.nia ? `<span class="text-[9px] font-mono text-cyan-300 bg-cyan-950/70 border border-cyan-800/60 px-1.5 py-0.2 rounded font-bold">NIA: ${s.nia}</span>` : ''}
                             <span class="text-[9px] font-black px-1.5 py-0.2 rounded ${sLvl.colorBadge} border border-slate-700" title="${sLvl.nom}">
                                 ${sLvl.codi}
                             </span>
                             ${sDestacada ? `
-                                <span class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-amber-950/60 border border-amber-500/40 text-amber-300 text-[10px] font-black" title="Insígnia destacada: ${sDestacada.nom}">
+                                <span class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded ${isSForced ? 'bg-rose-950/90 border border-rose-500/80 text-rose-200' : 'bg-amber-950/60 border border-amber-500/40 text-amber-300'} text-[10px] font-black" title="${isSForced ? `⚠️ Sanció activa: ${sDestacada.nom} (${sForced.textDurada})` : `Insígnia destacada: ${sDestacada.nom}`}">
                                     <img src="${sDestacada.imatge}" alt="${sDestacada.nom}" class="w-4 h-4 object-contain rounded" />
                                     <span class="hidden sm:inline">${sDestacada.nom}</span>
-                                    <span>⭐</span>
+                                    <span>${isSForced ? '⚠️' : '⭐'}</span>
                                 </span>
                             ` : ''}
                         </div>
@@ -110,11 +141,7 @@ export function renderRanquing() {
         `;
     }).join('');
 
-    let filterButtonsHtml = `
-        <button type="button" data-filter="global" class="btn-filter-rank px-4 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${activeFilter === 'global' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'}">
-            🌍 Global 1r d'ESO
-        </button>
-    `;
+    let filterButtonsHtml = '';
 
     if (student) {
         filterButtonsHtml += `
@@ -136,6 +163,12 @@ export function renderRanquing() {
         });
     }
 
+    filterButtonsHtml += `
+        <button type="button" data-filter="global" class="btn-filter-rank px-4 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${activeFilter === 'global' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-700'}">
+            🌍 Global 1r d'ESO
+        </button>
+    `;
+
     const heroSubtitle = isTeacher
         ? `<p class="text-xs sm:text-sm text-purple-200 mt-2 max-w-lg mx-auto"><strong>Mode Professorat:</strong> Visualitzant els noms reals oficials de l'alumnat, àlies i NIA per al seguiment docent.</p>`
         : `<p class="text-xs sm:text-sm text-slate-300 mt-2 max-w-lg mx-auto">Comprova com va la teua classe i el teu grup. Supera reptes i practica mecanografia per a pujar al podi!</p>`;
@@ -147,9 +180,9 @@ export function renderRanquing() {
                 <button type="button" id="btn-back-dashboard" class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-700/80 px-3.5 py-2 rounded-xl border border-slate-700 transition cursor-pointer">
                     ← Arrere
                 </button>
-                <span class="text-xs text-slate-400">
-                    Sincronitzat en temps real
-                </span>
+                <button type="button" id="btn-refresh-ranquing" class="flex items-center gap-1.5 text-xs font-bold text-cyan-300 bg-cyan-950/60 hover:bg-cyan-900/60 px-3 py-2 rounded-xl border border-cyan-700/60 transition cursor-pointer" title="Actualitzar puntuacions des del servidor">
+                    🔄 Actualitzar
+                </button>
             </div>
 
             <!-- Hero Rànquing -->
@@ -209,6 +242,11 @@ export function renderRanquing() {
         state.goBack();
     });
 
+    document.getElementById('btn-refresh-ranquing')?.addEventListener('click', () => {
+        sound.playClick();
+        triggerRanquingRefresh(true);
+    });
+
     document.querySelectorAll('.btn-filter-rank').forEach(btn => {
         btn.addEventListener('click', () => {
             activeFilter = btn.getAttribute('data-filter');
@@ -216,6 +254,9 @@ export function renderRanquing() {
             renderRanquing();
         });
     });
+
+    // Sincronització automàtica en segon pla en obrir el rànquing
+    triggerRanquingRefresh(false);
 }
 
 function renderPodiumCard(st, pos, medal, classes, isTeacher = false) {
@@ -228,6 +269,8 @@ function renderPodiumCard(st, pos, medal, classes, isTeacher = false) {
         ? `<span class="text-[10px] text-purple-300 font-semibold block truncate max-w-full">«${st.alies}»</span>`
         : (isTeacher && !st.alies ? `<span class="text-[9px] text-amber-400/90 font-medium italic block truncate max-w-full">Pendent d'àlies</span>` : '');
 
+    const vipPillPodium = state.renderVipTitlePillHtml(st, true);
+
     return `
         <div class="flex flex-col items-center justify-between p-3 sm:p-4 rounded-2xl border text-center shadow-lg transition-transform hover:scale-[1.02] ${classes}">
             <div class="flex flex-col items-center w-full">
@@ -236,6 +279,7 @@ function renderPodiumCard(st, pos, medal, classes, isTeacher = false) {
                 <span class="text-xs sm:text-sm font-extrabold text-white truncate max-w-full px-1" title="${displayName}">
                     ${displayName}
                 </span>
+                ${vipPillPodium ? `<div class="mt-0.5 max-w-full">${vipPillPodium}</div>` : ''}
                 ${aliasInfo}
                 <span class="text-[10px] font-bold text-slate-400 mt-0.5">
                     ${st.grupId || st.classeId} • Nivell ${sLvl.codi}

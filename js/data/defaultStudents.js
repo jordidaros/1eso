@@ -44,6 +44,7 @@ export const DEFAULT_GRUPS = [
 ];
 
 export const AVATARS = [
+    // 8 Avatars bàsics gratuïts
     { id: 'robot-1', icon: '🤖', nom: 'CiberBot' },
     { id: 'fox-1', icon: '🦊', nom: 'Guilla Àgil' },
     { id: 'rocket-1', icon: '🚀', nom: 'Coet Espacial' },
@@ -51,7 +52,14 @@ export const AVATARS = [
     { id: 'cat-1', icon: '🐱', nom: 'Gat Còsmic' },
     { id: 'dragon-1', icon: '🐉', nom: 'Drac Digital' },
     { id: 'star-1', icon: '⭐', nom: 'Estrela Ninja' },
-    { id: 'gamer-1', icon: '🎮', nom: 'Pixel Gamer' }
+    { id: 'gamer-1', icon: '🎮', nom: 'Pixel Gamer' },
+    // 6 Avatars exclusius del Pack de la Tenda (1 CiberCoin)
+    { id: 'vip-ninja', icon: '🥷', nom: 'CiberNinja', packId: 'BEN_PACK_AVATARS_1' },
+    { id: 'vip-astro', icon: '🧑‍🚀', nom: 'Astronauta', packId: 'BEN_PACK_AVATARS_1' },
+    { id: 'vip-lion', icon: '🦁', nom: 'Lleó Daurat', packId: 'BEN_PACK_AVATARS_1' },
+    { id: 'vip-unicorn', icon: '🦄', nom: 'Unicorn Neó', packId: 'BEN_PACK_AVATARS_1' },
+    { id: 'vip-wizard', icon: '🧙', nom: 'Mag del Codi', packId: 'BEN_PACK_AVATARS_1' },
+    { id: 'vip-alien', icon: '👾', nom: 'Invader Retro', packId: 'BEN_PACK_AVATARS_1' }
 ];
 
 // Insígnies oficials atorgades pel professorat per a la Classe FG (1r ESO F i 1r ESO G)

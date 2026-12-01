@@ -3,13 +3,48 @@
 **Projecte:** Plataforma Web Educativa - *Taller de Relacions Digitals Responsables (1r ESO)*  
 **Centre:** IES Benigasló (Curs 2026-2027)  
 **Professors:** Jordi Daròs i Alfonso  
-**Data d'actualització:** 1 de desembre de 2026 (01:20)
+**Data d'actualització:** 1 de desembre de 2026 (20:15)
 
 ---
 
 ## 📌 Estat Actual de la Plataforma
 
-0. **Actualitzacions recents (1 de desembre de 2026 — Sessió nocturna de tancament i sincronització):**
+0. **Actualitzacions recents (1 de desembre de 2026 — Sessió de matí/vesprada):**
+   - **Categoria Pròpia `⌨️ Mecanografia` + 24 Emblemes Vectorials SVG provisionals (`6.2`):**
+     - Separades les 5 insígnies de Mecanografia (`MEC_01`–`MEC_05`) en la seua pròpia categoria (`MECANOGRAFIA`, taronja/àmbar), secció dedicada i filtre a la Vitrina i al Catàleg Docent (igual que Kahoot), sincronitzat a Supabase i comptat al Trofeu Platí.
+     - Generats **24 emblemes vectorials SVG 512×512** (estil fosc `#0b1120` + metàl·lic + neó, sense text ni emojis) per a totes les insígnies pendents o duplicades (`MEC_01`–`MEC_05`, `TROFEU_PLATI`, `ESP_01`–`ESP_13`, `B1_R0`, `B1_FINAL`, `B4_P1`, `B4_P2`, `B5_P1`), sincronitzats a Supabase (`80/80` fitxers verificats, `missing=0`) i compilats a `js/bundle.js` (`index.html?v=20261201_1952`).
+     - Pla complet per homogeneïtzar el **100% del catàleg (80/80)** en **5 tandes de 10–12 imatges 3D** (`23` ja definitives + `57` pendents): `Tanda 2A` (5 Meca + Platí + `ESP_01`–`06`), `Tanda 2B` (`ESP_07`–`13` + `B1_R0`/`B1_FINAL`/`B4_P1`/`B4_P2`/`B5_P1`), `Tanda 3A` (`B1_A1`–`A12`), `Tanda 3B` (`B2_R1`–`R7` + `B3_P1`–`P4`) i `Tanda 3C` (`B1_OK`–`B5_OK` + `B1_PRO`–`B5_PRO`).
+   - **Tanda 1 d'Imatges 3D Completada (12/12 Nivells + 3/3 Kahoot + 8/8 Negatives definitius!):**
+     - Generats i optimitzats (512×512 JPG) **`N11 - Ciberguardià Digital`** (tancant els 12 emblemes de nivell en 3D), les **3 medalles de Podi Kahoot** (`ins_kahoot_1/2/3.jpg`, circulars amb llorer i copa `1`/`2`/`3`) i les **8 insígnies Negatives / Convivència** (`Ins_Neg_01` a `Ins_Neg_08`, octògons industrials fosc-roig neó amb *El Troll* blindat amb punxes). Eliminats tots els SVG provisionals i noms antics amb accents, sincronitzat a Supabase i compilat a `bundle.js?v=20261201_1934`.
+   - **Nou Gimnàs de Mecanografia estil AgileFingers (`6.3` — 25 Lliçons en 5 Blocs + 6 Noves Insígnies):**
+     - Redissenyat el curs complet a 25 lliçons × 3 fases obligatòries (75 exercicis progressius, 500 XP exactes), precisió/PPM mínims (88%→92% i 15→22 PPM), ordre seqüencial obligatori, teclat visual en directe i panell docent de 5 blocs (`0 / 5 / 10 / 15 / 20 / 25`).
+     - Afegides 6 noves insígnies (i sincronitzades a Supabase): `MEC_01` (Bronze Blocs 1–3), `MEC_02` (Plata Bloc 4), `MEC_03` (Mestre del Teclat Bloc 5 + `1 🪙`), `MEC_04` (Precisió Quirúrgica 100%, +50 XP), `MEC_05` (Dit de Llamp ≥40 PPM i ≥95%, +50 XP) i `ESP_13` (Ciberciutadà Exemplar, creada **desactivada** per defecte per valorar-la).
+   - **Títol Personalitzat VIP al Rànquing (`4.12` — `BEN_AVATAR_VIP`):**
+     - Implementat el flux complet en comprar-lo a la Tenda (`2 🪙`): desbloqueig instantani sense compres duplicades, editor al modal de Perfil (text fins a 24 caràcters, 8 icones, 5 estils de color i vista prèvia en viu), píndola VIP visible al Podi i taula del Rànquing + indicador a la Navbar, persistència a Supabase (`escapeEstat._titolVip`), mode simulació aïllat i camp de moderació/edició docent a la fitxa d'alumne.
+   - **Unificació de Noms i Descripcions d'Insígnies B2–B5 (`4.9`):**
+     - Revisats i unificats tots els noms de rol i descripcions netes (sense doble camp innecessari) per a Bloc 2 (`B2 - Estructurador Digital` … `Visionari Digital`), Bloc 3 (`B3 - Rastrejador Web`, `Detectiu Disney`, `Historiador Digital`, `Valler Expert`), Bloc 4 (`B4 - Creador de Meravelles`, `Director Creatiu`) i Bloc 5 (`B5 - Enginyer de Blocs`), adaptant *"Cerca"* → *"Buscadors Web"* i sincronitzant el catàleg a Supabase (`insignies_cataleg`).
+   - **Redisseny dels 12 Emblemes de Nivell (`N1` a `N12`) — Estil Gaming 3D Metàl·lic + Neó:**
+     - Generats i optimitzats (`512×512` JPG, 25–60 KB) els emblemes definitius **`N1` a `N10` i `N12`** sobre fons fosc `#0b1120`, sense text ni XP dins i amb evolució progressiva (hexàgon ferro → doble bisell i galons → ales metàl·liques → ales i corona).
+     - Eliminat l'accent problemàtic de `Ins_Nivell_02_Encés.jpg` → `Ins_Nivell_02_Ences.jpg`, i afegit l'emblema provisional en SVG d'alta qualitat per a **`N11 - Ciberguardià Digital`** (`Ins_Nivell_11_CiberguardiaDigital.svg`) fins al reinici de la quota d'imatges IA (**19:05h**).
+     - Actualitzats `gamificacio.js`, `vitrina.js` (vores `rounded-2xl` als emblemes de rang), `js/bundle.js` (verificat al 100% sense errors) i `index.html` (`?v=20261201_1435`).
+     - **Pla preparat per continuar a partir de les 19:05h** (en dos tandes per quadrar amb la quota):
+       - *Tanda 1 (12 imatges):* `N11` definitiva 3D + **3 Podi Kahoot** (medalles circulars amb llorer i `1`/`2`/`3`) + **8 Negatives / Convivència** (octògons d'alerta neó roig, amb *El Troll* blindat amb punxes).
+       - *Tanda 2 (13 imatges):* **12 Especials** (`ESP_01`–`ESP_12`, blasons-estrella morats amb ribet or a `ESP_04`/`ESP_05`/`ESP_10`) + **Trofeu Platí** propi (`Ins_Trofeu_Plati.jpg`, separat d'`ESP_07`).
+   - **Correcció crítica de Mecanografia i Reversió a Supabase:**
+     - Corregit el bloqueig real quan `mecaMaxLevel = 0` (sense caixa d'escriptura activa), separat el valor real de classe (`getClassMecaMaxLevel`) del rol docent, limitat l'atorgament d'XP a **1 sola vegada per nivell superat**, i revertits a Supabase els 58 registres i punts indeguts dels 13 alumnes d'FG (conservant els +25 XP del Tour `B1_R0` i retirant el `N5` a Juan Pablo).
+   - **Tenda de CiberCoins 100% Operativa (17 Privilegis + Pack de 6 Avatars):**
+     - Oberta a Supabase (`botiga_oberta = true`) amb 17 privilegis (incloent `+1 punt en una pràctica`, `Escollir parella`, `Escollir temàtica Kahoot` i `🎭 Pack de 6 Avatars Exclusius` per `1 🪙` amb desbloqueig automàtic al selector d'avatars).
+     - Nova pestanya **`🛍️ Compres Tenda`** al Panell Docent (llistat global + aprovar/aplicar/retornar 🪙), interruptor d'obertura a Control d'Aula i **finestra emergent automàtica** cada 15 s al docent quan entra una nova compra.
+   - **Nou Sistema de Convivència (8 Insígnies d'Atenció — Directes i Progressives 5/5):**
+     - 4 Progressives (`El Pesat`, `Fora de Joc`, `Trencacables` `-10 XP`/avís; `Mòbilmaníac` `-20 XP`/avís → al `5/5` insígnia + bloqueig destacada **14 dies**) i 4 Directes (`Absent`, `Escapista`, `El Fotocòpia` `-50 XP`, bloqueig **7 dies**; `El Troll` `-100 XP`, bloqueig **tot el curs**).
+     - Controls `+1/-1` i `🔓 Desbloquejar` al panell docent, marc roig + `⚠️` al Navbar/Rànquing, Reglament visible per defecte al peu de la Vitrina i nova **Estació 7** al Tour Virtual.
+   - **Millores d'UX, Filtres, Tour Virtual i Aïllament de Previsualització:**
+     - Test del Tour Virtual equilibrat (`B, C, A, B, C, B, A`) i blindat amb persistència a `localStorage`.
+     - Filtres per defecte per classe a Rànquing, Mecanografia, Matriu, Qualificacions i Catàleg d'Insígnies (on ara es pot clicar cada insígnia per veure qui la té i qui falta, amb `✓ 16/16` en verd al 100%).
+     - Taula de qualificacions compactada (àlies davall del nom sense NIA), retirada pestanya *Opinions*, botons `🔄 Actualitzar` en directe a Rànquings/Matriu/Qualificacions/Compres, i mode **Previsualització 100% aïllat** (clon en memòria que mai escriu a Supabase ni deixa sessió residual).
+     - Compilat `js/bundle.js` (verificat sense errors sintàctics) i actualitzat `index.html` (`bundle.js?v=20261201_1905`).
+
+0.1. **Actualitzacions prèvies (1 de desembre de 2026 — Sessió nocturna de tancament i sincronització):**
    - **Control Estricte d'Obertura/Bloqueig de Reptes i Escape Room (`B1_FINAL`):**
      - **Correcció del bloqueig universal:** Eliminada l'excepció rígida que tractava el Tour i l'Escape Room com a «universals sempre oberts», la qual impedia que el tancament des del panell s'aplicara a l'alumnat. Ara `isRepteUnlocked` respecta al 100% `config.reptesOberts` per a cada classe tant per a alumnes reals com en la simulació docent (`previewStudent`).
      - **Banner Hero intel·ligent:** Si l'Escape Room està tancat pel professor, el tauler principal ja no el mostra com a acció disponible, sinó que mostra un avís pedagògic de pausa fins a l'inici de la sessió de classe.

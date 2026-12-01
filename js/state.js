@@ -1,5 +1,5 @@
 // Gestió de l'estat global de la plataforma
-import { DEFAULT_TEACHERS, DEFAULT_CLASSES, DEFAULT_GRUPS, DEFAULT_STUDENTS, OFFICIAL_FG_BADGES, OFFICIAL_BCE_BADGES } from './data/defaultStudents.js';
+import { DEFAULT_TEACHERS, DEFAULT_CLASSES, DEFAULT_GRUPS, DEFAULT_STUDENTS, OFFICIAL_FG_BADGES, OFFICIAL_BCE_BADGES, AVATARS } from './data/defaultStudents.js';
 import { supabaseManager } from './supabaseClient.js';
 import { sound } from './audio.js';
 import { getLevelForXP, INSIGNIES, CURRICULAR_TASKS } from './data/gamificacio.js';
@@ -22,10 +22,23 @@ export const VIRTUAL_DEMO_STUDENT = {
     puntsWeb: 275,
     monedes: 3,
     monedesAcumulades: 4,
-    insignies: ['B1_OK', 'B1_PRO', 'B2_R1', 'ESP_01', 'ESP_02', 'KHT_01'],
-    insigniaDestacada: 'KHT_01',
+    insignies: ['B1_OK', 'B1_PRO', 'B2_R1', 'ESP_01', 'ESP_02', 'KHT_01', 'EN_04'],
+    insigniaDestacada: 'EN_04',
     ultimNivellNotificat: 4,
-    insigniesNotificades: ['B1_OK', 'B1_PRO', 'B2_R1', 'ESP_01', 'ESP_02', 'KHT_01'],
+    insigniesNotificades: ['B1_OK', 'B1_PRO', 'B2_R1', 'ESP_01', 'ESP_02', 'KHT_01', 'EN_04'],
+    escapeEstat: {
+        _convivencia: {
+            avisos: {
+                'EN_06': 3, // Fora de Joc: 3/5 avisos (-30 XP)
+                'EN_02': 2  // El Pesat: 2/5 avisos (-20 XP)
+            },
+            destacadaBloquejada: {
+                badgeId: 'EN_04', // Escapista bloquejada com a destacada (exemple visual)
+                permanent: false,
+                fins: null // S'assigna dinàmicament a +5 dies en startPreviewMode
+            }
+        }
+    },
     mecaStats: {
         maxLevel: 5,
         records: {
@@ -108,7 +121,7 @@ class AppState {
             const saved = localStorage.getItem('rdr_meca_max_level');
             if (saved !== null) {
                 const p = parseInt(saved, 10);
-                if (!isNaN(p) && p >= 0 && p <= 15) return p;
+                if (!isNaN(p) && p >= 0 && p <= 25) return p;
             }
         }
         localStorage.setItem('rdr_meca_v2', 'true');
@@ -116,16 +129,17 @@ class AppState {
         return 0; // Per defecte tots tancats (0)
     }
 
-    setMecaMaxUnlockedLevel(level) {
-        const lvl = Math.max(0, Math.min(15, parseInt(level, 10) || 0));
-        this.mecaMaxUnlockedLevel = lvl;
-        localStorage.setItem('rdr_meca_max_level', lvl.toString());
+    setMecaMaxUnlockedLevel(level, classeId = 'TOTES_MEUES') {
+        const lvl = Math.max(0, Math.min(25, parseInt(level, 10) || 0));
 
-        // Sincronitzar amb les classes del professor actual (o totes) a Supabase
-        const classIds = this.getTeacherClassIds();
-        classIds.forEach(cid => {
+        // Respectar la classe seleccionada al panell (o totes les classes del professor si és TOTES_MEUES)
+        const targetClasses = (!classeId || classeId === 'TOTES_MEUES')
+            ? this.getTeacherClassIds()
+            : [classeId];
+
+        targetClasses.forEach(cid => {
             if (!this.classConfig[cid]) {
-                this.classConfig[cid] = { reptesOberts: ['B1_R0', 'B1_FINAL'], mecanografiaOberta: lvl > 0, mecaMaxLevel: lvl };
+                this.classConfig[cid] = { reptesOberts: ['B1_R0'], mecanografiaOberta: lvl > 0, mecaMaxLevel: lvl };
             } else {
                 this.classConfig[cid].mecaMaxLevel = lvl;
                 this.classConfig[cid].mecanografiaOberta = lvl > 0;
@@ -135,13 +149,96 @@ class AppState {
                 botigaOberta: !!this.classConfig[cid].botigaOberta
             });
         });
+
+        this.mecaMaxUnlockedLevel = lvl;
+        localStorage.setItem('rdr_meca_max_level', lvl.toString());
         this.saveClassConfig();
         this.notify();
     }
 
+    // Llig el nivell REAL configurat per a una classe (sense sobreescriure a 15 pel rol docent!)
+    getClassMecaMaxLevel(classeId = null) {
+        if (!classeId || classeId === 'TOTES_MEUES') {
+            const cIds = this.getTeacherClassIds();
+            if (!cIds || cIds.length === 0) return 0;
+            const levels = cIds.map(cid => {
+                const cfg = this.classConfig[cid];
+                return (cfg && typeof cfg.mecaMaxLevel === 'number') ? cfg.mecaMaxLevel : 0;
+            });
+            return levels[0];
+        }
+        const cfg = this.classConfig[classeId];
+        if (cfg && typeof cfg.mecaMaxLevel === 'number') {
+            return Math.max(0, Math.min(25, cfg.mecaMaxLevel));
+        }
+        return 0;
+    }
+
+    // Comprova si les classes del professor tenen nivells de mecanografia diferents entre si
+    isMecaLevelMixedForTeacher() {
+        const cIds = this.getTeacherClassIds();
+        if (!cIds || cIds.length <= 1) return false;
+        const levels = cIds.map(cid => this.getClassMecaMaxLevel(cid));
+        return new Set(levels).size > 1;
+    }
+
     getMecaMaxUnlockedLevel() {
-        if (this.isTeacherMode) return 15;
-        return this.mecaMaxUnlockedLevel !== undefined ? this.mecaMaxUnlockedLevel : 0;
+        // En mode simulació d'alumne o alumne real: respectar SEMPRE la configuració exacta de la seua classe
+        const activeStudent = this.previewStudent || this.currentStudent;
+        if (activeStudent) {
+            return this.getClassMecaMaxLevel(activeStudent.classeId);
+        }
+        // Si és el professor navegant directament pel gimnàs (sense simular), pot provar les 25 lliçons
+        if (this.isTeacherMode) return 25;
+        return 0;
+    }
+
+    // Control d'obertura/tancament de la Tenda de CiberCoins per classe
+    isBotigaOberta(classeId = null) {
+        if (!classeId) {
+            const activeStudent = this.previewStudent || this.currentStudent;
+            if (activeStudent && activeStudent.classeId) {
+                classeId = activeStudent.classeId;
+            } else {
+                const cIds = this.getTeacherClassIds();
+                if (!cIds || cIds.length === 0) return true;
+                return cIds.some(cid => this.isBotigaOberta(cid));
+            }
+        }
+        if (classeId === 'TOTES_MEUES') {
+            const cIds = this.getTeacherClassIds();
+            if (!cIds || cIds.length === 0) return true;
+            return cIds.every(cid => this.isBotigaOberta(cid));
+        }
+        const cfg = this.classConfig[classeId];
+        if (cfg && typeof cfg.botigaOberta === 'boolean') {
+            return cfg.botigaOberta;
+        }
+        return true; // Oberta per defecte
+    }
+
+    setBotigaOberta(oberta, classeId = 'TOTES_MEUES') {
+        const isOpen = !!oberta;
+        const targetClasses = (!classeId || classeId === 'TOTES_MEUES')
+            ? this.getTeacherClassIds()
+            : [classeId];
+
+        targetClasses.forEach(cid => {
+            if (!this.classConfig[cid]) {
+                this.classConfig[cid] = { reptesOberts: ['B1_R0'], mecanografiaOberta: false, mecaMaxLevel: 0, botigaOberta: isOpen };
+            } else {
+                this.classConfig[cid].botigaOberta = isOpen;
+            }
+            const mecaLvl = typeof this.classConfig[cid].mecaMaxLevel === 'number' ? this.classConfig[cid].mecaMaxLevel : 0;
+            supabaseManager.saveConfiguracioAula(cid, this.classConfig[cid].reptesOberts, mecaLvl > 0, {
+                mecaMaxLevel: mecaLvl,
+                botigaOberta: isOpen
+            });
+        });
+
+        this.saveClassConfig();
+        sound.playClick();
+        this.notify();
     }
 
     isAuthenticated() {
@@ -307,20 +404,37 @@ class AppState {
     }
 
     loadBeneficisCataleg() {
-        const saved = localStorage.getItem('rdr_beneficis_cataleg');
-        if (saved) {
-            try {
-                const parsed = JSON.parse(saved);
-                if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-            } catch(e) {}
-        }
-        return [
-            { id: 'BEN_LLOC', nom: 'Triar lloc a l\'aula', descripcio: 'Tria el teu ordinador o company/a de treball durant una sessió acordada amb el professor.', icona: '🪑', cost_monedes: 1, tipus: 'individual', actiu: true },
-            { id: 'BEN_MUSICA', nom: 'Música ambiental de treball', descripcio: 'Proposa una llista de música instrumental o relaxant per a la classe durant el treball autònom.', icona: '🎧', cost_monedes: 1, tipus: 'classe', actiu: true },
-            { id: 'BEN_KAHOOT', nom: 'Proposar una partida de Kahoot', descripcio: 'Sol·licita una partida especial de Kahoot amb tota la classe.', icona: '🏆', cost_monedes: 2, tipus: 'classe', actiu: true },
-            { id: 'BEN_JOCS', nom: 'Temps extra de jocs educatius', descripcio: 'Gaudeix de 10 minuts de jocs digitals educatius al final de la sessió en acabar la faena.', icona: '🎮', cost_monedes: 2, tipus: 'individual', actiu: true },
-            { id: 'BEN_COMODI', nom: 'Comodí de revisió prèvia', descripcio: 'Revisió prèvia ràpida del professor abans d\'entregar una tasca d\'Aules per a polir detalls.', icona: '✨', cost_monedes: 2, tipus: 'individual', actiu: true }
+        const defaultBeneficis = [
+            { id: 'BEN_LLOC', nom: 'Triar lloc a l\'aula', descripcio: 'Tria el teu ordinador o company/a de treball durant una sessió acordada amb el professor.', icona: '🪑', cost_monedes: 1, tipus: 'individual', actiu: true, ordre: 1 },
+            { id: 'BEN_PARELLA', nom: 'Escollir parella o equip de treball', descripcio: 'Tria amb qui vols formar parella o equip en la pròxima pràctica o treball col·laboratiu.', icona: '🤝', cost_monedes: 1, tipus: 'individual', actiu: true, ordre: 2 },
+            { id: 'BEN_PACK_AVATARS_1', nom: 'Pack de 6 Avatars Exclusius', descripcio: 'Desbloqueja a l\'instant 6 avatars exclusius per al teu perfil i rànquing: 🥷 CiberNinja, 🧑‍🚀 Astronauta, 🦁 Lleó Daurat, 🦄 Unicorn Neó, 🧙 Mag del Codi i 👾 Invader Retro!', icona: '🎭', cost_monedes: 1, tipus: 'individual', actiu: true, ordre: 3 },
+            { id: 'BEN_MUSICA', nom: 'Música ambiental de treball', descripcio: 'Proposa una llista de música instrumental o relaxant per a la classe durant el treball autònom.', icona: '🎧', cost_monedes: 1, tipus: 'classe', actiu: true, ordre: 4 },
+            { id: 'BEN_AURICULARS', nom: 'Auriculars individuals (1 sessió)', descripcio: 'Permís per a treballar amb auriculars propis i música suau durant una sessió de treball autònom.', icona: '🎵', cost_monedes: 1, tipus: 'individual', actiu: true, ordre: 5 },
+            { id: 'BEN_TEST_RETRY', nom: 'Segona oportunitat en un test web', descripcio: 'El professor reinicia un qüestionari de la plataforma perquè pugues repetir-lo i millorar la nota.', icona: '🔄', cost_monedes: 1, tipus: 'individual', actiu: true, ordre: 6 },
+            { id: 'BEN_PISTA', nom: 'Comodí de pista / 50-50', descripcio: 'En un test o fase d\'Escape Room, el professor descarta 2 opcions incorrectes o et dona una pista clau.', icona: '💡', cost_monedes: 1, tipus: 'individual', actiu: true, ordre: 7 },
+            { id: 'BEN_EXPOSICIO', nom: 'Triar l\'ordre d\'exposició (Bloc 4)', descripcio: 'Decideix si vols presentar el teu treball de presentacions dels primers o dels últims davant la classe.', icona: '🎤', cost_monedes: 1, tipus: 'individual', actiu: true, ordre: 8 },
+            { id: 'BEN_TECNIC', nom: 'Tècnic / Ajudant oficial de l\'aula', descripcio: 'Rol especial durant una sessió per ajudar companys o gestionar el projector i la pissarra digital.', icona: '🛠️', cost_monedes: 1, tipus: 'individual', actiu: true, ordre: 9 },
+            { id: 'BEN_KAHOOT', nom: 'Proposar una partida de Kahoot', descripcio: 'Sol·licita una partida especial de Kahoot per a repassar el tema amb tota la classe.', icona: '🏆', cost_monedes: 2, tipus: 'classe', actiu: true, ordre: 10 },
+            { id: 'BEN_TEMA_KAHOOT', nom: 'Escollir la temàtica del Kahoot', descripcio: 'Decideix de quin tema divertit (videojocs, cinema, esports, curiositats...) serà la pròxima partida de Kahoot.', icona: '🎯', cost_monedes: 2, tipus: 'classe', actiu: true, ordre: 11 },
+            { id: 'BEN_JOCS', nom: 'Temps extra de jocs educatius', descripcio: 'Gaudeix de 10 minuts de jocs digitals educatius al final de la sessió en acabar la faena.', icona: '🎮', cost_monedes: 2, tipus: 'individual', actiu: true, ordre: 12 },
+            { id: 'BEN_COMODI', nom: 'Comodí de revisió prèvia', descripcio: 'Revisió prèvia ràpida del professor abans d\'entregar una tasca d\'Aules per a polir detalls i pujar nota.', icona: '✨', cost_monedes: 2, tipus: 'individual', actiu: true, ordre: 13 },
+            { id: 'BEN_AVATAR_VIP', nom: 'Títol personalitzat al Rànquing', descripcio: 'Afegeix una etiqueta o títol personalitzat exclusiu al costat del teu àlies al Rànquing de la classe.', icona: '👑', cost_monedes: 2, tipus: 'individual', actiu: true, ordre: 14 },
+            { id: 'BEN_REDEMPCIO', nom: 'Redempció d\'incidència lleu', descripcio: 'Retira una insígnia negativa lleu del registre de convivència després d\'una setmana de bona actitud.', icona: '🕊️', cost_monedes: 2, tipus: 'individual', actiu: true, ordre: 15 },
+            { id: 'BEN_PUNT_EXTRA', nom: '+1 punt en una pràctica concreta', descripcio: 'Suma +1 punt extra a la nota d\'una pràctica d\'Aules (màxim 10, màxim 1 vegada per tasca).', icona: '📈', cost_monedes: 3, tipus: 'individual', actiu: true, ordre: 16 },
+            { id: 'BEN_JOCS_CLASSE', nom: '10 minuts de jocs per a TOTA la classe', descripcio: 'Premi cooperatiu: desbloqueja 10 minuts finals de jocs digitals educatius per a tot el grup en acabar la faena.', icona: '🕹️', cost_monedes: 3, tipus: 'classe', actiu: true, ordre: 17 }
         ];
+        if (localStorage.getItem('rdr_beneficis_v3')) {
+            const saved = localStorage.getItem('rdr_beneficis_cataleg');
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length >= defaultBeneficis.length) return parsed;
+                } catch(e) {}
+            }
+        }
+        localStorage.setItem('rdr_beneficis_v3', 'true');
+        localStorage.setItem('rdr_beneficis_cataleg', JSON.stringify(defaultBeneficis));
+        return defaultBeneficis;
     }
 
     loadBeneficisAdquirits() {
@@ -359,9 +473,9 @@ class AppState {
         localStorage.setItem('rdr_config_v3', 'true');
         const defaultReptes = ['B1_R0', 'B1_FINAL'];
         const initialConfig = {
-            'BCE': { reptesOberts: [...defaultReptes], mecanografiaOberta: false },
-            'FG': { reptesOberts: [...defaultReptes], mecanografiaOberta: false },
-            'AD': { reptesOberts: [...defaultReptes], mecanografiaOberta: false }
+            'BCE': { reptesOberts: [...defaultReptes], mecanografiaOberta: false, mecaMaxLevel: 0, botigaOberta: true },
+            'FG': { reptesOberts: [...defaultReptes], mecanografiaOberta: false, mecaMaxLevel: 0, botigaOberta: true },
+            'AD': { reptesOberts: [...defaultReptes], mecanografiaOberta: false, mecaMaxLevel: 0, botigaOberta: true }
         };
         localStorage.setItem('rdr_class_config', JSON.stringify(initialConfig));
         return initialConfig;
@@ -490,6 +604,9 @@ class AppState {
                 if (found) {
                     this.currentTeacher = found;
                     this.isTeacherMode = true;
+                    // En mode professor, netejar qualsevol sessió residual d'alumne
+                    this.currentStudent = null;
+                    localStorage.removeItem('rdr_session_student');
                 }
             } catch(e) {}
         }
@@ -518,13 +635,22 @@ class AppState {
                 this.saveStudents();
                 // Actualitzar sessió activa d'alumne si n'hi ha (excepte simulació virtual)
                 if (this.currentStudent && !this.currentStudent.isVirtualDemo) {
-                    const updated = this.students.find(st =>
+                    const updatedIdx = this.students.findIndex(st =>
                         st.id === this.currentStudent.id ||
                         (st.nia && this.currentStudent.nia && st.nia === this.currentStudent.nia)
                     );
-                    if (updated) {
-                        this.currentStudent = updated;
-                        localStorage.setItem('rdr_session_student', JSON.stringify(updated));
+                    if (updatedIdx >= 0) {
+                        const cloudSelf = this.students[updatedIdx];
+                        // Evitar sobreescriure un rècord acabat de guardar localment mentre Supabase processa l'upsert
+                        const recentlySavedLocal = this._lastLocalStudentSaveAt && (Date.now() - this._lastLocalStudentSaveAt) < 5000;
+                        if (recentlySavedLocal && (this.currentStudent.punts || 0) >= (cloudSelf.punts || 0)) {
+                            this.students[updatedIdx] = { ...this.currentStudent };
+                        } else {
+                            this.currentStudent = cloudSelf;
+                            if (!this.previewStudent) {
+                                localStorage.setItem('rdr_session_student', JSON.stringify(cloudSelf));
+                            }
+                        }
                     }
                 }
             }
@@ -578,8 +704,117 @@ class AppState {
             await supabaseManager.syncCatalegInsignies(INSIGNIES);
 
             this.notify();
+            if (this.isTeacherMode && !this.previewStudent) {
+                window.dispatchEvent(new CustomEvent('check-teacher-purchases'));
+            }
         } catch(e) {
             console.warn('Error sincronitzant amb el núvol:', e);
+        }
+    }
+
+    // Comprovació ràpida de noves compres a la Tenda per a notificar al professorat en temps real
+    async pollTeacherPurchases() {
+        if (!supabaseManager.isCloudActive || !this.isTeacherMode || this.previewStudent) return false;
+        if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return false;
+        try {
+            const cloudAdquirits = await supabaseManager.getBeneficisAdquirits();
+            if (Array.isArray(cloudAdquirits)) {
+                const prevJson = JSON.stringify((this.beneficisAdquirits || []).map(b => `${b.id}:${b.estat}`));
+                const nextJson = JSON.stringify(cloudAdquirits.map(b => `${b.id}:${b.estat}`));
+                this.beneficisAdquirits = cloudAdquirits;
+                this.saveBeneficisAdquirits();
+                if (prevJson !== nextJson) {
+                    const cloudStudents = await supabaseManager.getAlumnes();
+                    if (Array.isArray(cloudStudents) && cloudStudents.length > 0) {
+                        this.students = cloudStudents.filter(s => !s.isVirtualDemo && s.id !== VIRTUAL_DEMO_STUDENT.id);
+                        this.syncOfficialBadges();
+                        this.saveStudents();
+                    }
+                    this.notify();
+                }
+                window.dispatchEvent(new CustomEvent('check-teacher-purchases'));
+                return true;
+            }
+        } catch(e) {
+            console.warn('Error comprovant noves compres de la tenda:', e);
+        }
+        return false;
+    }
+
+    // Refresc ràpid d'alumnes i configuració d'aula des de Supabase (per a rànquings en directe)
+    async refreshStudentsFromCloud(force = false) {
+        if (!supabaseManager.isCloudActive) return false;
+        const now = Date.now();
+        if (!force && this._lastStudentsRefresh && (now - this._lastStudentsRefresh) < 3000) {
+            return false;
+        }
+        if (this._isRefreshingStudents) return false;
+        this._isRefreshingStudents = true;
+        this._lastStudentsRefresh = now;
+        try {
+            const [cloudStudents, cloudConfig, cloudProgress, cloudAdquirits] = await Promise.all([
+                supabaseManager.getAlumnes(),
+                supabaseManager.getConfiguracioAula(),
+                supabaseManager.getProgresReptes(),
+                supabaseManager.getBeneficisAdquirits()
+            ]);
+            let changed = false;
+            if (Array.isArray(cloudStudents) && cloudStudents.length > 0) {
+                const filtered = cloudStudents.filter(s => !s.isVirtualDemo && s.id !== VIRTUAL_DEMO_STUDENT.id);
+                this.students = filtered;
+                this.syncOfficialBadges();
+                this.saveStudents();
+                if (this.currentStudent && !this.currentStudent.isVirtualDemo) {
+                    const updatedIdx = this.students.findIndex(st =>
+                        st.id === this.currentStudent.id ||
+                        (st.nia && this.currentStudent.nia && st.nia === this.currentStudent.nia)
+                    );
+                    if (updatedIdx >= 0) {
+                        const cloudSelf = this.students[updatedIdx];
+                        // Evitar sobreescriure un rècord acabat de guardar localment mentre Supabase processa l'upsert
+                        const recentlySavedLocal = this._lastLocalStudentSaveAt && (Date.now() - this._lastLocalStudentSaveAt) < 5000;
+                        if (recentlySavedLocal && (this.currentStudent.punts || 0) >= (cloudSelf.punts || 0)) {
+                            this.students[updatedIdx] = { ...this.currentStudent };
+                        } else {
+                            this.currentStudent = cloudSelf;
+                            if (!this.previewStudent) {
+                                localStorage.setItem('rdr_session_student', JSON.stringify(cloudSelf));
+                            }
+                        }
+                    }
+                }
+                changed = true;
+            }
+            if (cloudConfig) {
+                this.classConfig = cloudConfig;
+                this.saveClassConfig();
+                const refClasse = (this.previewStudent && this.previewStudent.classeId) ||
+                    (this.currentStudent && this.currentStudent.classeId) || 'BCE';
+                if (cloudConfig[refClasse] && typeof cloudConfig[refClasse].mecaMaxLevel === 'number') {
+                    this.mecaMaxUnlockedLevel = cloudConfig[refClasse].mecaMaxLevel;
+                    localStorage.setItem('rdr_meca_max_level', this.mecaMaxUnlockedLevel.toString());
+                }
+                changed = true;
+            }
+            if (cloudProgress) {
+                this.progress = { ...this.progress, ...cloudProgress };
+                this.saveProgress();
+                changed = true;
+            }
+            if (Array.isArray(cloudAdquirits)) {
+                this.beneficisAdquirits = cloudAdquirits;
+                this.saveBeneficisAdquirits();
+                changed = true;
+                if (this.isTeacherMode && !this.previewStudent) {
+                    window.dispatchEvent(new CustomEvent('check-teacher-purchases'));
+                }
+            }
+            return changed;
+        } catch(e) {
+            console.warn('Error refrescant alumnes des del núvol:', e);
+            return false;
+        } finally {
+            this._isRefreshingStudents = false;
         }
     }
 
@@ -757,13 +992,137 @@ class AppState {
         return { ok: true };
     }
 
-    // Calcula la suma de punts XP de totes les insígnies assignades a un alumne
+    // Gestió d'estat de Convivència (avisos progressius 1/5..5/5 i bloqueig temporal/permanent de destacada)
+    getStudentConvivencia(student) {
+        if (!student || !student.escapeEstat || !student.escapeEstat._convivencia) {
+            return { avisos: {}, destacadaBloquejada: null };
+        }
+        const c = student.escapeEstat._convivencia;
+        return {
+            avisos: (c.avisos && typeof c.avisos === 'object') ? c.avisos : {},
+            destacadaBloquejada: c.destacadaBloquejada || null
+        };
+    }
+
+    ensureStudentConvivencia(student) {
+        if (!student.escapeEstat || typeof student.escapeEstat !== 'object') {
+            student.escapeEstat = {};
+        }
+        if (!student.escapeEstat._convivencia || typeof student.escapeEstat._convivencia !== 'object') {
+            student.escapeEstat._convivencia = { avisos: {}, destacadaBloquejada: null };
+        }
+        if (!student.escapeEstat._convivencia.avisos) {
+            student.escapeEstat._convivencia.avisos = {};
+        }
+        return student.escapeEstat._convivencia;
+    }
+
+    getPenaltyWarningsCount(student, badgeId) {
+        const conv = this.getStudentConvivencia(student);
+        return Math.max(0, parseInt(conv.avisos[badgeId] || 0, 10) || 0);
+    }
+
+    getActiveForcedPenaltyBadge(student) {
+        if (!student) return null;
+        const conv = this.getStudentConvivencia(student);
+        const lock = conv.destacadaBloquejada;
+        if (!lock || !lock.badgeId) return null;
+        const badge = INSIGNIES.find(b => b.id === lock.badgeId);
+        if (!badge) return null;
+        if (!Array.isArray(student.insignies) || !student.insignies.includes(lock.badgeId)) {
+            return null;
+        }
+        if (lock.permanent) {
+            return {
+                badgeId: lock.badgeId,
+                badge,
+                permanent: true,
+                fins: null,
+                diesRestants: null,
+                textDurada: 'Bloquejada tot el curs'
+            };
+        }
+        if (lock.fins) {
+            const msLeft = new Date(lock.fins).getTime() - Date.now();
+            if (msLeft > 0) {
+                const dies = Math.ceil(msLeft / 86400000);
+                const d = new Date(lock.fins);
+                const dataStr = d.toLocaleDateString('ca-ES', { day: '2-digit', month: '2-digit' });
+                return {
+                    badgeId: lock.badgeId,
+                    badge,
+                    permanent: false,
+                    fins: lock.fins,
+                    diesRestants: dies,
+                    textDurada: `Bloquejada ${dies} ${dies === 1 ? 'dia' : 'dies'} (fins al ${dataStr})`
+                };
+            }
+        }
+        return null;
+    }
+
+    applyForcedPenaltyLock(student, badge) {
+        if (!student || !badge || badge.categoria !== 'PENALITZACIO') return;
+        const conv = this.ensureStudentConvivencia(student);
+        // No rebaixar un bloqueig permanent (El Troll) amb una sanció menor temporal
+        if (conv.destacadaBloquejada && conv.destacadaBloquejada.permanent && !badge.bloqueigPermanent) {
+            student.insigniaDestacada = conv.destacadaBloquejada.badgeId;
+            return;
+        }
+        if (badge.bloqueigPermanent) {
+            conv.destacadaBloquejada = {
+                badgeId: badge.id,
+                permanent: true,
+                fins: null,
+                atorgatEl: new Date().toISOString()
+            };
+        } else {
+            const dies = badge.bloqueigDies || 7;
+            conv.destacadaBloquejada = {
+                badgeId: badge.id,
+                permanent: false,
+                fins: new Date(Date.now() + dies * 86400000).toISOString(),
+                atorgatEl: new Date().toISOString()
+            };
+        }
+        student.insigniaDestacada = badge.id;
+    }
+
+    unlockForcedPenaltyBadge(studentId) {
+        const student = this.students.find(s => s.id === studentId);
+        if (!student) return { ok: false, error: 'Alumne no trobat' };
+        const conv = this.ensureStudentConvivencia(student);
+        const prevBadgeId = conv.destacadaBloquejada ? conv.destacadaBloquejada.badgeId : null;
+        conv.destacadaBloquejada = null;
+        if (prevBadgeId && student.insigniaDestacada === prevBadgeId) {
+            student.insigniaDestacada = null;
+        }
+        this.saveStudents();
+        supabaseManager.saveAlumne(student);
+        this.notify();
+        return { ok: true, student };
+    }
+
+    // Calcula la suma de punts XP de totes les insígnies assignades a un alumne (incloent avisos progressius sense duplicar al 5/5)
     getStudentBadgePoints(student) {
         if (!student || !Array.isArray(student.insignies)) return 0;
-        return student.insignies.reduce((sum, bId) => {
+        let total = student.insignies.reduce((sum, bId) => {
             const badge = INSIGNIES.find(b => b.id === bId);
-            return sum + (badge ? (badge.punts || 0) : 0);
+            if (!badge) return sum;
+            if (badge.categoria === 'PENALITZACIO' && badge.tipusPenalitzacio === 'progressiva') {
+                return sum;
+            }
+            return sum + (badge.punts || 0);
         }, 0);
+        const conv = this.getStudentConvivencia(student);
+        INSIGNIES.filter(b => b.categoria === 'PENALITZACIO' && b.tipusPenalitzacio === 'progressiva').forEach(b => {
+            const maxA = b.maxAvisos || 5;
+            const avisos = Math.max(0, Math.min(maxA, parseInt(conv.avisos[b.id] || 0, 10) || 0));
+            if (avisos > 0) {
+                total += avisos * (b.puntsPerAvis || -10);
+            }
+        });
+        return total;
     }
 
     // Obtenir la llista d'insígnies que té un alumne (automàtiques + manuals)
@@ -792,16 +1151,21 @@ class AppState {
         return Array.from(new Set([...manualBadges, ...repteBadges, ...levelBadges]));
     }
 
-    // Destacar una insígnia per a mostrar-la al perfil i navbar
+    // Destacar una insígnia per a mostrar-la al perfil i navbar (bloquejat si hi ha sanció activa)
     setInsigniaDestacada(badgeId) {
         if (!this.currentStudent) return false;
+        const forced = this.getActiveForcedPenaltyBadge(this.currentStudent);
+        if (forced) {
+            sound.playError();
+            return false;
+        }
         if (this.currentStudent.insigniaDestacada === badgeId) {
             this.currentStudent.insigniaDestacada = null; // desmarcar si es torna a prémer
         } else {
             this.currentStudent.insigniaDestacada = badgeId;
         }
 
-        if (this.currentStudent.isVirtualDemo) {
+        if (this.isPreviewSimulation()) {
             this.notify();
             return true;
         }
@@ -918,9 +1282,9 @@ class AppState {
             return false;
         }
 
-        // 4. Les especials que estiguen actives actualment (excloent les inactives com ESP_08)
+        // 4. Les especials i de mecanografia que estiguen actives actualment (excloent les inactives)
         const requiredEspecials = INSIGNIES.filter(b => 
-            b.categoria === 'ESPECIAL' && 
+            (b.categoria === 'ESPECIAL' || b.categoria === 'MECANOGRAFIA') && 
             this.isBadgeActive(b.id)
         );
         if (requiredEspecials.length > 0 && !requiredEspecials.every(b => studentBadges.includes(b.id))) {
@@ -1053,6 +1417,23 @@ class AppState {
             if (diff > 0) student.monedesAcumulades = (student.monedesAcumulades || 0) + diff;
             if (diff !== 0) {
                 supabaseManager.registrarMovimentMonedes(student.id, diff, 'ajust_docent', 'Ajust manual des de fitxa d\'alumne', null, this.currentTeacher?.id || null);
+            }
+        }
+        if (updates.titolVipText !== undefined) {
+            const cleanVip = (updates.titolVipText || '').toString().replace(/[<>\r\n]/g, '').trim().slice(0, 24);
+            if (!student.escapeEstat || typeof student.escapeEstat !== 'object') {
+                student.escapeEstat = {};
+            }
+            if (!cleanVip) {
+                delete student.escapeEstat._titolVip;
+            } else {
+                const prev = student.escapeEstat._titolVip || {};
+                student.escapeEstat._titolVip = {
+                    text: cleanVip,
+                    color: updates.titolVipColor || prev.color || 'amber',
+                    icona: updates.titolVipIcona || prev.icona || '👑',
+                    updatedAt: new Date().toISOString()
+                };
             }
         }
 
@@ -1196,6 +1577,7 @@ class AppState {
             localStorage.setItem('rdr_session_teacher', JSON.stringify(teacher));
             sound.playSuccess();
             this.setView('admin');
+            setTimeout(() => this.pollTeacherPurchases(), 400);
             return { ok: true, teacher };
         } else {
             sound.playError();
@@ -1295,12 +1677,83 @@ class AppState {
         return { updated, notFound };
     }
 
+    // Sumar o restar un avís (+1 / -1) en una insígnia negativa progressiva (1/5 .. 5/5)
+    adjustPenaltyWarning(studentId, badgeId, delta = 1) {
+        const student = this.students.find(s => s.id === studentId);
+        if (!student) return { ok: false, error: 'Alumne no trobat' };
+        const badge = INSIGNIES.find(b => b.id === badgeId && b.categoria === 'PENALITZACIO' && b.tipusPenalitzacio === 'progressiva');
+        if (!badge) return { ok: false, error: 'Insígnia progressiva no trobada' };
+
+        const conv = this.ensureStudentConvivencia(student);
+        const maxA = badge.maxAvisos || 5;
+        const prevA = Math.max(0, Math.min(maxA, parseInt(conv.avisos[badgeId] || 0, 10) || 0));
+        const nextA = Math.max(0, Math.min(maxA, prevA + delta));
+        if (nextA === prevA) return { ok: true, student, badge, avisos: nextA, changed: false };
+
+        const actualDelta = nextA - prevA;
+        const xpDelta = actualDelta * (badge.puntsPerAvis || -10);
+        conv.avisos[badgeId] = nextA;
+        student.insignies = student.insignies || [];
+        student.punts = Math.max(0, (student.punts || 0) + xpDelta);
+
+        const teacherId = this.currentTeacher ? this.currentTeacher.id : null;
+        let completedNow = false;
+
+        if (nextA >= maxA) {
+            if (!student.insignies.includes(badgeId)) {
+                student.insignies.push(badgeId);
+                completedNow = true;
+            }
+            this.applyForcedPenaltyLock(student, badge);
+            supabaseManager.saveAlumneInsignia(student.id, badgeId, {
+                origen: 'convivencia',
+                puntsXp: badge.punts || (maxA * (badge.puntsPerAvis || -10)),
+                atorgadaPer: teacherId,
+                motiu: `${badge.nom} (${nextA}/${maxA} avisos)`
+            });
+        } else if (student.insignies.includes(badgeId)) {
+            student.insignies = student.insignies.filter(id => id !== badgeId);
+            if (conv.destacadaBloquejada && conv.destacadaBloquejada.badgeId === badgeId) {
+                conv.destacadaBloquejada = null;
+            }
+            if (student.insigniaDestacada === badgeId) {
+                student.insigniaDestacada = null;
+            }
+            supabaseManager.deleteAlumneInsignia(student.id, badgeId);
+        }
+
+        student.punts_aules = this.getStudentBadgePoints(student);
+        student.puntsAules = student.punts_aules;
+        this.ensureLevelBadges(student);
+
+        this.saveStudents();
+        supabaseManager.saveAlumne(student);
+        supabaseManager.registrarMovimentPunts(
+            student.id,
+            actualDelta > 0 ? 'convivencia' : 'ajust_docent',
+            xpDelta,
+            actualDelta > 0 ? `Avís ${nextA}/${maxA}: ${badge.nom}` : `Retirada avís (${nextA}/${maxA}): ${badge.nom}`,
+            badgeId,
+            teacherId
+        );
+        this.notify();
+        return { ok: true, student, badge, avisos: nextA, completedNow, changed: true };
+    }
+
     // Assignació d'insígnia manual (Especials, Kahoot, Aules o Convivència)
     assignManualBadge(studentId, badgeId) {
         const student = this.students.find(s => s.id === studentId);
         if (!student) return { ok: false, error: 'Alumne no trobat' };
         const badge = INSIGNIES.find(b => b.id === badgeId);
         if (!badge) return { ok: false, error: 'Insígnia no trobada al catàleg' };
+
+        // Si és una penalització progressiva, pujar directament al màxim d'avisos (5/5)
+        if (badge.categoria === 'PENALITZACIO' && badge.tipusPenalitzacio === 'progressiva') {
+            const curA = this.getPenaltyWarningsCount(student, badgeId);
+            const maxA = badge.maxAvisos || 5;
+            if (curA >= maxA) return { ok: false, error: 'L\'alumne ja té esta insígnia al 5/5' };
+            return this.adjustPenaltyWarning(studentId, badgeId, maxA - curA);
+        }
 
         student.insignies = student.insignies || [];
         if (student.insignies.includes(badgeId)) {
@@ -1310,6 +1763,11 @@ class AppState {
         student.insignies.push(badgeId);
         const puntsChange = badge.punts || 0;
         student.punts = Math.max(0, (student.punts || 0) + puntsChange);
+
+        // Si és una penalització directa, bloquejar-la com a insígnia destacada (7 dies o tot el curs per El Troll)
+        if (badge.categoria === 'PENALITZACIO') {
+            this.applyForcedPenaltyLock(student, badge);
+        }
 
         // Recompensa automàtica de Monedes Digitals (CiberCoins)
         const monedesChange = badge.monedes || 0;
@@ -1379,7 +1837,21 @@ class AppState {
         const badge = INSIGNIES.find(b => b.id === badgeId);
         if (!badge) return { ok: false, error: 'Insígnia no trobada al catàleg' };
 
+        // Si és una penalització progressiva, reiniciar tots els avisos a 0
+        if (badge.categoria === 'PENALITZACIO' && badge.tipusPenalitzacio === 'progressiva') {
+            const curA = this.getPenaltyWarningsCount(student, badgeId);
+            if (curA > 0) {
+                return this.adjustPenaltyWarning(studentId, badgeId, -curA);
+            }
+        }
+
         student.insignies = (student.insignies || []).filter(id => id !== badgeId);
+        if (badge.categoria === 'PENALITZACIO') {
+            const conv = this.ensureStudentConvivencia(student);
+            if (conv.destacadaBloquejada && conv.destacadaBloquejada.badgeId === badgeId) {
+                conv.destacadaBloquejada = null;
+            }
+        }
         if (student.insigniaDestacada === badgeId) {
             student.insigniaDestacada = null;
         }
@@ -1543,6 +2015,11 @@ class AppState {
         return this.assignBadgeToSelectedStudents(badgeId, targetStudents.map(s => s.id), isRevoke);
     }
 
+    // Comprova si estem en mode previsualització/simulació (mai guarda canvis reals ni toca Supabase)
+    isPreviewSimulation() {
+        return !!(this.previewStudent || (this.currentStudent && this.currentStudent.isVirtualDemo));
+    }
+
     // Mode Previsualitzar com a alumne (real o alumne virtual avançat sense rànquing)
     startPreviewMode(studentId) {
         let student = null;
@@ -1556,8 +2033,20 @@ class AppState {
                 grupId: demoGrup,
                 insignies: [...VIRTUAL_DEMO_STUDENT.insignies],
                 insigniesNotificades: [...VIRTUAL_DEMO_STUDENT.insigniesNotificades],
-                mecaStats: JSON.parse(JSON.stringify(VIRTUAL_DEMO_STUDENT.mecaStats))
+                mecaStats: JSON.parse(JSON.stringify(VIRTUAL_DEMO_STUDENT.mecaStats)),
+                escapeEstat: {
+                    _convivencia: {
+                        avisos: { 'EN_06': 3, 'EN_02': 2 },
+                        destacadaBloquejada: {
+                            badgeId: 'EN_04',
+                            permanent: false,
+                            fins: new Date(Date.now() + 5 * 86400000).toISOString(),
+                            atorgatEl: new Date().toISOString()
+                        }
+                    }
+                }
             };
+            this._previewSavedProgress = { studentId: student.id, existed: false, data: null };
             // Progrés virtual en memòria (mai guardat ni enviat a Supabase)
             this.progress[student.id] = {
                 'B1_R0': { completat: true, punts: 25, respostes: { nota: 10 } },
@@ -1565,7 +2054,15 @@ class AppState {
                 'B2_R1': { completat: true, punts: 25, respostes: { nota: 10 } }
             };
         } else {
-            student = this.students.find(s => s.id === studentId);
+            const realStudent = this.students.find(s => s.id === studentId);
+            if (!realStudent) return false;
+            // Clonar profundament l'alumne perquè cap acció en previsualització modifique l'alumne real
+            student = JSON.parse(JSON.stringify(realStudent));
+            this._previewSavedProgress = {
+                studentId: student.id,
+                existed: !!this.progress[student.id],
+                data: this.progress[student.id] ? JSON.parse(JSON.stringify(this.progress[student.id])) : null
+            };
         }
 
         if (!student) return false;
@@ -1582,16 +2079,29 @@ class AppState {
     }
 
     exitPreviewMode() {
-        if (this.previewStudent && this.previewStudent.isVirtualDemo) {
+        // Restaurar el progrés original i descartar qualsevol canvi/compra simulada en memòria
+        if (this._previewSavedProgress) {
+            const snap = this._previewSavedProgress;
+            if (snap.existed && snap.data) {
+                this.progress[snap.studentId] = snap.data;
+            } else {
+                delete this.progress[snap.studentId];
+            }
+            this._previewSavedProgress = null;
+        } else if (this.previewStudent && this.previewStudent.isVirtualDemo) {
             delete this.progress[this.previewStudent.id];
+        }
+        if (Array.isArray(this.beneficisAdquirits)) {
+            this.beneficisAdquirits = this.beneficisAdquirits.filter(p => !p.isPreview);
         }
         this.previewStudent = null;
         if (this.savedTeacher) {
             this.currentTeacher = this.savedTeacher;
             this.isTeacherMode = true;
         }
-        const sess = localStorage.getItem('rdr_session_student');
-        this.currentStudent = sess ? JSON.parse(sess) : null;
+        // En eixir de la previsualització com a docent, netejar sempre l'alumne simulat
+        this.currentStudent = null;
+        localStorage.removeItem('rdr_session_student');
         sound.playClick();
         this.setView('admin');
     }
@@ -1679,8 +2189,8 @@ class AppState {
 
         this.currentStudent.punts = (this.currentStudent.punts || 0) + puntsIncrement;
 
-        // Si és l'alumne virtual de simulació, no guardar mai en localStorage ni Supabase
-        if (this.currentStudent.isVirtualDemo) {
+        // Si estem en previsualització o demo virtual, no guardar mai en localStorage ni Supabase
+        if (this.isPreviewSimulation()) {
             sound.playBadge();
             this.notify();
             return;
@@ -1708,15 +2218,23 @@ class AppState {
         this.notify();
     }
 
-    // Rècord de mecanografia
+    // Rècord de mecanografia (atorga XP 1 SOLA vegada per nivell superat i bloqueja nivells tancats)
     recordMecanografia(llicoId, ppm, precisio, puntsGuanyats) {
-        if (!this.currentStudent) return;
-        this.currentStudent.punts = (this.currentStudent.punts || 0) + puntsGuanyats;
-        
+        if (!this.currentStudent) return { awardedPoints: 0, alreadyCompleted: false, blocked: true };
+
+        const levelNum = parseInt((llicoId || '').replace('mec-', ''), 10);
+        const maxUnlocked = this.getMecaMaxUnlockedLevel();
+        if (!this.isTeacherMode || this.previewStudent) {
+            if (maxUnlocked <= 0 || (!isNaN(levelNum) && levelNum > maxUnlocked)) {
+                console.warn(`Bloquejat intent de guardar mecanografia ${llicoId} (maxUnlocked=${maxUnlocked})`);
+                return { awardedPoints: 0, alreadyCompleted: false, blocked: true };
+            }
+        }
+
         // Estructura d'estadístiques de mecanografia per a la subclasificació
         if (!this.currentStudent.mecaStats) {
             this.currentStudent.mecaStats = {
-                maxLevel: 1,
+                maxLevel: 0,
                 records: {}
             };
         }
@@ -1726,6 +2244,14 @@ class AppState {
 
         const recs = this.currentStudent.mecaStats.records;
         const prev = recs[llicoId] || { maxPpm: 0, bestPrecisio: 0, completions: 0 };
+        const alreadyCompleted = (prev.completions || 0) > 0;
+        // Només suma punts XP la PRIMERA vegada que se supera cada nivell (evita suma infinita en repetir)
+        const awardedPoints = alreadyCompleted ? 0 : (puntsGuanyats || 0);
+
+        if (awardedPoints > 0) {
+            this.currentStudent.punts = (this.currentStudent.punts || 0) + awardedPoints;
+        }
+
         recs[llicoId] = {
             maxPpm: Math.max(prev.maxPpm || 0, ppm),
             bestPrecisio: Math.max(prev.bestPrecisio || 0, precisio),
@@ -1733,34 +2259,83 @@ class AppState {
             lastCompleted: new Date().toISOString()
         };
 
-        const levelNum = parseInt(llicoId.replace('mec-', ''), 10);
         if (!isNaN(levelNum)) {
             this.currentStudent.mecaStats.maxLevel = Math.max(
-                this.currentStudent.mecaStats.maxLevel || 1,
+                this.currentStudent.mecaStats.maxLevel || 0,
                 levelNum
             );
         }
 
-        if (this.currentStudent.isVirtualDemo) {
+        // Atorgament automàtic d'insígnies de Mecanografia (MEC_01..MEC_05)
+        const isSim = this.isPreviewSimulation();
+        if (!Array.isArray(this.currentStudent.insignies)) this.currentStudent.insignies = [];
+        const hasRangeDone = (from, to) => {
+            for (let n = from; n <= to; n++) {
+                const r = recs[`mec-${n}`];
+                if (!r || !(r.completions > 0)) return false;
+            }
+            return true;
+        };
+
+        const autoCandidates = [];
+        if (hasRangeDone(1, 15)) autoCandidates.push('MEC_01');
+        if (hasRangeDone(1, 20)) autoCandidates.push('MEC_02');
+        if (hasRangeDone(1, 25)) autoCandidates.push('MEC_03');
+        if (precisio === 100) autoCandidates.push('MEC_04');
+        if (ppm >= 40 && precisio >= 95) autoCandidates.push('MEC_05');
+
+        const newBadges = [];
+        autoCandidates.forEach(bId => {
+            if (!this.isBadgeActive(bId)) return;
+            if (this.currentStudent.insignies.includes(bId)) return;
+            const bObj = INSIGNIES.find(b => b.id === bId);
+            if (!bObj) return;
+            this.currentStudent.insignies.push(bId);
+            if (!Array.isArray(this.currentStudent.insigniesNotificades)) this.currentStudent.insigniesNotificades = [];
+            if (!this.currentStudent.insigniesNotificades.includes(bId)) this.currentStudent.insigniesNotificades.push(bId);
+            if (bObj.punts > 0) {
+                this.currentStudent.punts = (this.currentStudent.punts || 0) + bObj.punts;
+            }
+            if (bObj.monedes > 0) {
+                this.currentStudent.monedes = (this.currentStudent.monedes || 0) + bObj.monedes;
+                this.currentStudent.monedesAcumulades = (this.currentStudent.monedesAcumulades || 0) + bObj.monedes;
+            }
+            newBadges.push(bObj);
+            if (!isSim) {
+                supabaseManager.saveAlumneInsignia(this.currentStudent.id, bId, { motiu: `Automàtica Mecanografia (${llicoId})` });
+                if (bObj.punts > 0) {
+                    supabaseManager.registrarMovimentPunts(this.currentStudent.id, 'insignia', bObj.punts, `Insígnia automàtica: ${bObj.nom}`, bId);
+                }
+                if (bObj.monedes > 0) {
+                    supabaseManager.registrarMovimentMonedes(this.currentStudent.id, bObj.monedes, 'insignia', `Insígnia automàtica: ${bObj.nom}`, bId);
+                }
+            }
+        });
+
+        if (isSim) {
             sound.playSuccess();
             this.notify();
-            return;
+            return { awardedPoints, alreadyCompleted, blocked: false, newBadges };
         }
 
         const idx = this.students.findIndex(s => s.id === this.currentStudent.id);
         if (idx >= 0) {
             this.students[idx] = { ...this.currentStudent };
         }
+        this._lastLocalStudentSaveAt = Date.now();
         this.saveStudents();
         localStorage.setItem('rdr_session_student', JSON.stringify(this.currentStudent));
-        supabaseManager.saveMecanografiaRecord(this.currentStudent.id, llicoId, ppm, precisio, puntsGuanyats);
+        supabaseManager.saveMecanografiaRecord(this.currentStudent.id, llicoId, ppm, precisio, awardedPoints);
         supabaseManager.saveAlumne(this.currentStudent);
-        if (puntsGuanyats > 0) {
-            supabaseManager.registrarMovimentPunts(this.currentStudent.id, 'mecanografia', puntsGuanyats, `Mecanografia ${llicoId} (${ppm} PPM, ${precisio}%)`, llicoId);
+        if (awardedPoints > 0 || newBadges.some(b => b.punts > 0)) {
+            if (awardedPoints > 0) {
+                supabaseManager.registrarMovimentPunts(this.currentStudent.id, 'mecanografia', awardedPoints, `Mecanografia ${llicoId} (${ppm} PPM, ${precisio}%)`, llicoId);
+            }
+            this.checkAndAwardLevelCoins(this.currentStudent);
         }
-        this.checkAndAwardLevelCoins(this.currentStudent);
         sound.playSuccess();
         this.notify();
+        return { awardedPoints, alreadyCompleted, blocked: false, newBadges };
     }
 
     // Registrar o actualitzar una tasca entregada d'Aules (B1_A1..B5_P1)
@@ -1824,7 +2399,7 @@ class AppState {
 
     // Comprovar i atorgar automàticament 1 CiberCoin per assolir cadascun dels 3 últims nivells (N10, N11 i N12)
     checkAndAwardLevelCoins(student) {
-        if (!student || student.isVirtualDemo) return 0;
+        if (!student || student.isVirtualDemo || this.previewStudent) return 0;
         const pts = this.getStudentPoints(student);
         const lvl = getLevelForXP(pts.total);
         student.nivellsMonedesAtorgades = student.nivellsMonedesAtorgades || [];
@@ -1854,10 +2429,32 @@ class AppState {
         return coinsToAdd;
     }
 
+    // Comprovar si un alumne té desbloquejat un benefici permanent (ex: Pack d'Avatars)
+    hasStudentUnlockedBenefici(studentId, beneficiId) {
+        if (!studentId || !beneficiId) return false;
+        return (this.beneficisAdquirits || []).some(p =>
+            p.alumne_id === studentId &&
+            p.benefici_id === beneficiId &&
+            p.estat !== 'rebutjat'
+        );
+    }
+
     // Sol·licitar/adquirir un benefici de la Botiga amb CiberCoins (MAI resta XP)
     async adquirirBenefici(studentId, beneficiId, notesAlumne = '') {
-        const student = this.students.find(s => s.id === studentId);
+        const isSim = this.isPreviewSimulation();
+        const student = isSim
+            ? (this.previewStudent || this.currentStudent)
+            : this.students.find(s => s.id === studentId);
         if (!student) return { ok: false, error: 'Alumne no trobat' };
+        if (!this.isBotigaOberta(student.classeId)) {
+            return { ok: false, error: 'La Tenda està tancada temporalment pel professorat.' };
+        }
+        if (beneficiId === 'BEN_PACK_AVATARS_1' && this.hasStudentUnlockedBenefici(student.id, beneficiId)) {
+            return { ok: false, error: 'Ja tens este Pack de 6 Avatars desbloquejat! Pots triar-los des del teu avatar a la barra superior.' };
+        }
+        if (beneficiId === 'BEN_AVATAR_VIP' && this.hasStudentUnlockedBenefici(student.id, beneficiId)) {
+            return { ok: false, error: 'Ja tens el Títol Personalitzat desbloquejat! Pots configurar-lo des del teu perfil a la barra superior.' };
+        }
         const benefici = this.beneficisCataleg.find(b => b.id === beneficiId && b.actiu !== false);
         if (!benefici) return { ok: false, error: 'Benefici no disponible al catàleg' };
 
@@ -1866,7 +2463,27 @@ class AppState {
             return { ok: false, error: `No tens prou monedes (necessites ${cost} 🪙 i en tens ${student.monedes || 0}).` };
         }
 
+        // En mode previsualització / simulació: simular la compra NOMÉS en memòria (mai toca Supabase ni l'alumne real)
+        if (isSim) {
+            student.monedes -= cost;
+            const previewRecord = {
+                id: 'preview-ben-' + Date.now(),
+                alumne_id: student.id,
+                benefici_id: beneficiId,
+                cost_monedes: cost,
+                estat: 'sol_licitat',
+                notes_alumne: notesAlumne || '',
+                sol_licitat_el: new Date().toISOString(),
+                isPreview: true
+            };
+            this.beneficisAdquirits.unshift(previewRecord);
+            sound.playBadge();
+            this.notify();
+            return { ok: true, isPreview: true, adquisicio: previewRecord, benefici };
+        }
+
         student.monedes -= cost;
+        this._lastLocalStudentSaveAt = Date.now();
         if (this.currentStudent && this.currentStudent.id === student.id) {
             this.currentStudent.monedes = student.monedes;
             localStorage.setItem('rdr_session_student', JSON.stringify(this.currentStudent));
@@ -1887,11 +2504,11 @@ class AppState {
         this.beneficisAdquirits.unshift(cloudRecord || localRecord);
         this.saveBeneficisAdquirits();
 
-        supabaseManager.saveAlumne(student);
+        await supabaseManager.saveAlumne(student);
         supabaseManager.registrarMovimentMonedes(student.id, -cost, 'bescanvi', `Benefici: ${benefici.nom}`, beneficiId);
-        sound.playSuccess();
+        sound.playBadge();
         this.notify();
-        return { ok: true, adquisicio: cloudRecord || localRecord };
+        return { ok: true, isPreview: false, adquisicio: cloudRecord || localRecord, benefici };
     }
 
     // Aprovar, marcar com a consumit o rebutjar (amb devolució de monedes) un benefici
@@ -1926,8 +2543,13 @@ class AppState {
     // Actualitzar avatar de l'alumne
     updateAvatar(avatarId) {
         if (!this.currentStudent) return;
+        const avObj = AVATARS.find(a => a.id === avatarId);
+        if (avObj && avObj.packId && !this.hasStudentUnlockedBenefici(this.currentStudent.id, avObj.packId)) {
+            sound.playError();
+            return;
+        }
         this.currentStudent.avatar = avatarId;
-        if (this.currentStudent.isVirtualDemo) {
+        if (this.isPreviewSimulation()) {
             sound.playClick();
             this.notify();
             return;
@@ -1941,6 +2563,98 @@ class AppState {
         supabaseManager.saveAlumne(this.currentStudent);
         sound.playClick();
         this.notify();
+    }
+
+    // Paleta d'estils i icones per al Títol Personalitzat VIP (BEN_AVATAR_VIP)
+    getVipTitlePalette() {
+        return {
+            colors: {
+                amber: { nom: 'Or', cls: 'bg-gradient-to-r from-amber-500/25 to-yellow-500/20 border-amber-400/70 text-amber-200 shadow-amber-500/20' },
+                cyan: { nom: 'Cian', cls: 'bg-gradient-to-r from-cyan-500/25 to-sky-500/20 border-cyan-400/70 text-cyan-200 shadow-cyan-500/20' },
+                purple: { nom: 'Morat', cls: 'bg-gradient-to-r from-purple-500/25 to-fuchsia-500/20 border-purple-400/70 text-purple-200 shadow-purple-500/20' },
+                emerald: { nom: 'Maragda', cls: 'bg-gradient-to-r from-emerald-500/25 to-teal-500/20 border-emerald-400/70 text-emerald-200 shadow-emerald-500/20' },
+                rose: { nom: 'Rosa', cls: 'bg-gradient-to-r from-rose-500/25 to-pink-500/20 border-rose-400/70 text-rose-200 shadow-rose-500/20' }
+            },
+            icons: ['👑', '⚡', '🔥', '🌟', '🚀', '💎', '🛡️', '🎯']
+        };
+    }
+
+    // Obtindre el Títol VIP actiu d'un alumne (emmagatzemat a escapeEstat._titolVip)
+    getStudentTitolVip(student) {
+        if (!student || !student.escapeEstat || !student.escapeEstat._titolVip) return null;
+        const raw = student.escapeEstat._titolVip;
+        const text = (raw.text || '').toString().trim();
+        if (!text) return null;
+        const palette = this.getVipTitlePalette();
+        const color = palette.colors[raw.color] ? raw.color : 'amber';
+        const icona = palette.icons.includes(raw.icona) ? raw.icona : '👑';
+        return { text, color, icona };
+    }
+
+    // Generar HTML segur de la píndola del Títol VIP per a Rànquing, Podi i Navbar
+    renderVipTitlePillHtml(student, compact = false) {
+        const vip = this.getStudentTitolVip(student);
+        if (!vip) return '';
+        const palette = this.getVipTitlePalette();
+        const styleCls = (palette.colors[vip.color] || palette.colors.amber).cls;
+        const safeText = vip.text
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        if (compact) {
+            return `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded-full border text-[9px] font-black shadow-sm max-w-[120px] truncate ${styleCls}" title="Títol VIP: ${safeText}"><span>${vip.icona}</span><span class="truncate">${safeText}</span></span>`;
+        }
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-black shadow-sm ${styleCls}" title="Títol Personalitzat VIP: ${safeText}"><span>${vip.icona}</span><span>${safeText}</span></span>`;
+    }
+
+    // Guardar o netejar el Títol Personalitzat VIP de l'alumne actual (BEN_AVATAR_VIP)
+    updateStudentTitolVip(text, color = 'amber', icona = '👑') {
+        if (!this.currentStudent) return { ok: false, error: 'Has d\'iniciar sessió com a alumne.' };
+        const hasUnlocked = this.hasStudentUnlockedBenefici(this.currentStudent.id, 'BEN_AVATAR_VIP');
+        if (!hasUnlocked) {
+            sound.playError();
+            return { ok: false, error: 'Necessites desbloquejar el «Títol personalitzat al Rànquing» a la Tenda (2 🪙).' };
+        }
+
+        const palette = this.getVipTitlePalette();
+        const cleanText = (text || '').toString().replace(/[<>\r\n]/g, '').trim().slice(0, 24);
+        const safeColor = palette.colors[color] ? color : 'amber';
+        const safeIcon = palette.icons.includes(icona) ? icona : '👑';
+
+        if (!this.currentStudent.escapeEstat || typeof this.currentStudent.escapeEstat !== 'object') {
+            this.currentStudent.escapeEstat = {};
+        }
+
+        if (!cleanText) {
+            delete this.currentStudent.escapeEstat._titolVip;
+        } else {
+            this.currentStudent.escapeEstat._titolVip = {
+                text: cleanText,
+                color: safeColor,
+                icona: safeIcon,
+                updatedAt: new Date().toISOString()
+            };
+        }
+
+        if (this.isPreviewSimulation()) {
+            sound.playSuccess();
+            this.notify();
+            return { ok: true, isPreview: true };
+        }
+
+        const idx = this.students.findIndex(s => s.id === this.currentStudent.id);
+        if (idx >= 0) {
+            this.students[idx].escapeEstat = JSON.parse(JSON.stringify(this.currentStudent.escapeEstat));
+        }
+        this._lastLocalStudentSaveAt = Date.now();
+        this.saveStudents();
+        localStorage.setItem('rdr_session_student', JSON.stringify(this.currentStudent));
+        supabaseManager.saveAlumne(this.currentStudent);
+        sound.playSuccess();
+        this.notify();
+        return { ok: true, isPreview: false };
     }
 }
 

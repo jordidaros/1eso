@@ -1,25 +1,72 @@
 // Gimnàs interactiu de Mecanografia per a l'atenció a la diversitat
 import { state } from '../state.js';
-import { MECANOGRAFIA_LESSONS } from '../data/mecanografiaData.js';
+import { MECANOGRAFIA_LESSONS, MECANOGRAFIA_BLOCS } from '../data/mecanografiaData.js';
 import { AVATARS, calculateMecaSummary } from '../data/defaultStudents.js';
 import { sound } from '../audio.js';
 
 let activeMecaTab = 'entrenament'; // 'entrenament', 'ranquing'
 let mecaSortBy = 'nivell'; // 'nivell', 'maxPpm', 'avgPpm', 'precisio'
-let mecaClassFilter = 'global'; // 'global', 'BCE', 'FG', 'AD'
+let mecaClassFilter = null; // S'inicialitza automàticament a la classe de l'alumne o primera classe del docent
+let mecaFilterOwnerKey = null;
 
 let activeLessonIndex = 0;
+let activeStageIndex = 0;
+let activeBlocFilter = 1;
+let stageMetrics = [];
 let targetText = '';
 let currentInput = '';
 let startTime = null;
 let errorCount = 0;
 let isFinished = false;
 
+function isLessonCompletedByStudent(student, lessonId) {
+    return !!(student && student.mecaStats && student.mecaStats.records && student.mecaStats.records[lessonId] && student.mecaStats.records[lessonId].completions > 0);
+}
+
+function getStudentHighestSequentialAllowedIdx(student, maxUnlocked, isDirectTeacherView) {
+    if (maxUnlocked <= 0) return -1;
+    if (isDirectTeacherView) return Math.min(MECANOGRAFIA_LESSONS.length - 1, maxUnlocked - 1);
+    let highest = 0;
+    for (let i = 0; i < MECANOGRAFIA_LESSONS.length && i < maxUnlocked; i++) {
+        if (i === 0 || isLessonCompletedByStudent(student, MECANOGRAFIA_LESSONS[i - 1].id)) {
+            highest = i;
+        } else {
+            break;
+        }
+    }
+    return highest;
+}
+
+function ensureDefaultMecaClassFilter(student) {
+    const ownerKey = (state.previewStudent?.id || student?.id || state.currentTeacher?.id || 'anon') + '_' + (state.isTeacherMode && !state.previewStudent ? 'T' : 'S');
+    if (mecaFilterOwnerKey !== ownerKey || !mecaClassFilter) {
+        mecaFilterOwnerKey = ownerKey;
+        const activeSt = state.previewStudent || student;
+        if (activeSt && activeSt.classeId) {
+            mecaClassFilter = activeSt.classeId;
+        } else if (state.isTeacherMode) {
+            const tClasses = state.getTeacherClassIds();
+            mecaClassFilter = (tClasses && tClasses.length > 0) ? tClasses[0] : 'BCE';
+        } else {
+            mecaClassFilter = 'BCE';
+        }
+    }
+}
+
+function triggerMecaRankingRefresh(force = false) {
+    state.refreshStudentsFromCloud(force).then(changed => {
+        if (changed && state.currentView === 'mecanografia' && activeMecaTab === 'ranquing') {
+            renderMecanografia();
+        }
+    });
+}
+
 export function renderMecanografia() {
     const main = document.getElementById('main-content');
     if (!main) return;
 
     const student = state.currentStudent;
+    ensureDefaultMecaClassFilter(student);
 
     // Barra de pestanyes superiors dins de mecanografia
     const navTabsHtml = `
@@ -35,6 +82,8 @@ export function renderMecanografia() {
 
     if (activeMecaTab === 'ranquing') {
         renderMecaRanquingView(main, navTabsHtml, student);
+        // Sincronització automàtica en segon pla per a veure els resultats recents dels companys sense recarregar
+        triggerMecaRankingRefresh(false);
     } else {
         renderMecaExerciseView(main, navTabsHtml, student);
     }
@@ -45,45 +94,178 @@ export function renderMecanografia() {
 // --------------------------------------------------------------------------
 function renderMecaExerciseView(main, navTabsHtml, student) {
     const maxUnlocked = state.getMecaMaxUnlockedLevel();
-    if (activeLessonIndex + 1 > maxUnlocked) {
-        activeLessonIndex = 0;
+    const isGymClosed = maxUnlocked <= 0;
+    const isDirectTeacherView = state.isTeacherMode && !state.previewStudent;
+    const maxSeqIdx = getStudentHighestSequentialAllowedIdx(student, maxUnlocked, isDirectTeacherView);
+
+    if (!isGymClosed && (activeLessonIndex + 1 > maxUnlocked || (!isDirectTeacherView && activeLessonIndex > maxSeqIdx))) {
+        activeLessonIndex = Math.max(0, maxSeqIdx);
+        activeStageIndex = 0;
+        stageMetrics = [];
+        targetText = '';
     }
 
     const lesson = MECANOGRAFIA_LESSONS[activeLessonIndex] || MECANOGRAFIA_LESSONS[0];
-    if (!targetText || isFinished) {
-        targetText = lesson.textos[0];
+    if (!isGymClosed && (!targetText || isFinished)) {
+        if (activeStageIndex >= lesson.textos.length) activeStageIndex = 0;
+        targetText = lesson.textos[activeStageIndex] || lesson.textos[0];
         currentInput = '';
         startTime = null;
         errorCount = 0;
         isFinished = false;
     }
 
-    // Llistat de nivells (15 nivells) respectant el bloqueig docent
-    const levelsNavHtml = MECANOGRAFIA_LESSONS.map((l, idx) => {
-        const isCurrent = idx === activeLessonIndex;
-        const isUnlocked = (idx + 1) <= maxUnlocked;
+    const lessonBloc = lesson.bloc || 1;
+    if (activeBlocFilter < 1 || activeBlocFilter > MECANOGRAFIA_BLOCS.length) {
+        activeBlocFilter = lessonBloc;
+    }
 
-        if (isUnlocked) {
-            return `
-                <button data-level-idx="${idx}" class="btn-select-level px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap cursor-pointer ${isCurrent ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow-md shadow-amber-500/30 scale-105' : 'bg-slate-800/90 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700/60'}">
-                    Nivell ${idx + 1}
-                </button>
-            `;
-        } else {
-            return `
-                <button data-locked-level="${idx + 1}" class="btn-locked-level px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-950/70 border border-slate-800 text-slate-500 opacity-60 cursor-not-allowed flex items-center gap-1" title="Este nivell està bloquejat pel professor (Disponibles de l'1 al ${maxUnlocked})">
-                    <span>🔒</span> Nivell ${idx + 1}
-                </button>
-            `;
-        }
+    // Pestanyes dels 5 Blocs del Gimnàs (estil AgileFingers)
+    const blocTabsHtml = MECANOGRAFIA_BLOCS.map(bl => {
+        const isSel = activeBlocFilter === bl.id;
+        const blocLessons = MECANOGRAFIA_LESSONS.filter(l => l.bloc === bl.id);
+        const doneInBloc = blocLessons.filter(l => isLessonCompletedByStudent(student, l.id)).length;
+        const isBlocOpen = maxUnlocked >= bl.rang[0];
+        return `
+            <button data-meca-bloc="${bl.id}" class="btn-select-meca-bloc px-3 py-1.5 rounded-xl text-[11px] font-black transition-all flex items-center gap-1.5 cursor-pointer border ${isSel ? 'bg-amber-500/20 text-amber-200 border-amber-400/80 shadow' : (isBlocOpen ? 'bg-slate-900/90 text-slate-300 border-slate-700 hover:border-slate-500' : 'bg-slate-950/70 text-slate-500 border-slate-800 opacity-70')}">
+                <span>${isBlocOpen ? bl.icona : '🔒'}</span>
+                <span>${bl.nom}</span>
+                <span class="text-[10px] px-1.5 py-0.2 rounded-full ${doneInBloc === blocLessons.length ? 'bg-emerald-500/25 text-emerald-300' : 'bg-slate-800 text-slate-400'}">${doneInBloc}/${blocLessons.length}</span>
+            </button>
+        `;
     }).join('');
 
-    // Dibuixar el text amb colors segons s'escriu (Sense forçar &nbsp; per a permetre el salt de línia natural!)
-    const renderedTextHtml = buildRenderedTextHtml(targetText, currentInput);
+    // Llistat de les 5 lliçons del bloc seleccionat respectant el bloqueig docent + ordre seqüencial
+    const levelsNavHtml = MECANOGRAFIA_LESSONS.map((l, idx) => ({ l, idx }))
+        .filter(({ l }) => l.bloc === activeBlocFilter)
+        .map(({ l, idx }) => {
+            const isCurrent = !isGymClosed && idx === activeLessonIndex;
+            const isOpenByTeacher = (idx + 1) <= maxUnlocked;
+            const isSeqAllowed = isDirectTeacherView || idx <= maxSeqIdx;
+            const alreadyDone = isLessonCompletedByStudent(student, l.id);
 
-    // Teclat visual QWERTY complet
-    const nextChar = targetText[currentInput.length] || '';
-    const keyboardHtml = renderVirtualKeyboard(nextChar);
+            if (isOpenByTeacher && isSeqAllowed) {
+                return `
+                    <button data-level-idx="${idx}" class="btn-select-level px-3 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${isCurrent ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow-md shadow-amber-500/30 scale-105' : (alreadyDone ? 'bg-emerald-950/60 text-emerald-300 hover:bg-emerald-900/60 border border-emerald-700/60' : 'bg-slate-800/90 text-slate-200 hover:bg-slate-700 hover:text-white border border-slate-700/60')}">
+                        <span>${alreadyDone ? '✓' : '⌨️'}</span>
+                        <span>Lliçó ${idx + 1}</span>
+                        <span class="text-[10px] opacity-80">(+${l.puntsPerSuperacio} XP)</span>
+                    </button>
+                `;
+            } else if (isOpenByTeacher && !isSeqAllowed) {
+                return `
+                    <button data-seq-locked="${idx + 1}" class="btn-seq-locked-level px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-950/70 border border-amber-900/40 text-slate-400 opacity-75 cursor-not-allowed flex items-center gap-1" title="Supera primer la Lliçó ${idx} per desbloquejar esta!">
+                        <span>⏳</span> Lliçó ${idx + 1}
+                    </button>
+                `;
+            } else {
+                return `
+                    <button data-locked-level="${idx + 1}" class="btn-locked-level px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap bg-slate-950/70 border border-slate-800 text-slate-500 opacity-60 cursor-not-allowed flex items-center gap-1" title="${maxUnlocked === 0 ? 'Gimnàs tancat pel professorat' : `Esta lliçó està bloquejada pel professor (Obertes de l'1 al ${maxUnlocked})`}">
+                        <span>🔒</span> Lliçó ${idx + 1}
+                    </button>
+                `;
+            }
+        }).join('');
+
+    // Indicador visual de fases de la lliçó actual (Fase 1/3 -> 2/3 -> 3/3)
+    const stagesPillsHtml = !isGymClosed ? lesson.textos.map((_, sIdx) => {
+        const isDoneStage = sIdx < activeStageIndex;
+        const isCurStage = sIdx === activeStageIndex;
+        return `
+            <span class="px-2.5 py-1 rounded-lg text-[10px] font-black border ${isDoneStage ? 'bg-emerald-950/70 border-emerald-500/50 text-emerald-300' : (isCurStage ? 'bg-amber-500/20 border-amber-400 text-amber-300 animate-pulse' : 'bg-slate-950 border-slate-800 text-slate-500')}">
+                ${isDoneStage ? '✓ ' : ''}Fase ${sIdx + 1}/${lesson.textos.length}
+            </span>
+        `;
+    }).join('') : '';
+
+    const totalDoneAll = MECANOGRAFIA_LESSONS.filter(l => isLessonCompletedByStudent(student, l.id)).length;
+
+    // Dibuixar el text amb colors segons s'escriu (només si el gimnàs està obert!)
+    const renderedTextHtml = !isGymClosed ? buildRenderedTextHtml(targetText, currentInput) : '';
+    const nextChar = !isGymClosed ? (targetText[currentInput.length] || '') : '';
+    const keyboardHtml = !isGymClosed ? renderVirtualKeyboard(nextChar) : '';
+
+    const teacherInfoBanner = isDirectTeacherView ? `
+        <div class="mb-4 p-3 rounded-2xl bg-purple-950/50 border border-purple-700/50 text-purple-200 text-xs flex flex-wrap items-center justify-between gap-2">
+            <span>👨‍🏫 <strong>Mode Professorat:</strong> Pots provar totes les ${MECANOGRAFIA_LESSONS.length} lliçons. Configuració actual per a l'alumnat: ${state.getTeacherClasses().map(c => `<strong>${c.id}</strong>: ${state.getClassMecaMaxLevel(c.id) === 0 ? '🔒 Tancat' : `1–${state.getClassMecaMaxLevel(c.id)}`}`).join(' · ')}</span>
+        </div>
+    ` : '';
+
+    const reqText = lesson.minPpm > 0
+        ? `≥ ${lesson.minPrecisio || 88}% precisió i ≥ ${lesson.minPpm} PPM`
+        : `≥ ${lesson.minPrecisio || 88}% precisió`;
+
+    const exerciseBodyHtml = isGymClosed ? `
+        <!-- Gimnàs bloquejat (Nivell 0): NO es renderitza cap caixa d'escriptura ni input actiu -->
+        <div class="bg-slate-900 border-2 border-amber-600/50 rounded-3xl p-8 sm:p-10 text-center shadow-2xl">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-amber-950/70 border border-amber-500/50 flex items-center justify-center text-4xl shadow-lg">
+                🔒
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-white mb-2">Gimnàs de Mecanografia Tancat</h2>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto leading-relaxed mb-5">
+                Les 25 lliçons del curs de mecanografia estan tancades actualment pel professorat.
+                Quan el professor òbriga el primer bloc des del panell de control, podràs entrenar ací quan acabes les tasques de classe!
+            </p>
+            <button id="btn-closed-back-dashboard" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-extrabold text-xs shadow-lg transition cursor-pointer">
+                🗺️ Tornar als Reptes de Classe
+            </button>
+        </div>
+    ` : `
+        <!-- Panell d'escriptura -->
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 mb-6 shadow-2xl relative">
+            <!-- Barra de fases i requisit mínim -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-800/80">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                    ${stagesPillsHtml}
+                </div>
+                <span class="text-[11px] font-extrabold text-cyan-300 bg-cyan-950/50 border border-cyan-700/50 px-2.5 py-1 rounded-lg">
+                    🎯 Objectiu d'aprovat: ${reqText}
+                </span>
+            </div>
+
+            <!-- Estadístiques en temps real -->
+            <div class="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-slate-800 text-xs sm:text-sm font-bold">
+                <div class="flex items-center gap-2 text-cyan-400">
+                    <span>⚡ Velocitat:</span>
+                    <span id="stat-ppm" class="text-base sm:text-lg font-black text-white">0 PPM</span>
+                </div>
+                <div class="flex items-center gap-2 text-emerald-400">
+                    <span>🎯 Precisió:</span>
+                    <span id="stat-precisio" class="text-base sm:text-lg font-black text-white">100%</span>
+                </div>
+                <div class="flex items-center gap-2 text-amber-400">
+                    <span>⏳ Progrés:</span>
+                    <span id="stat-progres" class="text-base sm:text-lg font-black text-white">${currentInput.length} / ${targetText.length}</span>
+                </div>
+            </div>
+
+            <!-- Caixa de visualització de text amb suport complet de salt de línia i sense desbordament -->
+            <div id="typing-display" class="font-mono text-base sm:text-lg md:text-xl p-6 rounded-2xl bg-slate-950/90 border border-slate-800/80 leading-relaxed sm:leading-loose tracking-wide min-h-[140px] max-h-[260px] overflow-y-auto whitespace-pre-wrap break-words select-none transition-all cursor-text shadow-inner">
+                <div class="w-full">${renderedTextHtml}</div>
+            </div>
+
+            <!-- Input amagat però enfocat per a capturar tecles -->
+            <input id="hidden-typing-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="opacity-0 absolute inset-0 cursor-text h-full w-full" />
+
+            <div class="mt-4 text-center">
+                <span class="text-xs text-slate-400 flex items-center justify-center gap-2">
+                    <span>💡</span> Fes clic sobre la caixa de text i escriu amb calma buscant precisió. Completa les ${lesson.textos.length} fases per superar la lliçó!
+                </span>
+            </div>
+        </div>
+
+        <!-- Teclat Visual -->
+        <div class="bg-slate-900/60 border border-slate-800/80 rounded-3xl p-5 shadow-lg">
+            <div class="text-center mb-3">
+                <span class="text-[11px] font-black uppercase tracking-wider text-slate-400">
+                    Guia Visual de Dits (Dits guia: <span class="text-amber-400">${lesson.ditsGuia}</span>)
+                </span>
+            </div>
+            <div id="virtual-keyboard-container">
+                ${keyboardHtml}
+            </div>
+        </div>
+    `;
 
     main.innerHTML = `
         <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 animate-fade-in">
@@ -92,25 +274,26 @@ function renderMecaExerciseView(main, navTabsHtml, student) {
                 <button id="btn-back-dashboard" class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-700/80 px-3.5 py-2 rounded-xl border border-slate-700 transition">
                     ← Arrere
                 </button>
-                <div class="flex items-center gap-2">
-                    <span class="text-xs font-black text-amber-400 bg-amber-950/60 border border-amber-700/50 px-3 py-1.5 rounded-xl">
-                        ⚡ +${lesson.puntsPerSuperacio} XP per exercici
-                    </span>
+                <div class="flex items-center gap-2 flex-wrap justify-end">
+                    ${student ? `
+                        <span class="text-xs font-black text-emerald-300 bg-emerald-950/60 border border-emerald-700/50 px-3 py-1.5 rounded-xl">
+                            ✓ ${totalDoneAll} / ${MECANOGRAFIA_LESSONS.length} lliçons
+                        </span>
+                    ` : ''}
+                    ${isGymClosed ? `
+                        <span class="text-xs font-black text-rose-300 bg-rose-950/60 border border-rose-700/50 px-3 py-1.5 rounded-xl">
+                            🔒 Tancat pel professorat
+                        </span>
+                    ` : `
+                        <span class="text-xs font-black text-amber-400 bg-amber-950/60 border border-amber-700/50 px-3 py-1.5 rounded-xl">
+                            ⚡ +${lesson.puntsPerSuperacio} XP (1r cop per lliçó)
+                        </span>
+                    `}
                 </div>
             </div>
 
             ${navTabsHtml}
-
-            <!-- Avís permanent si el gimnàs està tancat -->
-            ${maxUnlocked === 0 ? `
-                <div class="mb-5 p-4 rounded-2xl bg-amber-950/60 border border-amber-500/70 flex items-start sm:items-center gap-3.5 text-amber-200 shadow-xl">
-                    <span class="text-3xl flex-shrink-0">🚧</span>
-                    <div class="text-xs sm:text-sm leading-relaxed">
-                        <strong class="text-white block sm:inline font-black uppercase tracking-wide">Gimnàs en preparació:</strong>
-                        Els nivells de mecanografia estan sent revisats i ampliats pel professor per a fer-los més llargs i complets. Estaran disponibles pròximament per a practicar quan acabes les tasques de classe!
-                    </div>
-                </div>
-            ` : ''}
+            ${teacherInfoBanner}
 
             <!-- Alerta dinàmica de nivell bloquejat -->
             <div id="meca-locked-alert" class="hidden mb-4 p-3.5 rounded-2xl bg-amber-950/80 border border-amber-500/70 text-amber-200 text-xs font-semibold flex items-center gap-2.5 animate-fade-in shadow-lg"></div>
@@ -119,23 +302,30 @@ function renderMecaExerciseView(main, navTabsHtml, student) {
             <div class="bg-gradient-to-r from-amber-950/60 via-slate-900 to-slate-900 border border-amber-900/50 rounded-3xl p-6 sm:p-8 mb-6 shadow-xl">
                 <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
                     <div class="flex items-center gap-2 text-xs font-black text-amber-400 uppercase tracking-widest">
-                        ⌨️ Gimnàs de Teclat • Atenció al Ritme
+                        ⌨️ Curs de Mecanografia • 5 Blocs Progressius
                     </div>
                     <span class="text-xs font-bold text-slate-400 bg-slate-800/80 px-2.5 py-1 rounded-full border border-slate-700">
-                        Nivell ${activeLessonIndex + 1} de ${MECANOGRAFIA_LESSONS.length}
+                        ${isGymClosed ? `0 de ${MECANOGRAFIA_LESSONS.length} lliçons obertes` : `Lliçó ${activeLessonIndex + 1} de ${MECANOGRAFIA_LESSONS.length}`}
                     </span>
                 </div>
-                <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight mb-2">
-                    ${lesson.titol}
+                <h1 class="text-xl sm:text-3xl font-black text-white tracking-tight mb-2">
+                    ${isGymClosed ? 'Gimnàs de Mecanografia (Tancat)' : lesson.titol}
                 </h1>
                 <p class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-                    ${lesson.descripcio}
+                    ${isGymClosed ? 'Quan el professor desbloquege el primer bloc, apareixeran disponibles les lliçons ací baix per entrenar velocitat i precisió.' : lesson.descripcio}
                 </p>
 
-                <!-- Selectors de nivell (Scroll horitzontal amigable) -->
-                <div class="mt-5 pt-4 border-t border-slate-800/80">
-                    <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">
-                        Selecciona el teu nivell d'entrenament:
+                <!-- Barra d'insígnies automàtiques del Gimnàs -->
+                <div class="mt-4 flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                    <span class="px-2.5 py-1 rounded-lg border ${totalDoneAll >= 15 ? 'bg-amber-950/70 border-amber-500/60 text-amber-300' : 'bg-slate-950/60 border-slate-800 text-slate-400'}">🥉 Blocs 1–3 (15/25): Mecanògraf Bronze</span>
+                    <span class="px-2.5 py-1 rounded-lg border ${totalDoneAll >= 20 ? 'bg-slate-800 border-slate-400/70 text-slate-100' : 'bg-slate-950/60 border-slate-800 text-slate-400'}">🥈 Bloc 4 (20/25): Mecanògraf Plata</span>
+                    <span class="px-2.5 py-1 rounded-lg border ${totalDoneAll >= 25 ? 'bg-yellow-950/80 border-yellow-400 text-yellow-300' : 'bg-slate-950/60 border-slate-800 text-slate-400'}">🏆 Bloc 5 (25/25): Mestre del Teclat (+1 🪙)</span>
+                </div>
+
+                <!-- Selectors de bloc i lliçó -->
+                <div class="mt-5 pt-4 border-t border-slate-800/80 space-y-3">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        ${blocTabsHtml}
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
                         ${levelsNavHtml}
@@ -143,48 +333,7 @@ function renderMecaExerciseView(main, navTabsHtml, student) {
                 </div>
             </div>
 
-            <!-- Panell d'escriptura -->
-            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 mb-6 shadow-2xl relative">
-                <!-- Estadístiques en temps real -->
-                <div class="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-slate-800 text-xs sm:text-sm font-bold">
-                    <div class="flex items-center gap-2 text-cyan-400">
-                        <span>⚡ Velocitat:</span>
-                        <span id="stat-ppm" class="text-base sm:text-lg font-black text-white">0 PPM</span>
-                    </div>
-                    <div class="flex items-center gap-2 text-emerald-400">
-                        <span>🎯 Precisió:</span>
-                        <span id="stat-precisio" class="text-base sm:text-lg font-black text-white">100%</span>
-                    </div>
-                    <div class="flex items-center gap-2 text-amber-400">
-                        <span>⏳ Progrés:</span>
-                        <span id="stat-progres" class="text-base sm:text-lg font-black text-white">${currentInput.length} / ${targetText.length}</span>
-                    </div>
-                </div>
-
-                <!-- Caixa de visualització de text amb suport complet de salt de línia i sense desbordament -->
-                <div id="typing-display" class="font-mono text-base sm:text-lg md:text-xl p-6 rounded-2xl bg-slate-950/90 border border-slate-800/80 leading-relaxed sm:leading-loose tracking-wide min-h-[140px] max-h-[260px] overflow-y-auto whitespace-pre-wrap break-words select-none transition-all cursor-text shadow-inner">
-                    <div class="w-full">${renderedTextHtml}</div>
-                </div>
-
-                <!-- Input amagat però enfocat per a capturar tecles -->
-                <input id="hidden-typing-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="opacity-0 absolute inset-0 cursor-text h-full w-full" />
-
-                <div class="mt-4 text-center">
-                    <span class="text-xs text-slate-400 flex items-center justify-center gap-2">
-                        <span>💡</span> Fes clic sobre la caixa de text i comença a escriure. Usa les dos mans a la fila guia!
-                    </span>
-                </div>
-            </div>
-
-            <!-- Teclat Visual -->
-            <div class="bg-slate-900/60 border border-slate-800/80 rounded-3xl p-5 shadow-lg">
-                <div class="text-center mb-3">
-                    <span class="text-[11px] font-black uppercase tracking-wider text-slate-400">
-                        Guia Visual de Dits (Dits guia: <span class="text-amber-400">${lesson.ditsGuia}</span>)
-                    </span>
-                </div>
-                ${keyboardHtml}
-            </div>
+            ${exerciseBodyHtml}
         </div>
     `;
 
@@ -192,6 +341,11 @@ function renderMecaExerciseView(main, navTabsHtml, student) {
     document.getElementById('btn-back-dashboard')?.addEventListener('click', () => {
         sound.playClick();
         state.goBack();
+    });
+
+    document.getElementById('btn-closed-back-dashboard')?.addEventListener('click', () => {
+        sound.playClick();
+        state.setView('dashboard');
     });
 
     document.getElementById('tab-btn-entrenament')?.addEventListener('click', () => {
@@ -204,12 +358,29 @@ function renderMecaExerciseView(main, navTabsHtml, student) {
         activeMecaTab = 'ranquing';
         sound.playClick();
         renderMecanografia();
+        triggerMecaRankingRefresh(true);
+    });
+
+    document.querySelectorAll('.btn-select-meca-bloc').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const bId = parseInt(btn.getAttribute('data-meca-bloc'), 10);
+            if (!isNaN(bId)) {
+                activeBlocFilter = bId;
+                sound.playClick();
+                renderMecanografia();
+            }
+        });
     });
 
     document.querySelectorAll('.btn-select-level').forEach(btn => {
         btn.addEventListener('click', () => {
             const idx = parseInt(btn.getAttribute('data-level-idx'), 10);
+            if (isNaN(idx) || idx + 1 > state.getMecaMaxUnlockedLevel()) return;
+            if (!isDirectTeacherView && idx > maxSeqIdx) return;
             activeLessonIndex = idx;
+            activeStageIndex = 0;
+            stageMetrics = [];
+            activeBlocFilter = MECANOGRAFIA_LESSONS[idx].bloc || 1;
             targetText = MECANOGRAFIA_LESSONS[idx].textos[0];
             currentInput = '';
             startTime = null;
@@ -220,6 +391,19 @@ function renderMecaExerciseView(main, navTabsHtml, student) {
         });
     });
 
+    document.querySelectorAll('.btn-seq-locked-level').forEach(btn => {
+        btn.addEventListener('click', () => {
+            sound.playError();
+            const seqLvl = parseInt(btn.getAttribute('data-seq-locked'), 10);
+            const alertEl = document.getElementById('meca-locked-alert');
+            if (alertEl) {
+                alertEl.innerHTML = `<span>⏳</span> <span><strong>Ordre progressiu:</strong> Per desbloquejar la Lliçó ${seqLvl}, primer has de superar totes les fases de la <strong>Lliçó ${seqLvl - 1}</strong>!</span>`;
+                alertEl.classList.remove('hidden');
+                setTimeout(() => alertEl.classList.add('hidden'), 5000);
+            }
+        });
+    });
+
     document.querySelectorAll('.btn-locked-level').forEach(btn => {
         btn.addEventListener('click', () => {
             sound.playError();
@@ -227,9 +411,9 @@ function renderMecaExerciseView(main, navTabsHtml, student) {
             const alertEl = document.getElementById('meca-locked-alert');
             if (alertEl) {
                 if (maxUnlocked === 0) {
-                    alertEl.innerHTML = `<span>🚧</span> <span><strong>Gimnàs en preparació:</strong> Els nivells s'obriran pròximament quan el professor acabe d'actualitzar els textos!</span>`;
+                    alertEl.innerHTML = `<span>🚧</span> <span><strong>Gimnàs tancat:</strong> Les lliçons s'obriran quan el professor active el primer bloc!</span>`;
                 } else {
-                    alertEl.innerHTML = `<span>🔒</span> <span><strong>Nivell ${lockedLvl} bloquejat pel professorat:</strong> Actualment estan disponibles els nivells de l'1 al ${maxUnlocked}. Continua practicant per a quan s'òbriga el següent bloc!</span>`;
+                    alertEl.innerHTML = `<span>🔒</span> <span><strong>Lliçó ${lockedLvl} bloquejada pel professorat:</strong> Actualment estan obertes de la 1 a la ${maxUnlocked}. Continua entrenant per a quan s'òbriga el següent bloc!</span>`;
                 }
                 alertEl.classList.remove('hidden');
                 setTimeout(() => alertEl.classList.add('hidden'), 5000);
@@ -237,19 +421,21 @@ function renderMecaExerciseView(main, navTabsHtml, student) {
         });
     });
 
-    const inputEl = document.getElementById('hidden-typing-input');
-    const displayEl = document.getElementById('typing-display');
+    if (!isGymClosed) {
+        const inputEl = document.getElementById('hidden-typing-input');
+        const displayEl = document.getElementById('typing-display');
 
-    if (inputEl) {
-        inputEl.focus();
-        inputEl.addEventListener('input', (e) => {
-            handleTyping(e.target.value);
-            e.target.value = '';
-        });
-
-        displayEl?.addEventListener('click', () => {
+        if (inputEl) {
             inputEl.focus();
-        });
+            inputEl.addEventListener('input', (e) => {
+                handleTyping(e.target.value);
+                e.target.value = '';
+            });
+
+            displayEl?.addEventListener('click', () => {
+                inputEl.focus();
+            });
+        }
     }
 }
 
@@ -423,14 +609,19 @@ function renderMecaRanquingView(main, navTabsHtml, student) {
 
     main.innerHTML = `
         <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 animate-fade-in">
-            <!-- Barra superior -->
+                <!-- Barra superior -->
             <div class="flex items-center justify-between gap-4 mb-4">
                 <button id="btn-back-dashboard" class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-400 hover:text-white bg-slate-800/80 hover:bg-slate-700/80 px-3.5 py-2 rounded-xl border border-slate-700 transition">
                     ← Arrere
                 </button>
-                <button id="btn-back-to-practice" class="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-slate-950 bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 px-4 py-2 rounded-xl shadow-lg transition">
-                    ⌨️ Tornar a l'Entrenament
-                </button>
+                <div class="flex items-center gap-2">
+                    <button id="btn-refresh-meca-rank" class="flex items-center gap-1.5 text-xs font-bold text-cyan-300 bg-cyan-950/60 hover:bg-cyan-900/60 px-3 py-2 rounded-xl border border-cyan-700/60 transition cursor-pointer" title="Actualitzar dades dels companys des del servidor">
+                        🔄 Actualitzar
+                    </button>
+                    <button id="btn-back-to-practice" class="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-slate-950 bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 px-4 py-2 rounded-xl shadow-lg transition">
+                        ⌨️ Tornar a l'Entrenament
+                    </button>
+                </div>
             </div>
 
             ${navTabsHtml}
@@ -447,19 +638,19 @@ function renderMecaRanquingView(main, navTabsHtml, student) {
                     Consulta el rànquing d'agilitat i velocitat. Pots ordenar per nivell superat, per velocitat punta (PPM màxim), per mitjana o per precisió mitjana.
                 </p>
 
-                <!-- Selectors de filtre de classe -->
+                <!-- Selectors de filtre de classe (classes primer, Global al final) -->
                 <div class="flex flex-wrap items-center justify-center gap-2 mt-5">
-                    <button data-class-filter="global" class="btn-class-filter px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all ${mecaClassFilter === 'global' ? 'bg-amber-500 text-slate-950 shadow-md font-black' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                    <button data-class-filter="BCE" class="btn-class-filter px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${mecaClassFilter === 'BCE' ? 'bg-amber-500 text-slate-950 shadow-md font-black' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                        🏫 Classe BCE (B, C, E)
+                    </button>
+                    <button data-class-filter="FG" class="btn-class-filter px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${mecaClassFilter === 'FG' ? 'bg-amber-500 text-slate-950 shadow-md font-black' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                        🏫 Classe FG (F, G)
+                    </button>
+                    <button data-class-filter="AD" class="btn-class-filter px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${mecaClassFilter === 'AD' ? 'bg-amber-500 text-slate-950 shadow-md font-black' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                        🏫 Classe AD (A, D)
+                    </button>
+                    <button data-class-filter="global" class="btn-class-filter px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${mecaClassFilter === 'global' ? 'bg-amber-500 text-slate-950 shadow-md font-black' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
                         🌍 Global 1r ESO
-                    </button>
-                    <button data-class-filter="BCE" class="btn-class-filter px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all ${mecaClassFilter === 'BCE' ? 'bg-amber-500 text-slate-950 shadow-md font-black' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
-                        Classe BCE (B, C, E)
-                    </button>
-                    <button data-class-filter="FG" class="btn-class-filter px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all ${mecaClassFilter === 'FG' ? 'bg-amber-500 text-slate-950 shadow-md font-black' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
-                        Classe FG (F, G)
-                    </button>
-                    <button data-class-filter="AD" class="btn-class-filter px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all ${mecaClassFilter === 'AD' ? 'bg-amber-500 text-slate-950 shadow-md font-black' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
-                        Classe AD (A, D)
                     </button>
                 </div>
             </div>
@@ -533,10 +724,16 @@ function renderMecaRanquingView(main, navTabsHtml, student) {
         renderMecanografia();
     });
 
+    document.getElementById('btn-refresh-meca-rank')?.addEventListener('click', () => {
+        sound.playClick();
+        triggerMecaRankingRefresh(true);
+    });
+
     document.getElementById('tab-btn-ranquing')?.addEventListener('click', () => {
         activeMecaTab = 'ranquing';
         sound.playClick();
         renderMecanografia();
+        triggerMecaRankingRefresh(true);
     });
 
     document.querySelectorAll('.btn-class-filter').forEach(btn => {
@@ -583,7 +780,8 @@ function buildRenderedTextHtml(target, input) {
 }
 
 function handleTyping(val) {
-    if (isFinished || !targetText) return;
+    const maxUnlocked = state.getMecaMaxUnlockedLevel();
+    if (isFinished || !targetText || maxUnlocked <= 0 || activeLessonIndex + 1 > maxUnlocked) return;
 
     if (!startTime) {
         startTime = Date.now();
@@ -617,19 +815,60 @@ function handleTyping(val) {
     if (precEl) precEl.textContent = `${precisio}%`;
     if (progEl) progEl.textContent = `${currentInput.length} / ${targetText.length}`;
 
-    // Si ha acabat el text
+    // Si ha acabat el text d'esta fase
     if (currentInput.length >= targetText.length) {
+        const maxUnlocked = state.getMecaMaxUnlockedLevel();
+        if (maxUnlocked <= 0 || activeLessonIndex + 1 > maxUnlocked) return;
         isFinished = true;
         const lesson = MECANOGRAFIA_LESSONS[activeLessonIndex];
-        const punts = lesson.puntsPerSuperacio;
-        state.recordMecanografia(lesson.id, ppm, precisio, punts);
+        const minPrec = lesson.minPrecisio || 88;
+        const minPpm = lesson.minPpm || 0;
 
-        // Mostrar celebració
-        showMecanografiaCompletionModal(ppm, precisio, punts);
+        // Comprovar requisits mínims de precisió i PPM per aprovar la fase
+        if (precisio < minPrec || ppm < minPpm) {
+            sound.playError();
+            showMecanografiaRetryModal(lesson, activeStageIndex, ppm, precisio, minPrec, minPpm);
+            return;
+        }
+
+        // Guardar mètriques d'esta fase superada
+        stageMetrics[activeStageIndex] = {
+            ppm,
+            precisio,
+            chars: currentInput.length,
+            errors: errorCount
+        };
+
+        // Si queden fases dins la mateixa lliçó -> passar a la següent fase
+        if (activeStageIndex + 1 < lesson.textos.length) {
+            sound.playSuccess();
+            showMecanografiaStageModal(lesson, activeStageIndex, ppm, precisio);
+            return;
+        }
+
+        // Ha completat TOTES les fases de la lliçó! Calcular mitjana global i precisió total real
+        const validStages = stageMetrics.filter(Boolean);
+        const avgPpm = Math.round(validStages.reduce((acc, m) => acc + m.ppm, 0) / Math.max(1, validStages.length));
+        const sumChars = validStages.reduce((acc, m) => acc + m.chars, 0);
+        const sumErrors = validStages.reduce((acc, m) => acc + m.errors, 0);
+        const lessonPrecisio = (sumChars + sumErrors) > 0 ? Math.round((sumChars / (sumChars + sumErrors)) * 100) : 100;
+
+        const punts = lesson.puntsPerSuperacio;
+        const res = state.recordMecanografia(lesson.id, avgPpm, lessonPrecisio, punts);
+        if (res && res.blocked) return;
+
+        // Mostrar celebració completa amb XP reals i noves insígnies automàtiques desbloquejades
+        showMecanografiaCompletionModal(
+            avgPpm,
+            lessonPrecisio,
+            res ? res.awardedPoints : punts,
+            res ? res.alreadyCompleted : false,
+            res ? (res.newBadges || []) : []
+        );
         return;
     }
 
-    // Actualitzar el display
+    // Actualitzar el display i el teclat visual en directe
     updateTypingDisplay();
 }
 
@@ -639,6 +878,12 @@ function updateTypingDisplay() {
 
     const rendered = buildRenderedTextHtml(targetText, currentInput);
     display.innerHTML = `<div class="w-full">${rendered}</div>`;
+
+    const kbContainer = document.getElementById('virtual-keyboard-container');
+    if (kbContainer) {
+        const nextChar = targetText[currentInput.length] || '';
+        kbContainer.innerHTML = renderVirtualKeyboard(nextChar);
+    }
 
     // Desplaçar el cursor actiu suaument a la vista per a textos llargs
     const cursor = display.querySelector('.active-cursor');
@@ -684,17 +929,57 @@ function renderVirtualKeyboard(activeChar) {
     `;
 }
 
-function showMecanografiaCompletionModal(ppm, precisio, punts) {
+function showMecanografiaRetryModal(lesson, stageIdx, ppm, precisio, minPrec, minPpm) {
+    const container = document.getElementById('modal-container');
+    if (!container) return;
+
+    const reasons = [];
+    if (precisio < minPrec) reasons.push(`Precisió: <strong>${precisio}%</strong> (cal mínim <strong>${minPrec}%</strong>)`);
+    if (ppm < minPpm) reasons.push(`Velocitat: <strong>${ppm} PPM</strong> (cal mínim <strong>${minPpm} PPM</strong>)`);
+
+    container.innerHTML = `
+        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm animate-fade-in">
+            <div class="bg-slate-900 border border-rose-500/60 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl relative text-slate-100">
+                <div class="w-16 h-16 mx-auto mb-3 bg-rose-950/80 border border-rose-500/50 rounded-2xl flex items-center justify-center text-3xl shadow-lg">
+                    🎯
+                </div>
+                <h3 class="text-xl font-black text-white">Quasi ho tens!</h3>
+                <p class="text-xs text-slate-400 mt-1 mb-4">Fase ${stageIdx + 1} de ${lesson.textos.length} — Encara no s'ha arribat a l'objectiu mínim</p>
+                <div class="p-3 rounded-2xl bg-rose-950/35 border border-rose-700/40 text-xs text-rose-200 space-y-1 mb-4">
+                    ${reasons.map(r => `<p>• ${r}</p>`).join('')}
+                </div>
+                <p class="text-[11px] text-slate-400 mb-5 leading-relaxed">
+                    Consell: baixa un poc el ritme, col·loca els dits a la fila guia i busca escriure sense errades. La velocitat arriba sola!
+                </p>
+                <button id="modal-retry-stage" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-xs py-3 rounded-xl shadow-lg transition cursor-pointer">
+                    🔄 Repetir Fase ${stageIdx + 1}/${lesson.textos.length}
+                </button>
+            </div>
+        </div>
+    `;
+
+    document.getElementById('modal-retry-stage')?.addEventListener('click', () => {
+        container.innerHTML = '';
+        currentInput = '';
+        startTime = null;
+        errorCount = 0;
+        isFinished = false;
+        renderMecanografia();
+    });
+}
+
+function showMecanografiaStageModal(lesson, stageIdx, ppm, precisio) {
     const container = document.getElementById('modal-container');
     if (!container) return;
 
     container.innerHTML = `
         <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm animate-fade-in">
-            <div class="bg-slate-900 border border-amber-500/60 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl relative text-slate-100">
-                <div class="w-16 h-16 mx-auto mb-3 bg-gradient-to-tr from-amber-500 to-orange-500 rounded-2xl flex items-center justify-center text-3xl shadow-lg shadow-amber-500/30">
-                    ⚡
+            <div class="bg-slate-900 border border-emerald-500/60 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl relative text-slate-100">
+                <div class="w-16 h-16 mx-auto mb-3 bg-gradient-to-tr from-emerald-500 to-teal-400 rounded-2xl flex items-center justify-center text-3xl shadow-lg shadow-emerald-500/30">
+                    ✓
                 </div>
-                <h3 class="text-xl font-black text-white">Exercici Superat!</h3>
+                <h3 class="text-xl font-black text-white">Fase ${stageIdx + 1}/${lesson.textos.length} Superada!</h3>
+                <p class="text-xs text-slate-400 mt-1">Continua per completar la lliçó i sumar els +${lesson.puntsPerSuperacio} XP</p>
                 <div class="grid grid-cols-2 gap-2 my-4">
                     <div class="p-3 bg-slate-800/80 rounded-xl">
                         <span class="text-lg font-black text-cyan-400">${ppm}</span>
@@ -705,14 +990,70 @@ function showMecanografiaCompletionModal(ppm, precisio, punts) {
                         <span class="block text-[10px] text-slate-400">Precisió</span>
                     </div>
                 </div>
-                <p class="text-xs text-amber-300 font-bold mb-4">
-                    +${punts} punts XP sumats al teu casiller!
-                </p>
+                <button id="modal-next-stage" class="w-full bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black text-xs py-3 rounded-xl shadow-lg transition cursor-pointer">
+                    Següent Fase (${stageIdx + 2}/${lesson.textos.length}) ➔
+                </button>
+            </div>
+        </div>
+    `;
+
+    document.getElementById('modal-next-stage')?.addEventListener('click', () => {
+        container.innerHTML = '';
+        activeStageIndex = stageIdx + 1;
+        targetText = lesson.textos[activeStageIndex];
+        currentInput = '';
+        startTime = null;
+        errorCount = 0;
+        isFinished = false;
+        renderMecanografia();
+    });
+}
+
+function showMecanografiaCompletionModal(ppm, precisio, punts, alreadyCompleted = false, newBadges = []) {
+    const container = document.getElementById('modal-container');
+    if (!container) return;
+
+    const xpTextHtml = punts > 0
+        ? `<p class="text-xs text-amber-300 font-bold mb-3">+${punts} punts XP sumats al teu casiller!</p>`
+        : `<p class="text-xs text-cyan-300 font-semibold mb-3">Rècord actualitzat! (Els punts XP d'esta lliçó ja els havies guanyat — segueix entrenant velocitat i precisió!)</p>`;
+
+    const newBadgesHtml = (Array.isArray(newBadges) && newBadges.length > 0) ? `
+        <div class="p-3 rounded-2xl bg-amber-950/40 border border-amber-400/60 mb-4 text-left space-y-1.5">
+            <span class="text-[10px] font-black uppercase tracking-wider text-amber-300 block">🏅 Noves Insígnies Desbloquejades!</span>
+            ${newBadges.map(b => `
+                <div class="flex items-center justify-between gap-2 text-xs font-extrabold text-white">
+                    <span>✨ ${b.nom}</span>
+                    <span class="text-amber-300">${b.punts > 0 ? `+${b.punts} XP` : ''}${b.monedes > 0 ? ` 🪙+${b.monedes}` : ''}</span>
+                </div>
+            `).join('')}
+        </div>
+    ` : '';
+
+    container.innerHTML = `
+        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm animate-fade-in">
+            <div class="bg-slate-900 border border-amber-500/60 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl relative text-slate-100">
+                <div class="w-16 h-16 mx-auto mb-3 bg-gradient-to-tr from-amber-500 to-orange-500 rounded-2xl flex items-center justify-center text-3xl shadow-lg shadow-amber-500/30">
+                    🏆
+                </div>
+                <h3 class="text-xl font-black text-white">Lliçó ${activeLessonIndex + 1} Completada!</h3>
+                <p class="text-[11px] text-slate-400 mt-0.5">Totes les fases superades amb èxit</p>
+                <div class="grid grid-cols-2 gap-2 my-4">
+                    <div class="p-3 bg-slate-800/80 rounded-xl">
+                        <span class="text-lg font-black text-cyan-400">${ppm}</span>
+                        <span class="block text-[10px] text-slate-400">PPM Mitjans</span>
+                    </div>
+                    <div class="p-3 bg-slate-800/80 rounded-xl">
+                        <span class="text-lg font-black text-emerald-400">${precisio}%</span>
+                        <span class="block text-[10px] text-slate-400">Precisió Global</span>
+                    </div>
+                </div>
+                ${xpTextHtml}
+                ${newBadgesHtml}
                 <div class="flex flex-col gap-2">
-                    <button id="modal-next-meca" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-xs py-3 rounded-xl shadow-lg transition">
-                        Següent Exercici ➔
+                    <button id="modal-next-meca" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-xs py-3 rounded-xl shadow-lg transition cursor-pointer">
+                        Següent Lliçó ➔
                     </button>
-                    <button id="modal-view-meca-rank" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs py-2.5 rounded-xl border border-slate-700 transition">
+                    <button id="modal-view-meca-rank" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs py-2.5 rounded-xl border border-slate-700 transition cursor-pointer">
                         🏆 Veure Classificació de Mecanografia
                     </button>
                 </div>
@@ -722,31 +1063,29 @@ function showMecanografiaCompletionModal(ppm, precisio, punts) {
 
     document.getElementById('modal-next-meca')?.addEventListener('click', () => {
         container.innerHTML = '';
-        advanceToNextTextOrLevel();
+        advanceToNextLesson();
         renderMecanografia();
     });
 
     document.getElementById('modal-view-meca-rank')?.addEventListener('click', () => {
         container.innerHTML = '';
-        advanceToNextTextOrLevel();
+        advanceToNextLesson();
         activeMecaTab = 'ranquing';
         renderMecanografia();
+        triggerMecaRankingRefresh(true);
     });
 }
 
-function advanceToNextTextOrLevel() {
-    const lesson = MECANOGRAFIA_LESSONS[activeLessonIndex];
-    const nextTextIdx = (lesson.textos.indexOf(targetText) + 1);
-    if (nextTextIdx < lesson.textos.length) {
-        targetText = lesson.textos[nextTextIdx];
-    } else {
-        if (activeLessonIndex + 1 < MECANOGRAFIA_LESSONS.length) {
-            activeLessonIndex++;
-            targetText = MECANOGRAFIA_LESSONS[activeLessonIndex].textos[0];
-        } else {
-            targetText = lesson.textos[0];
-        }
+function advanceToNextLesson() {
+    const maxUnlocked = state.getMecaMaxUnlockedLevel();
+    if (activeLessonIndex + 1 < maxUnlocked && activeLessonIndex + 1 < MECANOGRAFIA_LESSONS.length) {
+        activeLessonIndex++;
     }
+    const nextLesson = MECANOGRAFIA_LESSONS[activeLessonIndex] || MECANOGRAFIA_LESSONS[0];
+    activeStageIndex = 0;
+    stageMetrics = [];
+    activeBlocFilter = nextLesson.bloc || 1;
+    targetText = nextLesson.textos[0];
     currentInput = '';
     startTime = null;
     errorCount = 0;

@@ -6,18 +6,38 @@ import { sound } from '../audio.js';
 import { getLevelForXP, INSIGNIES, CATEGORIES_INSIGNIA, CURRICULAR_TASKS, getSortableSurname } from '../data/gamificacio.js';
 import { AVATARS } from '../data/defaultStudents.js';
 
-let activeAdminTab = 'control'; // 'control', 'matriu', 'notes', 'respostes', 'supabase', 'usuaris', 'insignies'
+let activeAdminTab = 'control'; // 'control', 'matriu', 'notes', 'compres', 'supabase', 'usuaris', 'insignies'
 let selectedClasseForControl = null;
-let selectedClasseForNotes = 'TOTES_MEUES';
+let selectedClasseForNotes = null;
 let selectedGrupForNotes = 'TOTS';
-let selectedClasseForMatriu = 'TOTES_MEUES';
+let selectedClasseForMatriu = null;
 let selectedGrupForMatriu = 'TOTS';
+let selectedClasseForCompres = 'TOTES_MEUES';
+let selectedEstatForCompres = 'TOTS';
+let selectedClasseForInsignies = null;
+let selectedGrupForInsignies = 'TOTS';
 let matriuSearchQuery = '';
 let matriuSortOrder = 'cognom_asc'; // Per defecte ordenat per cognom (A-Z)
 let showConfigPassadesModal = false;
 let searchQueryNotes = '';
 let insigniaSearchQuery = '';
 let insigniaFilterCat = 'ALL';
+
+if (typeof window !== 'undefined' && !window._adminTabListenerAttached) {
+    window._adminTabListenerAttached = true;
+    window.addEventListener('open-admin-tab', (e) => {
+        if (e.detail && e.detail.tab) {
+            activeAdminTab = e.detail.tab;
+        }
+        if (state.isTeacherMode && !state.previewStudent) {
+            if (state.currentView === 'admin') {
+                renderAdmin();
+            } else {
+                state.setView('admin');
+            }
+        }
+    });
+}
 
 export function renderAdmin() {
     const main = document.getElementById('main-content');
@@ -33,18 +53,30 @@ export function renderAdmin() {
     const teacherClassIds = state.getTeacherClassIds();
     const isAdmin = teacher.id === 'admin';
 
-    // Si no és l'administrador i s'intentava entrar a supabase, redirigir a control
-    if (activeAdminTab === 'supabase' && !isAdmin) {
+    // Si no és l'administrador i s'intentava entrar a supabase, o si era la pestanya retirada de respostes, redirigir a control
+    if ((activeAdminTab === 'supabase' && !isAdmin) || activeAdminTab === 'respostes') {
         activeAdminTab = 'control';
     }
 
-    // Validar seleccions
+    // Validar seleccions (per defecte sempre filtrat per la primera classe del professor)
     if (!selectedClasseForControl || (!teacherClassIds.includes(selectedClasseForControl) && selectedClasseForControl !== 'TOTES_MEUES')) {
         selectedClasseForControl = teacherClassIds[0] || 'BCE';
     }
-    if (selectedClasseForNotes !== 'TOTES_MEUES' && !teacherClassIds.includes(selectedClasseForNotes)) {
-        selectedClasseForNotes = 'TOTES_MEUES';
+    if (!selectedClasseForNotes || (!teacherClassIds.includes(selectedClasseForNotes) && selectedClasseForNotes !== 'TOTES_MEUES')) {
+        selectedClasseForNotes = teacherClassIds[0] || 'BCE';
     }
+    if (!selectedClasseForMatriu || (!teacherClassIds.includes(selectedClasseForMatriu) && selectedClasseForMatriu !== 'TOTES_MEUES')) {
+        selectedClasseForMatriu = teacherClassIds[0] || 'BCE';
+    }
+    if (!selectedClasseForInsignies || (!teacherClassIds.includes(selectedClasseForInsignies) && selectedClasseForInsignies !== 'TOTES_MEUES')) {
+        selectedClasseForInsignies = teacherClassIds[0] || 'BCE';
+    }
+
+    // Comptador de compres pendents a la Tenda per a les classes del docent
+    const teacherStudentIds = new Set(state.students.filter(s => teacherClassIds.includes(s.classeId)).map(s => s.id));
+    const pendingPurchasesCount = (state.beneficisAdquirits || []).filter(p =>
+        p.estat === 'sol_licitat' && teacherStudentIds.has(p.alumne_id)
+    ).length;
 
     const navTabsHtml = `
         <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-800 pb-3">
@@ -57,8 +89,9 @@ export function renderAdmin() {
             <button data-tab="notes" class="btn-admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${activeAdminTab === 'notes' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
                 📊 Qualificacions i CSV
             </button>
-            <button data-tab="respostes" class="btn-admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${activeAdminTab === 'respostes' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
-                📝 Opinions i Treballs (Repte 7)
+            <button data-tab="compres" class="btn-admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center gap-1.5 ${activeAdminTab === 'compres' ? 'bg-amber-500 text-slate-950 shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                <span>🛍️ Compres Tenda</span>
+                ${pendingPurchasesCount > 0 ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-black ${activeAdminTab === 'compres' ? 'bg-slate-950 text-amber-300' : 'bg-amber-400 text-slate-950 animate-pulse'}">${pendingPurchasesCount}</span>` : ''}
             </button>
             <button data-tab="usuaris" class="btn-admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${activeAdminTab === 'usuaris' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
                 🔐 Usuaris i Accés
@@ -81,8 +114,8 @@ export function renderAdmin() {
         contentHtml = renderMatriuTab();
     } else if (activeAdminTab === 'notes') {
         contentHtml = renderNotesTab();
-    } else if (activeAdminTab === 'respostes') {
-        contentHtml = renderRespostesTab();
+    } else if (activeAdminTab === 'compres') {
+        contentHtml = renderCompresTab();
     } else if (activeAdminTab === 'usuaris') {
         contentHtml = renderUsuarisTab();
     } else if (activeAdminTab === 'insignies') {
@@ -230,7 +263,11 @@ function renderControlTab() {
         `;
     });
 
-    const currentMecaLevel = state.getMecaMaxUnlockedLevel();
+    const currentMecaLevel = state.getClassMecaMaxLevel(selectedClasseForControl);
+    const isMecaMixed = isAllClasses && state.isMecaLevelMixedForTeacher();
+    const mecaTargetLabel = isAllClasses
+        ? `Totes les meues classes (${teacherClasses.map(c => c.id).join(' + ')})`
+        : `Classe ${selectedClasseForControl}`;
 
     return `
         <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
@@ -251,47 +288,63 @@ function renderControlTab() {
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                     <div>
                         <h4 class="text-base font-black text-white flex items-center gap-2">
-                            <span>⌨️</span> Gimnàs de Mecanografia: Desbloqueig de Nivells
+                            <span>⌨️</span> Gimnàs de Mecanografia: Desbloqueig de Lliçons (5 Blocs)
                         </h4>
-                        <p class="text-xs text-slate-400 mt-0.5">Controla quants nivells estan oberts per a la pràctica de l'alumnat. Pots obrir-los en blocs de 5 en 5.</p>
+                        <p class="text-xs text-slate-400 mt-0.5">Aplicant a: <strong class="text-purple-300">${mecaTargetLabel}</strong>. Controla quantes lliçons estan obertes (de 0 = Tancat fins a 25).</p>
                     </div>
                     <div class="flex items-center gap-2 bg-slate-950 px-3.5 py-1.5 rounded-xl border border-slate-800 shadow-inner">
-                        <span class="text-xs text-slate-400 font-semibold">Oberts actualment:</span>
-                        <span class="text-sm font-black ${currentMecaLevel === 0 ? 'text-rose-400' : 'text-amber-400'}">
-                            ${currentMecaLevel === 0 ? '🔒 Tots Tancats (0 de 15)' : `Nivells 1 a ${currentMecaLevel} (de 15)`}
+                        <span class="text-xs text-slate-400 font-semibold">Obertes actualment:</span>
+                        <span class="text-sm font-black ${isMecaMixed ? 'text-cyan-300' : (currentMecaLevel === 0 ? 'text-rose-400' : 'text-amber-400')}">
+                            ${isMecaMixed
+                                ? `⚙️ Mixt (${teacherClasses.map(c => `${c.id}:${state.getClassMecaMaxLevel(c.id)}`).join(' · ')})`
+                                : (currentMecaLevel === 0 ? '🔒 Totes Tancades (0 de 25)' : `Lliçons 1 a ${currentMecaLevel} (de 25)`)}
                         </span>
                     </div>
                 </div>
 
-                <!-- Botons ràpids en blocs -->
-                <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 mb-3">
-                    <button type="button" data-meca-set="0" class="btn-set-meca-level p-3 rounded-2xl border text-left transition flex items-center justify-between cursor-pointer ${currentMecaLevel === 0 ? 'bg-rose-950/70 border-rose-400 text-rose-200 ring-2 ring-rose-400/50' : 'bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700'}">
+                <!-- Botons ràpids en 5 blocs de 5 (estil AgileFingers) -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-3">
+                    <button type="button" data-meca-set="0" class="btn-set-meca-level p-3 rounded-2xl border text-left transition flex flex-col justify-between cursor-pointer ${currentMecaLevel === 0 ? 'bg-rose-950/70 border-rose-400 text-rose-200 ring-2 ring-rose-400/50' : 'bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700'}">
                         <div>
-                            <span class="text-xs font-black block">🔒 Tots Tancats</span>
-                            <span class="text-[10px] text-slate-400">Gimnàs en preparació (0 nivells)</span>
+                            <span class="text-xs font-black block">🔒 Tancat (0)</span>
+                            <span class="text-[10px] text-slate-400">Sense accés</span>
                         </div>
-                        ${currentMecaLevel === 0 ? '<span class="text-rose-400 font-bold text-xs">✓ Actiu</span>' : ''}
+                        ${currentMecaLevel === 0 ? '<span class="text-rose-400 font-bold text-[10px] mt-1">✓ Actiu</span>' : ''}
                     </button>
-                    <button type="button" data-meca-set="5" class="btn-set-meca-level p-3 rounded-2xl border text-left transition flex items-center justify-between cursor-pointer ${currentMecaLevel === 5 ? 'bg-amber-950/70 border-amber-400 text-amber-200 ring-2 ring-amber-400/50' : 'bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700'}">
+                    <button type="button" data-meca-set="5" class="btn-set-meca-level p-3 rounded-2xl border text-left transition flex flex-col justify-between cursor-pointer ${currentMecaLevel === 5 ? 'bg-amber-950/70 border-amber-400 text-amber-200 ring-2 ring-amber-400/50' : 'bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700'}">
                         <div>
-                            <span class="text-xs font-black block">🎯 Bloc 1 (Nivells 1 a 5)</span>
-                            <span class="text-[10px] text-slate-400">Iniciació bàsica (asdf jklñ)</span>
+                            <span class="text-xs font-black block">🖐️ Bloc 1 (1–5)</span>
+                            <span class="text-[10px] text-slate-400">Fila Guia</span>
                         </div>
-                        ${currentMecaLevel === 5 ? '<span class="text-amber-400 font-bold text-xs">✓ Actiu</span>' : ''}
+                        ${currentMecaLevel === 5 ? '<span class="text-amber-400 font-bold text-[10px] mt-1">✓ Actiu</span>' : ''}
                     </button>
-                    <button type="button" data-meca-set="10" class="btn-set-meca-level p-3 rounded-2xl border text-left transition flex items-center justify-between cursor-pointer ${currentMecaLevel === 10 ? 'bg-indigo-950/70 border-indigo-400 text-indigo-200 ring-2 ring-indigo-400/50' : 'bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700'}">
+                    <button type="button" data-meca-set="10" class="btn-set-meca-level p-3 rounded-2xl border text-left transition flex flex-col justify-between cursor-pointer ${currentMecaLevel === 10 ? 'bg-cyan-950/70 border-cyan-400 text-cyan-200 ring-2 ring-cyan-400/50' : 'bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700'}">
                         <div>
-                            <span class="text-xs font-black block">🔓 Bloc 2 (Nivells 1 a 10)</span>
-                            <span class="text-[10px] text-slate-400">Intermedi (files sup. i inf.)</span>
+                            <span class="text-xs font-black block">⬆️ Bloc 2 (1–10)</span>
+                            <span class="text-[10px] text-slate-400">Fila Superior</span>
                         </div>
-                        ${currentMecaLevel === 10 ? '<span class="text-indigo-400 font-bold text-xs">✓ Actiu</span>' : ''}
+                        ${currentMecaLevel === 10 ? '<span class="text-cyan-400 font-bold text-[10px] mt-1">✓ Actiu</span>' : ''}
                     </button>
-                    <button type="button" data-meca-set="15" class="btn-set-meca-level p-3 rounded-2xl border text-left transition flex items-center justify-between cursor-pointer ${currentMecaLevel === 15 ? 'bg-emerald-950/70 border-emerald-400 text-emerald-200 ring-2 ring-emerald-400/50' : 'bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700'}">
+                    <button type="button" data-meca-set="15" class="btn-set-meca-level p-3 rounded-2xl border text-left transition flex flex-col justify-between cursor-pointer ${currentMecaLevel === 15 ? 'bg-emerald-950/70 border-emerald-400 text-emerald-200 ring-2 ring-emerald-400/50' : 'bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700'}">
                         <div>
-                            <span class="text-xs font-black block">🏆 Bloc 3 (Nivells 1 a 15)</span>
-                            <span class="text-[10px] text-slate-400">Tots oberts (xifres i signes)</span>
+                            <span class="text-xs font-black block">⬇️ Bloc 3 (1–15)</span>
+                            <span class="text-[10px] text-slate-400">Fila Inf. (Bronze)</span>
                         </div>
-                        ${currentMecaLevel === 15 ? '<span class="text-emerald-400 font-bold text-xs">✓ Actiu</span>' : ''}
+                        ${currentMecaLevel === 15 ? '<span class="text-emerald-400 font-bold text-[10px] mt-1">✓ Actiu</span>' : ''}
+                    </button>
+                    <button type="button" data-meca-set="20" class="btn-set-meca-level p-3 rounded-2xl border text-left transition flex flex-col justify-between cursor-pointer ${currentMecaLevel === 20 ? 'bg-purple-950/70 border-purple-400 text-purple-200 ring-2 ring-purple-400/50' : 'bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700'}">
+                        <div>
+                            <span class="text-xs font-black block">⚡ Bloc 4 (1–20)</span>
+                            <span class="text-[10px] text-slate-400">Tècnic (Plata)</span>
+                        </div>
+                        ${currentMecaLevel === 20 ? '<span class="text-purple-400 font-bold text-[10px] mt-1">✓ Actiu</span>' : ''}
+                    </button>
+                    <button type="button" data-meca-set="25" class="btn-set-meca-level p-3 rounded-2xl border text-left transition flex flex-col justify-between cursor-pointer ${currentMecaLevel === 25 ? 'bg-yellow-950/70 border-yellow-400 text-yellow-200 ring-2 ring-yellow-400/50' : 'bg-slate-800/80 border-slate-700 text-slate-300 hover:bg-slate-700'}">
+                        <div>
+                            <span class="text-xs font-black block">🏆 Tots (1–25)</span>
+                            <span class="text-[10px] text-slate-400">Or (+1 🪙)</span>
+                        </div>
+                        ${currentMecaLevel === 25 ? '<span class="text-yellow-400 font-bold text-[10px] mt-1">✓ Actiu</span>' : ''}
                     </button>
                 </div>
 
@@ -303,6 +356,23 @@ function renderControlTab() {
                     </button>
                     <button type="button" id="btn-meca-inc" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-black text-xs transition cursor-pointer">
                         ➕ Desbloquejar 1 nivell més
+                    </button>
+                </div>
+            </div>
+
+            <!-- Control d'Obertura de la Tenda de CiberCoins -->
+            <div class="mt-8 pt-6 border-t border-slate-800">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-slate-950/70 border border-amber-500/30">
+                    <div>
+                        <h4 class="text-base font-black text-white flex items-center gap-2">
+                            <span>🛍️</span> Tenda de Recompenses (CiberCoins)
+                        </h4>
+                        <p class="text-xs text-slate-400 mt-0.5">
+                            Aplicant a: <strong class="text-amber-300">${mecaTargetLabel}</strong>. Quan està oberta, l'alumnat pot bescanviar les seues monedes pels 16 privilegis.
+                        </p>
+                    </div>
+                    <button type="button" id="btn-toggle-botiga-oberta" class="px-4 py-2 rounded-xl text-xs font-black transition cursor-pointer whitespace-nowrap ${state.isBotigaOberta(selectedClasseForControl) ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-950/40' : 'bg-rose-950/80 hover:bg-rose-900/80 border border-rose-700 text-rose-300'}">
+                        ${state.isBotigaOberta(selectedClasseForControl) ? '🛍️ Tenda Oberta (Activa)' : '🔒 Tenda Tancada (Pausada)'}
                     </button>
                 </div>
             </div>
@@ -396,10 +466,10 @@ function renderMatriuTab() {
     // Nombre de tasques passades
     const passedTasksCount = CURRICULAR_TASKS.filter(t => state.isTascaPassada(t.id, activeClasseTarget)).length;
 
-    // Selector de classes
+    // Selector de classes (classes individuals primer, Totes al final)
     const classButtons = [
-        { id: 'TOTES_MEUES', nom: 'Totes les meues classes' },
-        ...teacherClasses
+        ...teacherClasses,
+        ...(teacherClasses.length > 1 ? [{ id: 'TOTES_MEUES', nom: 'Totes les meues classes' }] : [])
     ].map(c => `
         <button data-matriu-classe="${c.id}" class="btn-sel-matriu-classe px-3.5 py-1.5 rounded-xl text-xs font-black transition ${c.id === selectedClasseForMatriu ? 'bg-purple-600 text-white shadow-md' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
             ${c.nom}
@@ -522,6 +592,11 @@ function renderMatriuTab() {
                 </div>
 
                 <div class="flex items-center gap-2.5 flex-wrap justify-end">
+                    <!-- Botó d'actualització en directe des de Supabase -->
+                    <button type="button" id="btn-refresh-admin-matriu" class="px-3 py-1.5 rounded-xl text-xs font-black transition flex items-center gap-1.5 whitespace-nowrap bg-cyan-950/70 hover:bg-cyan-900/70 text-cyan-300 border border-cyan-700/60 cursor-pointer" title="Refrescar dades d'alumnes, onboarding i tasques des del servidor">
+                        <span>🔄</span> Actualitzar
+                    </button>
+
                     <!-- Botó per a obrir configurador de tasques passades -->
                     <button id="btn-toggle-config-passades" class="px-3 py-1.5 rounded-xl text-xs font-black transition flex items-center gap-1.5 whitespace-nowrap ${showConfigPassadesModal ? 'bg-amber-600 text-white shadow-md' : 'bg-slate-800 text-amber-300 hover:bg-slate-700 border border-amber-500/40'}" title="Configura quines tasques s'han impartit ja a classe i han de mostrar roig (✗) si no s'han aconseguit">
                         <span>⚙️</span> Tasques Passades (${passedTasksCount}/28)
@@ -700,7 +775,7 @@ function renderNotesTab() {
 
     const rowsHtml = list.length === 0 ? `
         <tr>
-            <td colspan="10" class="text-center py-10 text-slate-400 text-xs">
+            <td colspan="9" class="text-center py-10 text-slate-400 text-xs">
                 No hi ha cap alumne registrat amb els filtres seleccionats. Utilitza els botons superiors per a afegir o importar alumnes.
             </td>
         </tr>
@@ -712,20 +787,15 @@ function renderNotesTab() {
 
         return `
             <tr class="border-b border-slate-800/80 hover:bg-slate-800/40 text-slate-300 text-xs transition">
-                <td class="px-2.5 py-2.5 font-mono text-slate-500 text-[11px]">${idx + 1}</td>
-                <td class="px-3 py-2.5 font-bold text-white whitespace-nowrap">
+                <td class="px-2 py-2.5 font-mono text-slate-500 text-[11px]">${idx + 1}</td>
+                <td class="px-2.5 py-2.5 font-bold text-white whitespace-nowrap">
                     ${s.nomReal || '<span class="text-slate-500 font-normal italic">Sense nom real</span>'}
-                    <span class="text-[10px] text-slate-500 font-mono font-normal block leading-tight">NIA: ${s.nia || '-'}</span>
-                </td>
-                <td class="px-2.5 py-2.5 whitespace-nowrap">
-                    <span class="inline-flex items-center gap-1.5">
+                    <span class="text-[10px] font-medium flex items-center gap-1 mt-0.5 leading-tight ${s.alies ? 'text-blue-300' : 'text-slate-500 italic'}">
                         <span>${avatar.icon}</span>
-                        <span class="font-bold ${s.alies ? 'text-blue-300' : 'text-slate-500 italic text-[11px]'}">
-                            ${s.alies || 'Pendent'}
-                        </span>
+                        <span>${s.alies || 'Pendent d\'àlies'}</span>
                     </span>
                 </td>
-                <td class="px-2.5 py-2.5 whitespace-nowrap font-medium text-slate-400">
+                <td class="px-2 py-2.5 whitespace-nowrap font-medium text-slate-400">
                     <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px] font-bold">1r ${s.grupId ? s.grupId.replace('1', '') : ''}</span>
                     <span class="text-[10px] text-slate-500">(${s.classeId})</span>
                 </td>
@@ -779,16 +849,21 @@ function renderNotesTab() {
         `;
     }).join('');
 
-    // Opcions de classe només del professor
+    // Opcions de classe només del professor (classes individuals primer, Totes al final)
     const classOptionsHtml = `
-        <option value="TOTES_MEUES" ${selectedClasseForNotes === 'TOTES_MEUES' ? 'selected' : ''}>Les meues classes (${teacherClassIds.join(', ')})</option>
         ${teacherClasses.map(c => `
             <option value="${c.id}" ${selectedClasseForNotes === c.id ? 'selected' : ''}>${c.nom}</option>
         `).join('')}
+        ${teacherClasses.length > 1 ? `
+            <option value="TOTES_MEUES" ${selectedClasseForNotes === 'TOTES_MEUES' ? 'selected' : ''}>Les meues classes (${teacherClassIds.join(', ')})</option>
+        ` : ''}
     `;
 
-    // Opcions de grup només del professor
-    const availableGroups = Array.from(new Set(teacherClasses.flatMap(c => c.grups || [])));
+    // Opcions de grup segons la classe seleccionada
+    const relevantClassesForGroups = selectedClasseForNotes === 'TOTES_MEUES'
+        ? teacherClasses
+        : teacherClasses.filter(c => c.id === selectedClasseForNotes);
+    const availableGroups = Array.from(new Set(relevantClassesForGroups.flatMap(c => c.grups || [])));
     const grupOptionsHtml = `
         <option value="TOTS" ${selectedGrupForNotes === 'TOTS' ? 'selected' : ''}>Tots els grups</option>
         ${availableGroups.map(g => `
@@ -842,6 +917,9 @@ function renderNotesTab() {
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="btn-refresh-admin-notes" class="px-3.5 py-2 bg-cyan-950/70 hover:bg-cyan-900/70 text-cyan-300 border border-cyan-700/60 font-extrabold text-xs rounded-xl shadow-md transition hover:scale-105 flex items-center gap-1.5 cursor-pointer" title="Refrescar dades d'alumnes, àlies (onboarding) i punts des del servidor">
+                        <span>🔄</span> Actualitzar
+                    </button>
                     <button id="btn-admin-add-student" class="px-3.5 py-2 bg-purple-700 hover:bg-purple-600 text-white font-extrabold text-xs rounded-xl shadow-md transition hover:scale-105 flex items-center gap-1.5">
                         <span>👤</span> Afegir Alumne
                     </button>
@@ -865,10 +943,9 @@ function renderNotesTab() {
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="bg-slate-950/80 border-b border-slate-800 text-[11px] font-black uppercase tracking-wider text-slate-400">
-                            <th class="px-2.5 py-3 w-8">#</th>
-                            <th class="px-3 py-3">Nom i Cognoms (Privat)</th>
-                            <th class="px-2.5 py-3">Àlies Públic</th>
-                            <th class="px-2.5 py-3">Grup</th>
+                            <th class="px-2 py-3 w-8">#</th>
+                            <th class="px-2.5 py-3">Alumne / Àlies</th>
+                            <th class="px-2 py-3">Grup</th>
                             <th class="px-2.5 py-3 bg-amber-950/30 text-amber-300 border-x border-amber-900/40 text-center">🏅 Punts Insígnies</th>
                             <th class="px-2.5 py-3 bg-blue-950/30 text-cyan-300 border-r border-blue-900/40 text-center">💻 Punts Web</th>
                             <th class="px-2.5 py-3 bg-purple-950/30 text-amber-400 border-r border-purple-900/40 text-center">⚡ Total XP</th>
@@ -885,6 +962,203 @@ function renderNotesTab() {
             <p class="text-[11px] text-slate-500 mt-4 text-center">
                 💡 <strong>Punts d'Insígnies Automàtics:</strong> En atorgar qualsevol insígnia a un alumne (botó 🏅 Mèrits o 🏅 Insígnia en Bloc), se sumen automàticament els punts XP i les monedes sense necessitat d'introduir cap número manualment!
             </p>
+        </div>
+    `;
+}
+
+function renderCompresTab() {
+    const teacherClasses = state.getTeacherClasses();
+    const teacherClassIds = state.getTeacherClassIds();
+    const studentsById = new Map(state.students.map(s => [s.id, s]));
+    const catalegById = new Map((state.beneficisCataleg || []).map(b => [b.id, b]));
+
+    // Totes les compres dels alumnes de les classes del docent
+    let allTeacherPurchases = (state.beneficisAdquirits || [])
+        .map(p => ({
+            ...p,
+            student: studentsById.get(p.alumne_id) || null,
+            benefici: catalegById.get(p.benefici_id) || null
+        }))
+        .filter(p => p.student && teacherClassIds.includes(p.student.classeId));
+
+    const totalCompres = allTeacherPurchases.length;
+    const pendentsCount = allTeacherPurchases.filter(p => p.estat === 'sol_licitat').length;
+    const aplicadesCount = allTeacherPurchases.filter(p => p.estat === 'consumit' || p.estat === 'aprovat').length;
+    const monedesGastades = allTeacherPurchases
+        .filter(p => p.estat !== 'rebutjat')
+        .reduce((sum, p) => sum + (p.cost_monedes || 0), 0);
+
+    // Aplicar filtres de classe i estat
+    let list = allTeacherPurchases;
+    if (selectedClasseForCompres !== 'TOTES_MEUES') {
+        list = list.filter(p => p.student && p.student.classeId === selectedClasseForCompres);
+    }
+    if (selectedEstatForCompres !== 'TOTS') {
+        list = list.filter(p => p.estat === selectedEstatForCompres);
+    }
+
+    const formatPurchaseDate = (iso) => {
+        if (!iso) return '-';
+        try {
+            const d = new Date(iso);
+            return d.toLocaleDateString('ca-ES', { day: '2-digit', month: '2-digit' }) + ' ' +
+                d.toLocaleTimeString('ca-ES', { hour: '2-digit', minute: '2-digit' });
+        } catch (e) { return '-'; }
+    };
+
+    const getEstatBadge = (estat) => {
+        if (estat === 'aprovat') return '<span class="px-2 py-0.5 rounded-lg bg-emerald-950/80 border border-emerald-500/60 text-emerald-300 text-[10px] font-black">✅ Aprovat</span>';
+        if (estat === 'consumit') return '<span class="px-2 py-0.5 rounded-lg bg-blue-950/80 border border-blue-500/60 text-blue-300 text-[10px] font-black">🎉 Aplicat</span>';
+        if (estat === 'rebutjat') return '<span class="px-2 py-0.5 rounded-lg bg-rose-950/80 border border-rose-500/60 text-rose-300 text-[10px] font-black">❌ Rebutjat</span>';
+        return '<span class="px-2 py-0.5 rounded-lg bg-amber-950/80 border border-amber-500/60 text-amber-300 text-[10px] font-black">🟡 Pendent</span>';
+    };
+
+    const rowsHtml = list.length === 0 ? `
+        <tr>
+            <td colspan="6" class="text-center py-12 text-slate-400">
+                <div class="text-3xl mb-2">🛍️</div>
+                <p class="font-bold text-sm text-slate-300">Encara no hi ha cap compra registrada amb estos filtres.</p>
+                <p class="text-xs text-slate-500 mt-1">Quan un alumne bescanvie CiberCoins a la Tenda, apareixerà ací i rebràs una finestra emergent d'avís.</p>
+            </td>
+        </tr>
+    ` : list.map(p => {
+        const s = p.student;
+        const ben = p.benefici;
+        const icona = ben ? ben.icona : '🎁';
+        const benNom = ben ? ben.nom : p.benefici_id;
+        return `
+            <tr class="border-b border-slate-800/80 hover:bg-slate-800/40 text-xs transition ${p.estat === 'sol_licitat' ? 'bg-amber-950/15' : ''}">
+                <td class="px-3 py-3 text-slate-400 font-mono text-[11px] whitespace-nowrap">
+                    ${formatPurchaseDate(p.sol_licitat_el)}
+                </td>
+                <td class="px-3 py-3 whitespace-nowrap">
+                    <span class="font-bold text-white block">${s.nomReal || s.alies || 'Alumne'}</span>
+                    <span class="text-[10px] text-slate-400">
+                        ${s.alies ? `<span class="text-blue-300 font-semibold">«${s.alies}»</span> • ` : ''}
+                        <span class="px-1.5 py-0.2 rounded bg-slate-800 text-slate-300 font-bold">1r ${s.grupId ? s.grupId.replace('1', '') : ''} (${s.classeId})</span>
+                    </span>
+                </td>
+                <td class="px-3 py-3">
+                    <div class="flex items-center gap-2">
+                        <span class="text-lg flex-shrink-0">${icona}</span>
+                        <div>
+                            <span class="font-black text-amber-200 block">${benNom}</span>
+                            ${p.notes_alumne ? `<span class="text-[11px] text-cyan-300 italic block">💬 «${p.notes_alumne}»</span>` : ''}
+                        </div>
+                    </div>
+                </td>
+                <td class="px-3 py-3 text-center whitespace-nowrap">
+                    <span class="px-2 py-0.5 rounded-lg bg-amber-950/70 border border-amber-600/50 text-amber-300 font-black">
+                        🪙 ${p.cost_monedes || 1}
+                    </span>
+                </td>
+                <td class="px-3 py-3 text-center whitespace-nowrap">
+                    ${getEstatBadge(p.estat)}
+                </td>
+                <td class="px-3 py-3 text-center whitespace-nowrap">
+                    <div class="flex items-center justify-center gap-1.5">
+                        ${p.estat === 'sol_licitat' ? `
+                            <button type="button" data-purchase-id="${p.id}" data-new-status="aprovat" class="btn-purchase-status px-2.5 py-1 rounded-lg bg-emerald-900/70 hover:bg-emerald-700 text-emerald-200 border border-emerald-600/60 font-bold text-[11px] transition cursor-pointer" title="Aprovar sol·licitud (pendent d'aplicar a classe)">
+                                ✅ Aprovar
+                            </button>
+                        ` : ''}
+                        ${(p.estat === 'sol_licitat' || p.estat === 'aprovat') ? `
+                            <button type="button" data-purchase-id="${p.id}" data-new-status="consumit" class="btn-purchase-status px-2.5 py-1 rounded-lg bg-blue-900/70 hover:bg-blue-700 text-blue-200 border border-blue-600/60 font-bold text-[11px] transition cursor-pointer" title="Marcar com a aplicat/consumit">
+                                🎉 Aplicat
+                            </button>
+                        ` : ''}
+                        ${p.estat !== 'rebutjat' ? `
+                            <button type="button" data-purchase-id="${p.id}" data-new-status="rebutjat" class="btn-purchase-status px-2 py-1 rounded-lg bg-rose-950/70 hover:bg-rose-800 text-rose-300 border border-rose-700/60 font-bold text-[11px] transition cursor-pointer" title="Rebutjar i retornar les CiberCoins a l'alumne">
+                                ↩️ Retornar 🪙
+                            </button>
+                        ` : '<span class="text-[10px] text-slate-500 italic">Monedes retornades</span>'}
+                    </div>
+                </td>
+            </tr>
+        `;
+    }).join('');
+
+    return `
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-800">
+                <div>
+                    <h3 class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+                        <span>🛍️</span> Registre Global de Compres a la Tenda
+                    </h3>
+                    <p class="text-xs text-slate-400 mt-0.5">
+                        Llistat en directe de totes les millores adquirides per l'alumnat amb les seues CiberCoins.
+                    </p>
+                </div>
+                <button type="button" id="btn-refresh-admin-compres" class="px-3.5 py-2 bg-cyan-950/70 hover:bg-cyan-900/70 text-cyan-300 border border-cyan-700/60 font-extrabold text-xs rounded-xl shadow-md transition hover:scale-105 flex items-center gap-1.5 cursor-pointer self-start sm:self-auto">
+                    <span>🔄</span> Actualitzar Compres
+                </button>
+            </div>
+
+            <!-- KPIs -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                <div class="bg-slate-950/70 border border-slate-800 p-3.5 rounded-2xl">
+                    <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 block">Total Compres</span>
+                    <span class="text-xl font-black text-white">${totalCompres}</span>
+                </div>
+                <div class="bg-amber-950/30 border border-amber-800/50 p-3.5 rounded-2xl">
+                    <span class="text-[10px] font-black uppercase tracking-wider text-amber-400 block">🟡 Pendents</span>
+                    <span class="text-xl font-black text-amber-300">${pendentsCount}</span>
+                </div>
+                <div class="bg-emerald-950/30 border border-emerald-800/50 p-3.5 rounded-2xl">
+                    <span class="text-[10px] font-black uppercase tracking-wider text-emerald-400 block">🎉 Aprovades / Aplicades</span>
+                    <span class="text-xl font-black text-emerald-300">${aplicadesCount}</span>
+                </div>
+                <div class="bg-yellow-950/30 border border-yellow-800/40 p-3.5 rounded-2xl">
+                    <span class="text-[10px] font-black uppercase tracking-wider text-yellow-400 block">🪙 CiberCoins Canviades</span>
+                    <span class="text-xl font-black text-yellow-300">${monedesGastades}</span>
+                </div>
+            </div>
+
+            <!-- Filtres -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" data-compres-classe="TOTES_MEUES" class="btn-sel-compres-classe px-3 py-1.5 rounded-xl text-xs font-black transition cursor-pointer ${selectedClasseForCompres === 'TOTES_MEUES' ? 'bg-amber-500 text-slate-950 shadow' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                        👥 Totes les meues classes
+                    </button>
+                    ${teacherClasses.map(c => `
+                        <button type="button" data-compres-classe="${c.id}" class="btn-sel-compres-classe px-3 py-1.5 rounded-xl text-xs font-black transition cursor-pointer ${selectedClasseForCompres === c.id ? 'bg-amber-500 text-slate-950 shadow' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                            🏫 ${c.id}
+                        </button>
+                    `).join('')}
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                    ${[
+                        { id: 'TOTS', lbl: 'Tots els estats' },
+                        { id: 'sol_licitat', lbl: '🟡 Pendents' },
+                        { id: 'aprovat', lbl: '✅ Aprovats' },
+                        { id: 'consumit', lbl: '🎉 Aplicats' },
+                        { id: 'rebutjat', lbl: '❌ Rebutjats' }
+                    ].map(st => `
+                        <button type="button" data-compres-estat="${st.id}" class="btn-sel-compres-estat px-2.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${selectedEstatForCompres === st.id ? 'bg-indigo-600 text-white shadow' : 'bg-slate-800 text-slate-400 hover:text-white'}">
+                            ${st.lbl}
+                        </button>
+                    `).join('')}
+                </div>
+            </div>
+
+            <!-- Taula -->
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-950/80 border-b border-slate-800 text-[11px] font-black uppercase tracking-wider text-slate-400">
+                            <th class="px-3 py-3">Data</th>
+                            <th class="px-3 py-3">Alumne</th>
+                            <th class="px-3 py-3">Millora Adquirida</th>
+                            <th class="px-3 py-3 text-center">Cost</th>
+                            <th class="px-3 py-3 text-center">Estat</th>
+                            <th class="px-3 py-3 text-center">Accions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rowsHtml}
+                    </tbody>
+                </table>
+            </div>
         </div>
     `;
 }
@@ -1167,6 +1441,7 @@ function renderInsigniesTab() {
     const countBlocs = INSIGNIES.filter(b => b.categoria === 'PRO' || b.categoria === 'SUPERAT').length;
     const countActivitats = INSIGNIES.filter(b => b.categoria === 'ACTIVITAT').length;
     const countEspecials = INSIGNIES.filter(b => b.categoria === 'ESPECIAL').length;
+    const countMecanografia = INSIGNIES.filter(b => b.categoria === 'MECANOGRAFIA').length;
     const countKahoots = INSIGNIES.filter(b => b.categoria && b.categoria.startsWith('KAHOOT')).length;
     const countPlati = INSIGNIES.filter(b => b.categoria === 'PLATINUM').length;
     const countPenals = INSIGNIES.filter(b => b.categoria === 'PENALITZACIO').length;
@@ -1178,6 +1453,7 @@ function renderInsigniesTab() {
         if (insigniaFilterCat === 'BLOCS' && b.categoria !== 'PRO' && b.categoria !== 'SUPERAT') return false;
         if (insigniaFilterCat === 'ACTIVITATS' && b.categoria !== 'ACTIVITAT') return false;
         if (insigniaFilterCat === 'ESPECIALS' && b.categoria !== 'ESPECIAL') return false;
+        if (insigniaFilterCat === 'MECANOGRAFIA' && b.categoria !== 'MECANOGRAFIA') return false;
         if (insigniaFilterCat === 'KAHOOT' && (!b.categoria || !b.categoria.startsWith('KAHOOT'))) return false;
         if (insigniaFilterCat === 'PLATINUM' && b.categoria !== 'PLATINUM') return false;
         if (insigniaFilterCat === 'PENALITZACIO' && b.categoria !== 'PENALITZACIO') return false;
@@ -1192,14 +1468,54 @@ function renderInsigniesTab() {
         return true;
     });
 
+    const teacherClasses = state.getTeacherClasses();
+    const teacherClassIds = state.getTeacherClassIds();
+    const allTeacherStudents = state.students.filter(s => teacherClassIds.includes(s.classeId));
+
+    // Filtrar alumnes segons la classe i grup seleccionats a la pestanya d'insígnies
+    let classScopedStudents = selectedClasseForInsignies === 'TOTES_MEUES'
+        ? allTeacherStudents
+        : allTeacherStudents.filter(s => s.classeId === selectedClasseForInsignies);
+
+    const availableGrupsInsignies = [...new Set(classScopedStudents.map(s => s.grupId).filter(Boolean))].sort();
+    if (selectedGrupForInsignies !== 'TOTS' && !availableGrupsInsignies.includes(selectedGrupForInsignies)) {
+        selectedGrupForInsignies = 'TOTS';
+    }
+
+    const teacherStudents = selectedGrupForInsignies === 'TOTS'
+        ? classScopedStudents
+        : classScopedStudents.filter(s => s.grupId === selectedGrupForInsignies);
+
+    const scopeLabel = selectedGrupForInsignies !== 'TOTS'
+        ? `Grup 1r ${selectedGrupForInsignies.replace('1', '')} (${selectedClasseForInsignies})`
+        : (selectedClasseForInsignies === 'TOTES_MEUES' ? 'Totes les meues classes' : `Classe ${selectedClasseForInsignies}`);
+
     const cardsHtml = filtered.map(b => {
         const isActive = !inactiveBadges.includes(b.id);
         const catStyle = CATEGORIES_INSIGNIA[b.categoria] || CATEGORIES_INSIGNIA.ACTIVITAT;
         const icon = catStyle.icon || '🎖️';
         const isPlat = b.categoria === 'PLATINUM';
+        const isPenal = b.categoria === 'PENALITZACIO';
+        const isKahootNonGold = b.categoria && b.categoria.startsWith('KAHOOT') && b.id !== 'KHT_01';
+        const countsForPlati = isActive && !isPlat && !isPenal && !isKahootNonGold;
+
+        const holdersCount = teacherStudents.filter(s => state.getStudentBadges(s.id).includes(b.id)).length;
+
+        let statusFooterText = '';
+        if (!isActive) {
+            statusFooterText = '⚠️ Amagada (exclosa de la Vitrina i del recompte)';
+        } else if (isPenal) {
+            statusFooterText = '📋 Registre de Convivència (no compta per al Platí)';
+        } else if (isPlat) {
+            statusFooterText = '💎 Trofeu final automàtic en assolir tots els mèrits actius';
+        } else if (isKahootNonGold) {
+            statusFooterText = '🏆 Visible a la Vitrina (no obligatòria per al Platí)';
+        } else {
+            statusFooterText = 'Visible a la Vitrina i compta per al Platí';
+        }
 
         return `
-            <div class="relative p-4 rounded-2xl border transition-all duration-300 flex flex-col justify-between ${isActive ? 'bg-slate-900/90 border-slate-700/80 shadow-md' : 'bg-slate-950/60 border-amber-900/40 opacity-75'}">
+            <div data-card-badge-id="${b.id}" class="card-open-badge-holders relative p-4 rounded-2xl border transition-all duration-300 flex flex-col justify-between cursor-pointer hover:border-purple-500/60 ${isActive ? 'bg-slate-900/90 border-slate-700/80 shadow-md' : 'bg-slate-950/60 border-amber-900/40 opacity-75'}" title="Clica per veure els alumnes que tenen esta insígnia">
                 <div>
                     <!-- Capçalera targeta: Imatge + Codi + Categoria + Estat -->
                     <div class="flex items-start justify-between gap-3 mb-3">
@@ -1231,8 +1547,8 @@ function renderInsigniesTab() {
                         </div>
                     </div>
 
-                    <!-- Recompenses i Valors -->
-                    <div class="flex items-center gap-2 mb-2.5 text-xs font-bold">
+                    <!-- Recompenses, Valors i Recompte d'alumnes -->
+                    <div class="flex flex-wrap items-center gap-2 mb-2.5 text-xs font-bold">
                         <span class="px-2 py-0.5 rounded-md ${b.punts > 0 ? 'bg-amber-950/60 border border-amber-600/40 text-amber-300' : (b.punts < 0 ? 'bg-rose-950/60 border border-rose-600/40 text-rose-300' : 'bg-slate-800 text-slate-400')}">
                             ${b.punts > 0 ? `+${b.punts} XP` : (b.punts < 0 ? `${b.punts} XP` : '0 XP')}
                         </span>
@@ -1241,6 +1557,9 @@ function renderInsigniesTab() {
                                 🪙 +${b.monedes} ${b.monedes === 1 ? 'Moneda' : 'Monedes'}
                             </span>
                         ` : ''}
+                        <span class="px-2 py-0.5 rounded-md ${teacherStudents.length > 0 && holdersCount === teacherStudents.length ? 'bg-emerald-950/90 border border-emerald-500/70 text-emerald-300 shadow-sm shadow-emerald-950/50' : (holdersCount > 0 ? 'bg-indigo-950/80 border border-indigo-500/50 text-indigo-200' : 'bg-slate-800/80 border border-slate-700 text-slate-400')} flex items-center gap-1 font-black" title="Alumnes amb esta insígnia dins de ${scopeLabel}">
+                            <span>${teacherStudents.length > 0 && holdersCount === teacherStudents.length ? '✓' : '👥'}</span> ${holdersCount} / ${teacherStudents.length}
+                        </span>
                         ${isPlat ? `
                             <span class="px-2 py-0.5 rounded-md bg-cyan-950 border border-cyan-400/40 text-cyan-300 text-[10px] font-black">
                                 💎 Trofeu 100%
@@ -1256,10 +1575,10 @@ function renderInsigniesTab() {
 
                 <!-- Botó d'acció toggle -->
                 <div class="pt-2 border-t border-slate-800 flex items-center justify-between gap-2 mt-auto">
-                    <span class="text-[10px] ${isActive ? 'text-slate-400' : 'text-amber-400 font-semibold'}">
-                        ${isActive ? 'Visible a la Vitrina i suma al Platí' : '⚠️ Exclosa del recompte total i del Platí'}
+                    <span class="text-[10px] ${!isActive ? 'text-amber-400 font-semibold' : (countsForPlati ? 'text-slate-400' : 'text-slate-500')}">
+                        ${statusFooterText}
                     </span>
-                    <button data-toggle-insignia="${b.id}" class="btn-toggle-insignia px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all ${isActive ? 'bg-slate-800 hover:bg-rose-900/40 text-slate-300 hover:text-rose-200 border border-slate-700 hover:border-rose-500/50' : 'bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400 shadow-md shadow-emerald-950/50'}">
+                    <button type="button" data-toggle-insignia="${b.id}" class="btn-toggle-insignia px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${isActive ? 'bg-slate-800 hover:bg-rose-900/40 text-slate-300 hover:text-rose-200 border border-slate-700 hover:border-rose-500/50' : 'bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400 shadow-md shadow-emerald-950/50'}">
                         ${isActive ? '⚪ Amagar' : '🟢 Activar'}
                     </button>
                 </div>
@@ -1308,7 +1627,7 @@ function renderInsigniesTab() {
                         <div>
                             <span class="text-[11px] font-black uppercase text-emerald-400">Insígnies Actives</span>
                             <div class="text-2xl font-black text-emerald-300">${activesCount}</div>
-                            <span class="text-[10px] text-slate-400">Compten a la Vitrina i al Platí</span>
+                            <span class="text-[10px] text-slate-400">Visibles a la Vitrina de l'alumnat</span>
                         </div>
                     </div>
 
@@ -1323,6 +1642,37 @@ function renderInsigniesTab() {
                         </div>
                     </div>
                 </div>
+            </div>
+
+            <!-- Filtre per Classe i Grup (per veure recomptes i alumnes filtrats) -->
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 bg-slate-900/90 p-3.5 rounded-2xl border border-indigo-500/30">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-[11px] font-black uppercase tracking-wider text-indigo-300 mr-1">🏫 Classe:</span>
+                    ${teacherClasses.map(c => `
+                        <button type="button" data-ins-classe="${c.id}" class="btn-sel-insignies-classe px-3 py-1.5 rounded-xl text-xs font-black transition cursor-pointer ${selectedClasseForInsignies === c.id ? 'bg-indigo-600 text-white shadow' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                            ${c.id}
+                        </button>
+                    `).join('')}
+                    ${teacherClasses.length > 1 ? `
+                        <button type="button" data-ins-classe="TOTES_MEUES" class="btn-sel-insignies-classe px-3 py-1.5 rounded-xl text-xs font-black transition cursor-pointer ${selectedClasseForInsignies === 'TOTES_MEUES' ? 'bg-indigo-600 text-white shadow' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                            👥 Totes
+                        </button>
+                    ` : ''}
+
+                    <span class="hidden sm:inline text-slate-700 mx-1">|</span>
+                    <span class="text-[11px] font-black uppercase tracking-wider text-slate-400 mr-1">Grup:</span>
+                    <button type="button" data-ins-grup="TOTS" class="btn-sel-insignies-grup px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${selectedGrupForInsignies === 'TOTS' ? 'bg-purple-600 text-white' : 'bg-slate-800 text-slate-400 hover:text-white'}">
+                        Tots
+                    </button>
+                    ${availableGrupsInsignies.map(g => `
+                        <button type="button" data-ins-grup="${g}" class="btn-sel-insignies-grup px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${selectedGrupForInsignies === g ? 'bg-purple-600 text-white' : 'bg-slate-800 text-slate-400 hover:text-white'}">
+                            1r ${g.replace('1', '')}
+                        </button>
+                    `).join('')}
+                </div>
+                <span class="text-[11px] text-slate-400 font-semibold whitespace-nowrap">
+                    👥 <strong class="text-indigo-200">${scopeLabel}</strong> (${teacherStudents.length} ${teacherStudents.length === 1 ? 'alumne' : 'alumnes'}) • Clica una insígnia per veure qui la té
+                </span>
             </div>
 
             <!-- Barra de Filtres i Cerca -->
@@ -1343,6 +1693,9 @@ function renderInsigniesTab() {
                     </button>
                     <button data-cat="ESPECIALS" class="btn-filter-insignies-cat px-3 py-1.5 rounded-xl text-xs font-black transition ${insigniaFilterCat === 'ESPECIALS' ? 'bg-purple-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
                         🟣 Especials (${countEspecials})
+                    </button>
+                    <button data-cat="MECANOGRAFIA" class="btn-filter-insignies-cat px-3 py-1.5 rounded-xl text-xs font-black transition ${insigniaFilterCat === 'MECANOGRAFIA' ? 'bg-orange-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                        ⌨️ Mecanografia (${countMecanografia})
                     </button>
                     <button data-cat="KAHOOT" class="btn-filter-insignies-cat px-3 py-1.5 rounded-xl text-xs font-black transition ${insigniaFilterCat === 'KAHOOT' ? 'bg-yellow-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
                         🏆 Kahoots (${countKahoots})
@@ -1390,38 +1743,94 @@ function setupTabEvents() {
         });
     });
 
-    // Control de desbloqueig de nivells de mecanografia
+    // Control de desbloqueig de nivells de mecanografia (respectant la classe seleccionada o totes)
     document.querySelectorAll('.btn-set-meca-level').forEach(btn => {
         btn.addEventListener('click', () => {
             const raw = parseInt(btn.getAttribute('data-meca-set'), 10);
             const lvl = isNaN(raw) ? 0 : raw;
-            state.setMecaMaxUnlockedLevel(lvl);
+            state.setMecaMaxUnlockedLevel(lvl, selectedClasseForControl);
             sound.playSuccess();
             renderAdmin();
         });
     });
 
     document.getElementById('btn-meca-dec')?.addEventListener('click', () => {
-        const cur = state.getMecaMaxUnlockedLevel();
+        const cur = state.getClassMecaMaxLevel(selectedClasseForControl);
         if (cur > 0) {
-            state.setMecaMaxUnlockedLevel(cur - 1);
+            state.setMecaMaxUnlockedLevel(cur - 1, selectedClasseForControl);
             sound.playClick();
             renderAdmin();
         }
     });
 
     document.getElementById('btn-meca-inc')?.addEventListener('click', () => {
-        const cur = state.getMecaMaxUnlockedLevel();
-        if (cur < 15) {
-            state.setMecaMaxUnlockedLevel(cur + 1);
+        const cur = state.getClassMecaMaxLevel(selectedClasseForControl);
+        if (cur < 25) {
+            state.setMecaMaxUnlockedLevel(cur + 1, selectedClasseForControl);
             sound.playSuccess();
             renderAdmin();
         }
     });
 
+    // Interruptor d'obertura/tancament de la Tenda de CiberCoins
+    document.getElementById('btn-toggle-botiga-oberta')?.addEventListener('click', () => {
+        const currentlyOpen = state.isBotigaOberta(selectedClasseForControl);
+        state.setBotigaOberta(!currentlyOpen, selectedClasseForControl);
+        renderAdmin();
+    });
+
+    // Botons d'actualització en directe (Matriu de Tasques, Qualificacions i Compres Tenda)
+    ['btn-refresh-admin-matriu', 'btn-refresh-admin-notes', 'btn-refresh-admin-compres'].forEach(btnId => {
+        const refreshBtn = document.getElementById(btnId);
+        if (refreshBtn) {
+            refreshBtn.addEventListener('click', async () => {
+                sound.playClick();
+                refreshBtn.disabled = true;
+                refreshBtn.innerHTML = '<span>⏳</span> Actualitzant...';
+                await state.refreshStudentsFromCloud(true);
+                sound.playSuccess();
+                renderAdmin();
+            });
+        }
+    });
+
+    // Filtres i accions de la pestanya Compres Tenda
+    document.querySelectorAll('.btn-sel-compres-classe').forEach(btn => {
+        btn.addEventListener('click', () => {
+            selectedClasseForCompres = btn.getAttribute('data-compres-classe');
+            sound.playClick();
+            renderAdmin();
+        });
+    });
+
+    document.querySelectorAll('.btn-sel-compres-estat').forEach(btn => {
+        btn.addEventListener('click', () => {
+            selectedEstatForCompres = btn.getAttribute('data-compres-estat');
+            sound.playClick();
+            renderAdmin();
+        });
+    });
+
+    document.querySelectorAll('.btn-purchase-status').forEach(btn => {
+        btn.addEventListener('click', async () => {
+            const pId = btn.getAttribute('data-purchase-id');
+            const newStatus = btn.getAttribute('data-new-status');
+            if (newStatus === 'rebutjat') {
+                if (!confirm('Vols rebutjar esta sol·licitud i retornar automàticament les CiberCoins a l\'alumne?')) {
+                    return;
+                }
+            }
+            btn.disabled = true;
+            await state.actualitzarEstatBenefici(pId, newStatus);
+            sound.playSuccess();
+            renderAdmin();
+        });
+    });
+
     // Filtres de notes
     document.getElementById('sel-notes-classe')?.addEventListener('change', (e) => {
         selectedClasseForNotes = e.target.value;
+        selectedGrupForNotes = 'TOTS';
         renderAdmin();
     });
 
@@ -1434,6 +1843,7 @@ function setupTabEvents() {
     document.querySelectorAll('.btn-sel-matriu-classe').forEach(btn => {
         btn.addEventListener('click', () => {
             selectedClasseForMatriu = btn.getAttribute('data-matriu-classe');
+            selectedGrupForMatriu = 'TOTS';
             sound.playClick();
             renderAdmin();
         });
@@ -1851,9 +2261,39 @@ function setupTabEvents() {
         });
     });
 
+    // Filtre per classe i grup a la pestanya Catàleg d'Insígnies
+    document.querySelectorAll('.btn-sel-insignies-classe').forEach(btn => {
+        btn.addEventListener('click', () => {
+            selectedClasseForInsignies = btn.getAttribute('data-ins-classe');
+            selectedGrupForInsignies = 'TOTS';
+            sound.playClick();
+            renderAdmin();
+        });
+    });
+
+    document.querySelectorAll('.btn-sel-insignies-grup').forEach(btn => {
+        btn.addEventListener('click', () => {
+            selectedGrupForInsignies = btn.getAttribute('data-ins-grup');
+            sound.playClick();
+            renderAdmin();
+        });
+    });
+
+    // Obrir modal amb tots els alumnes que tenen una insígnia en polsar sobre la seua targeta
+    document.querySelectorAll('.card-open-badge-holders').forEach(card => {
+        card.addEventListener('click', (e) => {
+            if (e.target.closest('.btn-toggle-insignia')) return;
+            const bId = card.getAttribute('data-card-badge-id');
+            if (!bId) return;
+            sound.playClick();
+            openBadgeHoldersModal(bId, selectedClasseForInsignies, 'holders', selectedGrupForInsignies);
+        });
+    });
+
     // Toggle d'estat activa / amagada d'una insígnia
     document.querySelectorAll('.btn-toggle-insignia').forEach(btn => {
-        btn.addEventListener('click', async () => {
+        btn.addEventListener('click', async (e) => {
+            e.stopPropagation();
             const bId = btn.getAttribute('data-toggle-insignia');
             if (!bId) return;
             btn.disabled = true;
@@ -1927,6 +2367,52 @@ export function showManageBadgesModal(studentId) {
     const blocBadges = INSIGNIES.filter(b => b.categoria === 'SUPERAT' || b.categoria === 'PRO');
     const activitatBadges = INSIGNIES.filter(b => b.categoria === 'ACTIVITAT');
     const penaltyBadges = INSIGNIES.filter(b => b.categoria === 'PENALITZACIO');
+    const directPenalties = penaltyBadges.filter(b => b.tipusPenalitzacio !== 'progressiva');
+    const progressivePenalties = penaltyBadges.filter(b => b.tipusPenalitzacio === 'progressiva');
+    const activeForcedLock = state.getActiveForcedPenaltyBadge(student);
+
+    const renderProgressivePenaltyItem = (b) => {
+        const curA = state.getPenaltyWarningsCount(student, b.id);
+        const maxA = b.maxAvisos || 5;
+        const perAvis = b.puntsPerAvis || -10;
+        const isComplete = curA >= maxA;
+        const segmentsHtml = Array.from({ length: maxA }, (_, i) => `
+            <span class="h-2 flex-1 rounded-full ${i < curA ? (isComplete ? 'bg-rose-500 shadow-sm shadow-rose-500/50' : 'bg-amber-400') : 'bg-slate-800 border border-slate-700'}"></span>
+        `).join('');
+
+        return `
+            <div class="p-3 rounded-2xl ${isComplete ? 'bg-rose-950/50 border border-rose-500/70 shadow-md' : (curA > 0 ? 'bg-amber-950/25 border border-amber-700/50' : 'bg-slate-800/60 border border-slate-700/60')} transition-all">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="${b.imatge}" alt="${b.nom}" class="w-10 h-10 rounded-xl object-contain bg-slate-950 border ${isComplete ? 'border-rose-500' : 'border-slate-700'} shadow flex-shrink-0" />
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="text-xs font-black text-white">${b.nom}</span>
+                                <span class="text-[10px] font-black px-1.5 py-0.2 rounded-full bg-rose-950 text-rose-300 border border-rose-700">
+                                    ${perAvis} XP / avís
+                                </span>
+                                <span class="text-[10px] font-black px-1.5 py-0.2 rounded-full ${isComplete ? 'bg-rose-600 text-white' : 'bg-slate-900 text-amber-300 border border-amber-700/50'}">
+                                    ${curA}/${maxA} ${isComplete ? '• INSÍGNIA ACTIVA (14d)' : ''}
+                                </span>
+                            </div>
+                            <p class="text-[10px] text-slate-400 line-clamp-1 mt-0.5">${b.descripcio || ''}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 flex-shrink-0">
+                        <button type="button" data-warn-badge-id="${b.id}" data-warn-delta="-1" ${curA <= 0 ? 'disabled' : ''} class="btn-adjust-warning px-2.5 py-1.5 rounded-xl text-xs font-black transition cursor-pointer ${curA <= 0 ? 'bg-slate-900 text-slate-600 cursor-not-allowed' : 'bg-slate-700 hover:bg-slate-600 text-white'}">
+                            ➖
+                        </button>
+                        <button type="button" data-warn-badge-id="${b.id}" data-warn-delta="1" ${curA >= maxA ? 'disabled' : ''} class="btn-adjust-warning px-3 py-1.5 rounded-xl text-xs font-black transition cursor-pointer ${curA >= maxA ? 'bg-slate-900 text-slate-600 cursor-not-allowed' : 'bg-rose-700 hover:bg-rose-600 text-white shadow'}">
+                            ➕ Avís (${perAvis} XP)
+                        </button>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1 mt-2.5">
+                    ${segmentsHtml}
+                </div>
+            </div>
+        `;
+    };
 
     const renderBadgeItem = (b) => {
         const hasBadge = assignedBadges.includes(b.id);
@@ -2019,8 +2505,31 @@ export function showManageBadgesModal(studentId) {
                         <h4 class="text-xs font-black uppercase tracking-wider text-rose-300 mb-2.5 flex items-center gap-1.5">
                             <span>⚠️</span> Convivència i Incidències d'Aula (-XP)
                         </h4>
+
+                        ${activeForcedLock ? `
+                            <div class="mb-3 p-3 rounded-2xl bg-rose-950/70 border border-rose-500/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                                <div>
+                                    <span class="font-black text-rose-200 block">🔒 Insígnia destacada bloquejada: ${activeForcedLock.badge.nom}</span>
+                                    <span class="text-[11px] text-rose-300/90">${activeForcedLock.textDurada}</span>
+                                </div>
+                                <button type="button" id="btn-unlock-forced-badge" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-black text-[11px] shadow transition cursor-pointer whitespace-nowrap">
+                                    🔓 Desbloquejar destacada
+                                </button>
+                            </div>
+                        ` : ''}
+
+                        <div class="text-[10px] font-black uppercase tracking-wider text-amber-300 mb-1.5">
+                            Progressives per avisos (5/5 = insígnia + bloqueig 14 dies):
+                        </div>
+                        <div class="space-y-2 mb-4">
+                            ${progressivePenalties.map(renderProgressivePenaltyItem).join('')}
+                        </div>
+
+                        <div class="text-[10px] font-black uppercase tracking-wider text-rose-300 mb-1.5">
+                            Directes (1 clic · bloqueig 7 dies, o tot el curs per El Troll):
+                        </div>
                         <div class="space-y-2">
-                            ${penaltyBadges.map(renderBadgeItem).join('')}
+                            ${directPenalties.map(renderBadgeItem).join('')}
                         </div>
                     </div>
                 </div>
@@ -2042,6 +2551,27 @@ export function showManageBadgesModal(studentId) {
 
     document.getElementById('modal-close-badges')?.addEventListener('click', close);
     document.getElementById('btn-done-badges')?.addEventListener('click', close);
+
+    container.querySelectorAll('.btn-adjust-warning').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const bId = btn.getAttribute('data-warn-badge-id');
+            const delta = parseInt(btn.getAttribute('data-warn-delta'), 10) || 1;
+            const res = state.adjustPenaltyWarning(studentId, bId, delta);
+            if (res.ok) {
+                if (delta > 0) sound.playError();
+                else sound.playClick();
+                showManageBadgesModal(studentId);
+            } else {
+                alert(res.error);
+            }
+        });
+    });
+
+    document.getElementById('btn-unlock-forced-badge')?.addEventListener('click', () => {
+        state.unlockForcedPenaltyBadge(studentId);
+        sound.playSuccess();
+        showManageBadgesModal(studentId);
+    });
 
     container.querySelectorAll('.btn-grant-badge').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2359,5 +2889,187 @@ export function showBulkBadgeModal() {
         if (confirm('Segur que vols retirar esta insígnia dels alumnes seleccionats?')) {
             executeBulkSelected(true);
         }
+    });
+}
+
+// Modal per consultar tots els alumnes que han aconseguit (o encara no tenen) una insígnia concreta
+function openBadgeHoldersModal(badgeId, filterClasse = 'TOTES_MEUES', activeSubTab = 'holders', filterGrup = 'TOTS') {
+    const badge = INSIGNIES.find(b => b.id === badgeId);
+    const container = document.getElementById('modal-container');
+    if (!badge || !container) return;
+
+    const teacherClasses = state.getTeacherClasses();
+    const teacherClassIds = state.getTeacherClassIds();
+    const allTeacherStudents = state.students
+        .filter(s => teacherClassIds.includes(s.classeId))
+        .slice()
+        .sort((a, b) => getSortableSurname(a).localeCompare(getSortableSurname(b), 'ca', { sensitivity: 'base' }));
+
+    const classStudents = filterClasse === 'TOTES_MEUES'
+        ? allTeacherStudents
+        : allTeacherStudents.filter(s => s.classeId === filterClasse);
+
+    const availableGrups = [...new Set(classStudents.map(s => s.grupId).filter(Boolean))].sort();
+    const effectiveGrup = (filterGrup !== 'TOTS' && availableGrups.includes(filterGrup)) ? filterGrup : 'TOTS';
+
+    const scopedStudents = effectiveGrup === 'TOTS'
+        ? classStudents
+        : classStudents.filter(s => s.grupId === effectiveGrup);
+
+    const holders = scopedStudents.filter(s => state.getStudentBadges(s.id).includes(badgeId));
+    const missing = scopedStudents.filter(s => !state.getStudentBadges(s.id).includes(badgeId));
+    const displayList = activeSubTab === 'missing' ? missing : holders;
+    const catStyle = CATEGORIES_INSIGNIA[badge.categoria] || CATEGORIES_INSIGNIA.ACTIVITAT;
+
+    const listHtml = displayList.length === 0 ? `
+        <div class="text-center py-10 text-slate-400">
+            <div class="text-3xl mb-2">${activeSubTab === 'missing' ? '🎉' : '🏅'}</div>
+            <p class="text-xs font-bold text-slate-300">
+                ${activeSubTab === 'missing'
+                    ? 'Tots els alumnes d\'esta selecció ja tenen esta insígnia!'
+                    : 'Cap alumne d\'esta selecció ha aconseguit encara esta insígnia.'}
+            </p>
+        </div>
+    ` : displayList.map((s, i) => {
+        const av = AVATARS.find(a => a.id === s.avatar) || AVATARS[0];
+        const isHolder = activeSubTab === 'holders';
+        return `
+            <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-slate-700 transition text-xs">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="text-[11px] font-mono text-slate-500 w-5 text-right flex-shrink-0">${i + 1}.</span>
+                    <span class="text-lg flex-shrink-0">${av.icon}</span>
+                    <div class="min-w-0">
+                        <span class="font-bold text-white block truncate">${s.nomReal || s.alies}</span>
+                        <span class="text-[10px] text-slate-400">
+                            ${s.alies ? `<span class="text-blue-300">«${s.alies}»</span> • ` : ''}
+                            <span class="px-1.5 py-0.2 rounded bg-slate-800 text-slate-300 font-bold">1r ${s.grupId ? s.grupId.replace('1', '') : ''} (${s.classeId})</span>
+                        </span>
+                    </div>
+                </div>
+                <button type="button" data-holder-student-id="${s.id}" data-holder-action="${isHolder ? 'revoke' : 'grant'}" class="btn-holder-toggle-badge px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer flex-shrink-0 ${isHolder ? 'bg-rose-950/70 hover:bg-rose-800 text-rose-300 border border-rose-700/60' : 'bg-emerald-900/70 hover:bg-emerald-700 text-emerald-200 border border-emerald-600/60'}">
+                    ${isHolder ? '✕ Retirar' : '➕ Atorgar'}
+                </button>
+            </div>
+        `;
+    }).join('');
+
+    container.innerHTML = `
+        <div id="modal-badge-holders-backdrop" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm animate-fade-in">
+            <div class="bg-slate-900 border border-purple-500/50 rounded-3xl max-w-2xl w-full p-6 shadow-2xl text-slate-100 max-h-[90vh] flex flex-col">
+                <!-- Capçalera -->
+                <div class="flex items-start justify-between gap-4 pb-4 mb-4 border-b border-slate-800">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-16 h-16 rounded-2xl bg-slate-950 border border-slate-700 p-1.5 flex items-center justify-center flex-shrink-0">
+                            <img src="${badge.imatge}" alt="${badge.nom}" class="w-full h-full object-contain" onerror="this.src='assets/insignies/Ins_Esp_01_Benvingut.jpg'" />
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="font-mono text-[10px] text-slate-400">${badge.id}</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${catStyle.badgePill}">${catStyle.icon || '🎖️'} ${catStyle.nom}</span>
+                                <span class="text-[10px] font-black text-amber-300">${badge.punts > 0 ? `+${badge.punts} XP` : `${badge.punts} XP`}</span>
+                                ${badge.monedes > 0 ? `<span class="text-[10px] font-black text-yellow-300">🪙 +${badge.monedes}</span>` : ''}
+                            </div>
+                            <h3 class="text-lg font-black text-white mt-0.5">${badge.nom}</h3>
+                            <p class="text-[11px] text-slate-400 mt-0.5">${badge.descripcio || ''}</p>
+                        </div>
+                    </div>
+                    <button type="button" id="btn-close-badge-holders" class="text-slate-400 hover:text-white text-xl px-2 py-1 rounded-lg hover:bg-slate-800 transition cursor-pointer">✕</button>
+                </div>
+
+                <!-- Filtre per classe i grup -->
+                <div class="flex flex-col gap-2.5 mb-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            ${teacherClasses.map(c => {
+                                const cCount = allTeacherStudents.filter(s => s.classeId === c.id && state.getStudentBadges(s.id).includes(badgeId)).length;
+                                return `
+                                    <button type="button" data-bh-classe="${c.id}" class="btn-bh-classe px-3 py-1.5 rounded-xl text-xs font-black transition cursor-pointer ${filterClasse === c.id ? 'bg-purple-600 text-white shadow' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                                        🏫 ${c.id} (${cCount})
+                                    </button>
+                                `;
+                            }).join('')}
+                            ${teacherClasses.length > 1 ? `
+                                <button type="button" data-bh-classe="TOTES_MEUES" class="btn-bh-classe px-3 py-1.5 rounded-xl text-xs font-black transition cursor-pointer ${filterClasse === 'TOTES_MEUES' ? 'bg-purple-600 text-white shadow' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                                    👥 Totes (${allTeacherStudents.filter(s => state.getStudentBadges(s.id).includes(badgeId)).length})
+                                </button>
+                            ` : ''}
+                        </div>
+
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" data-bh-tab="holders" class="btn-bh-tab px-3 py-1.5 rounded-xl text-xs font-black transition cursor-pointer ${activeSubTab === 'holders' ? 'bg-emerald-600 text-white shadow' : 'bg-slate-800 text-slate-400 hover:text-white'}">
+                                ✅ La tenen (${holders.length})
+                            </button>
+                            <button type="button" data-bh-tab="missing" class="btn-bh-tab px-3 py-1.5 rounded-xl text-xs font-black transition cursor-pointer ${activeSubTab === 'missing' ? 'bg-amber-600 text-white shadow' : 'bg-slate-800 text-slate-400 hover:text-white'}">
+                                ⏳ Pendents (${missing.length})
+                            </button>
+                        </div>
+                    </div>
+
+                    ${availableGrups.length > 1 ? `
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="text-[10px] font-black uppercase text-slate-400 mr-1">Grup:</span>
+                            <button type="button" data-bh-grup="TOTS" class="btn-bh-grup px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${effectiveGrup === 'TOTS' ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-400 hover:text-white'}">
+                                Tots els grups
+                            </button>
+                            ${availableGrups.map(g => {
+                                const gCount = classStudents.filter(s => s.grupId === g && state.getStudentBadges(s.id).includes(badgeId)).length;
+                                return `
+                                    <button type="button" data-bh-grup="${g}" class="btn-bh-grup px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer ${effectiveGrup === g ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-400 hover:text-white'}">
+                                        1r ${g.replace('1', '')} (${gCount})
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    ` : ''}
+                </div>
+
+                <!-- Llistat d'alumnes -->
+                <div class="space-y-2 overflow-y-auto flex-1 pr-1 custom-scrollbar">
+                    ${listHtml}
+                </div>
+            </div>
+        </div>
+    `;
+
+    const close = () => { container.innerHTML = ''; };
+    document.getElementById('btn-close-badge-holders')?.addEventListener('click', close);
+    document.getElementById('modal-badge-holders-backdrop')?.addEventListener('click', (e) => {
+        if (e.target.id === 'modal-badge-holders-backdrop') close();
+    });
+
+    document.querySelectorAll('.btn-bh-classe').forEach(btn => {
+        btn.addEventListener('click', () => {
+            sound.playClick();
+            openBadgeHoldersModal(badgeId, btn.getAttribute('data-bh-classe'), activeSubTab, 'TOTS');
+        });
+    });
+
+    document.querySelectorAll('.btn-bh-grup').forEach(btn => {
+        btn.addEventListener('click', () => {
+            sound.playClick();
+            openBadgeHoldersModal(badgeId, filterClasse, activeSubTab, btn.getAttribute('data-bh-grup'));
+        });
+    });
+
+    document.querySelectorAll('.btn-bh-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+            sound.playClick();
+            openBadgeHoldersModal(badgeId, filterClasse, btn.getAttribute('data-bh-tab'), effectiveGrup);
+        });
+    });
+
+    document.querySelectorAll('.btn-holder-toggle-badge').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const sId = btn.getAttribute('data-holder-student-id');
+            const action = btn.getAttribute('data-holder-action');
+            const isRevoke = action === 'revoke';
+            if (isRevoke && !confirm(`Vols retirar la insígnia «${badge.nom}» a este alumne?`)) {
+                return;
+            }
+            state.assignBadgeToSelectedStudents(badgeId, [sId], isRevoke);
+            sound.playSuccess();
+            renderAdmin();
+            openBadgeHoldersModal(badgeId, filterClasse, activeSubTab, effectiveGrup);
+        });
     });
 }

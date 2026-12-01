@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="pGlow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#67e8f9" stop-opacity="0.45"/>
+      <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0b1120" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="platMetal" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#e0f2fe"/>
+      <stop offset="70%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="diamondGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#67e8f9"/>
+      <stop offset="75%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <filter id="pBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" fill="#0b1120"/>
+  <rect width="512" height="512" fill="url(#pGlow)"/>
+  <!-- Radiant prismatic halo ring -->
+  <circle cx="256" cy="240" r="176" fill="none" stroke="#67e8f9" stroke-width="3" opacity="0.45" stroke-dasharray="18 10"/>
+  <circle cx="256" cy="240" r="154" fill="none" stroke="#e0f2fe" stroke-width="2" opacity="0.3"/>
+  <!-- Crystalline wings -->
+  <g fill="url(#diamondGrad)" fill-opacity="0.32" stroke="#a5f3fc" stroke-width="3" filter="url(#pBlur)">
+    <polygon points="154,198 44,126 76,204 148,236"/>
+    <polygon points="148,242 56,226 94,284 156,274"/>
+    <polygon points="164,282 96,304 134,334 176,308"/>
+    <polygon points="358,198 468,126 436,204 364,236"/>
+    <polygon points="364,242 456,226 418,284 356,274"/>
+    <polygon points="348,282 416,304 378,334 336,308"/>
+  </g>
+  <!-- Floating crown diamond -->
+  <polygon points="256,54 294,96 256,138 218,96" fill="url(#diamondGrad)" stroke="#ffffff" stroke-width="3.5" filter="url(#pBlur)"/>
+  <polygon points="256,68 278,96 256,124 234,96" fill="#ffffff" opacity="0.65"/>
+  <!-- Trophy handles -->
+  <path d="M174,174 C122,174 122,262 184,268" fill="none" stroke="url(#platMetal)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M338,174 C390,174 390,262 328,268" fill="none" stroke="url(#platMetal)" stroke-width="12" stroke-linecap="round"/>
+  <!-- Platinum chalice body -->
+  <path d="M168,156 H344 L322,278 C312,316 286,336 256,336 C226,336 200,316 190,278 Z"
+        fill="url(#platMetal)" stroke="#ffffff" stroke-width="4" filter="url(#pBlur)"/>
+  <!-- Faceted crystal emblem inside cup -->
+  <polygon points="256,184 294,234 256,288 218,234" fill="url(#diamondGrad)" stroke="#ffffff" stroke-width="3"/>
+  <polygon points="256,184 274,234 256,288" fill="#ffffff" opacity="0.4"/>
+  <!-- Stem & pedestal -->
+  <rect x="236" y="334" width="40" height="58" rx="6" fill="url(#platMetal)" stroke="#cbd5e1" stroke-width="2.5"/>
+  <polygon points="186,392 326,392 346,422 166,422" fill="url(#platMetal)" stroke="#ffffff" stroke-width="3"/>
+  <rect x="150" y="422" width="212" height="24" rx="8" fill="#0f172a" stroke="#67e8f9" stroke-width="4"/>
+  <!-- Starlight sparkles -->
+  <g fill="#ffffff" filter="url(#pBlur)">
+    <polygon points="118,112 124,126 138,132 124,138 118,152 112,138 98,132 112,126"/>
+    <polygon points="394,112 400,126 414,132 400,138 394,152 388,138 374,132 388,126"/>
+    <circle cx="152" cy="364" r="5"/>
+    <circle cx="364" cy="364" r="5"/>
+  </g>
+</svg>

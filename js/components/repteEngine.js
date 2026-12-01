@@ -1130,6 +1130,30 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
             `;
         }
 
+        if (pas === 7) {
+            return `
+                <div class="mt-4 p-4 rounded-2xl bg-slate-950 border border-rose-700/50 shadow-inner space-y-3">
+                    <div class="text-[10px] font-black text-rose-300 uppercase tracking-wider">🛡️ Resum del Reglament de Convivència (sempre visible al peu de la Vitrina):</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px]">
+                        <div class="p-3 rounded-xl bg-amber-950/30 border border-amber-600/40">
+                            <span class="font-black text-amber-300 block mb-1">🟡 Progressives (5 avisos → 14 dies bloqueig)</span>
+                            <ul class="text-slate-300 space-y-0.5 text-[10px]">
+                                <li>• <strong>El Pesat / Fora de Joc / Trencacables:</strong> -10 XP/avís (-50 XP)</li>
+                                <li>• <strong>Mòbilmaníac:</strong> -20 XP/avís (-100 XP)</li>
+                            </ul>
+                        </div>
+                        <div class="p-3 rounded-xl bg-rose-950/40 border border-rose-600/50">
+                            <span class="font-black text-rose-300 block mb-1">🔴 Directes (Aplicació immediata)</span>
+                            <ul class="text-slate-300 space-y-0.5 text-[10px]">
+                                <li>• <strong>Absent / Escapista / El Fotocòpia:</strong> -50 XP (🔒 7 dies)</li>
+                                <li>• <strong>El Troll (falta greu):</strong> -100 XP (🔒 TOT EL CURS)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
         return '';
     };
 
@@ -1149,22 +1173,37 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
         </div>
     `).join('');
 
-    const quizHtml = quiz.map((q, qIdx) => `
+    const tourStudentId = (state.currentStudent && state.currentStudent.id) || 'convidat';
+    const tourDraftKey = `rdr_tour_quiz_${tourStudentId}`;
+    let savedTourAnswers = {};
+    try {
+        savedTourAnswers = JSON.parse(localStorage.getItem(tourDraftKey) || '{}') || {};
+    } catch (e) {
+        savedTourAnswers = {};
+    }
+
+    const quizHtml = quiz.map((q, qIdx) => {
+        const savedOpt = savedTourAnswers[qIdx];
+        return `
         <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800" data-tour-q="${qIdx}">
             <h5 class="text-xs sm:text-sm font-bold text-white mb-3">
                 <span class="text-amber-400 font-black mr-1">${qIdx + 1}.</span> ${q.pregunta}
             </h5>
             <div class="space-y-2">
-                ${q.opcions.map((opt, oIdx) => `
-                    <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/60 cursor-pointer transition select-none">
-                        <input type="radio" name="tour_quiz_${qIdx}" value="${oIdx}" class="mt-0.5 text-blue-500 bg-slate-900 border-slate-700">
+                ${q.opcions.map((opt, oIdx) => {
+                    const isChecked = savedOpt !== undefined && parseInt(savedOpt, 10) === oIdx;
+                    return `
+                    <label data-tour-opt-label="${qIdx}_${oIdx}" class="tour-opt-label flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition select-none ${isChecked ? 'bg-blue-950/60 border-blue-500 ring-1 ring-blue-500/40' : 'bg-slate-800/80 hover:bg-slate-800 border-slate-700/60'}">
+                        <input type="radio" name="tour_quiz_${qIdx}" value="${oIdx}" ${isChecked ? 'checked' : ''} class="mt-0.5 text-blue-500 bg-slate-900 border-slate-700">
                         <span class="text-xs sm:text-sm text-slate-200 font-medium leading-relaxed">${opt.text}</span>
                     </label>
-                `).join('')}
+                `;
+                }).join('')}
             </div>
             <div class="tour-q-feedback hidden mt-2.5 p-2.5 rounded-xl text-xs font-semibold"></div>
         </div>
-    `).join('');
+    `;
+    }).join('');
 
     main.innerHTML = `
         <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 animate-fade-in">
@@ -1198,7 +1237,7 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
 
             <div class="space-y-6 mb-8">
                 <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
-                    <span>🗺️</span> Les 6 Estacions Clau de la Nova Plataforma:
+                    <span>🗺️</span> Les ${passos.length} Estacions Clau de la Nova Plataforma:
                 </h3>
                 ${passosHtml}
             </div>
@@ -1211,10 +1250,11 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                 <p class="text-xs text-blue-300 font-medium mb-5">
                     Respon correctament a les preguntes per a finalitzar el teu bateig digital i guanyar els teus primers <strong>+${currentRepte.punts || 25} XP</strong>!
                 </p>
-                <div class="space-y-4 mb-6">
+                <div class="space-y-4 mb-5">
                     ${quizHtml}
                 </div>
-                <button id="btn-submit-tour" class="w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-lg transition">
+                <div id="tour-submit-summary" class="hidden mb-4 p-3.5 rounded-xl text-xs font-bold"></div>
+                <button type="button" id="btn-submit-tour" class="w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-extrabold text-sm py-3.5 rounded-xl shadow-lg transition cursor-pointer">
                     Verificar i Guanyar +${currentRepte.punts || 25} XP ➔
                 </button>
             </div>
@@ -1339,15 +1379,55 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
 
     initMatchActivity();
 
+    // Guardar respostes del Tour immediatament per a evitar que qualsevol sincronització en segon pla les esborre
+    document.querySelectorAll('input[name^="tour_quiz_"]').forEach(radio => {
+        radio.addEventListener('change', () => {
+            const qIdx = parseInt(radio.name.replace('tour_quiz_', ''), 10);
+            const oIdx = parseInt(radio.value, 10);
+            if (isNaN(qIdx) || isNaN(oIdx)) return;
+            savedTourAnswers[qIdx] = oIdx;
+            try {
+                localStorage.setItem(tourDraftKey, JSON.stringify(savedTourAnswers));
+            } catch (e) {}
+
+            // Ressaltar visualment l'opció triada
+            const qBox = document.querySelector(`[data-tour-q="${qIdx}"]`);
+            if (qBox) {
+                qBox.querySelectorAll('.tour-opt-label').forEach(lbl => {
+                    lbl.classList.remove('bg-blue-950/60', 'border-blue-500', 'ring-1', 'ring-blue-500/40');
+                    lbl.classList.add('bg-slate-800/80', 'border-slate-700/60');
+                });
+                const activeLbl = qBox.querySelector(`[data-tour-opt-label="${qIdx}_${oIdx}"]`);
+                if (activeLbl) {
+                    activeLbl.classList.remove('bg-slate-800/80', 'border-slate-700/60');
+                    activeLbl.classList.add('bg-blue-950/60', 'border-blue-500', 'ring-1', 'ring-blue-500/40');
+                }
+                const fb = qBox.querySelector('.tour-q-feedback');
+                if (fb) fb.classList.add('hidden');
+            }
+            const summaryEl = document.getElementById('tour-submit-summary');
+            if (summaryEl) summaryEl.classList.add('hidden');
+        });
+    });
+
     document.getElementById('btn-submit-tour')?.addEventListener('click', () => {
         let allCorrect = true;
-        let answeredAll = true;
+        let unansweredCount = 0;
+        let correctCount = 0;
+        let firstProblemEl = null;
 
         quiz.forEach((q, qIdx) => {
+            const qBox = document.querySelector(`[data-tour-q="${qIdx}"]`);
             const selected = document.querySelector(`input[name="tour_quiz_${qIdx}"]:checked`);
-            const fb = document.querySelector(`[data-tour-q="${qIdx}"] .tour-q-feedback`);
-            if (!selected) {
-                answeredAll = false;
+            let optIdx = selected ? parseInt(selected.value, 10) : NaN;
+            if (isNaN(optIdx) && savedTourAnswers[qIdx] !== undefined) {
+                optIdx = parseInt(savedTourAnswers[qIdx], 10);
+            }
+            const fb = qBox ? qBox.querySelector('.tour-q-feedback') : null;
+
+            if (isNaN(optIdx)) {
+                unansweredCount++;
+                if (!firstProblemEl) firstProblemEl = qBox;
                 if (fb) {
                     fb.className = 'tour-q-feedback mt-2.5 p-2.5 rounded-xl text-xs font-semibold bg-rose-950/60 border border-rose-700/60 text-rose-300';
                     fb.textContent = '⚠️ Cal seleccionar una resposta!';
@@ -1355,9 +1435,9 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                 }
                 return;
             }
-            const optIdx = parseInt(selected.value, 10);
             const opt = q.opcions[optIdx];
             if (opt && opt.correcta) {
+                correctCount++;
                 if (fb) {
                     fb.className = 'tour-q-feedback mt-2.5 p-2.5 rounded-xl text-xs font-semibold bg-emerald-950/60 border border-emerald-700/60 text-emerald-300';
                     fb.textContent = `✓ Correcte! ${opt.explicacio || ''}`;
@@ -1365,6 +1445,7 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                 }
             } else {
                 allCorrect = false;
+                if (!firstProblemEl) firstProblemEl = qBox;
                 if (fb) {
                     fb.className = 'tour-q-feedback mt-2.5 p-2.5 rounded-xl text-xs font-semibold bg-amber-950/60 border border-amber-700/60 text-amber-300';
                     fb.textContent = `✖ Revisa-ho: ${opt ? opt.explicacio : ''}`;
@@ -1373,15 +1454,25 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
             }
         });
 
-        if (!answeredAll) {
+        const summaryEl = document.getElementById('tour-submit-summary');
+
+        if (unansweredCount > 0) {
             sound.playError();
+            if (summaryEl) {
+                summaryEl.className = 'mb-4 p-3.5 rounded-xl text-xs font-bold bg-rose-950/70 border border-rose-600/70 text-rose-200';
+                summaryEl.textContent = `⚠️ Et falten ${unansweredCount} ${unansweredCount === 1 ? 'pregunta' : 'preguntes'} per respondre. Revisa les marcades en roig!`;
+                summaryEl.classList.remove('hidden');
+            }
+            if (firstProblemEl) firstProblemEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
             return;
         }
 
         if (allCorrect) {
+            try { localStorage.removeItem(tourDraftKey); } catch (e) {}
             sound.playLevelUp();
             state.completeRepte(currentBloc.id, currentRepte.id, currentRepte.punts || 25, { nota: 10, encerts: quiz.length, total: quiz.length });
-            
+            const isEscapeOpen = state.isRepteUnlocked('B1_FINAL');
+
             const container = document.getElementById('modal-container');
             if (container) {
                 container.innerHTML = `
@@ -1396,12 +1487,16 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                                 <span class="text-2xl font-black text-amber-400">+${currentRepte.punts || 25} XP</span>
                             </div>
                             <p class="text-xs text-slate-300 mb-5 leading-relaxed">
-                                Ja coneixes a la perfecció totes les eines de la plataforma. Ara estàs a punt per a l'Escape Room!
+                                ${isEscapeOpen
+                                    ? 'Ja coneixes a la perfecció totes les eines de la plataforma. Ara estàs a punt per a l\'Escape Room!'
+                                    : 'Ja coneixes a la perfecció totes les eines de la plataforma. Torna al Tauler per a consultar les teues medalles i el progrés!'}
                             </p>
                             <div class="space-y-2">
-                                <button id="btn-modal-to-escape" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-extrabold text-xs py-3.5 rounded-xl shadow-lg transition">
-                                    🚀 Anar a l'Escape Room (+50 XP) ➔
-                                </button>
+                                ${isEscapeOpen ? `
+                                    <button id="btn-modal-to-escape" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-extrabold text-xs py-3.5 rounded-xl shadow-lg transition">
+                                        🚀 Anar a l'Escape Room (+50 XP) ➔
+                                    </button>
+                                ` : ''}
                                 <button id="btn-modal-to-dashboard" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs py-2.5 rounded-xl transition">
                                     Tornar al Tauler
                                 </button>
@@ -1420,6 +1515,12 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
             }
         } else {
             sound.playError();
+            if (summaryEl) {
+                summaryEl.className = 'mb-4 p-3.5 rounded-xl text-xs font-bold bg-amber-950/70 border border-amber-600/70 text-amber-200';
+                summaryEl.textContent = `⚠️ Has encertat ${correctCount} de ${quiz.length} preguntes. Revisa les marcades en groc i torna a polsar el botó!`;
+                summaryEl.classList.remove('hidden');
+            }
+            if (firstProblemEl) firstProblemEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
     });
 }

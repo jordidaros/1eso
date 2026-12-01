@@ -14,6 +14,16 @@ export function setupModals() {
     window.addEventListener('open-edit-student-modal', (e) => showEditStudentModal(e.detail?.studentId));
     window.addEventListener('open-bulk-import-modal', (e) => showBulkImportModal(e.detail?.classeId));
     window.addEventListener('check-student-news', (e) => checkAndShowStudentNewsModal(e.detail?.student));
+    window.addEventListener('check-teacher-purchases', () => checkAndShowTeacherPurchaseModal());
+
+    // Comprovació automàtica cada 15 segons de noves compres a la Tenda quan el professor està connectat
+    if (!window._teacherPurchasePollTimer) {
+        window._teacherPurchasePollTimer = setInterval(() => {
+            if (state.isTeacherMode && !state.previewStudent) {
+                state.pollTeacherPurchases();
+            }
+        }, 15000);
+    }
 }
 
 // =========================================================================
@@ -268,7 +278,7 @@ export function showOnboardingModal(student) {
 
     let selectedAvatar = student.avatar || 'robot-1';
 
-    const avatarsHtml = AVATARS.map(a => `
+    const avatarsHtml = AVATARS.filter(a => !a.packId).map(a => `
         <button type="button" data-avatar-id="${a.id}" class="btn-onboard-avatar p-3 rounded-xl bg-slate-800/90 border-2 ${a.id === selectedAvatar ? 'border-amber-400 bg-amber-950/40 ring-2 ring-amber-400/50' : 'border-slate-700 hover:border-slate-500'} flex flex-col items-center gap-1 transition-all">
             <span class="text-2xl">${a.icon}</span>
             <span class="text-[10px] font-bold text-slate-300">${a.nom}</span>
@@ -737,6 +747,11 @@ export function showEditStudentModal(studentId) {
                         </div>
                     </div>
 
+                    <div>
+                        <label class="block text-xs font-bold text-amber-300 uppercase mb-1">👑 Títol Personalitzat VIP (Rànquing • Moderació docent)</label>
+                        <input id="edit-titol-vip" type="text" maxlength="24" value="${(state.getStudentTitolVip(student)?.text || '').replace(/"/g, '&quot;')}" placeholder="Sense títol VIP (deixa buit per a llevar-lo)" class="w-full bg-slate-800 border border-amber-700/50 rounded-xl px-3.5 py-2.5 text-xs font-bold text-amber-200 placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                    </div>
+
                     <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none bg-slate-950/60 p-2.5 rounded-xl border border-slate-800">
                         <input id="edit-reset-onboarding" type="checkbox" class="rounded bg-slate-800 border-slate-600 text-amber-500" />
                         <span>Reiniciar àlies i forçar que l'alumne torne a triar àlies i avatar en el pròxim accés</span>
@@ -785,6 +800,7 @@ export function showEditStudentModal(studentId) {
             grupId: document.getElementById('edit-grup').value,
             password: document.getElementById('edit-password').value,
             monedes: parseInt(document.getElementById('edit-monedes').value, 10) || 0,
+            titolVipText: document.getElementById('edit-titol-vip')?.value ?? '',
             resetOnboarding: document.getElementById('edit-reset-onboarding').checked
         });
         if (res.ok) {
@@ -862,25 +878,145 @@ export function showAvatarModal() {
     const container = document.getElementById('modal-container');
     if (!container || !state.currentStudent) return;
 
-    const avatarsHtml = AVATARS.map(a => `
-        <button data-avatar-id="${a.id}" class="btn-select-avatar p-4 rounded-2xl bg-slate-800/90 border-2 ${state.currentStudent.avatar === a.id ? 'border-amber-400 bg-amber-950/30' : 'border-slate-700 hover:border-blue-400'} flex flex-col items-center gap-1.5 transition-all hover:scale-105">
+    const student = state.currentStudent;
+    const baseAvatars = AVATARS.filter(a => !a.packId);
+    const pack1Avatars = AVATARS.filter(a => a.packId === 'BEN_PACK_AVATARS_1');
+    const hasPack1 = state.hasStudentUnlockedBenefici(student.id, 'BEN_PACK_AVATARS_1');
+    const hasVipTitle = state.hasStudentUnlockedBenefici(student.id, 'BEN_AVATAR_VIP');
+    const currentVip = state.getStudentTitolVip(student);
+    const vipPalette = state.getVipTitlePalette();
+    let selectedVipColor = currentVip?.color || 'amber';
+    let selectedVipIcon = currentVip?.icona || '👑';
+
+    const baseAvatarsHtml = baseAvatars.map(a => `
+        <button data-avatar-id="${a.id}" class="btn-select-avatar p-3 rounded-2xl bg-slate-800/90 border-2 ${student.avatar === a.id ? 'border-amber-400 bg-amber-950/30 ring-2 ring-amber-400/40' : 'border-slate-700 hover:border-blue-400'} flex flex-col items-center gap-1 transition-all hover:scale-105 cursor-pointer">
             <span class="text-3xl">${a.icon}</span>
-            <span class="text-[11px] font-bold text-slate-200">${a.nom}</span>
+            <span class="text-[10px] font-bold text-slate-200">${a.nom}</span>
         </button>
     `).join('');
 
+    const pack1AvatarsHtml = pack1Avatars.map(a => {
+        if (hasPack1) {
+            return `
+                <button data-avatar-id="${a.id}" class="btn-select-avatar p-3 rounded-2xl bg-gradient-to-b from-amber-950/60 to-slate-900 border-2 ${student.avatar === a.id ? 'border-amber-300 ring-2 ring-amber-400/60' : 'border-amber-600/50 hover:border-amber-400'} flex flex-col items-center gap-1 transition-all hover:scale-105 cursor-pointer relative">
+                    <span class="absolute top-1 right-1 text-[9px]">👑</span>
+                    <span class="text-3xl">${a.icon}</span>
+                    <span class="text-[10px] font-bold text-amber-200">${a.nom}</span>
+                </button>
+            `;
+        }
+        return `
+            <button type="button" class="btn-locked-avatar-pack p-3 rounded-2xl bg-slate-950/80 border border-slate-800 opacity-65 hover:opacity-90 hover:border-amber-500/50 flex flex-col items-center gap-1 transition cursor-pointer relative" title="Desbloqueja'l a la Tenda per 1 CiberCoin!">
+                <span class="absolute top-1 right-1 text-[10px]">🔒</span>
+                <span class="text-3xl grayscale">${a.icon}</span>
+                <span class="text-[10px] font-bold text-slate-400">${a.nom}</span>
+            </button>
+        `;
+    }).join('');
+
     container.innerHTML = `
         <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in">
-            <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl relative text-slate-100">
-                <button id="modal-close" class="absolute top-5 right-5 text-slate-400 hover:text-white text-xl">✕</button>
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl relative text-slate-100 max-h-[90vh] overflow-y-auto">
+                <button id="modal-close" class="absolute top-5 right-5 text-slate-400 hover:text-white text-xl cursor-pointer">✕</button>
 
-                <div class="text-center mb-6">
-                    <h2 class="text-xl font-black text-white">Tria el teu Avatar</h2>
-                    <p class="text-xs text-slate-400 mt-1">Este personatge et representarà al rànquing de l'aula</p>
+                <div class="text-center mb-5">
+                    <h2 class="text-xl font-black text-white">Perfil: Avatar i Títol VIP</h2>
+                    <p class="text-xs text-slate-400 mt-1">Personalitza com apareixes al rànquing de l'aula</p>
                 </div>
 
-                <div class="grid grid-cols-4 gap-3 mb-4">
-                    ${avatarsHtml}
+                <div class="text-[11px] font-black uppercase tracking-wider text-slate-400 mb-2">Avatars Bàsics (Gratuïts)</div>
+                <div class="grid grid-cols-4 gap-2.5 mb-5">
+                    ${baseAvatarsHtml}
+                </div>
+
+                <div class="p-4 rounded-2xl bg-amber-950/20 border border-amber-500/30 mb-4">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="text-xs font-black text-amber-300 flex items-center gap-1.5">
+                            <span>🎭</span> Pack de 6 Avatars Exclusius
+                        </span>
+                        ${hasPack1
+                            ? '<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-600/50">✓ Desbloquejat</span>'
+                            : '<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-950 text-amber-300 border border-amber-600/50">🪙 1 CiberCoin a la Tenda</span>'}
+                    </div>
+                    <div class="grid grid-cols-3 gap-2.5">
+                        ${pack1AvatarsHtml}
+                    </div>
+                    ${!hasPack1 ? `
+                        <button type="button" id="btn-avatar-go-tenda" class="w-full mt-3 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-black text-xs shadow transition cursor-pointer">
+                            🛍️ Desbloquejar Pack a la Tenda (1 🪙) ➔
+                        </button>
+                    ` : ''}
+                </div>
+
+                <!-- Títol Personalitzat VIP al Rànquing (BEN_AVATAR_VIP) -->
+                <div class="p-4 rounded-2xl ${hasVipTitle ? 'bg-indigo-950/30 border border-amber-400/50' : 'bg-slate-950/70 border border-slate-800'}">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="text-xs font-black ${hasVipTitle ? 'text-amber-300' : 'text-slate-300'} flex items-center gap-1.5">
+                            <span>👑</span> Títol Personalitzat al Rànquing
+                        </span>
+                        ${hasVipTitle
+                            ? '<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-600/50">✓ Desbloquejat</span>'
+                            : '<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-950 text-amber-300 border border-amber-600/50">🪙 2 CiberCoins a la Tenda</span>'}
+                    </div>
+                    ${hasVipTitle ? `
+                        <div class="space-y-3">
+                            <!-- Vista prèvia en directe -->
+                            <div class="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 flex items-center justify-center gap-2 flex-wrap">
+                                <span class="text-xs font-extrabold text-white">${student.alies || student.nomReal}</span>
+                                <span id="vip-title-live-preview" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-black shadow-sm ${(vipPalette.colors[selectedVipColor] || vipPalette.colors.amber).cls}">
+                                    <span id="vip-preview-icon">${selectedVipIcon}</span>
+                                    <span id="vip-preview-text">${(currentVip?.text || 'El teu Títol VIP').replace(/</g, '&lt;')}</span>
+                                </span>
+                            </div>
+
+                            <div>
+                                <div class="flex items-center justify-between mb-1">
+                                    <label class="text-[10px] font-black uppercase text-slate-400">Etiqueta personalitzada (màx. 24 caràcters)</label>
+                                    <span id="vip-title-char-count" class="text-[10px] font-mono text-slate-500">${(currentVip?.text || '').length}/24</span>
+                                </div>
+                                <input id="input-vip-title-text" type="text" maxlength="24" value="${(currentVip?.text || '').replace(/"/g, '&quot;')}" placeholder="Ex: Mestre del Teclat, CiberPro..." class="w-full bg-slate-900 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs font-bold text-white placeholder-slate-500 focus:outline-none" />
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div>
+                                    <span class="block text-[10px] font-black uppercase text-slate-400 mb-1">Icona</span>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        ${vipPalette.icons.map(ic => `
+                                            <button type="button" data-vip-icon="${ic}" class="btn-vip-icon w-7 h-7 rounded-lg border text-sm flex items-center justify-center transition cursor-pointer ${ic === selectedVipIcon ? 'bg-amber-500/25 border-amber-400 scale-110' : 'bg-slate-900 border-slate-700 hover:border-slate-500'}">${ic}</button>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                                <div>
+                                    <span class="block text-[10px] font-black uppercase text-slate-400 mb-1">Color de l'etiqueta</span>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        ${Object.entries(vipPalette.colors).map(([k, info]) => `
+                                            <button type="button" data-vip-color="${k}" class="btn-vip-color px-2 py-1 rounded-lg border text-[10px] font-black transition cursor-pointer ${info.cls} ${k === selectedVipColor ? 'ring-2 ring-white scale-105' : 'opacity-75 hover:opacity-100'}">${info.nom}</button>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="vip-title-feedback" class="hidden text-[11px] font-bold text-center p-2 rounded-xl"></div>
+
+                            <div class="flex items-center gap-2 pt-1">
+                                <button type="button" id="btn-save-vip-title" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-black text-xs shadow transition cursor-pointer">
+                                    💾 Guardar Títol VIP
+                                </button>
+                                ${currentVip ? `
+                                    <button type="button" id="btn-clear-vip-title" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-rose-900/70 text-slate-300 hover:text-rose-200 border border-slate-700 font-bold text-xs transition cursor-pointer" title="Llevar etiqueta actual">
+                                        🗑️
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    ` : `
+                        <p class="text-[11px] text-slate-400 leading-relaxed mb-3">
+                            Afegeix una etiqueta exclusiva (amb icona i color a triar) just al costat del teu àlies al Podi i al Rànquing de la classe!
+                        </p>
+                        <button type="button" id="btn-vip-title-go-tenda" class="w-full py-2 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-black text-xs shadow transition cursor-pointer">
+                            🛍️ Desbloquejar Títol VIP a la Tenda (2 🪙) ➔
+                        </button>
+                    `}
                 </div>
             </div>
         </div>
@@ -895,6 +1031,89 @@ export function showAvatarModal() {
             closeModal();
         });
     });
+
+    const goTenda = () => {
+        sound.playClick();
+        closeModal();
+        state.setView('tenda');
+    };
+    document.getElementById('btn-avatar-go-tenda')?.addEventListener('click', goTenda);
+    document.getElementById('btn-vip-title-go-tenda')?.addEventListener('click', goTenda);
+    document.querySelectorAll('.btn-locked-avatar-pack').forEach(btn => {
+        btn.addEventListener('click', goTenda);
+    });
+
+    if (hasVipTitle) {
+        const inpText = document.getElementById('input-vip-title-text');
+        const charCount = document.getElementById('vip-title-char-count');
+        const prevPill = document.getElementById('vip-title-live-preview');
+        const prevIcon = document.getElementById('vip-preview-icon');
+        const prevText = document.getElementById('vip-preview-text');
+        const feedbackEl = document.getElementById('vip-title-feedback');
+
+        const refreshVipPreview = () => {
+            const raw = (inpText?.value || '').trim();
+            if (charCount) charCount.textContent = `${(inpText?.value || '').length}/24`;
+            if (prevText) prevText.textContent = raw || 'El teu Títol VIP';
+            if (prevIcon) prevIcon.textContent = selectedVipIcon;
+            if (prevPill) {
+                const cCls = (vipPalette.colors[selectedVipColor] || vipPalette.colors.amber).cls;
+                prevPill.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-black shadow-sm ${cCls}`;
+            }
+        };
+
+        inpText?.addEventListener('input', refreshVipPreview);
+
+        document.querySelectorAll('.btn-vip-icon').forEach(btn => {
+            btn.addEventListener('click', () => {
+                selectedVipIcon = btn.getAttribute('data-vip-icon') || '👑';
+                document.querySelectorAll('.btn-vip-icon').forEach(b => {
+                    const active = b.getAttribute('data-vip-icon') === selectedVipIcon;
+                    b.className = `btn-vip-icon w-7 h-7 rounded-lg border text-sm flex items-center justify-center transition cursor-pointer ${active ? 'bg-amber-500/25 border-amber-400 scale-110' : 'bg-slate-900 border-slate-700 hover:border-slate-500'}`;
+                });
+                sound.playClick();
+                refreshVipPreview();
+            });
+        });
+
+        document.querySelectorAll('.btn-vip-color').forEach(btn => {
+            btn.addEventListener('click', () => {
+                selectedVipColor = btn.getAttribute('data-vip-color') || 'amber';
+                document.querySelectorAll('.btn-vip-color').forEach(b => {
+                    const k = b.getAttribute('data-vip-color');
+                    const active = k === selectedVipColor;
+                    const cls = (vipPalette.colors[k] || vipPalette.colors.amber).cls;
+                    b.className = `btn-vip-color px-2 py-1 rounded-lg border text-[10px] font-black transition cursor-pointer ${cls} ${active ? 'ring-2 ring-white scale-105' : 'opacity-75 hover:opacity-100'}`;
+                });
+                sound.playClick();
+                refreshVipPreview();
+            });
+        });
+
+        document.getElementById('btn-save-vip-title')?.addEventListener('click', () => {
+            const val = (inpText?.value || '').trim();
+            if (!val) {
+                if (feedbackEl) {
+                    feedbackEl.textContent = 'Escriu un text breu per al teu Títol VIP (o polsa 🗑️ per llevar-lo).';
+                    feedbackEl.className = 'text-[11px] font-bold text-center p-2 rounded-xl bg-amber-950/60 border border-amber-600/50 text-amber-300';
+                }
+                sound.playError();
+                return;
+            }
+            const res = state.updateStudentTitolVip(val, selectedVipColor, selectedVipIcon);
+            if (res.ok) {
+                closeModal();
+            } else if (feedbackEl) {
+                feedbackEl.textContent = res.error;
+                feedbackEl.className = 'text-[11px] font-bold text-center p-2 rounded-xl bg-rose-950/60 border border-rose-600/50 text-rose-300';
+            }
+        });
+
+        document.getElementById('btn-clear-vip-title')?.addEventListener('click', () => {
+            state.updateStudentTitolVip('', selectedVipColor, selectedVipIcon);
+            closeModal();
+        });
+    }
 }
 
 function closeModal() {
@@ -1163,6 +1382,14 @@ export function showStudentNewsModal(newsData) {
             return;
         }
 
+        // En mode previsualització/simulació, mai guardar l'estat notificat a l'alumne real ni a Supabase
+        if (state.previewStudent || student.isVirtualDemo) {
+            if (destination) {
+                state.setView(destination);
+            }
+            return;
+        }
+
         try {
             const pts = state.getStudentPoints(student);
             const curLevel = getLevelForXP(pts.total).nivell;
@@ -1209,4 +1436,144 @@ export function checkAndShowStudentNewsModal(student) {
     if (news) {
         showStudentNewsModal(news);
     }
+}
+
+// =========================================================================
+// FINESTRA EMERGENT PER AL PROFESSORAT: NOVES COMPRES A LA TENDA (CIBERCOINS)
+// =========================================================================
+export function checkAndShowTeacherPurchaseModal() {
+    if (!state.isTeacherMode || state.previewStudent || !state.currentTeacher) return;
+
+    const teacherId = state.currentTeacher.id || 'docent';
+    const seenKey = `rdr_teacher_seen_purchases_${teacherId}`;
+    let seenIds = [];
+    try {
+        seenIds = JSON.parse(localStorage.getItem(seenKey) || '[]');
+        if (!Array.isArray(seenIds)) seenIds = [];
+    } catch (e) {
+        seenIds = [];
+    }
+
+    const teacherClassIds = state.getTeacherClassIds();
+    const studentsById = new Map(state.students.map(s => [s.id, s]));
+    const catalegById = new Map((state.beneficisCataleg || []).map(b => [b.id, b]));
+
+    const newPurchases = (state.beneficisAdquirits || [])
+        .filter(p => p.estat === 'sol_licitat' && !seenIds.includes(p.id))
+        .map(p => ({
+            ...p,
+            student: studentsById.get(p.alumne_id) || null,
+            benefici: catalegById.get(p.benefici_id) || null
+        }))
+        .filter(p => p.student && teacherClassIds.includes(p.student.classeId));
+
+    if (newPurchases.length === 0) return;
+
+    const container = document.getElementById('modal-container');
+    if (!container) return;
+    // No interrompre un altre modal obert (com edició d'alumne o mèrits)
+    if (container.innerHTML.trim() !== '' && !document.getElementById('modal-teacher-purchase-alert')) {
+        return;
+    }
+
+    const markSeen = () => {
+        const updated = Array.from(new Set([...seenIds, ...newPurchases.map(p => p.id)]));
+        try {
+            localStorage.setItem(seenKey, JSON.stringify(updated));
+        } catch (e) {}
+    };
+
+    const itemsHtml = newPurchases.slice(0, 5).map(p => {
+        const s = p.student;
+        const ben = p.benefici;
+        const icona = ben ? ben.icona : '🎁';
+        const benNom = ben ? ben.nom : p.benefici_id;
+        return `
+            <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-amber-500/40 flex items-start gap-3 text-left">
+                <div class="w-11 h-11 rounded-xl bg-amber-950/70 border border-amber-500/50 flex items-center justify-center text-2xl flex-shrink-0">
+                    ${icona}
+                </div>
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-black text-white truncate">${s.nomReal || s.alies}</span>
+                        <span class="px-2 py-0.5 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[10px] font-black whitespace-nowrap">
+                            🪙 ${p.cost_monedes || 1}
+                        </span>
+                    </div>
+                    <span class="text-[11px] text-slate-400 block">
+                        ${s.alies ? `«${s.alies}» • ` : ''}1r ${s.grupId ? s.grupId.replace('1', '') : ''} (${s.classeId})
+                    </span>
+                    <span class="text-xs font-extrabold text-amber-300 block mt-1">${benNom}</span>
+                    ${p.notes_alumne ? `<span class="text-[11px] text-cyan-300 italic block mt-0.5">💬 «${p.notes_alumne}»</span>` : ''}
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    const singlePurchase = newPurchases.length === 1 ? newPurchases[0] : null;
+
+    container.innerHTML = `
+        <div id="modal-teacher-purchase-alert" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in">
+            <div class="bg-slate-900 border-2 border-amber-400/80 rounded-3xl max-w-md w-full p-6 shadow-2xl shadow-amber-950/60 text-slate-100">
+                <div class="flex items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-500 to-yellow-400 flex items-center justify-center text-2xl shadow-lg shadow-amber-500/30">
+                            🛍️
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-black uppercase tracking-wider text-amber-400 block">Avís de la Tenda</span>
+                            <h3 class="text-lg font-black text-white leading-tight">
+                                ${newPurchases.length === 1 ? 'Nova compra d\'un alumne!' : `${newPurchases.length} noves compres a la Tenda!`}
+                            </h3>
+                        </div>
+                    </div>
+                    <button type="button" id="btn-close-teacher-purchase-x" class="text-slate-400 hover:text-white text-lg px-2 py-1 rounded-lg hover:bg-slate-800 transition cursor-pointer">✕</button>
+                </div>
+
+                <div class="space-y-2.5 max-h-72 overflow-y-auto mb-5 pr-1">
+                    ${itemsHtml}
+                    ${newPurchases.length > 5 ? `<p class="text-[11px] text-center text-amber-300 font-bold">+ ${newPurchases.length - 5} compres més al llistat complet</p>` : ''}
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <button type="button" id="btn-teacher-purchase-go-list" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-black text-xs shadow-lg transition cursor-pointer">
+                        🛍️ Obrir el Llistat de Compres ➔
+                    </button>
+                    ${singlePurchase ? `
+                        <button type="button" id="btn-teacher-purchase-mark-done" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-extrabold text-xs transition cursor-pointer">
+                            🎉 Marcar com a Aplicat ara mateix
+                        </button>
+                    ` : ''}
+                    <button type="button" id="btn-teacher-purchase-ack" class="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs transition cursor-pointer">
+                        Entés, tancar avís
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+
+    try {
+        sound.playBadge();
+    } catch (e) {}
+
+    const closeOnly = () => {
+        markSeen();
+        container.innerHTML = '';
+    };
+
+    document.getElementById('btn-close-teacher-purchase-x')?.addEventListener('click', closeOnly);
+    document.getElementById('btn-teacher-purchase-ack')?.addEventListener('click', closeOnly);
+    document.getElementById('btn-teacher-purchase-go-list')?.addEventListener('click', () => {
+        markSeen();
+        container.innerHTML = '';
+        sound.playClick();
+        window.dispatchEvent(new CustomEvent('open-admin-tab', { detail: { tab: 'compres' } }));
+    });
+    document.getElementById('btn-teacher-purchase-mark-done')?.addEventListener('click', async () => {
+        if (!singlePurchase) return;
+        markSeen();
+        container.innerHTML = '';
+        await state.actualitzarEstatBenefici(singlePurchase.id, 'consumit');
+        sound.playSuccess();
+    });
 }

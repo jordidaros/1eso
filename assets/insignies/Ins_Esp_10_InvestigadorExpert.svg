@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="eGlow" cx="50%" cy="50%" r="54%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.36"/>
+      <stop offset="58%" stop-color="#7e22ce" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0b1120" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="starMetal" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="45%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="50%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <radialGradient id="core" cx="50%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="65%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#070b14"/>
+    </radialGradient>
+    <filter id="eBlur" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="iGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" fill="#0b1120"/>
+  <rect width="512" height="512" fill="url(#eGlow)"/>
+  <!-- 8-point honorific star outer silhouette -->
+  <polygon points="256,42 308,130 408,104 382,204 470,256 382,308 408,408 308,382 256,470 204,382 104,408 130,308 42,256 130,204 104,104 204,130"
+           fill="none" stroke="#a855f7" stroke-width="6" opacity="0.65" filter="url(#eBlur)"/>
+  <polygon points="256,42 308,130 408,104 382,204 470,256 382,308 408,408 308,382 256,470 204,382 104,408 130,308 42,256 130,204 104,104 204,130"
+           fill="url(#starMetal)" stroke="url(#rimGrad)" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Inner circular obsidian medallion -->
+  <circle cx="256" cy="256" r="144" fill="url(#core)" stroke="url(#rimGrad)" stroke-width="7"/>
+  <circle cx="256" cy="256" r="128" fill="none" stroke="#a855f7" stroke-width="2" stroke-opacity="0.55" stroke-dasharray="10 6"/>
+  <circle cx="256" cy="80" r="10" fill="#facc15" stroke="#ffffff" stroke-width="2.5"/><circle cx="256" cy="432" r="8" fill="#facc15" opacity="0.85"/>
+  <!-- Central icon -->
+  <g filter="url(#iGlow)">
+      <!-- Globe -->
+  <circle cx="242" cy="242" r="68" fill="#1e1b4b" stroke="#fde047" stroke-width="5"/>
+  <ellipse cx="242" cy="242" rx="32" ry="68" fill="none" stroke="#f59e0b" stroke-width="3"/>
+  <line x1="174" y1="242" x2="310" y2="242" stroke="#f59e0b" stroke-width="3"/>
+  <path d="M188,204 Q242,220 296,204 M188,280 Q242,264 296,280" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+  <!-- Magnifying lens + handle -->
+  <circle cx="272" cy="264" r="46" fill="#facc15" fill-opacity="0.22" stroke="#ffffff" stroke-width="6"/>
+  <line x1="306" y1="298" x2="352" y2="344" stroke="#fef08a" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="272" cy="264" r="10" fill="#ffffff"/>
+  </g>
+</svg>

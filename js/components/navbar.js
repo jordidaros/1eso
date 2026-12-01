@@ -40,17 +40,24 @@ export function renderNavbar() {
     const activeView = state.currentView;
 
     let userSection = '';
-    if (student) {
+    if (student && (!isTeacher || state.previewStudent)) {
         const avatarObj = AVATARS.find(a => a.id === student.avatar) || AVATARS[0];
         const lvl = getLevelForXP(student.punts || 0);
         const allBadgesCatalog = [...INSIGNIES, ...NIVELLS.map(n => ({ id: n.codi, nom: n.nom, imatge: n.imatge }))];
-        const destacadaBadge = student.insigniaDestacada ? allBadgesCatalog.find(b => b.id === student.insigniaDestacada) : null;
+        const forcedPenalty = state.getActiveForcedPenaltyBadge(student);
+        const destacadaBadge = forcedPenalty
+            ? forcedPenalty.badge
+            : (student.insigniaDestacada ? allBadgesCatalog.find(b => b.id === student.insigniaDestacada) : null);
+        const isForcedPenaltyShown = !!forcedPenalty;
+
+        const vipTitleObj = state.getStudentTitolVip(student);
 
         userSection = `
             <div class="flex items-center gap-3 bg-slate-900/90 border border-slate-800 px-3 py-1.5 rounded-2xl shadow-inner">
-                <!-- Avatar de l'alumne -->
-                <button id="btn-change-avatar" title="Canvia el teu avatar" class="text-2xl hover:scale-125 transition-transform">
+                <!-- Avatar de l'alumne (i configuració Títol VIP) -->
+                <button id="btn-change-avatar" title="${vipTitleObj ? `Canvia avatar o Títol VIP (${vipTitleObj.icona} ${vipTitleObj.text})` : 'Canvia el teu avatar i Títol VIP'}" class="relative text-2xl hover:scale-125 transition-transform cursor-pointer">
                     ${avatarObj.icon}
+                    ${vipTitleObj ? `<span class="absolute -top-1 -right-1 text-[10px] drop-shadow">${vipTitleObj.icona}</span>` : ''}
                 </button>
 
                 <!-- Insígnia del Nivell actual -->
@@ -61,11 +68,11 @@ export function renderNavbar() {
                     </span>
                 </button>
 
-                <!-- Insígnia Destacada (Visible públicament) -->
+                <!-- Insígnia Destacada (o Sanció Activa Bloquejada) -->
                 ${destacadaBadge ? `
-                    <button id="btn-nav-destacada" class="relative group cursor-pointer" title="Insígnia Destacada: ${destacadaBadge.nom} • Clica per anar a la Vitrina">
-                        <img src="${destacadaBadge.imatge}" alt="${destacadaBadge.nom}" class="w-8 h-8 rounded-xl object-contain border border-amber-400/60 shadow-md bg-slate-900 transition-transform group-hover:scale-110" />
-                        <span class="absolute -top-1 -right-1 text-[9px] drop-shadow">⭐</span>
+                    <button id="btn-nav-destacada" class="relative group cursor-pointer" title="${isForcedPenaltyShown ? `⚠️ Sanció activa: ${destacadaBadge.nom} (${forcedPenalty.textDurada})` : `Insígnia Destacada: ${destacadaBadge.nom} • Clica per anar a la Vitrina`}">
+                        <img src="${destacadaBadge.imatge}" alt="${destacadaBadge.nom}" class="w-8 h-8 rounded-xl object-contain border ${isForcedPenaltyShown ? 'border-rose-500 ring-2 ring-rose-500/50 bg-rose-950' : 'border-amber-400/60 bg-slate-900'} shadow-md transition-transform group-hover:scale-110" />
+                        <span class="absolute -top-1 -right-1 text-[9px] drop-shadow">${isForcedPenaltyShown ? '⚠️' : '⭐'}</span>
                     </button>
                 ` : ''}
 

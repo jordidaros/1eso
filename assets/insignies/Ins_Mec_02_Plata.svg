@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="54%">
+      <stop offset="0%" stop-color="#fed7aa" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#fb923c" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0b1120" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="48%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="innerPlate" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#080d1a"/>
+    </linearGradient>
+    <linearGradient id="neonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fed7aa"/>
+      <stop offset="100%" stop-color="#fb923c"/>
+    </linearGradient>
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" fill="#0b1120"/>
+  <rect width="512" height="512" fill="url(#bgGlow)"/>
+    <polygon points="72,175 34,210 34,302 72,337" fill="#64748b" stroke="#fb923c" stroke-width="3"/>
+  <polygon points="440,175 478,210 478,302 440,337" fill="#64748b" stroke="#fb923c" stroke-width="3"/>
+  <!-- Outer chamfered mechanical keycap silhouette -->
+  <polygon points="122,72 390,72 440,122 440,390 390,440 122,440 72,390 72,122"
+           fill="none" stroke="#fb923c" stroke-width="7" opacity="0.7" filter="url(#glow)"/>
+  <polygon points="122,72 390,72 440,122 440,390 390,440 122,440 72,390 72,122"
+           fill="url(#metal)" stroke="#fed7aa" stroke-width="3.5"/>
+  <!-- 3D keycap bevel facets -->
+  <polygon points="122,72 390,72 362,108 150,108" fill="#ffffff" opacity="0.22"/>
+  <polygon points="440,122 440,390 404,362 404,150" fill="#000000" opacity="0.28"/>
+  <polygon points="122,440 390,440 362,404 150,404" fill="#000000" opacity="0.42"/>
+  <polygon points="72,122 72,390 108,362 108,150" fill="#ffffff" opacity="0.10"/>
+  <!-- Inner sculpted keycap face -->
+  <polygon points="150,108 362,108 404,150 404,362 362,404 150,404 108,362 108,150"
+           fill="url(#innerPlate)" stroke="#f8fafc" stroke-width="2.5" stroke-opacity="0.65"/>
+  <polygon points="160,120 352,120 392,160 392,352 352,392 160,392 120,352 120,160"
+           fill="none" stroke="#fb923c" stroke-width="2" stroke-opacity="0.5"/>
+  <!-- Corner metallic bolts -->
+  <circle cx="144" cy="144" r="5" fill="#f8fafc" opacity="0.7"/>
+  <circle cx="368" cy="144" r="5" fill="#f8fafc" opacity="0.7"/>
+  <circle cx="144" cy="368" r="5" fill="#f8fafc" opacity="0.7"/>
+  <circle cx="368" cy="368" r="5" fill="#f8fafc" opacity="0.7"/>
+  <!-- Central icon -->
+  <g filter="url(#softGlow)">
+      <!-- Diamond mechanical switch stem on top -->
+  <polygon points="256,144 294,182 256,220 218,182" fill="#0f172a" stroke="#fb923c" stroke-width="5"/>
+  <path d="M256,164 V200 M238,182 H274" stroke="#fed7aa" stroke-width="6" stroke-linecap="round"/>
+  <!-- Dual row blank illuminated keys -->
+  <g fill="#1e293b" stroke="#e2e8f0" stroke-width="3.5">
+    <rect x="150" y="242" width="38" height="34" rx="7"/>
+    <rect x="198" y="242" width="38" height="34" rx="7" stroke="#fb923c"/>
+    <rect x="246" y="242" width="38" height="34" rx="7" stroke="#fb923c"/>
+    <rect x="294" y="242" width="38" height="34" rx="7"/>
+    <rect x="342" y="242" width="20" height="34" rx="6"/>
+  </g>
+  <g fill="#1e293b" stroke="#fb923c" stroke-width="3.5">
+    <rect x="166" y="286" width="38" height="34" rx="7"/>
+    <rect x="214" y="286" width="84" height="34" rx="7" fill="#7c2d12"/>
+    <rect x="308" y="286" width="38" height="34" rx="7"/>
+  </g>
+  <path d="M210,342 L256,364 L302,342" fill="none" stroke="#fdba74" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
