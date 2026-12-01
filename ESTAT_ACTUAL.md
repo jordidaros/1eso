@@ -3,7 +3,7 @@
 **Projecte:** Plataforma Web Educativa - *Taller de Relacions Digitals Responsables (1r ESO)*  
 **Centre:** IES Benigasló (Curs 2026-2027)  
 **Professors:** Jordi Daròs i Alfonso  
-**Data d'actualització:** 1 de desembre de 2026 (20:15)
+**Data d'actualització:** 1 de desembre de 2026 (21:41)
 
 ---
 
@@ -211,25 +211,18 @@
 
 ---
 
-## 🚀 Tasques Prioritàries Pendents (Full de Ruta Futur)
+## 🚀 Tasques Pendents (Alineades amb `TODO.md` — 31 completades • 4 pendents)
 
-### 1. Seguretat i Gestió d'Usuaris
-- **Creació i Gestió d'Usuaris:** Eina per a donar d'alta nous estudiants/grups fàcilment.
-- **Mur d'Accés Obligatori (*Login Gate*):** Portada neta d'inici de sessió obligatòria (bloquejar dashboard si no hi ha sessió) i neteja de credencials demo.
+### 1. Prioritari per a deixar la web al 100%
+- **`6.2` Homogeneïtzació completa de les 80 insígnies en estil 3D fosc-neó (`23/80` definitives • `57` pendents en 5 tandes):**
+  - **Ja definitives en 3D (23):** `N1`–`N12` (12), Podi Kahoot `KHT_01`–`KHT_03` (3) i Negatives `EN_01`–`EN_08` (8).
+  - **Tanda 2A (12 — a partir de les `00:05 h`):** `MEC_01`–`MEC_05` (5) + `TROFEU_PLATI` (1) + `ESP_01`–`ESP_06` (6). *(SVG provisional actiu)*
+  - **Tanda 2B (12 — +5 h):** `ESP_07`–`ESP_13` (7) + `B1_R0`, `B1_FINAL`, `B4_P1`, `B4_P2`, `B5_P1` (5). *(SVG provisional actiu)*
+  - **Tanda 3A (12 — +5 h):** Homogeneïtzació de les 12 activitats del Bloc 1 (`B1_A1`–`B1_A12`).
+  - **Tanda 3B (11 — +5 h):** Homogeneïtzació de les 7 activitats del Bloc 2 (`B2_R1`–`B2_R7`) i les 4 del Bloc 3 (`B3_P1`–`B3_P4`).
+  - **Tanda 3C (10 — +5 h):** Homogeneïtzació dels 5 Blocs Superats (`B1_OK`–`B5_OK`) i els 5 Blocs PRO (`B1_PRO`–`B5_PRO`).
 
-### 2. Continguts Pedagògics
-- **Repte 2 del Bloc 2 (Maquinari / Hardware):** Desenvolupar el segon repte seguint l'estructura provada del Repte 1.
-- **Omplir els continguts del Bloc 1 (Identitat Digital):** Desenvolupar les 12 activitats interactives del Bloc 1 per al curs que ve.
-- **Bateria d'Insígnies i Descripcions:** Dissenyar les insígnies gràfiques pendents dels Blocs 4 i 5, i carregar la redacció oficial d'Aules.
-
-### 3. Tauler de l'Alumnat i Gamificació Avançada
-- **Panell de Tasques Pendents:** Vista clara per a cada estudiant per a comprovar d'un sol cop d'ull què té pendent d'entregar a Aules o fer a la web.
-- **Desbloqueig Progressiu de Mecanografia:** Condicionar l'accés als 15 nivells perquè s'òbriguen de manera seqüencial o per fites de velocitat/precisió.
-- **Privilegis Digitals (Monedes/Tokens a Futur):** Sistema per a bescanviar beneficis (dia de Kahoot, jocs educatius...) amb saldo paral·lel sense restar punts d'XP de nivell.
-
-### 4. Operacions Docents i Productivitat
-- **Migració manual d'Aules:** Bolcar les qualificacions i insígnies del primer trimestre a la plataforma.
-- **Remote Controller d'Antigravity:** Funcionament i notificacions al mòbil per a supervisar sessions i alertes de processos finalitzats.
-
-### 5. Criteris Lingüístics (Valencià d'Ús Habitual)
-- **Substitució terminològica a tota la web:** Canviar «lliurar» per «entregar» (i derivats: *entregat*, *entrega*) i «cercar» per «buscar» (i derivats: *busca*, *buscadors*, *buscar a la xarxa*) a tots els components, reptes i qüestionaris.
+### 2. No Prioritari de Moment (Pròximes Fases / Futur)
+- **`5.7` Grup AD (Alfonso) i contrasenya:** Importar alumnat i qualificacions del grup AD quan el docent les facilite, i canviar la contrasenya inicial del compte `alfonso`.
+- **`6.1` Continguts del Bloc 2 (`B2_R2` a `B2_R7`) i Blocs 3, 4 i 5:** Desenvolupar els reptes a mesura que avance el curs (començant per `B2_R2` — Maquinari / Hardware).
+- **`6.4` Continguts interactius del Bloc 1 (Identitat Digital):** Desenvolupar les 12 activitats interactives de cara al curs que ve.

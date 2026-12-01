@@ -9419,7 +9419,7 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
             `;
         }
 
-        if (pas === 7) {
+        if (pasNum === 7) {
             return `
                 <div class="mt-4 p-4 rounded-2xl bg-slate-950 border border-rose-700/50 shadow-inner space-y-3">
                     <div class="text-[10px] font-black text-rose-300 uppercase tracking-wider">🛡️ Resum del Reglament de Convivència (sempre visible al peu de la Vitrina):</div>
@@ -9795,7 +9795,7 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                 `;
                 document.getElementById('btn-modal-to-escape')?.addEventListener('click', () => {
                     container.innerHTML = '';
-                    state.setActiveRepte('B1_FINAL');
+                    state.setView('repte', 'B1_FINAL');
                 });
                 document.getElementById('btn-modal-to-dashboard')?.addEventListener('click', () => {
                     container.innerHTML = '';
