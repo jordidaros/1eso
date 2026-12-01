@@ -1,20 +1,19 @@
 # 📋 Llistat de Tasques Pendents (TODO)
 **Plataforma Interactiva: Taller de Relacions Digitals Responsables (1r d'ESO)**  
 **Centre:** IES Benigasló • **Professors:** Jordi Daròs i Alfonso  
-*Darrera actualització: 1 de desembre de 2026 (20:15)*
+*Darrera actualització: 2 de desembre de 2026 (00:18)*
 
 ---
 
 ## 🎯 Resum Ràpid de Pendents (31 completades • 4 pendents)
 
 ### 🔥 Prioritari per a deixar la web al 100%
-- [ ] **`6.2` Homogeneïtzació completa al 100% de les 80 insígnies en estil 3D fosc-neó (`23/80` definitives • `57` pendents en 5 tandes):**
-  - **✅ Ja definitives en 3D (23):** 12/12 Nivells (`N1`–`N12`), 3/3 Podi Kahoot (`KHT_01`–`KHT_03`) i 8/8 Negatives (`EN_01`–`EN_08`).
-  - **⏳ Tanda 2A (12 — a partir de les `00:05 h`):** 5 Mecanografia (`MEC_01`–`MEC_05`) + Trofeu Platí (`TROFEU_PLATI`) + 6 Especials (`ESP_01`–`ESP_06`). *(Ja tenen SVG provisional)*
-  - **⏳ Tanda 2B (12 — +5 h):** 7 Especials (`ESP_07`–`ESP_13`) + 5 Activitats sense imatge pròpia (`B1_R0`, `B1_FINAL`, `B4_P1`, `B4_P2`, `B5_P1`). *(Ja tenen SVG provisional)*
-  - **⏳ Tanda 3A (12 — +5 h):** Homogeneïtzar les 12 activitats del Bloc 1 (`B1_A1`–`B1_A12`).
-  - **⏳ Tanda 3B (11 — +5 h):** Homogeneïtzar les 7 activitats del Bloc 2 (`B2_R1`–`B2_R7`) + 4 del Bloc 3 (`B3_P1`–`B3_P4`).
-  - **⏳ Tanda 3C (10 — +5 h):** Homogeneïtzar els 5 Blocs Superats (`B1_OK`–`B5_OK`, verd esmeralda) + 5 Blocs PRO (`B1_PRO`–`B5_PRO`, or reial).
+- [ ] **`6.2` Homogeneïtzació completa al 100% de les 80 insígnies en estil 3D fosc-neó (`34/80` definitives • `46` pendents en 4 tandes):**
+  - **✅ Ja definitives en 3D (34):** 12/12 Nivells (`N1`–`N12`), 3/3 Podi Kahoot (`KHT_01`–`KHT_03`), 8/8 Negatives (`EN_01`–`EN_08`), Trofeu Platí (`TROFEU_PLATI`), 4/5 Mecanografia (`MEC_01`–`MEC_04`) i 6/13 Especials (`ESP_01`–`ESP_06`).
+  - **⏳ Pròxima tanda — Tanda 2B + `MEC_05` (13 imatges, a partir de demà / `05:05 h`):** `MEC_05` (*Dit de Llamp*) + 7 Especials (`ESP_07`–`ESP_13`) + 5 Activitats sense imatge pròpia (`B1_R0`, `B1_FINAL`, `B4_P1`, `B4_P2`, `B5_P1`). *(Ja tenen SVG provisional; es pot dividir si el límit és 11–12)*
+  - **⏳ Tanda 3A (12):** Homogeneïtzar les 12 activitats del Bloc 1 (`B1_A1`–`B1_A12`).
+  - **⏳ Tanda 3B (11):** Homogeneïtzar les 7 activitats del Bloc 2 (`B2_R1`–`B2_R7`) + 4 del Bloc 3 (`B3_P1`–`B3_P4`).
+  - **⏳ Tanda 3C (10):** Homogeneïtzar els 5 Blocs Superats (`B1_OK`–`B5_OK`, verd esmeralda) + 5 Blocs PRO (`B1_PRO`–`B5_PRO`, or reial).
 
 ### 📦 No Prioritari de Moment (Pròximes Fases / Futur)
 - [ ] **`5.7` Grup AD (Alfonso) i canvi de contrasenya d'`alfonso`** *(quan el docent facilite el llistat i notes)*.

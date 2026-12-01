@@ -3,13 +3,26 @@
 **Projecte:** Plataforma Web Educativa - *Taller de Relacions Digitals Responsables (1r ESO)*  
 **Centre:** IES Benigasló (Curs 2026-2027)  
 **Professors:** Jordi Daròs i Alfonso  
-**Data d'actualització:** 1 de desembre de 2026 (21:41)
+**Data d'actualització:** 2 de desembre de 2026 (00:18)
 
 ---
 
 ## 📌 Estat Actual de la Plataforma
 
-0. **Actualitzacions recents (1 de desembre de 2026 — Sessió de matí/vesprada):**
+0. **Actualitzacions recents (1–2 de desembre de 2026 — Sessió nocturna):**
+   - **Tanda 2A d'Imatges 3D (11/12 completades → `34/80` definitives!):**
+     - Generats, optimitzats (`512×512` JPG, 39–61 KB) i sincronitzats a Supabase (`insignies_cataleg`): **`TROFEU_PLATI`** (*Trofeu Platí 100%*), **4 de Mecanografia** (`MEC_01`–`MEC_04`: Bronze, Plata, Or i Precisió Quirúrgica) i **6 Especials** (`ESP_01`–`ESP_06`, amb ribet or a `ESP_04` i `ESP_05`), retirant els 11 SVG provisionals antics (`80/80` fitxers verificats, `missing=0`).
+     - Pendent per a la pròxima tanda (reinici de quota a les `05:05 h`): **`MEC_05`** (*Dit de Llamp*) + **Tanda 2B** (`ESP_07`–`ESP_13`, `B1_R0`, `B1_FINAL`, `B4_P1`, `B4_P2`, `B5_P1`).
+   - **Nova Barra Superior de Perfil Compacta amb Desplegable (`navbar.js`):**
+     - Redissenyat el bloc d'alumne a `44 px` d'alt (sense sobreeixir mai dels `64 px` de la barra): píndola independent de `🪙 CiberCoins` + píndola compacta amb **Avatar**, **Emblema real de Nivell (`N1`–`N12`)**, **Medalla Destacada / Sanció**, Àlies+Grup, XP i barra fina d'XP integrada a la vora inferior.
+     - **Botó de so amagat de la barra** per a l'alumnat i integrat dins del **desplegable sòlid del perfil** junt amb el progrés detallat d'XP, accés a la Vitrina, `Avatar / VIP` i `Eixir de la sessió`.
+   - **Tour Virtual (`B1_R0`) actualitzat, pas a pas i amb 14 preguntes:**
+     - Eliminades totes les mencions d'«En construcció / Pròximament» al Gimnàs (ara *«🔒 Tancat de moment»* amb 5 blocs / 25 lliçons) i a la Tenda (ara *«✅ En marxa i operativa — 17 privilegis»*).
+     - Guia reorganitzada en **targetes de punts curts** i **navegació pas a pas** (una estació per pantalla amb pestanyes, comptador de visitades i botó `📋 Veure totes` desbloquejat en acabar).
+     - Test ampliat de 7 a **14 preguntes** (2 per estació, distribució 5/5/4 i etiqueta `📍 Estació X` clicable), **bloquejat fins a visitar les 7 estacions**.
+     - Compilat `js/bundle.js` i actualitzat `index.html?v=20261202_0010`.
+
+0.0. **Actualitzacions prèvies (1 de desembre de 2026 — Sessió de matí/vesprada):**
    - **Categoria Pròpia `⌨️ Mecanografia` + 24 Emblemes Vectorials SVG provisionals (`6.2`):**
      - Separades les 5 insígnies de Mecanografia (`MEC_01`–`MEC_05`) en la seua pròpia categoria (`MECANOGRAFIA`, taronja/àmbar), secció dedicada i filtre a la Vitrina i al Catàleg Docent (igual que Kahoot), sincronitzat a Supabase i comptat al Trofeu Platí.
      - Generats **24 emblemes vectorials SVG 512×512** (estil fosc `#0b1120` + metàl·lic + neó, sense text ni emojis) per a totes les insígnies pendents o duplicades (`MEC_01`–`MEC_05`, `TROFEU_PLATI`, `ESP_01`–`ESP_13`, `B1_R0`, `B1_FINAL`, `B4_P1`, `B4_P2`, `B5_P1`), sincronitzats a Supabase (`80/80` fitxers verificats, `missing=0`) i compilats a `js/bundle.js` (`index.html?v=20261201_1952`).
