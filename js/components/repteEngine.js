@@ -699,29 +699,23 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                             <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-yellow-300 border border-yellow-600/40 text-[11px] font-bold">🪙 Tenda</span>
                         </div>
 
-                        <!-- Zona 3: Perfil compacte amb punts baix de la barra -->
-                        <div class="flex items-center gap-2 p-1.5 rounded-xl bg-indigo-950/60 border border-indigo-500/50" title="Zona 3: El teu perfil, rang, medalla destacada i àlies protegit">
-                            <span class="text-xs p-1 rounded bg-slate-800 text-slate-300" title="Control de So">🔊</span>
-                            <span class="text-xl" title="El teu Avatar">🤖</span>
-                            <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-950 font-black text-amber-400 border border-amber-500 shadow-sm" title="Emblema de Rang N1-N12">👑 N1</span>
-                            <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-950/90 text-amber-300 border border-amber-500/80 font-black flex items-center gap-0.5 shadow-sm" title="Insígnia Destacada Pública">
-                                <span>⭐</span> Destacada
-                            </span>
-                            <div class="text-left min-w-[85px]">
-                                <div class="flex items-center gap-1">
-                                    <span class="text-xs font-black text-white">CiberJoan</span>
-                                    <span class="text-[9px] px-1 rounded bg-blue-900 text-blue-200 font-bold">1B</span>
+                        <!-- Zona 3: Monedes + Píndola compacta desplegable -->
+                        <div class="flex items-center gap-1.5" title="Zona 3: Monedes i píndola compacta del perfil amb desplegable">
+                            <span class="px-2 py-1.5 rounded-xl bg-amber-950/70 border border-amber-500/60 text-amber-300 text-[11px] font-black">🪙 3</span>
+                            <div class="relative overflow-hidden flex items-center gap-1.5 px-2.5 py-1.5 rounded-2xl bg-indigo-950/60 border border-indigo-500/50">
+                                <span class="text-lg leading-none" title="El teu Avatar">🤖</span>
+                                <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-950 font-black text-amber-400 border border-amber-500/70" title="Emblema de Rang N1-N12">👑 N1</span>
+                                <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-950/90 text-amber-300 border border-amber-500/70 font-black" title="Medalla Destacada">⭐</span>
+                                <div class="text-left leading-tight">
+                                    <div class="flex items-center gap-1">
+                                        <span class="text-[11px] font-black text-white">CiberJoan</span>
+                                        <span class="text-[8px] px-1 rounded bg-blue-900 text-blue-200 font-bold">1B</span>
+                                    </div>
+                                    <span class="text-[9px] text-amber-400 font-black block">⚡ 150 XP</span>
                                 </div>
-                                <div class="flex items-center justify-between gap-1">
-                                    <span class="text-[10px] text-amber-400 font-black leading-none">⚡ 150 XP</span>
-                                    <span class="text-[9px] font-black text-amber-300 px-1 rounded bg-amber-950 border border-amber-500/60">🪙 3</span>
-                                </div>
-                                <div class="w-full bg-slate-950 rounded-full h-1 mt-1 border border-slate-700 overflow-hidden">
-                                    <div class="bg-gradient-to-r from-blue-500 to-emerald-400 h-1 w-3/4"></div>
-                                </div>
-                                <span class="text-[8px] text-slate-400 font-medium tracking-tight block mt-0.5">Falten 50 XP per a N2</span>
+                                <span class="text-[10px] text-slate-300 pl-0.5" title="Desplegar perfil, so i eixir">▾</span>
+                                <span class="absolute bottom-0 left-0 right-0 h-[2px] bg-slate-950"><span class="block h-full w-3/4 bg-gradient-to-r from-blue-500 to-emerald-400"></span></span>
                             </div>
-                            <span class="text-[10px] text-slate-400 px-1.5 py-0.5 rounded bg-slate-800 font-semibold">Eixir</span>
                         </div>
                     </div>
 
@@ -905,8 +899,8 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                                     🔒
                                 </div>
                                 <div>
-                                    <span class="text-xs font-bold text-slate-400 block">Velocista de Teclat</span>
-                                    <span class="text-[10px] text-slate-500">Supera 10 nivells de mecanografia</span>
+                                    <span class="text-xs font-bold text-slate-400 block">Mestre del Teclat</span>
+                                    <span class="text-[10px] text-slate-500">Supera les 25 lliçons del Gimnàs (+1 🪙)</span>
                                 </div>
                             </div>
                             <span class="text-[10px] font-bold text-slate-500 py-1">🔒 Bloquejada (Pendent d'assolir)</span>
@@ -920,7 +914,7 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
             return `
                 <div class="mt-4 p-3.5 sm:p-4 rounded-2xl bg-slate-950/80 border border-emerald-500/40 shadow-inner">
                     <div class="flex items-center justify-between text-[11px] font-black uppercase tracking-wider text-emerald-300 mb-2">
-                        <span>🔍 Captura Visual: El Rànquing, el Podi i els Filtres Avançats</span>
+                        <span>🔍 Captura Visual: El Rànquing, el Podi i els Filtres</span>
                         <span class="text-teal-400">Accés: «🏆 Rànquing»</span>
                     </div>
 
@@ -950,20 +944,24 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                                 🔘 Filtres del Rànquing:
                             </span>
                             <div class="flex flex-wrap gap-1.5 mb-2.5">
-                                <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[10px] font-bold">🌍 Global 1r d'ESO</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-bold">🏫 La meua Classe (BCE/FG/AD)</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-bold">👥 El meu Grup (1B, 1C...)</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[10px] font-bold">🏫 La meua Classe (per defecte)</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-bold">👥 El meu Grup (1B, 1F...)</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-bold">🌍 Global 1r d'ESO</span>
                             </div>
 
                             <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 block mb-1">
                                 🔘 Filtres de la Vitrina:
                             </span>
                             <div class="flex flex-wrap gap-1.5">
-                                <span class="px-2 py-0.5 rounded-md bg-purple-900/60 text-purple-200 border border-purple-700 text-[9px] font-bold">Totes</span>
-                                <span class="px-2 py-0.5 rounded-md bg-emerald-900/60 text-emerald-200 border border-emerald-700 text-[9px] font-bold">Meues (18/60)</span>
+                                <span class="px-2 py-0.5 rounded-md bg-blue-900/60 text-blue-200 border border-blue-700 text-[9px] font-bold">Totes</span>
+                                <span class="px-2 py-0.5 rounded-md bg-emerald-900/60 text-emerald-200 border border-emerald-700 text-[9px] font-bold">✓ Meues</span>
+                                <span class="px-2 py-0.5 rounded-md bg-cyan-900/60 text-cyan-200 border border-cyan-700 text-[9px] font-bold">💎 Trofeu Platí</span>
                                 <span class="px-2 py-0.5 rounded-md bg-indigo-900/60 text-indigo-200 border border-indigo-700 text-[9px] font-bold">👑 Nivells N1-N12</span>
-                                <span class="px-2 py-0.5 rounded-md bg-amber-900/60 text-amber-200 border border-amber-700 text-[9px] font-bold">🏆 Blocs i PRO</span>
-                                <span class="px-2 py-0.5 rounded-md bg-blue-900/60 text-blue-200 border border-blue-700 text-[9px] font-bold">💻 Curriculars</span>
+                                <span class="px-2 py-0.5 rounded-md bg-amber-900/60 text-amber-200 border border-amber-700 text-[9px] font-bold">🥇 PRO i Blocs</span>
+                                <span class="px-2 py-0.5 rounded-md bg-sky-900/60 text-sky-200 border border-sky-700 text-[9px] font-bold">🔵 Curriculars</span>
+                                <span class="px-2 py-0.5 rounded-md bg-purple-900/60 text-purple-200 border border-purple-700 text-[9px] font-bold">🟣 Especials</span>
+                                <span class="px-2 py-0.5 rounded-md bg-orange-900/60 text-orange-200 border border-orange-700 text-[9px] font-bold">⌨️ Mecanografia</span>
+                                <span class="px-2 py-0.5 rounded-md bg-yellow-900/60 text-yellow-200 border border-yellow-700 text-[9px] font-bold">🏆 Kahoot</span>
                             </div>
                         </div>
                     </div>
@@ -979,45 +977,42 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                         <span class="text-rose-400 font-bold">Accés: «⌨️ Gimnàs»</span>
                     </div>
 
-                    <!-- Avís de gimnàs en preparació -->
-                    <div class="p-3 rounded-xl bg-amber-950/60 border border-amber-500/70 text-amber-200 text-xs mb-3 flex items-start gap-2.5 text-left shadow-md">
-                        <span class="text-xl shrink-0">🚧</span>
-                        <div>
-                            <strong class="text-white block mb-0.5 uppercase tracking-wide">PRÒXIMAMENT DISPONIBLE:</strong>
-                            El Gimnàs està actualment en fase de preparació i ampliació pel professor. S'obrirà pròximament a mesura que avance el curs!
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3 text-left">
+                        <!-- Estat actual del Gimnàs -->
+                        <div class="p-3 rounded-xl bg-amber-950/50 border border-amber-500/60 text-amber-200 text-xs flex items-start gap-2.5">
+                            <span class="text-lg shrink-0">🔒</span>
+                            <div>
+                                <strong class="text-white block mb-0.5 uppercase tracking-wide text-[11px]">TANCAT DE MOMENT</strong>
+                                El professor obri els 5 blocs (de 5 en 5) al llarg del curs des del panell docent.
+                            </div>
+                        </div>
+
+                        <!-- Norma d'aula estricta -->
+                        <div class="p-3 rounded-xl bg-rose-950/60 border border-rose-600/70 text-rose-200 text-xs flex items-start gap-2.5">
+                            <span class="text-lg shrink-0">⛔</span>
+                            <div>
+                                <strong class="text-rose-300 block mb-0.5 uppercase tracking-wide text-[11px]">NORMA D'OR D'AULA</strong>
+                                Permés <u>NOMÉS quan ja has acabat i entregat</u> la tasca del dia!
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Avís de norma d'aula estricta -->
-                    <div class="p-3 rounded-xl bg-rose-950/60 border border-rose-600/70 text-rose-200 text-xs mb-3 flex items-start gap-2.5 text-left">
-                        <span class="text-xl shrink-0">⛔</span>
-                        <div>
-                            <strong class="text-rose-300 block mb-0.5 uppercase tracking-wide">NORMA D'OR DE L'AULA D'INFORMÀTICA:</strong>
-                            El Gimnàs és una eina d'ampliació pedagògica <u>ÚNICAMENT permesa quan ja has acabat i entregat la tasca de classe</u>. Si no has finalitzat el repte de hui, està prohibit obrir el gimnàs!
-                        </div>
-                    </div>
-
-                    <!-- Mockup de nivells i teclat -->
+                    <!-- Mockup dels 5 blocs i teclat -->
                     <div class="p-3 rounded-2xl bg-slate-900 border border-slate-800 text-left">
-                        <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 block mb-1.5">
-                            ⌨️ Selector dels 15 Nivells (Desbloquejats en blocs de 5 en 5 pel professor):
-                        </span>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="text-[10px] font-black uppercase tracking-wider text-slate-400">
+                                ⌨️ 5 Blocs Progressius (25 Lliçons × 3 fases)
+                            </span>
+                            <span class="text-[10px] font-bold text-amber-300 bg-amber-950/60 border border-amber-700/50 px-2 py-0.5 rounded-lg">
+                                🏆 Inclou Classificació pròpia + 5 Insígnies
+                            </span>
+                        </div>
                         <div class="flex flex-wrap gap-1.5 mb-3">
-                            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-500 border border-slate-800 text-xs font-bold flex items-center gap-1 opacity-70">
-                                🔒 Nivell 1 (Pendent d'obrir)
-                            </span>
-                            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-500 border border-slate-800 text-xs font-bold flex items-center gap-1 opacity-70">
-                                🔒 Nivell 2
-                            </span>
-                            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-500 border border-slate-800 text-xs font-bold flex items-center gap-1 opacity-70">
-                                🔒 Nivell 3
-                            </span>
-                            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-500 border border-slate-800 text-xs font-bold flex items-center gap-1 opacity-70">
-                                🔒 Nivell 4
-                            </span>
-                            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-500 border border-slate-800 text-xs font-bold flex items-center gap-1 opacity-70">
-                                🔒 Nivell 5
-                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-400 border border-slate-800 text-[11px] font-bold">🔒 B1: Fila Guia (1–5)</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-400 border border-slate-800 text-[11px] font-bold">🔒 B2: Superior (6–10)</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-400 border border-slate-800 text-[11px] font-bold">🔒 B3: Inferior (11–15)</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-400 border border-slate-800 text-[11px] font-bold">🔒 B4: Accents/Núm. (16–20)</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-400 border border-slate-800 text-[11px] font-bold">🔒 B5: Reptes TIC (21–25)</span>
                         </div>
 
                         <!-- Mini Teclat visual QWERTY de colors -->
@@ -1041,89 +1036,76 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
             return `
                 <div class="mt-4 p-3.5 sm:p-4 rounded-2xl bg-slate-950/80 border border-yellow-500/40 shadow-inner">
                     <div class="flex items-center justify-between text-[11px] font-black uppercase tracking-wider text-yellow-300 mb-2">
-                        <span>🔍 Captura Visual: Com accedir a la Tenda i utilitzar les CiberCoins</span>
-                        <span class="text-amber-400 font-bold">Nova Secció: «🪙 Tenda»</span>
+                        <span>🔍 Captura Visual: La Tenda i les CiberCoins</span>
+                        <span class="text-emerald-400 font-bold">✅ Ja en marxa!</span>
                     </div>
 
                     <!-- Indicador d'on polsar a la barra superior -->
-                    <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 mb-3 text-left">
-                        <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 block mb-2">
-                            👆 On has de polsar a la Barra Superior per a entrar a la teua Tenda:
+                    <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 mb-3 text-left">
+                        <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 block mb-1.5">
+                            👆 Dos accessos directes a la Barra Superior:
                         </span>
-                        <div class="flex flex-wrap items-center gap-3">
-                            <div class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-950/90 border-2 border-amber-400 text-amber-300 text-xs font-black ring-4 ring-amber-500/30 animate-pulse shadow-md">
-                                <span>🪙</span> Enllaç «🪙 Tenda» al menú central de navegació
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-950/90 border-2 border-amber-400 text-amber-300 text-xs font-black shadow-md">
+                                <span>🪙</span> Enllaç «🪙 Tenda»
                             </div>
-                            <span class="text-xs text-slate-500 font-bold">o també</span>
-                            <div class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-950 border-2 border-yellow-400 text-yellow-300 text-xs font-black ring-4 ring-yellow-500/30 shadow-md">
-                                <span>🪙</span> Sobre el teu Comptador de Monedes al perfil (a la dreta)
+                            <span class="text-xs text-slate-500 font-bold">o</span>
+                            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950 border-2 border-yellow-400 text-yellow-300 text-xs font-black shadow-md">
+                                <span>🪙</span> Comptador de Monedes al perfil
                             </div>
                         </div>
                     </div>
 
-                    <!-- Cartell d'estat de la Tenda -->
-                    <div class="p-3 rounded-xl bg-amber-950/60 border border-amber-500/70 text-amber-200 text-xs mb-3 flex items-start gap-2.5 text-left shadow-md">
-                        <span class="text-xl shrink-0">🚧</span>
+                    <!-- Estat operatiu de la Tenda -->
+                    <div class="p-3 rounded-xl bg-emerald-950/50 border border-emerald-500/60 text-emerald-200 text-xs mb-3 flex items-start gap-2.5 text-left">
+                        <span class="text-lg shrink-0">🛍️</span>
                         <div>
-                            <strong class="text-white block mb-0.5 uppercase tracking-wide">ESTAT ACTUAL: EN CONSTRUCCIÓ I DISSENY</strong>
-                            La Tenda està en preparació pel professorat per a establir les dates i normes dels privilegis. Pots anar acumulant CiberCoins i molt prompte podràs bescanviar-les!
+                            <strong class="text-white block mb-0.5 uppercase tracking-wide text-[11px]">TENDA EN MARXA I OPERATIVA (17 PRIVILEGIS)</strong>
+                            En bescanviar CiberCoins el professor rep l'avís al moment; el Pack d'Avatars i el Títol VIP s'activen a l'instant!
                         </div>
                     </div>
 
-                    <div class="space-y-3 p-3.5 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-yellow-950/40 border border-amber-500/50 text-left">
-                        <div class="flex items-center gap-3">
-                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-400 to-yellow-300 flex items-center justify-center text-2xl shadow-lg shadow-amber-500/40 shrink-0">
-                                🪙
-                            </div>
-                            <div>
-                                <span class="text-xs font-black uppercase tracking-wider text-amber-300 block">Monedes Digitals (CiberCoins)</span>
-                                <p class="text-xs text-slate-200">Saldo paral·lel per a bescanviar beneficis i privilegis cooperatius a l'aula.</p>
-                            </div>
-                        </div>
-
+                    <div class="space-y-3 p-3 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-yellow-950/40 border border-amber-500/50 text-left">
                         <!-- Principi Clau -->
                         <div class="p-2.5 rounded-xl bg-amber-950/70 border border-amber-500/60 text-amber-200 text-xs">
-                            ⚖️ <strong>Principi Inviolable:</strong> Les monedes mai resten punts XP ni fan baixar de nivell o rang. El teu prestigi i veterania (N1 a N12) són permanents!
+                            ⚖️ <strong>Saldo Paral·lel:</strong> Gastar CiberCoins <u>mai resta punts XP ni baixa de rang</u> (N1–N12)!
                         </div>
 
                         <!-- Botiga de Privilegis Mockup -->
                         <div>
                             <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 block mb-1.5">
-                                🛍️ Exemples de la Futura Botiga de Privilegis TIC (Preus reals: 1 o 2 monedes):
+                                🛍️ Exemples del Catàleg Real (1 a 3 CiberCoins):
                             </span>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
-                                    <div class="flex items-center gap-2">
-                                        <span class="text-base">🎵</span>
-                                        <span class="text-xs font-bold text-white">Triar música ambiental de treball</span>
+                                <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2 min-w-0">
+                                        <span class="text-base">🎭</span>
+                                        <span class="text-xs font-bold text-white truncate">Pack de 6 Avatars Exclusius</span>
                                     </div>
-                                    <span class="px-2 py-0.5 rounded-lg bg-amber-950 text-amber-300 font-black text-xs border border-amber-600">🪙 1 moneda</span>
+                                    <span class="px-2 py-0.5 rounded-lg bg-amber-950 text-amber-300 font-black text-xs border border-amber-600 shrink-0">🪙 1</span>
                                 </div>
-                                <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
-                                    <div class="flex items-center gap-2">
-                                        <span class="text-base">👥</span>
-                                        <span class="text-xs font-bold text-white">Triar company en una sessió de pràctiques</span>
+                                <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2 min-w-0">
+                                        <span class="text-base">🤝</span>
+                                        <span class="text-xs font-bold text-white truncate">Escollir parella o equip</span>
                                     </div>
-                                    <span class="px-2 py-0.5 rounded-lg bg-amber-950 text-amber-300 font-black text-xs border border-amber-600">🪙 1 moneda</span>
+                                    <span class="px-2 py-0.5 rounded-lg bg-amber-950 text-amber-300 font-black text-xs border border-amber-600 shrink-0">🪙 1</span>
                                 </div>
-                                <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
-                                    <div class="flex items-center gap-2">
-                                        <span class="text-base">🎮</span>
-                                        <span class="text-xs font-bold text-white">Temps extra de reptes / jocs educatius</span>
+                                <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2 min-w-0">
+                                        <span class="text-base">👑</span>
+                                        <span class="text-xs font-bold text-white truncate">Títol VIP al Rànquing</span>
                                     </div>
-                                    <span class="px-2 py-0.5 rounded-lg bg-amber-950 text-amber-300 font-black text-xs border border-amber-600">🪙 2 monedes</span>
+                                    <span class="px-2 py-0.5 rounded-lg bg-amber-950 text-amber-300 font-black text-xs border border-amber-600 shrink-0">🪙 2</span>
                                 </div>
-                                <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
-                                    <div class="flex items-center gap-2">
-                                        <span class="text-base">🏆</span>
-                                        <span class="text-xs font-bold text-white">Proposar una partida especial de Kahoot</span>
+                                <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2 min-w-0">
+                                        <span class="text-base">📈</span>
+                                        <span class="text-xs font-bold text-white truncate">+1 punt en una pràctica</span>
                                     </div>
-                                    <span class="px-2 py-0.5 rounded-lg bg-amber-950 text-amber-300 font-black text-xs border border-amber-600">🪙 2 monedes</span>
+                                    <span class="px-2 py-0.5 rounded-lg bg-amber-950 text-amber-300 font-black text-xs border border-amber-600 shrink-0">🪙 3</span>
                                 </div>
                             </div>
-                            <p class="text-[10px] text-amber-300/80 mt-2 text-center">
-                                ⭐ Les monedes són poques i preuades. S'aconsegueixen d'una en una (Blocs PRO, Kahoot Or, 3 últims nivells N10-N12, reptes especials i Trofeu Platí) i els beneficis costen 1 o 2!
-                            </p>
                         </div>
                     </div>
                 </div>
@@ -1157,24 +1139,94 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
         return '';
     };
 
-    const passosHtml = passos.map(p => `
-        <div class="p-5 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-md">
-            <div class="flex items-start gap-4">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr ${p.color} text-2xl flex items-center justify-center shrink-0 shadow-lg">
+    const renderStepBody = (p) => {
+        if (Array.isArray(p.punts) && p.punts.length > 0) {
+            return `
+                ${p.resum ? `<p class="text-xs sm:text-sm text-slate-300 font-medium mb-3">${p.resum}</p>` : ''}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${p.punts.map(pt => `
+                        <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-950/70 border border-slate-800/90">
+                            <span class="text-base shrink-0 leading-tight mt-0.5">${pt.icon || '•'}</span>
+                            <div class="text-xs text-slate-300 leading-snug">
+                                <strong class="text-white">${pt.clau}:</strong> ${pt.text}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+        return `<p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${p.desc || ''}</p>`;
+    };
+
+    const stationTabsHtml = passos.map((p, idx) => `
+        <button type="button" data-tour-tab="${p.pas}" class="tour-step-tab flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer whitespace-nowrap ${idx === 0 ? 'bg-blue-600 text-white border-blue-400 shadow-md' : 'bg-slate-900/90 text-slate-300 border-slate-800 hover:border-slate-600'}">
+            <span class="tour-tab-check text-[10px] font-black">${idx === 0 ? '●' : p.pas}</span>
+            <span>${p.icon}</span>
+            <span>${p.titolCurta || `Estació ${p.pas}`}</span>
+        </button>
+    `).join('');
+
+    const passosHtml = passos.map((p, idx) => `
+        <div class="tour-station-card p-5 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-md ${idx === 0 ? '' : 'hidden'}" data-tour-station="${p.pas}">
+            <div class="flex items-start gap-3.5 mb-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr ${p.color} text-2xl flex items-center justify-center shrink-0 shadow-lg">
                     ${p.icon}
                 </div>
                 <div class="flex-1 min-w-0">
-                    <span class="text-[11px] font-black uppercase tracking-wider text-slate-400 block mb-1">Estació ${p.pas}</span>
-                    <h4 class="text-base sm:text-lg font-bold text-white mb-1.5 leading-snug">${p.titol}</h4>
-                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${p.desc}</p>
+                    <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 block">Estació ${p.pas} de ${passos.length}</span>
+                    <h4 class="text-base sm:text-lg font-black text-white leading-snug">${p.titol}</h4>
                 </div>
             </div>
+            ${renderStepBody(p)}
             ${renderVisualMockupForStep(p.pas)}
+            <div class="tour-station-footer mt-4 pt-3.5 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                <button type="button" data-tour-nav="prev" class="btn-tour-step-nav px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${idx === 0 ? 'invisible pointer-events-none' : 'bg-slate-800/80 hover:bg-slate-700 text-slate-200 border-slate-700'}">
+                    ⬅️ Anterior
+                </button>
+                <span class="text-[11px] font-bold text-slate-400">${p.pas} / ${passos.length}</span>
+                ${idx < passos.length - 1 ? `
+                    <button type="button" data-tour-nav="next" class="btn-tour-step-nav px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-md transition cursor-pointer">
+                        Estació ${p.pas + 1}: ${passos[idx + 1].titolCurta || 'Següent'} ➔
+                    </button>
+                ` : `
+                    <button type="button" id="btn-tour-go-quiz" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white shadow-md transition cursor-pointer">
+                        ⚡ Anar al Test Final ↓
+                    </button>
+                `}
+            </div>
         </div>
     `).join('');
 
     const tourStudentId = (state.currentStudent && state.currentStudent.id) || 'convidat';
-    const tourDraftKey = `rdr_tour_quiz_${tourStudentId}`;
+    const tourDraftKey = `rdr_tour_quiz_v2_${tourStudentId}`;
+    const tourVisitedKey = `rdr_tour_visited_${tourStudentId}`;
+    const isDirectTeacherTour = state.isTeacherMode && !state.previewStudent;
+    const isPreviewSimTour = state.isPreviewSimulation ? state.isPreviewSimulation() : false;
+
+    const visitedTourSteps = new Set([1]);
+    if (isCompleted || isDirectTeacherTour) {
+        passos.forEach(p => visitedTourSteps.add(p.pas));
+    } else if (!isPreviewSimTour) {
+        try {
+            const savedVisited = JSON.parse(localStorage.getItem(tourVisitedKey) || '[]');
+            if (Array.isArray(savedVisited)) {
+                savedVisited.forEach(n => {
+                    const num = parseInt(n, 10);
+                    if (!isNaN(num) && num >= 1 && num <= passos.length) visitedTourSteps.add(num);
+                });
+            }
+        } catch (e) {}
+    }
+
+    const saveVisitedSteps = () => {
+        if (isPreviewSimTour) return;
+        try {
+            localStorage.setItem(tourVisitedKey, JSON.stringify([...visitedTourSteps]));
+        } catch (e) {}
+    };
+
+    const isQuizUnlockedInitial = visitedTourSteps.size >= passos.length;
+
     let savedTourAnswers = {};
     try {
         savedTourAnswers = JSON.parse(localStorage.getItem(tourDraftKey) || '{}') || {};
@@ -1182,13 +1234,25 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
         savedTourAnswers = {};
     }
 
+    const initialAnsweredCount = Object.keys(savedTourAnswers).filter(k => {
+        const idx = parseInt(k, 10);
+        return !isNaN(idx) && idx >= 0 && idx < quiz.length;
+    }).length;
+
     const quizHtml = quiz.map((q, qIdx) => {
         const savedOpt = savedTourAnswers[qIdx];
         return `
-        <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800" data-tour-q="${qIdx}">
-            <h5 class="text-xs sm:text-sm font-bold text-white mb-3">
-                <span class="text-amber-400 font-black mr-1">${qIdx + 1}.</span> ${q.pregunta}
-            </h5>
+        <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/80 border border-slate-800" data-tour-q="${qIdx}">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <h5 class="text-xs sm:text-sm font-bold text-white leading-snug flex-1 min-w-[200px]">
+                    <span class="text-amber-400 font-black mr-1">${qIdx + 1}.</span> ${q.pregunta}
+                </h5>
+                ${q.estacio ? `
+                    <button type="button" data-jump-station="${q.estacio}" class="btn-jump-station text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 hover:bg-blue-950 text-slate-300 hover:text-blue-300 border border-slate-700 hover:border-blue-500/60 transition cursor-pointer shrink-0" title="Consultar Estació ${q.estacio} a la guia">
+                        📍 ${q.etiqueta || `Estació ${q.estacio}`}
+                    </button>
+                ` : ''}
+            </div>
             <div class="space-y-2">
                 ${q.opcions.map((opt, oIdx) => {
                     const isChecked = savedOpt !== undefined && parseInt(savedOpt, 10) === oIdx;
@@ -1223,7 +1287,7 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                 </div>
             </div>
 
-            <div class="bg-gradient-to-r from-blue-950/80 via-slate-900 to-indigo-950/70 border border-blue-500/40 rounded-3xl p-6 sm:p-8 mb-8 shadow-xl">
+            <div class="bg-gradient-to-r from-blue-950/80 via-slate-900 to-indigo-950/70 border border-blue-500/40 rounded-3xl p-6 sm:p-7 mb-6 shadow-xl">
                 <div class="flex items-center gap-3 text-xs font-black text-blue-400 uppercase tracking-widest mb-2">
                     <span>${currentBloc.icon}</span> ${currentBloc.titol} • Repte Inicial
                 </div>
@@ -1235,20 +1299,65 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                 </p>
             </div>
 
-            <div class="space-y-6 mb-8">
-                <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
-                    <span>🗺️</span> Les ${passos.length} Estacions Clau de la Nova Plataforma:
-                </h3>
-                ${passosHtml}
+            <div id="tour-guide-section" class="space-y-4 mb-8">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+                        <span>🗺️</span> Guia Ràpida (${passos.length} Estacions)
+                    </h3>
+                    <div class="flex items-center gap-2">
+                        <span id="tour-visited-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-lg border ${isQuizUnlockedInitial ? 'bg-emerald-950/70 border-emerald-500/50 text-emerald-300' : 'bg-slate-900 border-slate-800 text-slate-300'}">
+                            ${isQuizUnlockedInitial ? '✓ ' : ''}${visitedTourSteps.size} / ${passos.length} visitades
+                        </span>
+                        <button type="button" id="btn-toggle-tour-all" class="${isQuizUnlockedInitial ? '' : 'hidden '}text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+                            📋 Veure totes
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Barra de pestanyes de les 7 estacions -->
+                <div id="tour-tabs-bar" class="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-thin">
+                    ${stationTabsHtml}
+                </div>
+
+                <div class="space-y-5">
+                    ${passosHtml}
+                </div>
             </div>
 
-            <div class="rounded-3xl bg-slate-900/90 border border-blue-500/40 p-6 sm:p-7 shadow-xl mb-8">
-                <div class="flex items-center gap-2.5 mb-2">
-                    <span class="text-2xl">⚡</span>
-                    <h3 class="text-base sm:text-lg font-black text-white">Comprovació Ràpida del Tour</h3>
+            <!-- Avís de bloqueig del Test fins a visitar les 7 estacions -->
+            <div id="tour-quiz-locked" class="${isQuizUnlockedInitial ? 'hidden ' : ''}rounded-3xl bg-slate-900/85 border-2 border-dashed border-slate-700 p-6 sm:p-7 text-center shadow-lg mb-8">
+                <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-slate-950 border border-slate-700 flex items-center justify-center text-3xl shadow-inner">
+                    🔒
+                </div>
+                <h3 class="text-base sm:text-lg font-black text-white mb-1">
+                    Test Final Bloquejat (${quiz.length} Preguntes)
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto mb-4">
+                    Recorre les <strong class="text-slate-200">${passos.length} estacions de la guia</strong> per desbloquejar automàticament el test i guanyar <strong class="text-amber-400">+${currentRepte.punts || 25} XP</strong>!
+                </p>
+                <div class="max-w-sm mx-auto mb-3">
+                    <div class="w-full bg-slate-950 rounded-full h-2 border border-slate-800 overflow-hidden">
+                        <div id="tour-lock-bar" class="bg-gradient-to-r from-blue-500 via-indigo-400 to-emerald-400 h-2 rounded-full transition-all duration-300" style="width: ${Math.round((visitedTourSteps.size / passos.length) * 100)}%"></div>
+                    </div>
+                    <span id="tour-lock-progress-text" class="text-[11px] font-bold text-blue-300 block mt-1.5">
+                        Has visitat ${visitedTourSteps.size} de ${passos.length} estacions
+                    </span>
+                </div>
+                <div id="tour-missing-stations" class="flex flex-wrap items-center justify-center gap-1.5 mt-3"></div>
+            </div>
+
+            <div id="tour-quiz-section" class="${isQuizUnlockedInitial ? '' : 'hidden '}rounded-3xl bg-slate-900/90 border border-blue-500/40 p-5 sm:p-7 shadow-xl mb-8 animate-fade-in">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-2xl">⚡</span>
+                        <h3 class="text-base sm:text-lg font-black text-white">Test Complet de la Plataforma (${quiz.length} Preguntes)</h3>
+                    </div>
+                    <span id="tour-answered-counter" class="text-xs font-black px-3 py-1 rounded-full bg-blue-950/80 border border-blue-500/50 text-blue-300">
+                        ${initialAnsweredCount} / ${quiz.length} respostes
+                    </span>
                 </div>
                 <p class="text-xs text-blue-300 font-medium mb-5">
-                    Respon correctament a les preguntes per a finalitzar el teu bateig digital i guanyar els teus primers <strong>+${currentRepte.punts || 25} XP</strong>!
+                    Demostra que coneixes tots els racons de la web per guanyar <strong>+${currentRepte.punts || 25} XP</strong>. Si dubtes en alguna pregunta, clica la seua etiqueta 📍 per consultar l'estació!
                 </p>
                 <div class="space-y-4 mb-5">
                     ${quizHtml}
@@ -1266,6 +1375,193 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
         state.goBack();
     });
 
+    // Navegació interactiva pas a pas per les 7 estacions (el test es desbloqueja en visitar les 7)
+    let activeTourStep = 1;
+    let showAllTourSteps = false;
+    let quizUnlockedNow = isQuizUnlockedInitial;
+
+    const getFirstMissingStation = () => {
+        for (const p of passos) {
+            if (!visitedTourSteps.has(p.pas)) return p;
+        }
+        return null;
+    };
+
+    const updateTourGuideUI = (scrollToGuide = false) => {
+        const cards = main.querySelectorAll('.tour-station-card');
+        const tabs = main.querySelectorAll('.tour-step-tab');
+        const toggleBtn = document.getElementById('btn-toggle-tour-all');
+        const visitedBadge = document.getElementById('tour-visited-badge');
+        const quizLockedEl = document.getElementById('tour-quiz-locked');
+        const quizSectionEl = document.getElementById('tour-quiz-section');
+        const lockBarEl = document.getElementById('tour-lock-bar');
+        const lockTextEl = document.getElementById('tour-lock-progress-text');
+        const missingWrapEl = document.getElementById('tour-missing-stations');
+        const goQuizBtn = document.getElementById('btn-tour-go-quiz');
+
+        saveVisitedSteps();
+
+        const allVisited = visitedTourSteps.size >= passos.length;
+        if (allVisited && !quizUnlockedNow) {
+            quizUnlockedNow = true;
+            sound.playSuccess();
+        }
+
+        cards.forEach(card => {
+            const stNum = parseInt(card.getAttribute('data-tour-station'), 10);
+            const footer = card.querySelector('.tour-station-footer');
+            if (showAllTourSteps && allVisited) {
+                card.classList.remove('hidden');
+                if (footer) footer.classList.add('hidden');
+            } else {
+                if (stNum === activeTourStep) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+                if (footer) footer.classList.remove('hidden');
+            }
+        });
+
+        tabs.forEach(tab => {
+            const stNum = parseInt(tab.getAttribute('data-tour-tab'), 10);
+            const isAct = !(showAllTourSteps && allVisited) && stNum === activeTourStep;
+            const isVis = visitedTourSteps.has(stNum);
+            const chk = tab.querySelector('.tour-tab-check');
+
+            if (isAct) {
+                tab.className = 'tour-step-tab flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer whitespace-nowrap bg-blue-600 text-white border-blue-400 shadow-md';
+                if (chk) chk.textContent = '●';
+            } else if (isVis) {
+                tab.className = 'tour-step-tab flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer whitespace-nowrap bg-emerald-950/60 text-emerald-300 border-emerald-700/60 hover:border-emerald-500';
+                if (chk) chk.textContent = '✓';
+            } else {
+                tab.className = 'tour-step-tab flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer whitespace-nowrap bg-slate-900/90 text-slate-300 border-slate-800 hover:border-slate-600';
+                if (chk) chk.textContent = String(stNum);
+            }
+        });
+
+        if (toggleBtn) {
+            if (allVisited) {
+                toggleBtn.classList.remove('hidden');
+                toggleBtn.textContent = showAllTourSteps ? '📖 Mode pas a pas' : '📋 Veure totes';
+            } else {
+                toggleBtn.classList.add('hidden');
+            }
+        }
+
+        if (visitedBadge) {
+            visitedBadge.textContent = `${allVisited ? '✓ ' : ''}${visitedTourSteps.size} / ${passos.length} visitades`;
+            visitedBadge.className = allVisited
+                ? 'text-[11px] font-bold px-2.5 py-1 rounded-lg border bg-emerald-950/70 border-emerald-500/50 text-emerald-300'
+                : 'text-[11px] font-bold px-2.5 py-1 rounded-lg border bg-slate-900 border-slate-800 text-slate-300';
+        }
+
+        if (allVisited) {
+            if (quizLockedEl) quizLockedEl.classList.add('hidden');
+            if (quizSectionEl) quizSectionEl.classList.remove('hidden');
+            if (goQuizBtn) {
+                goQuizBtn.textContent = '⚡ Començar el Test Final ↓';
+                goQuizBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white shadow-md transition cursor-pointer';
+            }
+        } else {
+            if (quizLockedEl) quizLockedEl.classList.remove('hidden');
+            if (quizSectionEl) quizSectionEl.classList.add('hidden');
+            const pct = Math.round((visitedTourSteps.size / passos.length) * 100);
+            if (lockBarEl) lockBarEl.style.width = `${pct}%`;
+            if (lockTextEl) lockTextEl.textContent = `Has visitat ${visitedTourSteps.size} de ${passos.length} estacions`;
+
+            const missingList = passos.filter(p => !visitedTourSteps.has(p.pas));
+            if (missingWrapEl) {
+                missingWrapEl.innerHTML = missingList.map(p => `
+                    <button type="button" data-missing-station="${p.pas}" class="btn-missing-station px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-blue-900/70 text-slate-300 hover:text-white border border-slate-700 hover:border-blue-500 text-[11px] font-bold transition cursor-pointer">
+                        ${p.icon} Falta Estació ${p.pas}: ${p.titolCurta || ''}
+                    </button>
+                `).join('');
+                missingWrapEl.querySelectorAll('.btn-missing-station').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const target = parseInt(btn.getAttribute('data-missing-station'), 10);
+                        if (isNaN(target)) return;
+                        sound.playClick();
+                        showAllTourSteps = false;
+                        activeTourStep = target;
+                        visitedTourSteps.add(target);
+                        updateTourGuideUI(true);
+                    });
+                });
+            }
+
+            const firstMissing = missingList[0];
+            if (goQuizBtn && firstMissing) {
+                goQuizBtn.textContent = `🔎 Falta Estació ${firstMissing.pas}: ${firstMissing.titolCurta || ''} ➔`;
+                goQuizBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-amber-600 to-orange-500 hover:from-amber-500 hover:to-orange-400 text-white shadow-md transition cursor-pointer';
+            }
+        }
+
+        if (scrollToGuide) {
+            document.getElementById('tour-guide-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    };
+
+    // Sincronitzar estat inicial (pestanyes, estacions pendents i botó de l'Estació 7)
+    updateTourGuideUI(false);
+
+    main.querySelectorAll('.tour-step-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            const targetStep = parseInt(tab.getAttribute('data-tour-tab'), 10);
+            if (isNaN(targetStep)) return;
+            sound.playClick();
+            showAllTourSteps = false;
+            activeTourStep = targetStep;
+            visitedTourSteps.add(targetStep);
+            updateTourGuideUI(false);
+        });
+    });
+
+    main.querySelectorAll('.btn-tour-step-nav').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const dir = btn.getAttribute('data-tour-nav');
+            const nextStep = dir === 'prev' ? Math.max(1, activeTourStep - 1) : Math.min(passos.length, activeTourStep + 1);
+            sound.playClick();
+            showAllTourSteps = false;
+            activeTourStep = nextStep;
+            visitedTourSteps.add(nextStep);
+            updateTourGuideUI(true);
+        });
+    });
+
+    document.getElementById('btn-toggle-tour-all')?.addEventListener('click', () => {
+        if (visitedTourSteps.size < passos.length) return;
+        sound.playClick();
+        showAllTourSteps = !showAllTourSteps;
+        updateTourGuideUI(false);
+    });
+
+    document.getElementById('btn-tour-go-quiz')?.addEventListener('click', () => {
+        sound.playClick();
+        const missing = getFirstMissingStation();
+        if (missing) {
+            showAllTourSteps = false;
+            activeTourStep = missing.pas;
+            visitedTourSteps.add(missing.pas);
+            updateTourGuideUI(true);
+            return;
+        }
+        document.getElementById('tour-quiz-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    main.querySelectorAll('.btn-jump-station').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const targetStep = parseInt(btn.getAttribute('data-jump-station'), 10);
+            if (isNaN(targetStep)) return;
+            sound.playClick();
+            showAllTourSteps = false;
+            activeTourStep = targetStep;
+            visitedTourSteps.add(targetStep);
+            updateTourGuideUI(true);
+        });
+    });
+
     // Inicialitzar la Mini Activitat Interactiva de Relacionar de la Barra Superior
     function initMatchActivity() {
         const colItems = document.getElementById('match-col-items');
@@ -1279,10 +1575,10 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
             { id: 'missio', text: '🗺️ Reptes', def: 'Accedir al mapa del curs i als 5 Blocs de treball' },
             { id: 'meca', text: '⌨️ Gimnàs', def: 'Espai de teclat per a practicar (en acabar la faena)' },
             { id: 'ranquing', text: '🏆 Rànquing', def: 'Consultar les posicions i punts XP de tota la classe' },
-            { id: 'vitrina', text: '🏅 Vitrina', def: 'Àlbum amb les 60 medalles i trofeus col·leccionables' },
+            { id: 'vitrina', text: '🏅 Vitrina', def: 'Àlbum amb totes les medalles i trofeus del curs' },
             { id: 'nivell', text: '👑 Emblema N1-N12', def: 'Mostra el teu rang i veterania d\'experiència actual' },
             { id: 'destacada', text: '⭐ Insígnia Destacada', def: 'La medalla pública que tries lluir davant de tothom' },
-            { id: 'tenda', text: '🪙 Tenda', def: 'Consultar CiberCoins i recompenses d\'aula' },
+            { id: 'tenda', text: '🪙 Tenda', def: 'Bescanviar CiberCoins per privilegis d\'aula' },
             { id: 'alies', text: '🔒 Àlies i Grup', def: 'La teua identitat protegida (mai el teu nom real)' }
         ];
 
@@ -1407,6 +1703,18 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
             }
             const summaryEl = document.getElementById('tour-submit-summary');
             if (summaryEl) summaryEl.classList.add('hidden');
+
+            const counterBadge = document.getElementById('tour-answered-counter');
+            if (counterBadge) {
+                const answeredNow = Object.keys(savedTourAnswers).filter(k => {
+                    const idx = parseInt(k, 10);
+                    return !isNaN(idx) && idx >= 0 && idx < quiz.length;
+                }).length;
+                counterBadge.textContent = `${answeredNow} / ${quiz.length} respostes`;
+                if (answeredNow === quiz.length) {
+                    counterBadge.className = 'text-xs font-black px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/60 text-emerald-300';
+                }
+            }
         });
     });
 

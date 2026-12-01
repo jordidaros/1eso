@@ -3,12 +3,44 @@ import { state } from '../state.js';
 import { AVATARS } from '../data/defaultStudents.js';
 import { getLevelForXP, INSIGNIES, NIVELLS } from '../data/gamificacio.js';
 
+let isProfileMenuOpen = false;
+let navPopoverListenersBound = false;
+
+function ensureNavPopoverGlobalListeners() {
+    if (navPopoverListenersBound) return;
+    navPopoverListenersBound = true;
+
+    document.addEventListener('click', (e) => {
+        if (!isProfileMenuOpen) return;
+        const wrap = document.getElementById('nav-profile-wrapper');
+        if (wrap && !wrap.contains(e.target)) {
+            isProfileMenuOpen = false;
+            const pop = document.getElementById('nav-profile-popover');
+            const chev = document.getElementById('nav-profile-chevron');
+            if (pop) pop.classList.add('hidden');
+            if (chev) chev.textContent = '▾';
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isProfileMenuOpen) {
+            isProfileMenuOpen = false;
+            const pop = document.getElementById('nav-profile-popover');
+            const chev = document.getElementById('nav-profile-chevron');
+            if (pop) pop.classList.add('hidden');
+            if (chev) chev.textContent = '▾';
+        }
+    });
+}
+
 export function renderNavbar() {
+    ensureNavPopoverGlobalListeners();
     const nav = document.getElementById('navbar-container');
     if (!nav) return;
 
     // Si no hi ha sessió iniciada (Mur d'Accés Obligatori), mostrar barra minimalista sense pestanyes
     if (!state.isAuthenticated()) {
+        isProfileMenuOpen = false;
         nav.innerHTML = `
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between h-14">
@@ -38,9 +70,10 @@ export function renderNavbar() {
     const student = state.currentStudent;
     const isTeacher = state.isTeacherMode;
     const activeView = state.currentView;
+    const isStudentNavbar = !!(student && (!isTeacher || state.previewStudent));
 
     let userSection = '';
-    if (student && (!isTeacher || state.previewStudent)) {
+    if (isStudentNavbar) {
         const avatarObj = AVATARS.find(a => a.id === student.avatar) || AVATARS[0];
         const lvl = getLevelForXP(student.punts || 0);
         const allBadgesCatalog = [...INSIGNIES, ...NIVELLS.map(n => ({ id: n.codi, nom: n.nom, imatge: n.imatge }))];
@@ -51,68 +84,128 @@ export function renderNavbar() {
         const isForcedPenaltyShown = !!forcedPenalty;
 
         const vipTitleObj = state.getStudentTitolVip(student);
+        const vipPillHtml = state.renderVipTitlePillHtml ? state.renderVipTitlePillHtml(student, false) : '';
 
         userSection = `
-            <div class="flex items-center gap-3 bg-slate-900/90 border border-slate-800 px-3 py-1.5 rounded-2xl shadow-inner">
-                <!-- Avatar de l'alumne (i configuració Títol VIP) -->
-                <button id="btn-change-avatar" title="${vipTitleObj ? `Canvia avatar o Títol VIP (${vipTitleObj.icona} ${vipTitleObj.text})` : 'Canvia el teu avatar i Títol VIP'}" class="relative text-2xl hover:scale-125 transition-transform cursor-pointer">
-                    ${avatarObj.icon}
-                    ${vipTitleObj ? `<span class="absolute -top-1 -right-1 text-[10px] drop-shadow">${vipTitleObj.icona}</span>` : ''}
+            <div class="flex items-center gap-2">
+                <!-- Píndola independent de CiberCoins (accés directe a la Tenda) -->
+                <button type="button" id="btn-nav-coins" class="flex items-center gap-1 px-2.5 h-10 rounded-xl bg-amber-950/60 hover:bg-amber-900/70 border border-amber-500/50 text-amber-300 text-xs font-black shadow-inner transition hover:scale-105 cursor-pointer flex-shrink-0" title="CiberCoins: ${student.monedes || 0} monedes • Clica per anar a la Tenda">
+                    <span>🪙</span>
+                    <span>${student.monedes || 0}</span>
                 </button>
 
-                <!-- Insígnia del Nivell actual -->
-                <button id="btn-nav-level-badge" class="relative group cursor-pointer" title="Veure la teua Vitrina d'Insígnies • ${lvl.nom} (${lvl.puntsActuals} XP)">
-                    <img src="${lvl.imatge}" alt="${lvl.nom}" class="w-8 h-8 rounded-xl object-cover border border-slate-700 shadow-sm transition-transform group-hover:scale-110" />
-                    <span class="absolute -bottom-1 -right-1 text-[9px] font-black px-1 rounded bg-slate-950/90 text-amber-400 border border-slate-700">
-                        ${lvl.codi}
-                    </span>
-                </button>
-
-                <!-- Insígnia Destacada (o Sanció Activa Bloquejada) -->
-                ${destacadaBadge ? `
-                    <button id="btn-nav-destacada" class="relative group cursor-pointer" title="${isForcedPenaltyShown ? `⚠️ Sanció activa: ${destacadaBadge.nom} (${forcedPenalty.textDurada})` : `Insígnia Destacada: ${destacadaBadge.nom} • Clica per anar a la Vitrina`}">
-                        <img src="${destacadaBadge.imatge}" alt="${destacadaBadge.nom}" class="w-8 h-8 rounded-xl object-contain border ${isForcedPenaltyShown ? 'border-rose-500 ring-2 ring-rose-500/50 bg-rose-950' : 'border-amber-400/60 bg-slate-900'} shadow-md transition-transform group-hover:scale-110" />
-                        <span class="absolute -top-1 -right-1 text-[9px] drop-shadow">${isForcedPenaltyShown ? '⚠️' : '⭐'}</span>
-                    </button>
-                ` : ''}
-
-                <!-- Dades de l'alumne i barra de nivell -->
-                <div class="flex flex-col text-left min-w-[100px] max-w-[130px]">
-                    <div class="flex items-center gap-1.5">
-                        <span class="text-xs sm:text-sm font-black text-slate-100 truncate max-w-[85px]" title="${student.alies}">
-                            ${student.alies}
+                <!-- Contenidor de la Píndola de Perfil Compacta (44px) + Desplegable -->
+                <div id="nav-profile-wrapper" class="relative flex-shrink-0">
+                    <button type="button" id="btn-nav-profile-toggle" aria-expanded="${isProfileMenuOpen ? 'true' : 'false'}" title="Obrir el teu perfil, progrés d'XP, so i opcions" class="relative overflow-hidden flex items-center gap-2 px-2.5 h-11 rounded-2xl bg-slate-900/95 hover:bg-slate-800/95 border ${isForcedPenaltyShown ? 'border-rose-500/80 ring-1 ring-rose-500/40' : 'border-slate-700/90 hover:border-blue-500/60'} shadow-inner transition cursor-pointer">
+                        <!-- Avatar -->
+                        <span class="relative text-xl leading-none flex-shrink-0">
+                            ${avatarObj.icon}
+                            ${vipTitleObj ? `<span class="absolute -top-1 -right-1 text-[9px] drop-shadow">${vipTitleObj.icona}</span>` : ''}
                         </span>
-                        <span class="text-[9px] font-bold px-1.5 py-0.2 rounded-full bg-blue-900/60 text-blue-300 border border-blue-700/50">
-                            ${student.grupId || student.classeId}
+
+                        <!-- Emblema real de Nivell (visible) -->
+                        <span class="relative flex-shrink-0">
+                            <img src="${lvl.imatge}" alt="${lvl.nom}" class="w-7 h-7 rounded-lg object-cover border border-slate-700 shadow-sm" />
+                            <span class="absolute -bottom-1 -right-1 text-[8px] font-black px-1 rounded bg-slate-950/95 text-amber-400 border border-slate-700 leading-tight">
+                                ${lvl.codi}
+                            </span>
                         </span>
-                    </div>
 
-                    <!-- Punts XP i Monedes Digitals -->
-                    <div class="flex items-center justify-between gap-1 leading-tight">
-                        <span class="text-[11px] font-black text-amber-400">⚡ ${student.punts || 0} XP</span>
-                        <button id="btn-nav-coins" class="flex items-center gap-0.5 px-1 py-0.2 rounded bg-amber-950/70 border border-amber-500/50 text-amber-300 hover:bg-amber-900/60 text-[10px] font-black transition cursor-pointer" title="CiberCoins: ${student.monedes || 0} monedes • Clica per anar a la Tenda">
-                            <span>🪙</span>
-                            <span>${student.monedes || 0}</span>
-                        </button>
-                    </div>
+                        <!-- Medalla Destacada o Sanció Activa (visible) -->
+                        ${destacadaBadge ? `
+                            <span class="relative flex-shrink-0">
+                                <img src="${destacadaBadge.imatge}" alt="${destacadaBadge.nom}" class="w-7 h-7 rounded-lg object-contain border ${isForcedPenaltyShown ? 'border-rose-500 bg-rose-950' : 'border-amber-400/60 bg-slate-950'} shadow-sm" />
+                                <span class="absolute -top-1 -right-1 text-[8px] leading-none drop-shadow">${isForcedPenaltyShown ? '⚠️' : '⭐'}</span>
+                            </span>
+                        ` : ''}
 
-                    <!-- Mini barra de progrés i text a sota -->
-                    ${!lvl.esMaximNivell ? `
-                        <div class="w-full bg-slate-950 rounded-full h-1 mt-0.5 border border-slate-800 overflow-hidden" title="${lvl.percentatgeProgres}% completat">
-                            <div class="bg-gradient-to-r from-blue-500 via-indigo-400 to-emerald-400 h-1 rounded-full transition-all duration-300" style="width: ${lvl.percentatgeProgres}%"></div>
+                        <!-- Àlies + Grup i XP en 2 línies netes -->
+                        <div class="flex flex-col text-left leading-tight min-w-[68px] max-w-[104px]">
+                            <div class="flex items-center gap-1">
+                                <span class="text-xs font-black text-slate-100 truncate">${student.alies}</span>
+                                <span class="text-[9px] font-bold px-1 rounded bg-blue-900/60 text-blue-300 border border-blue-700/40 flex-shrink-0">${student.grupId || student.classeId}</span>
+                            </div>
+                            <span class="text-[10px] font-black text-amber-400 mt-0.5">⚡ ${student.punts || 0} XP</span>
                         </div>
-                        <span class="text-[9px] text-slate-400 font-medium tracking-tight mt-0.5 truncate block" title="Falten ${lvl.puntsFalten} XP per a ${lvl.seguentNivell?.nom}">
-                            Falten ${lvl.puntsFalten} XP per a ${lvl.seguentNivell?.nom || 'següent'}
-                        </span>
-                    ` : `
-                        <span class="text-[9px] text-amber-400 font-bold mt-0.5">👑 Rang Màxim</span>
-                    `}
-                </div>
 
-                <!-- Botó d'eixir -->
-                <button id="btn-logout" title="Eixir de la sessió" class="ml-1 text-slate-400 hover:text-rose-400 text-xs px-2 py-1 rounded-lg hover:bg-slate-800 transition-colors">
-                    Eixir
-                </button>
+                        <!-- Indicador de desplegable -->
+                        <span id="nav-profile-chevron" class="text-[11px] text-slate-400 pl-0.5 flex-shrink-0">${isProfileMenuOpen ? '▴' : '▾'}</span>
+
+                        <!-- Barra fina d'XP integrada a la vora inferior -->
+                        <span class="absolute bottom-0 left-0 right-0 h-[2.5px] bg-slate-950">
+                            <span class="block h-full bg-gradient-to-r from-blue-500 via-indigo-400 to-emerald-400 transition-all duration-300" style="width: ${lvl.esMaximNivell ? 100 : lvl.percentatgeProgres}%"></span>
+                        </span>
+                    </button>
+
+                    <!-- Desplegable complet del Perfil d'Alumne -->
+                    <div id="nav-profile-popover" style="background-color: #0f172a;" class="${isProfileMenuOpen ? '' : 'hidden '}absolute right-0 top-[calc(100%+10px)] z-50 w-72 sm:w-80 rounded-2xl bg-slate-900 border border-slate-600 shadow-2xl shadow-black/80 ring-1 ring-white/10 p-4 text-slate-100 space-y-3 animate-fade-in">
+                        <!-- Capçalera: Avatar + Àlies + Nivell complet -->
+                        <div class="flex items-center gap-3 pb-3 border-b border-slate-800">
+                            <button type="button" id="btn-nav-pop-avatar" title="Canviar avatar o Títol VIP" class="relative w-12 h-12 rounded-2xl bg-slate-950 border border-slate-700 hover:border-blue-500 flex items-center justify-center text-2xl transition hover:scale-105 cursor-pointer flex-shrink-0">
+                                ${avatarObj.icon}
+                                ${vipTitleObj ? `<span class="absolute -top-1 -right-1 text-xs drop-shadow">${vipTitleObj.icona}</span>` : ''}
+                            </button>
+                            <div class="min-w-0 flex-1 text-left">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="text-sm font-black text-white truncate">${student.alies}</span>
+                                    <span class="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-blue-900/60 text-blue-300 border border-blue-700/50">${student.grupId || student.classeId}</span>
+                                </div>
+                                ${vipPillHtml ? `<div class="mt-1">${vipPillHtml}</div>` : ''}
+                                <div class="flex items-center gap-1.5 mt-1">
+                                    <img src="${lvl.imatge}" alt="${lvl.nom}" class="w-4 h-4 rounded object-cover border border-slate-700" />
+                                    <span class="text-[11px] font-bold text-amber-300 truncate">${lvl.nom}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Progrés d'XP detallat -->
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="font-black text-amber-400">⚡ ${student.punts || 0} XP${!lvl.esMaximNivell && lvl.seguentNivell ? ` <span class="text-slate-500 font-semibold">/ ${lvl.seguentNivell.minXP}</span>` : ''}</span>
+                                <span class="text-[11px] text-slate-400 font-medium">
+                                    ${!lvl.esMaximNivell ? `Falten <strong class="text-slate-200">${lvl.puntsFalten} XP</strong>` : '👑 Rang Màxim'}
+                                </span>
+                            </div>
+                            <div class="w-full bg-slate-950 rounded-full h-2 border border-slate-800 overflow-hidden">
+                                <div class="bg-gradient-to-r from-blue-500 via-indigo-400 to-emerald-400 h-2 rounded-full transition-all duration-300" style="width: ${lvl.esMaximNivell ? 100 : lvl.percentatgeProgres}%"></div>
+                            </div>
+                            ${!lvl.esMaximNivell && lvl.seguentNivell ? `
+                                <span class="text-[10px] text-slate-400 block">Següent rang: <strong class="text-slate-300">${lvl.seguentNivell.nom}</strong> (${lvl.percentatgeProgres}%)</span>
+                            ` : ''}
+                        </div>
+
+                        <!-- Medalla Destacada / Sanció Activa (enllaç a Vitrina) -->
+                        <button type="button" id="btn-nav-pop-vitrina" class="w-full p-2.5 rounded-xl border ${isForcedPenaltyShown ? 'bg-rose-950/60 border-rose-500/70 hover:bg-rose-950/80' : 'bg-slate-950/80 border-slate-800 hover:border-amber-500/50'} flex items-center justify-between gap-2.5 text-left transition cursor-pointer">
+                            ${destacadaBadge ? `
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <img src="${destacadaBadge.imatge}" alt="${destacadaBadge.nom}" class="w-8 h-8 rounded-lg object-contain border ${isForcedPenaltyShown ? 'border-rose-500 bg-rose-950' : 'border-amber-400/50 bg-slate-900'} flex-shrink-0" />
+                                    <div class="min-w-0">
+                                        <span class="text-[10px] font-black uppercase tracking-wider block ${isForcedPenaltyShown ? 'text-rose-300' : 'text-amber-300'}">${isForcedPenaltyShown ? '⚠️ Sanció activa' : '⭐ Insígnia destacada'}</span>
+                                        <span class="text-xs font-bold text-white truncate block">${destacadaBadge.nom}</span>
+                                        ${isForcedPenaltyShown && forcedPenalty?.textDurada ? `<span class="text-[10px] text-rose-300/90 block">${forcedPenalty.textDurada}</span>` : ''}
+                                    </div>
+                                </div>
+                                <span class="text-[11px] font-bold text-slate-400 flex-shrink-0">Vitrina →</span>
+                            ` : `
+                                <span class="text-xs font-bold text-slate-300">⭐ Tria la teua Insígnia Destacada</span>
+                                <span class="text-[11px] font-bold text-amber-300 flex-shrink-0">Vitrina →</span>
+                            `}
+                        </button>
+
+                        <!-- Botons d'acció ràpida (Avatar/VIP, So i Eixir) -->
+                        <div class="grid grid-cols-2 gap-2 pt-0.5">
+                            <button type="button" id="btn-change-avatar" class="px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700/80 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
+                                <span>🎭</span> <span>Avatar / VIP</span>
+                            </button>
+                            <button type="button" id="btn-toggle-sound" class="px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700/80 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
+                                <span>${state.soundEnabled ? '🔊' : '🔇'}</span> <span>${state.soundEnabled ? 'So: Actiu' : 'So: Mut'}</span>
+                            </button>
+                            <button type="button" id="btn-logout" class="col-span-2 px-3 py-2 rounded-xl bg-rose-950/50 hover:bg-rose-900/60 text-rose-300 hover:text-rose-200 border border-rose-800/60 text-xs font-extrabold flex items-center justify-center gap-1.5 transition cursor-pointer">
+                                <span>🚪</span> <span>Eixir de la sessió</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
         `;
     } else if (isTeacher) {
@@ -207,10 +300,12 @@ export function renderNavbar() {
 
                 <!-- Secció d'usuari i controls extres -->
                 <div class="flex items-center gap-2 sm:gap-2.5 flex-shrink-0">
-                    <!-- Botó So -->
-                    <button id="btn-toggle-sound" title="${state.soundEnabled ? 'Silenciar efectes de so' : 'Activar so'}" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-sm border border-slate-700 transition flex-shrink-0">
-                        ${state.soundEnabled ? '🔊' : '🔇'}
-                    </button>
+                    <!-- Botó So (amagat de la barra per a alumnat; disponible dins el desplegable del perfil) -->
+                    ${!isStudentNavbar ? `
+                        <button id="btn-toggle-sound" title="${state.soundEnabled ? 'Silenciar efectes de so' : 'Activar so'}" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-sm border border-slate-700 transition flex-shrink-0">
+                            ${state.soundEnabled ? '🔊' : '🔇'}
+                        </button>
+                    ` : ''}
 
                     <!-- Usuari / Login -->
                     ${userSection}
@@ -227,61 +322,93 @@ export function renderNavbar() {
     `;
 
     // Connectar esdeveniments
+    const closeProfilePopover = () => {
+        isProfileMenuOpen = false;
+        const pop = document.getElementById('nav-profile-popover');
+        const chev = document.getElementById('nav-profile-chevron');
+        if (pop) pop.classList.add('hidden');
+        if (chev) chev.textContent = '▾';
+    };
+
+    document.getElementById('btn-nav-profile-toggle')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sound.playClick();
+        isProfileMenuOpen = !isProfileMenuOpen;
+        const pop = document.getElementById('nav-profile-popover');
+        const chev = document.getElementById('nav-profile-chevron');
+        const btn = document.getElementById('btn-nav-profile-toggle');
+        if (pop) pop.classList.toggle('hidden', !isProfileMenuOpen);
+        if (chev) chev.textContent = isProfileMenuOpen ? '▴' : '▾';
+        if (btn) btn.setAttribute('aria-expanded', isProfileMenuOpen ? 'true' : 'false');
+    });
+
     document.getElementById('nav-btn-back')?.addEventListener('click', () => {
+        closeProfilePopover();
         sound.playClick();
         state.goBack();
     });
     document.getElementById('nav-brand')?.addEventListener('click', () => {
+        closeProfilePopover();
         sound.playClick();
         state.setView('dashboard');
     });
     document.getElementById('nav-btn-dashboard')?.addEventListener('click', () => {
+        closeProfilePopover();
         sound.playClick();
         state.setView('dashboard');
     });
     document.getElementById('nav-btn-mecanografia')?.addEventListener('click', () => {
+        closeProfilePopover();
         sound.playClick();
         state.setView('mecanografia');
     });
     document.getElementById('nav-btn-ranquing')?.addEventListener('click', () => {
+        closeProfilePopover();
         sound.playClick();
         state.setView('ranquing');
     });
     document.getElementById('nav-btn-vitrina')?.addEventListener('click', () => {
+        closeProfilePopover();
         sound.playClick();
         state.setView('vitrina');
     });
     document.getElementById('nav-btn-tenda')?.addEventListener('click', () => {
+        closeProfilePopover();
         sound.playClick();
         state.setView('tenda');
     });
     document.getElementById('btn-nav-coins')?.addEventListener('click', () => {
+        closeProfilePopover();
         sound.playClick();
         state.setView('tenda');
     });
-    document.getElementById('btn-nav-level-badge')?.addEventListener('click', () => {
-        sound.playClick();
-        state.setView('vitrina');
-    });
-    document.getElementById('btn-nav-destacada')?.addEventListener('click', () => {
+    document.getElementById('btn-nav-pop-vitrina')?.addEventListener('click', () => {
+        closeProfilePopover();
         sound.playClick();
         state.setView('vitrina');
     });
 
-    document.getElementById('btn-toggle-sound')?.addEventListener('click', () => state.toggleSound());
+    document.getElementById('btn-toggle-sound')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        state.toggleSound();
+    });
 
     document.getElementById('btn-open-login')?.addEventListener('click', () => {
         window.dispatchEvent(new CustomEvent('open-login-modal'));
     });
 
-    document.getElementById('btn-logout')?.addEventListener('click', () => state.logout());
+    document.getElementById('btn-logout')?.addEventListener('click', () => {
+        closeProfilePopover();
+        state.logout();
+    });
 
-    document.getElementById('nav-btn-admin')?.addEventListener('click', () => state.setView('admin'));
-    document.getElementById('btn-nav-go-admin')?.addEventListener('click', () => state.setView('admin'));
-    document.getElementById('btn-user-admin-icon')?.addEventListener('click', () => state.setView('admin'));
-    document.getElementById('btn-user-admin-text')?.addEventListener('click', () => state.setView('admin'));
+    document.getElementById('nav-btn-admin')?.addEventListener('click', () => { closeProfilePopover(); state.setView('admin'); });
+    document.getElementById('btn-nav-go-admin')?.addEventListener('click', () => { closeProfilePopover(); state.setView('admin'); });
+    document.getElementById('btn-user-admin-icon')?.addEventListener('click', () => { closeProfilePopover(); state.setView('admin'); });
+    document.getElementById('btn-user-admin-text')?.addEventListener('click', () => { closeProfilePopover(); state.setView('admin'); });
 
     document.getElementById('btn-open-teacher-login')?.addEventListener('click', () => {
+        closeProfilePopover();
         if (state.currentTeacher) {
             state.isTeacherMode = true;
             state.setView('admin');
@@ -290,10 +417,13 @@ export function renderNavbar() {
         }
     });
 
-    document.getElementById('btn-exit-teacher')?.addEventListener('click', () => state.exitTeacherMode());
-    document.getElementById('btn-exit-preview')?.addEventListener('click', () => state.exitPreviewMode());
+    document.getElementById('btn-exit-teacher')?.addEventListener('click', () => { closeProfilePopover(); state.exitTeacherMode(); });
+    document.getElementById('btn-exit-preview')?.addEventListener('click', () => { closeProfilePopover(); state.exitPreviewMode(); });
 
-    document.getElementById('btn-change-avatar')?.addEventListener('click', () => {
+    const openAvatarHandler = () => {
+        closeProfilePopover();
         window.dispatchEvent(new CustomEvent('open-avatar-modal'));
-    });
+    };
+    document.getElementById('btn-change-avatar')?.addEventListener('click', openAvatarHandler);
+    document.getElementById('btn-nav-pop-avatar')?.addEventListener('click', openAvatarHandler);
 }

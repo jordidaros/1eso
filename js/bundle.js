@@ -956,115 +956,245 @@ const BLOCS = [
                 id: 'B1_R0',
                 numero: 0,
                 titol: 'Tour Virtual: Benvinguts a la Plataforma TIC',
-                descripcio: 'Fes un recorregut guiat per aprendre com funciona la nova web: el teu perfil, els 12 nivells, la vitrina d\'insígnies, el rànquing i el gimnàs de mecanografia.',
+                descripcio: 'Recorregut ràpid en 7 estacions visuals per dominar la web: perfil, 28 tasques, vitrina, rànquing, gimnàs, tenda i convivència.',
                 punts: 25,
                 tipus: 'tour_virtual',
                 passosTour: [
                     {
                         pas: 1,
-                        titol: 'La Barra Superior (Navbar), Privadesa i el Teu Rang',
+                        titolCurta: 'Barra i Perfil',
+                        titol: 'La Barra Superior, Privadesa i el Teu Perfil',
                         icon: '👑',
                         color: 'from-blue-600 to-indigo-600',
-                        desc: 'La barra superior sempre t\'acompanya i s\'organitza d\'esquerra a dreta: a l\'esquerra el botó «Arrere» (quan estàs dins d\'un apartat) i el Logotip ⚡; al centre els 5 enllaços directes en 1 única paraula (🗺️ Reptes, ⌨️ Gimnàs, 🏆 Rànquing, 🏅 Vitrina, 🪙 Tenda); i a la dreta el control de So 🔊 i el teu Perfil. Al Perfil tens el teu Avatar, el teu Emblema de Nivell (N1 a N12), la teua ⭐ Insígnia Destacada, el teu Àlies protegit amb el teu Grup (mai el teu nom real!), el saldo de 🪙 CiberCoins, la barra de punts XP i els punts que et falten per a pujar de nivell.'
+                        resum: 'La barra superior sempre t\'acompanya per a moure\'t per tota la web en 1 clic.',
+                        punts: [
+                            { icon: '🧭', clau: 'Navegació directa', text: '⬅️ Arrere, Logotip ⚡ i els 5 apartats: Reptes, Gimnàs, Rànquing, Vitrina i Tenda.' },
+                            { icon: '🛡️', clau: 'Privadesa protegida', text: 'Sempre apareix el teu Àlies i Grup (mai el teu nom real ni el NIA).' },
+                            { icon: '👑', clau: 'Rang i Medalla', text: 'A la dreta veus les teues 🪙 CiberCoins, l\'Avatar, l\'Emblema de Nivell (N1–N12) i la ⭐ Destacada.' },
+                            { icon: '🎭', clau: 'Menú del Perfil (▾)', text: 'Clica la píndola del perfil per veure el progrés d\'XP, canviar Avatar/VIP, activar o silenciar el so i eixir.' }
+                        ]
                     },
                     {
                         pas: 2,
-                        titol: 'El Tauler de Reptes, el Panell de Tasques (28) i Navegació per Blocs',
+                        titolCurta: 'Tauler',
+                        titol: 'El Tauler de Reptes, les 28 Tasques i els 5 Blocs',
                         icon: '🚀',
                         color: 'from-indigo-600 to-purple-600',
-                        desc: 'S\'accedeix clicant a «🗺️ Reptes» o al logotip ⚡. A dalt de tot tens el botó d\'Acció Ràpida («🚀 Començar el Repte de hui ➔») per anar directe a la tasca de classe. Just a sota trobaràs el nou «📋 Panell de Seguiment de Tasques Curriculars (28 caselles)»: un indicador estil Aules on veuràs en verd amb ✓ cada tasca superada, en roig amb ✗ les tasques passades que no has aconseguit, i en blau les pendents de pròximes sessions, junt amb el teu percentatge. A més, pots explorar el temari mitjançant les pestanyes dels 5 Blocs (Identitat, Dispositius, Buscadors, Presentacions i Programació) per a consultar tasques i quin és el Bloc Actiu.'
+                        resum: 'És la pantalla d\'inici («🗺️ Reptes» o logotip ⚡) per començar la faena de hui.',
+                        punts: [
+                            { icon: '🚀', clau: 'Botó d\'Acció Ràpida', text: 'Polsa «Començar el Repte de hui» per entrar directe a la tasca de la sessió.' },
+                            { icon: '📋', clau: 'Panell de 28 Tasques', text: '🟩 Verd (✓) superada • 🟥 Roig (✗) tasca passada no superada • 🟦 Blau pendent futura.' },
+                            { icon: '📂', clau: '5 Blocs del Curs', text: 'Identitat, Dispositius, Buscadors, Presentacions i Programació (el Bloc Actiu destaca en color).' }
+                        ]
                     },
                     {
                         pas: 3,
+                        titolCurta: 'Vitrina',
                         titol: 'La Vitrina d\'Insígnies i la Medalla Destacada ⭐',
                         icon: '🏆',
                         color: 'from-amber-500 to-orange-600',
-                        desc: 'Pots anar a la Vitrina en qualsevol moment clicant a «🏅 Vitrina» a la barra o polsant sobre el teu emblema de nivell/estrela. Ací tens el teu àlbum amb les 60 medalles col·leccionables del curs amb aures de colors segons el mèrit. A més, a qualsevol insígnia que hages aconseguit pots fer clic al botó «⭐ Destacar» per a triar quina vols lluir públicament a la barra superior i al Rànquing davant de tota la classe!'
+                        resum: 'El teu àlbum amb totes les medalles col·leccionables («🏅 Vitrina» o sobre el teu emblema).',
+                        punts: [
+                            { icon: '⭐', clau: 'Destacar medalla', text: 'Clica «⭐ Destacar» en qualsevol insígnia guanyada per lluir-la a la barra i al Rànquing.' },
+                            { icon: '🥇', clau: 'Blocs PRO i Platí', text: 'Superar un bloc amb ≥ 9 dona 1 🪙; el 💎 Trofeu Platí (100% del curs) en dona 3 🪙.' },
+                            { icon: '🔎', clau: 'Filtres ràpids', text: 'Filtra per Meues, Platí, Nivells, Blocs/PRO, Curriculars, Especials, Mecanografia i Kahoot.' }
+                        ]
                     },
                     {
                         pas: 4,
-                        titol: 'El Rànquing de l\'Aula i els Filtres de Busca',
+                        titolCurta: 'Rànquing',
+                        titol: 'El Rànquing de l\'Aula i els Filtres',
                         icon: '🥇',
                         color: 'from-emerald-500 to-teal-600',
-                        desc: 'Entrant des de «🏆 Rànquing» pots consultar el podi d\'honor i els punts de tota la classe. Tant a la Vitrina com al Rànquing disposes de filtres avançats: a la Vitrina pots filtrar per «Meues», «Nivells N1-N12», «Blocs i PRO», «Curriculars» o «Especials/Podi»; i al Rànquing pots alternar entre la visió Global de 1r d\'ESO, la teua Classe (BCE, FG, AD) o el teu Grup específic.'
+                        resum: 'Consulta el podi d\'honor i la classificació d\'XP des de «🏆 Rànquing».',
+                        punts: [
+                            { icon: '🥇', clau: 'Podi Top 3', text: 'Mostra els 3 primers llocs amb àlies, rang N1–N12, insígnia destacada i Títol VIP.' },
+                            { icon: '🔘', clau: '3 Filtres de vista', text: 'Alterna entre 🏫 La meua Classe (per defecte), 👥 El meu Grup i 🌍 Global 1r d\'ESO.' },
+                            { icon: '⚡', clau: 'Pujada de nivell', text: 'Sumes XP amb reptes web, tasques d\'Aules, insígnies especials i lliçons del Gimnàs.' }
+                        ]
                     },
                     {
                         pas: 5,
-                        titol: 'El Gimnàs de Mecanografia (Pròximament disponible ⌨️)',
+                        titolCurta: 'Gimnàs',
+                        titol: 'El Gimnàs de Mecanografia ⌨️',
                         icon: '⌨️',
                         color: 'from-fuchsia-600 to-pink-600',
-                        desc: 'S\'accedirà des de «⌨️ Gimnàs». NORMA D\'OR D\'AULA: El Gimnàs és una activitat d\'ampliació i atenció a la diversitat EXCLUSIVA per a qui ja ha completat totes les tasques i reptes del dia! Consta de 25 lliçons progressives en 5 blocs de 5 (amb 3 fases per lliçó, precisió mínima i insígnies automàtiques de Bronze, Plata i Or + 1 CiberCoin).'
+                        resum: 'Entrena l\'escriptura al tacte des de «⌨️ Gimnàs» i puja al rànquing de velocitat.',
+                        punts: [
+                            { icon: '⛔', clau: 'Norma d\'or', text: 'NOMÉS es pot usar quan ja has acabat i entregat totes les tasques del dia!' },
+                            { icon: '🔒', clau: 'Tancat de moment', text: 'Ja està preparat, però el professor obri els 5 blocs (de 5 en 5) al llarg del curs.' },
+                            { icon: '⌨️', clau: '25 Lliçons progressives', text: '3 fases per lliçó amb precisió mínima, ordre seqüencial i 🏆 Classificació pròpia.' },
+                            { icon: '🏅', clau: '5 Insígnies automàtiques', text: 'Bronze, Plata, Mestre del Teclat (+1 🪙), Precisió Quirúrgica (100%) i Dit de Llamp (≥40 PPM).' }
+                        ]
                     },
                     {
                         pas: 6,
-                        titol: 'La Tenda de Recompenses (🪙 Tenda) i les Monedes Digitals',
+                        titolCurta: 'Tenda',
+                        titol: 'La Tenda de Recompenses i les CiberCoins 🪙',
                         icon: '🪙',
                         color: 'from-yellow-500 to-amber-600',
-                        desc: 'S\'accedeix clicant a «🪙 Tenda» a la barra superior o polsant sobre el teu comptador de monedes. A la Tenda trobaràs el teu saldo de Monedes Digitals (CiberCoins), guanyades per superar Blocs PRO (9+ a Aules), guanyar Kahoots, aconseguir els 3 últims nivells de rang (N10 a N12), reptes especials i bounties, o assolir el Trofeu Platí. A la tenda pots bescanviar-les per privilegis d\'aula (com triar lloc, pack de 6 avatars exclusius, parella de treball, +1 punt en una pràctica o triar tema de Kahoot). PRINCIPI SAGRAT: Les monedes mai resten punts XP ni fan baixar de rang!'
+                        resum: 'Ja en marxa! Entra des de «🪙 Tenda» o clicant el teu comptador de monedes.',
+                        punts: [
+                            { icon: '⚖️', clau: 'Principi inviolable', text: 'Gastar CiberCoins MAI resta punts XP ni baixa de rang: van en un saldo paral·lel!' },
+                            { icon: '🪙', clau: 'Com se\'n guanyen', text: 'Blocs PRO (≥ 9), 1r lloc Kahoot, nivells N10–N12, 25 lliçons del Gimnàs, reptes especials i Platí.' },
+                            { icon: '🛍️', clau: '17 Privilegis (1 a 3 🪙)', text: 'Triar lloc o parella, +1 punt en una pràctica, tema de Kahoot, Pack 6 Avatars o Títol VIP.' },
+                            { icon: '⚡', clau: 'Activació directa', text: 'En canviar un privilegi el professor rep l\'avís; els Avatars i Títol VIP s\'activen a l\'instant!' }
+                        ]
                     },
                     {
                         pas: 7,
-                        titol: 'Convivència Digital i Insígnies d\'Atenció (🔴 Reglament d\'Aula)',
+                        titolCurta: 'Convivència',
+                        titol: 'Convivència Digital i Reglament d\'Aula 🛡️',
                         icon: '🛡️',
                         color: 'from-rose-600 to-red-700',
-                        desc: 'Al peu de la teua Vitrina pots consultar sempre el Reglament de Convivència. Hi ha 4 insígnies PROGRESSIVES (El Pesat, Fora de Joc, Trencacables i Mòbilmaníac): cada vegada que se\'t crida l\'atenció sumes 1 avís (1/5…5/5) i perds -10 XP (o -20 XP amb el mòbil); si arribes a 5/5 reps la insígnia i queda bloquejada al Rànquing 14 dies! També hi ha 4 insígnies DIRECTES: Absent, Escapista i El Fotocòpia (-50 XP i bloqueig 7 dies) i El Troll per faltes greus (-100 XP i queda bloquejada al Rànquing TOT EL CURS!).'
+                        resum: 'Al peu de la Vitrina pots consultar sempre el Reglament i el teu expedient de conducta.',
+                        punts: [
+                            { icon: '🟡', clau: '4 Progressives (5 avisos)', text: 'El Pesat, Fora de Joc i Trencacables (-10 XP/avís); Mòbilmaníac (-20 XP/avís).' },
+                            { icon: '🔒', clau: 'Bloqueig al 5/5', text: 'En arribar a 5 avisos reps la insígnia i queda bloquejada al Rànquing 14 dies.' },
+                            { icon: '🔴', clau: '3 Directes (-50 XP)', text: 'Absent, Escapista i El Fotocòpia resten -50 XP i bloquegen la destacada 7 dies.' },
+                            { icon: '⛔', clau: 'El Troll (falta greu)', text: 'Resta -100 XP directament i queda bloquejada al Rànquing TOT EL CURS.' }
+                        ]
                     }
                 ],
                 quizTour: [
                     {
-                        pregunta: 'Com pots mostrar la teua insígnia favorita a tota la classe al Rànquing i a la barra superior?',
+                        estacio: 1,
+                        etiqueta: 'Estació 1 • Barra i Privadesa',
+                        pregunta: 'Per què a la barra superior i al Rànquing apareix el teu Àlies i Grup en lloc del teu nom real i NIA?',
                         opcions: [
-                            { text: 'Demanant-li-ho per escrit al director de l\'institut.', correcta: false, explicacio: 'No cal! Pots fer-ho tu mateix directament des de la teua Vitrina d\'Insígnies.' },
-                            { text: 'Entrant a la Vitrina d\'Insígnies i fent clic al botó «⭐ Destacar» de la meua medalla.', correcta: true, explicacio: 'Exacte! L\'alumnat pot triar en qualsevol moment quina medalla vol mostrar públicament.' },
-                            { text: 'No es pot fer, les insígnies són secretes i ningú les pot veure.', correcta: false, explicacio: 'Fals: la insígnia destacada és pública i visible per a tota la classe.' }
+                            { text: 'Perquè la plataforma no sap el teu nom real.', correcta: false, explicacio: 'El professorat sí que t\'identifica al panell docent; l\'àlies és una capa de protecció pública.' },
+                            { text: 'Per protegir la teua privadesa i identitat digital davant la resta de companys.', correcta: true, explicacio: 'Exacte! Així practiquem bones pràctiques de privadesa digital des del primer dia.' },
+                            { text: 'Perquè només els alumnes de nivell 12 poden mostrar el nom real.', correcta: false, explicacio: 'Fals: la privadesa amb àlies aplica a tot l\'alumnat en tots els nivells.' }
                         ]
                     },
                     {
-                        pregunta: 'Com pots saber quines de les 28 tasques curriculars tens pendents i quines tens superades a la teua pàgina principal?',
-                        opcions: [
-                            { text: 'Preguntant a secretaria cada matí abans d\'entrar a classe.', correcta: false, explicacio: 'No cal! La pròpia plataforma web t\'ho mostra actualitzat a la pàgina principal.' },
-                            { text: 'No es pot saber, les tasques són secretes.', correcta: false, explicacio: 'Fals: disposes d\'una barra amb les 28 caselles oficials del curs.' },
-                            { text: 'Al Panell de Seguiment de Tasques: les verdes amb ✓ són superades, les roges amb ✗ són tasques passades no aconseguides i les blaves pendents; en passar el ratolí veig el nom i detalls.', correcta: true, explicacio: 'Exacte! És una barra interactiva estil Aules que et mostra el progrés en temps real amb el codi de colors oficial.' }
-                        ]
-                    },
-                    {
-                        pregunta: 'Com pots accedir a la nova Tenda de Recompenses Digitals i consultar el teu saldo de CiberCoins?',
-                        opcions: [
-                            { text: 'Clicant sobre l\'enllaç «🪙 Tenda» a la barra superior de navegació o polsant sobre el meu comptador de monedes al perfil.', correcta: true, explicacio: 'Molt bé! Està accessible amb un sol clic des del menú superior per a consultar les teues monedes i el catàleg en preparació.' },
-                            { text: 'Anant a una botiga del carrer a comprar amb diners reals.', correcta: false, explicacio: 'Totalment fals: la plataforma és 100% educativa, gratuïta i només usa monedes fictícies de classe.' },
-                            { text: 'No existeix cap tenda a la web.', correcta: false, explicacio: 'Fals: la Tenda té el seu apartat oficial al menú superior.' }
-                        ]
-                    },
-                    {
-                        pregunta: 'Com es puja de nivell a la plataforma (des de N1 fins a N12 Llegenda Digital)?',
+                        estacio: 1,
+                        etiqueta: 'Estació 1 • Nivells i XP',
+                        pregunta: 'Com es puja de nivell a la plataforma (des de N1 Apagat fins a N12 Llegenda Digital)?',
                         opcions: [
                             { text: 'Esperant que passe el temps sense fer res.', correcta: false, explicacio: 'Els punts es guanyen amb l\'esforç i les tasques de classe!' },
-                            { text: 'Sumant punts XP completant reptes a la web, entregant tasques a Aules i superant nivells de mecanografia.', correcta: true, explicacio: 'Molt bé! Cada activitat oficial i repte et suma punts XP que et fan pujar automàticament d\'escala.' },
-                            { text: 'Pagant diners reals o comprant monedes.', correcta: false, explicacio: 'Totalment fals: la plataforma és 100% educativa i gratuïta.' }
+                            { text: 'Pagant diners reals o comprant monedes.', correcta: false, explicacio: 'Totalment fals: la plataforma és 100% educativa i gratuïta.' },
+                            { text: 'Sumant punts XP amb reptes web, tasques d\'Aules, insígnies i lliçons del Gimnàs.', correcta: true, explicacio: 'Molt bé! Cada activitat superada suma XP que et fa pujar automàticament de nivell.' }
                         ]
                     },
                     {
-                        pregunta: 'Quan arribes a l\'aula d\'informàtica, quina és la forma més ràpida de començar la faena sense perdre temps?',
+                        estacio: 2,
+                        etiqueta: 'Estació 2 • Acció Ràpida',
+                        pregunta: 'Quan arribes a l\'aula d\'informàtica, quina és la forma més ràpida de començar la faena de hui?',
                         opcions: [
-                            { text: 'Obrir 10 pestanyes de jocs i vídeos de YouTube.', correcta: false, explicacio: 'Recorda les normes de l\'aula: venim a aprofitar el temps i aprendre!' },
-                            { text: 'Esperar que el professor vinga al teu ordinador a obrir-te la tasca.', correcta: false, explicacio: 'Pots ser autònom i entrar amb un sol clic des del Tauler.' },
-                            { text: 'Polsar el botó destacat d\'Acció Ràpida que apareix a la part superior del Tauler («Començar el Repte de hui»).', correcta: true, explicacio: 'Molt bé! Amb 1 sol clic entres directament al treball de la sessió.' }
+                            { text: 'Polsar el botó destacat d\'Acció Ràpida a la part superior del Tauler («Començar el Repte de hui»).', correcta: true, explicacio: 'Molt bé! Amb 1 sol clic entres directament al treball de la sessió.' },
+                            { text: 'Obrir pestanyes de jocs i vídeos fins que t\'avise el professor.', correcta: false, explicacio: 'Recorda les normes de l\'aula: primer la faena de la sessió!' },
+                            { text: 'Esperar que el professor vinga al teu ordinador a obrir-te la tasca.', correcta: false, explicacio: 'Pots ser autònom i entrar en 1 clic des del Tauler.' }
                         ]
                     },
                     {
+                        estacio: 2,
+                        etiqueta: 'Estació 2 • Panell de 28 Tasques',
+                        pregunta: 'Què indica cada color al Panell de Seguiment de les 28 tasques curriculars del Tauler?',
+                        opcions: [
+                            { text: 'Verd (✓) = superada, Roig (✗) = tasca passada no superada, Blau = pendent futura.', correcta: true, explicacio: 'Exacte! A més, passant el ratolí per cada casella veus el nom i estat de la tasca.' },
+                            { text: 'Tots els colors signifiquen el mateix, són només decoratius.', correcta: false, explicacio: 'No! Cada color indica en temps real si la tasca està superada, pendent o no entregada.' },
+                            { text: 'Roig significa excel·lent (10) i verd significa suspesa.', correcta: false, explicacio: 'Al contrari! Verd amb ✓ és superada i roig amb ✗ és no superada.' }
+                        ]
+                    },
+                    {
+                        estacio: 3,
+                        etiqueta: 'Estació 3 • Vitrina',
+                        pregunta: 'Com pots mostrar la teua insígnia favorita a tota la classe al Rànquing i a la barra superior?',
+                        opcions: [
+                            { text: 'Demanant-li-ho per escrit al director de l\'institut.', correcta: false, explicacio: 'No cal! Pots fer-ho tu mateix directament des de la Vitrina.' },
+                            { text: 'No es pot fer, les insígnies són secretes i ningú les pot veure.', correcta: false, explicacio: 'Fals: la insígnia destacada és pública i visible per a tota la classe.' },
+                            { text: 'Entrant a «🏅 Vitrina» i clicant el botó «⭐ Destacar» de qualsevol medalla aconseguida.', correcta: true, explicacio: 'Exacte! Pots canviar la teua medalla destacada quan vulgues (si no tens cap bloqueig de convivència).' }
+                        ]
+                    },
+                    {
+                        estacio: 3,
+                        etiqueta: 'Estació 3 • Blocs PRO i Platí',
+                        pregunta: 'Quina recompensa extra atorga superar un Bloc en nivell PRO (nota ≥ 9) o aconseguir el Trofeu Platí (100%)?',
+                        opcions: [
+                            { text: 'Et reinicien els punts XP a zero per a tornar a començar el curs.', correcta: false, explicacio: 'Mai! Els teus punts i medalles sempre es conserven.' },
+                            { text: 'Monedes digitals CiberCoins (1 🪙 per cada Bloc PRO i 3 🪙 pel Trofeu Platí).', correcta: true, explicacio: 'Molt bé! L\'excel·lència als blocs i completar el 100% del curs premien amb CiberCoins per a la Tenda.' },
+                            { text: 'No dona cap recompensa ni reconeixement especial.', correcta: false, explicacio: 'Fals: tant els Blocs PRO com el Trofeu Platí donen CiberCoins!' }
+                        ]
+                    },
+                    {
+                        estacio: 4,
+                        etiqueta: 'Estació 4 • Rànquing',
+                        pregunta: 'Quines vistes pots triar als filtres de «🏆 Rànquing» per consultar la classificació?',
+                        opcions: [
+                            { text: 'La meua Classe (per defecte), El meu Grup específic i la vista Global de 1r d\'ESO.', correcta: true, explicacio: 'Exacte! Pots comparar-te amb la teua classe, amb el teu grup o amb tot 1r d\'ESO.' },
+                            { text: 'Només pots veure la teua pròpia fila, mai el podi dels companys.', correcta: false, explicacio: 'Fals: el Rànquing mostra el podi Top 3 i la taula completa amb àlies protegits.' },
+                            { text: 'Només mostra el rànquing del professorat del centre.', correcta: false, explicacio: 'Fals: el Rànquing és exclusiu per a l\'alumnat de 1r d\'ESO.' }
+                        ]
+                    },
+                    {
+                        estacio: 4,
+                        etiqueta: 'Estació 4 • Filtres de la Vitrina',
+                        pregunta: 'Per a què serveixen els filtres superiors dins de la Vitrina d\'Insígnies?',
+                        opcions: [
+                            { text: 'Per esborrar les medalles que no t\'agraden.', correcta: false, explicacio: 'Les medalles no s\'esborren: els filtres només serveixen per trobar-les més ràpid.' },
+                            { text: 'Per filtrar ràpidament per Meues, Trofeu Platí, Nivells, Blocs/PRO, Curriculars, Especials, Mecanografia o Kahoot.', correcta: true, explicacio: 'Molt bé! Així trobes en un segon qualsevol insígnia i veus què et falta per aconseguir.' },
+                            { text: 'Per transferir els teus punts XP a un altre company.', correcta: false, explicacio: 'Els punts XP són personals i intransferibles.' }
+                        ]
+                    },
+                    {
+                        estacio: 5,
+                        etiqueta: 'Estació 5 • Norma del Gimnàs',
                         pregunta: 'Quan està permés utilitzar el Gimnàs de Mecanografia a les classes?',
                         opcions: [
                             { text: 'En qualsevol moment, encara que no tingues el repte de classe entregat.', correcta: false, explicacio: 'No! La tasca del dia sempre és la prioritat absoluta.' },
-                            { text: 'Només quan ja has acabat totes les tasques i reptes del dia indicats pel professor.', correcta: true, explicacio: 'Molt bé! És una eina de pràctica per quan s\'ha complert la faena de la sessió.' },
-                            { text: 'Està prohibit tot el curs per a tothom.', correcta: false, explicacio: 'Fals: està permés per a practicar i sumar XP en acabar!' }
+                            { text: 'Està prohibit tot el curs per a tothom.', correcta: false, explicacio: 'Fals: quan el professor l\'òbriga, podràs practicar-hi en acabar la faena!' },
+                            { text: 'Només quan el professor l\'ha obert i ja has acabat i entregat totes les tasques del dia.', correcta: true, explicacio: 'Molt bé! És la norma d\'or del Gimnàs: primer la faena del dia, després entrenament de teclat.' }
                         ]
                     },
                     {
-                        pregunta: 'Què passarà amb el teu Nivell/Rang i els teus punts XP si en el futur gastes Monedes Digitals en un privilegi?',
+                        estacio: 5,
+                        etiqueta: 'Estació 5 • Funcionament del Gimnàs',
+                        pregunta: 'Com funciona el Gimnàs de Mecanografia quan el professor desbloqueja els blocs?',
                         opcions: [
-                            { text: 'Mai es restaran els teus punts XP ni baixaràs de rang: les monedes van en un saldo paral·lel!', correcta: true, explicacio: 'Exacte! El teu rang i veterania són intocables.' },
-                            { text: 'Tornaràs al Nivell 1 Apagat i perdràs totes les medalles.', correcta: false, explicacio: 'Totalment fals: les monedes no toquen mai el teu nivell d\'experiència.' },
-                            { text: 'Et posaran un expedient disciplinari.', correcta: false, explicacio: 'No! Les monedes són una recompensa voluntària per la bona convivència.' }
+                            { text: '25 lliçons en 5 blocs de 5 (3 fases per lliçó, precisió mínima), classificació pròpia i 5 insígnies automàtiques.', correcta: true, explicacio: 'Exacte! A més, completar les 25 lliçons et dona la insígnia Mestre del Teclat i 1 CiberCoin!' },
+                            { text: 'És un únic text sense precisió mínima, sense XP i sense insígnies.', correcta: false, explicacio: 'Fals: té 25 lliçons progressives, precisió mínima, XP i 5 insígnies automàtiques.' },
+                            { text: 'Pots saltar directament a la lliçó 25 sense fer les anteriors.', correcta: false, explicacio: 'No! Les lliçons segueixen un ordre seqüencial per aprendre bé cada fila del teclat.' }
+                        ]
+                    },
+                    {
+                        estacio: 6,
+                        etiqueta: 'Estació 6 • Tenda Operativa',
+                        pregunta: 'Com entres a la Tenda de Recompenses i què passa quan bescanvies CiberCoins per un privilegi?',
+                        opcions: [
+                            { text: 'S\'ha de pagar amb diners reals en una botiga del carrer.', correcta: false, explicacio: 'Totalment fals: la plataforma és 100% gratuïta i usa només CiberCoins guanyades a classe.' },
+                            { text: 'Des de «🪙 Tenda» o el comptador del perfil; el professor rep l\'avís al moment (i Avatars/Títol VIP s\'activen a l\'instant).', correcta: true, explicacio: 'Molt bé! La Tenda ja està operativa amb 17 privilegis d\'1 a 3 CiberCoins.' },
+                            { text: 'La Tenda no existeix ni es pot obrir des de la web.', correcta: false, explicacio: 'Fals: ja està en marxa al menú superior!' }
+                        ]
+                    },
+                    {
+                        estacio: 6,
+                        etiqueta: 'Estació 6 • Saldo Paral·lel',
+                        pregunta: 'Què passa amb el teu Nivell/Rang i els teus punts XP quan gastes CiberCoins a la Tenda?',
+                        opcions: [
+                            { text: 'Tornes al Nivell 1 Apagat i perds totes les medalles.', correcta: false, explicacio: 'Totalment fals: les monedes no toquen mai el teu nivell d\'experiència.' },
+                            { text: 'Cada CiberCoin gastada et resta 100 punts XP del Rànquing.', correcta: false, explicacio: 'Fals: els punts XP i les CiberCoins funcionen per separat.' },
+                            { text: 'Mai resten punts XP ni baixes de rang: les CiberCoins van en un saldo paral·lel!', correcta: true, explicacio: 'Exacte! El teu rang (N1 a N12) i els teus punts XP són intocables.' }
+                        ]
+                    },
+                    {
+                        estacio: 7,
+                        etiqueta: 'Estació 7 • Avisos Progressius',
+                        pregunta: 'Què passa amb les insígnies d\'atenció progressives (El Pesat, Fora de Joc, Trencacables i Mòbilmaníac)?',
+                        opcions: [
+                            { text: 'Cada avís resta XP (-10 XP, o -20 XP amb el mòbil) i al 5/5 reps la insígnia i queda bloquejada al Rànquing 14 dies.', correcta: true, explicacio: 'Exacte! Per això convé cuidar el material, aprofitar el temps i respectar les normes d\'aula.' },
+                            { text: 'Només són avisos de broma i no resten mai punts XP.', correcta: false, explicacio: 'Fals: cada avís descompta XP immediatament i acumula fins a 5/5.' },
+                            { text: 'Amb un sol avís et tanquen el compte per a tot l\'any.', correcta: false, explicacio: 'No: són progressives de 5 avisos (1/5 a 5/5) per donar marge de millora.' }
+                        ]
+                    },
+                    {
+                        estacio: 7,
+                        etiqueta: 'Estació 7 • Sancions Directes i El Troll',
+                        pregunta: 'Quina diferència té la falta greu «El Troll» respecte a les altres insígnies directes (Absent, Escapista i El Fotocòpia)?',
+                        opcions: [
+                            { text: 'El Troll suma +100 XP de premi per fer riure la classe.', correcta: false, explicacio: 'En absolut! És la sanció més greu per conductes irrespectuoses o parts d\'ordre.' },
+                            { text: 'El Troll resta -100 XP i bloqueja la destacada TOT EL CURS (les altres directes resten -50 XP i bloquegen 7 dies).', correcta: true, explicacio: 'Correcte! Respectar companys, professorat i fer treball propi garanteix un expedient impecable.' },
+                            { text: 'Totes les insígnies d\'atenció només duren 1 hora i no resten XP.', correcta: false, explicacio: 'Fals: les directes resten -50 XP (7 dies) i El Troll resta -100 XP tot el curs.' }
                         ]
                     }
                 ]
@@ -3013,7 +3143,7 @@ const CATEGORIES_INSIGNIA = {
  */
 const INSIGNIES = [
     // 💎 Màxim Guardó: Trofeu Platí (100% Insígnies Actives)
-    { id: 'TROFEU_PLATI', nom: 'Trofeu Platí (100%)', categoria: 'PLATINUM', punts: 0, monedes: 3, imatge: 'assets/insignies/Ins_Trofeu_Plati.svg', descripcio: 'Atorgada automàticament a l\'alumnat que aconseguisca el 100% dels mèrits actius del curs: 10 de Bloc, 28 de Reptes Curriculars, 12 de Nivell, les Especials actives i almenys la Medalla d\'Or al Kahoot. Recompensa: 3 CiberCoins.' },
+    { id: 'TROFEU_PLATI', nom: 'Trofeu Platí (100%)', categoria: 'PLATINUM', punts: 0, monedes: 3, imatge: 'assets/insignies/Ins_Trofeu_Plati.jpg', descripcio: 'Atorgada automàticament a l\'alumnat que aconseguisca el 100% dels mèrits actius del curs: 10 de Bloc, 28 de Reptes Curriculars, 12 de Nivell, les Especials actives i almenys la Medalla d\'Or al Kahoot. Recompensa: 3 CiberCoins.' },
 
     // Bloc 1: Activitats Aules i Web
     { id: 'B1_R0', nom: 'B1 - Tour Virtual', categoria: 'ACTIVITAT', punts: 25, monedes: 0, imatge: 'assets/insignies/Ins_B1_R0_TourVirtual.svg', descripcio: 'Atorgada en completar el Tour Virtual interactiu i descobrir el funcionament de la plataforma web. Aporta 25 punts d\'experiència (XP).' },
@@ -3066,12 +3196,12 @@ const INSIGNIES = [
     { id: 'B5_PRO', nom: 'Bloc 5 PRO', categoria: 'PRO', punts: 0, monedes: 1, imatge: 'assets/insignies/Ins_B5B_ProgramacioPRO.jpg', descripcio: 'Insígnia d\'excel·lència atorgada a l\'alumnat que supere els continguts del Bloc 5 (Pensament Computacional i Programació) amb una qualificació igual o superior a 9. La recepció d\'esta insígnia atorga 1 CiberCoin (moneda digital).' },
 
     // Especials i Mèrits
-    { id: 'ESP_01', nom: 'ESP - Benvingut', categoria: 'ESPECIAL', punts: 0, monedes: 0, imatge: 'assets/insignies/Ins_Esp_01_Benvingut.svg', descripcio: 'Insígnia especial atorgada per la primera connexió i exploració inicial de la plataforma del curs.' },
-    { id: 'ESP_02', nom: 'ESP - Mentor Digital', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_02_MentorDigital.svg', descripcio: 'Insígnia especial atorgada quan l\'alumnat ajuda regularment i de manera solidària als companys a fer les tasques una vegada ha acabat la seua faena. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
-    { id: 'ESP_03', nom: 'ESP - Velocista Digital', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_03_VelocistaDigital.svg', descripcio: 'Insígnia especial atorgada quan l\'alumnat acaba regularment les tasques de forma ràpida, autònoma i amb un nivell excel·lent de qualitat i cura. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
-    { id: 'ESP_04', nom: 'ESP - Explorador de Recursos', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_04_ExploradorRecursos.svg', descripcio: 'Insígnia especial: Si has vist este missatge has d\'avisar al professor per tal que t\'assigne la insígnia «Explorador de recursos». Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP) i, a més, si eres el primer de la teua classe a descobrir-ho, una CiberCoin extra!' },
-    { id: 'ESP_05', nom: 'ESP - Debugger', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_05_Debugger.svg', descripcio: 'Insígnia especial atorgada pel professorat a l\'alumnat que detecte, diagnostique o comunique alguna errada als materials i recursos utilitzats durant el curs. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP) i, a més, el primer alumne de la classe a reportar una errada s\'emportarà 1 CiberCoin extra!' },
-    { id: 'ESP_06', nom: 'ESP - Guardonat en Equip', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_06_GuardonatEquip.svg', descripcio: 'Insígnia especial atorgada pel professorat a l\'alumnat que en les tasques realitzades en equip demostre un treball cooperatiu exemplar, respectuós i coordinat. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
+    { id: 'ESP_01', nom: 'ESP - Benvingut', categoria: 'ESPECIAL', punts: 0, monedes: 0, imatge: 'assets/insignies/Ins_Esp_01_Benvingut.jpg', descripcio: 'Insígnia especial atorgada per la primera connexió i exploració inicial de la plataforma del curs.' },
+    { id: 'ESP_02', nom: 'ESP - Mentor Digital', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_02_MentorDigital.jpg', descripcio: 'Insígnia especial atorgada quan l\'alumnat ajuda regularment i de manera solidària als companys a fer les tasques una vegada ha acabat la seua faena. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
+    { id: 'ESP_03', nom: 'ESP - Velocista Digital', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_03_VelocistaDigital.jpg', descripcio: 'Insígnia especial atorgada quan l\'alumnat acaba regularment les tasques de forma ràpida, autònoma i amb un nivell excel·lent de qualitat i cura. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
+    { id: 'ESP_04', nom: 'ESP - Explorador de Recursos', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_04_ExploradorRecursos.jpg', descripcio: 'Insígnia especial: Si has vist este missatge has d\'avisar al professor per tal que t\'assigne la insígnia «Explorador de recursos». Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP) i, a més, si eres el primer de la teua classe a descobrir-ho, una CiberCoin extra!' },
+    { id: 'ESP_05', nom: 'ESP - Debugger', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_05_Debugger.jpg', descripcio: 'Insígnia especial atorgada pel professorat a l\'alumnat que detecte, diagnostique o comunique alguna errada als materials i recursos utilitzats durant el curs. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP) i, a més, el primer alumne de la classe a reportar una errada s\'emportarà 1 CiberCoin extra!' },
+    { id: 'ESP_06', nom: 'ESP - Guardonat en Equip', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_06_GuardonatEquip.jpg', descripcio: 'Insígnia especial atorgada pel professorat a l\'alumnat que en les tasques realitzades en equip demostre un treball cooperatiu exemplar, respectuós i coordinat. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
     { id: 'ESP_07', nom: 'ESP - Superador', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_07_Superador.svg', descripcio: 'Insígnia especial atorgada quan l\'alumnat fa i supera una tasca opcional proposada a classe, demostrant constància i superació. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
     { id: 'ESP_08', nom: 'ESP - Visitant TIC', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_08_VisitantTIC.svg', descripcio: 'Insígnia especial atorgada pel professorat a l\'alumnat que realitze la visita formativa al Museu de la Informàtica de la UPV. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
     { id: 'ESP_09', nom: 'ESP - Scratcher', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_09_Scratcher.svg', descripcio: 'Insígnia especial atorgada pel professorat a l\'alumnat que realitze el taller d\'Scratch (a l\'excursió planificada a la UPV o a l\'aula en cas de no fer-se l\'eixida). Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
@@ -3080,10 +3210,10 @@ const INSIGNIES = [
     { id: 'ESP_12', nom: 'ESP - Busca-Paraules', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_12_BuscaParaules.svg', descripcio: 'Insígnia especial atorgada quan l\'alumnat resol i entrega la tasca opcional de la sopa de lletres de conceptes digitals. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
     { id: 'ESP_13', nom: 'ESP - Ciberciutadà Exemplar', categoria: 'ESPECIAL', activa: false, punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_13_CiberciutadaExemplar.svg', descripcio: 'Insígnia especial de convivència positiva atorgada a l\'alumnat que finalitze el trimestre o el curs sense cap avís ni insígnia negativa a l\'aula. Aporta 50 punts d\'experiència (XP).' },
     // Gimnàs de Mecanografia (Automàtiques)
-    { id: 'MEC_01', nom: 'MECA - Mecanògraf Bronze', categoria: 'MECANOGRAFIA', punts: 0, monedes: 0, imatge: 'assets/insignies/Ins_Mec_01_Bronze.svg', descripcio: 'Insígnia atorgada automàticament en completar els Blocs 1, 2 i 3 (lliçons 1 a 15) del Gimnàs de Mecanografia, dominant totes les lletres del teclat.' },
-    { id: 'MEC_02', nom: 'MECA - Mecanògraf Plata', categoria: 'MECANOGRAFIA', punts: 0, monedes: 0, imatge: 'assets/insignies/Ins_Mec_02_Plata.svg', descripcio: 'Insígnia atorgada automàticament en completar el Bloc 4 (lliçons 1 a 20) del Gimnàs de Mecanografia, dominant majúscules, accents valencians, puntuació i nombres.' },
-    { id: 'MEC_03', nom: 'MECA - Mestre del Teclat', categoria: 'MECANOGRAFIA', punts: 0, monedes: 1, imatge: 'assets/insignies/Ins_Mec_03_Or.svg', descripcio: 'Insígnia d\'excel·lència atorgada automàticament en completar les 25 lliçons del Gimnàs de Mecanografia (Bloc 5 inclòs). Recompensa: 1 CiberCoin!' },
-    { id: 'MEC_04', nom: 'MECA - Precisió Quirúrgica', categoria: 'MECANOGRAFIA', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Mec_04_PrecisioQuirurgica.svg', descripcio: 'Insígnia de mecanografia atorgada automàticament en completar una lliçó sencera del Gimnàs (totes les fases) amb un 100% de precisió (0 errades). Aporta 50 punts d\'experiència (XP).' },
+    { id: 'MEC_01', nom: 'MECA - Mecanògraf Bronze', categoria: 'MECANOGRAFIA', punts: 0, monedes: 0, imatge: 'assets/insignies/Ins_Mec_01_Bronze.jpg', descripcio: 'Insígnia atorgada automàticament en completar els Blocs 1, 2 i 3 (lliçons 1 a 15) del Gimnàs de Mecanografia, dominant totes les lletres del teclat.' },
+    { id: 'MEC_02', nom: 'MECA - Mecanògraf Plata', categoria: 'MECANOGRAFIA', punts: 0, monedes: 0, imatge: 'assets/insignies/Ins_Mec_02_Plata.jpg', descripcio: 'Insígnia atorgada automàticament en completar el Bloc 4 (lliçons 1 a 20) del Gimnàs de Mecanografia, dominant majúscules, accents valencians, puntuació i nombres.' },
+    { id: 'MEC_03', nom: 'MECA - Mestre del Teclat', categoria: 'MECANOGRAFIA', punts: 0, monedes: 1, imatge: 'assets/insignies/Ins_Mec_03_Or.jpg', descripcio: 'Insígnia d\'excel·lència atorgada automàticament en completar les 25 lliçons del Gimnàs de Mecanografia (Bloc 5 inclòs). Recompensa: 1 CiberCoin!' },
+    { id: 'MEC_04', nom: 'MECA - Precisió Quirúrgica', categoria: 'MECANOGRAFIA', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Mec_04_PrecisioQuirurgica.jpg', descripcio: 'Insígnia de mecanografia atorgada automàticament en completar una lliçó sencera del Gimnàs (totes les fases) amb un 100% de precisió (0 errades). Aporta 50 punts d\'experiència (XP).' },
     { id: 'MEC_05', nom: 'MECA - Dit de Llamp', categoria: 'MECANOGRAFIA', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Mec_05_DitDeLlamp.svg', descripcio: 'Insígnia de mecanografia atorgada automàticament en superar una lliçó del Gimnàs amb una velocitat igual o superior a 40 PPM i una precisió mínima del 95%. Aporta 50 punts d\'experiència (XP).' },
 
     // Kahoots (Podi d'Aula)
@@ -5890,12 +6020,44 @@ const state = new AppState();
     // -------------------------------------------------------------
 // Barra de navegació principal
 
+let isProfileMenuOpen = false;
+let navPopoverListenersBound = false;
+
+function ensureNavPopoverGlobalListeners() {
+    if (navPopoverListenersBound) return;
+    navPopoverListenersBound = true;
+
+    document.addEventListener('click', (e) => {
+        if (!isProfileMenuOpen) return;
+        const wrap = document.getElementById('nav-profile-wrapper');
+        if (wrap && !wrap.contains(e.target)) {
+            isProfileMenuOpen = false;
+            const pop = document.getElementById('nav-profile-popover');
+            const chev = document.getElementById('nav-profile-chevron');
+            if (pop) pop.classList.add('hidden');
+            if (chev) chev.textContent = '▾';
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isProfileMenuOpen) {
+            isProfileMenuOpen = false;
+            const pop = document.getElementById('nav-profile-popover');
+            const chev = document.getElementById('nav-profile-chevron');
+            if (pop) pop.classList.add('hidden');
+            if (chev) chev.textContent = '▾';
+        }
+    });
+}
+
 function renderNavbar() {
+    ensureNavPopoverGlobalListeners();
     const nav = document.getElementById('navbar-container');
     if (!nav) return;
 
     // Si no hi ha sessió iniciada (Mur d'Accés Obligatori), mostrar barra minimalista sense pestanyes
     if (!state.isAuthenticated()) {
+        isProfileMenuOpen = false;
         nav.innerHTML = `
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between h-14">
@@ -5925,9 +6087,10 @@ function renderNavbar() {
     const student = state.currentStudent;
     const isTeacher = state.isTeacherMode;
     const activeView = state.currentView;
+    const isStudentNavbar = !!(student && (!isTeacher || state.previewStudent));
 
     let userSection = '';
-    if (student && (!isTeacher || state.previewStudent)) {
+    if (isStudentNavbar) {
         const avatarObj = AVATARS.find(a => a.id === student.avatar) || AVATARS[0];
         const lvl = getLevelForXP(student.punts || 0);
         const allBadgesCatalog = [...INSIGNIES, ...NIVELLS.map(n => ({ id: n.codi, nom: n.nom, imatge: n.imatge }))];
@@ -5938,68 +6101,128 @@ function renderNavbar() {
         const isForcedPenaltyShown = !!forcedPenalty;
 
         const vipTitleObj = state.getStudentTitolVip(student);
+        const vipPillHtml = state.renderVipTitlePillHtml ? state.renderVipTitlePillHtml(student, false) : '';
 
         userSection = `
-            <div class="flex items-center gap-3 bg-slate-900/90 border border-slate-800 px-3 py-1.5 rounded-2xl shadow-inner">
-                <!-- Avatar de l'alumne (i configuració Títol VIP) -->
-                <button id="btn-change-avatar" title="${vipTitleObj ? `Canvia avatar o Títol VIP (${vipTitleObj.icona} ${vipTitleObj.text})` : 'Canvia el teu avatar i Títol VIP'}" class="relative text-2xl hover:scale-125 transition-transform cursor-pointer">
-                    ${avatarObj.icon}
-                    ${vipTitleObj ? `<span class="absolute -top-1 -right-1 text-[10px] drop-shadow">${vipTitleObj.icona}</span>` : ''}
+            <div class="flex items-center gap-2">
+                <!-- Píndola independent de CiberCoins (accés directe a la Tenda) -->
+                <button type="button" id="btn-nav-coins" class="flex items-center gap-1 px-2.5 h-10 rounded-xl bg-amber-950/60 hover:bg-amber-900/70 border border-amber-500/50 text-amber-300 text-xs font-black shadow-inner transition hover:scale-105 cursor-pointer flex-shrink-0" title="CiberCoins: ${student.monedes || 0} monedes • Clica per anar a la Tenda">
+                    <span>🪙</span>
+                    <span>${student.monedes || 0}</span>
                 </button>
 
-                <!-- Insígnia del Nivell actual -->
-                <button id="btn-nav-level-badge" class="relative group cursor-pointer" title="Veure la teua Vitrina d'Insígnies • ${lvl.nom} (${lvl.puntsActuals} XP)">
-                    <img src="${lvl.imatge}" alt="${lvl.nom}" class="w-8 h-8 rounded-xl object-cover border border-slate-700 shadow-sm transition-transform group-hover:scale-110" />
-                    <span class="absolute -bottom-1 -right-1 text-[9px] font-black px-1 rounded bg-slate-950/90 text-amber-400 border border-slate-700">
-                        ${lvl.codi}
-                    </span>
-                </button>
-
-                <!-- Insígnia Destacada (o Sanció Activa Bloquejada) -->
-                ${destacadaBadge ? `
-                    <button id="btn-nav-destacada" class="relative group cursor-pointer" title="${isForcedPenaltyShown ? `⚠️ Sanció activa: ${destacadaBadge.nom} (${forcedPenalty.textDurada})` : `Insígnia Destacada: ${destacadaBadge.nom} • Clica per anar a la Vitrina`}">
-                        <img src="${destacadaBadge.imatge}" alt="${destacadaBadge.nom}" class="w-8 h-8 rounded-xl object-contain border ${isForcedPenaltyShown ? 'border-rose-500 ring-2 ring-rose-500/50 bg-rose-950' : 'border-amber-400/60 bg-slate-900'} shadow-md transition-transform group-hover:scale-110" />
-                        <span class="absolute -top-1 -right-1 text-[9px] drop-shadow">${isForcedPenaltyShown ? '⚠️' : '⭐'}</span>
-                    </button>
-                ` : ''}
-
-                <!-- Dades de l'alumne i barra de nivell -->
-                <div class="flex flex-col text-left min-w-[100px] max-w-[130px]">
-                    <div class="flex items-center gap-1.5">
-                        <span class="text-xs sm:text-sm font-black text-slate-100 truncate max-w-[85px]" title="${student.alies}">
-                            ${student.alies}
+                <!-- Contenidor de la Píndola de Perfil Compacta (44px) + Desplegable -->
+                <div id="nav-profile-wrapper" class="relative flex-shrink-0">
+                    <button type="button" id="btn-nav-profile-toggle" aria-expanded="${isProfileMenuOpen ? 'true' : 'false'}" title="Obrir el teu perfil, progrés d'XP, so i opcions" class="relative overflow-hidden flex items-center gap-2 px-2.5 h-11 rounded-2xl bg-slate-900/95 hover:bg-slate-800/95 border ${isForcedPenaltyShown ? 'border-rose-500/80 ring-1 ring-rose-500/40' : 'border-slate-700/90 hover:border-blue-500/60'} shadow-inner transition cursor-pointer">
+                        <!-- Avatar -->
+                        <span class="relative text-xl leading-none flex-shrink-0">
+                            ${avatarObj.icon}
+                            ${vipTitleObj ? `<span class="absolute -top-1 -right-1 text-[9px] drop-shadow">${vipTitleObj.icona}</span>` : ''}
                         </span>
-                        <span class="text-[9px] font-bold px-1.5 py-0.2 rounded-full bg-blue-900/60 text-blue-300 border border-blue-700/50">
-                            ${student.grupId || student.classeId}
+
+                        <!-- Emblema real de Nivell (visible) -->
+                        <span class="relative flex-shrink-0">
+                            <img src="${lvl.imatge}" alt="${lvl.nom}" class="w-7 h-7 rounded-lg object-cover border border-slate-700 shadow-sm" />
+                            <span class="absolute -bottom-1 -right-1 text-[8px] font-black px-1 rounded bg-slate-950/95 text-amber-400 border border-slate-700 leading-tight">
+                                ${lvl.codi}
+                            </span>
                         </span>
-                    </div>
 
-                    <!-- Punts XP i Monedes Digitals -->
-                    <div class="flex items-center justify-between gap-1 leading-tight">
-                        <span class="text-[11px] font-black text-amber-400">⚡ ${student.punts || 0} XP</span>
-                        <button id="btn-nav-coins" class="flex items-center gap-0.5 px-1 py-0.2 rounded bg-amber-950/70 border border-amber-500/50 text-amber-300 hover:bg-amber-900/60 text-[10px] font-black transition cursor-pointer" title="CiberCoins: ${student.monedes || 0} monedes • Clica per anar a la Tenda">
-                            <span>🪙</span>
-                            <span>${student.monedes || 0}</span>
-                        </button>
-                    </div>
+                        <!-- Medalla Destacada o Sanció Activa (visible) -->
+                        ${destacadaBadge ? `
+                            <span class="relative flex-shrink-0">
+                                <img src="${destacadaBadge.imatge}" alt="${destacadaBadge.nom}" class="w-7 h-7 rounded-lg object-contain border ${isForcedPenaltyShown ? 'border-rose-500 bg-rose-950' : 'border-amber-400/60 bg-slate-950'} shadow-sm" />
+                                <span class="absolute -top-1 -right-1 text-[8px] leading-none drop-shadow">${isForcedPenaltyShown ? '⚠️' : '⭐'}</span>
+                            </span>
+                        ` : ''}
 
-                    <!-- Mini barra de progrés i text a sota -->
-                    ${!lvl.esMaximNivell ? `
-                        <div class="w-full bg-slate-950 rounded-full h-1 mt-0.5 border border-slate-800 overflow-hidden" title="${lvl.percentatgeProgres}% completat">
-                            <div class="bg-gradient-to-r from-blue-500 via-indigo-400 to-emerald-400 h-1 rounded-full transition-all duration-300" style="width: ${lvl.percentatgeProgres}%"></div>
+                        <!-- Àlies + Grup i XP en 2 línies netes -->
+                        <div class="flex flex-col text-left leading-tight min-w-[68px] max-w-[104px]">
+                            <div class="flex items-center gap-1">
+                                <span class="text-xs font-black text-slate-100 truncate">${student.alies}</span>
+                                <span class="text-[9px] font-bold px-1 rounded bg-blue-900/60 text-blue-300 border border-blue-700/40 flex-shrink-0">${student.grupId || student.classeId}</span>
+                            </div>
+                            <span class="text-[10px] font-black text-amber-400 mt-0.5">⚡ ${student.punts || 0} XP</span>
                         </div>
-                        <span class="text-[9px] text-slate-400 font-medium tracking-tight mt-0.5 truncate block" title="Falten ${lvl.puntsFalten} XP per a ${lvl.seguentNivell?.nom}">
-                            Falten ${lvl.puntsFalten} XP per a ${lvl.seguentNivell?.nom || 'següent'}
-                        </span>
-                    ` : `
-                        <span class="text-[9px] text-amber-400 font-bold mt-0.5">👑 Rang Màxim</span>
-                    `}
-                </div>
 
-                <!-- Botó d'eixir -->
-                <button id="btn-logout" title="Eixir de la sessió" class="ml-1 text-slate-400 hover:text-rose-400 text-xs px-2 py-1 rounded-lg hover:bg-slate-800 transition-colors">
-                    Eixir
-                </button>
+                        <!-- Indicador de desplegable -->
+                        <span id="nav-profile-chevron" class="text-[11px] text-slate-400 pl-0.5 flex-shrink-0">${isProfileMenuOpen ? '▴' : '▾'}</span>
+
+                        <!-- Barra fina d'XP integrada a la vora inferior -->
+                        <span class="absolute bottom-0 left-0 right-0 h-[2.5px] bg-slate-950">
+                            <span class="block h-full bg-gradient-to-r from-blue-500 via-indigo-400 to-emerald-400 transition-all duration-300" style="width: ${lvl.esMaximNivell ? 100 : lvl.percentatgeProgres}%"></span>
+                        </span>
+                    </button>
+
+                    <!-- Desplegable complet del Perfil d'Alumne -->
+                    <div id="nav-profile-popover" style="background-color: #0f172a;" class="${isProfileMenuOpen ? '' : 'hidden '}absolute right-0 top-[calc(100%+10px)] z-50 w-72 sm:w-80 rounded-2xl bg-slate-900 border border-slate-600 shadow-2xl shadow-black/80 ring-1 ring-white/10 p-4 text-slate-100 space-y-3 animate-fade-in">
+                        <!-- Capçalera: Avatar + Àlies + Nivell complet -->
+                        <div class="flex items-center gap-3 pb-3 border-b border-slate-800">
+                            <button type="button" id="btn-nav-pop-avatar" title="Canviar avatar o Títol VIP" class="relative w-12 h-12 rounded-2xl bg-slate-950 border border-slate-700 hover:border-blue-500 flex items-center justify-center text-2xl transition hover:scale-105 cursor-pointer flex-shrink-0">
+                                ${avatarObj.icon}
+                                ${vipTitleObj ? `<span class="absolute -top-1 -right-1 text-xs drop-shadow">${vipTitleObj.icona}</span>` : ''}
+                            </button>
+                            <div class="min-w-0 flex-1 text-left">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="text-sm font-black text-white truncate">${student.alies}</span>
+                                    <span class="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-blue-900/60 text-blue-300 border border-blue-700/50">${student.grupId || student.classeId}</span>
+                                </div>
+                                ${vipPillHtml ? `<div class="mt-1">${vipPillHtml}</div>` : ''}
+                                <div class="flex items-center gap-1.5 mt-1">
+                                    <img src="${lvl.imatge}" alt="${lvl.nom}" class="w-4 h-4 rounded object-cover border border-slate-700" />
+                                    <span class="text-[11px] font-bold text-amber-300 truncate">${lvl.nom}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Progrés d'XP detallat -->
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="font-black text-amber-400">⚡ ${student.punts || 0} XP${!lvl.esMaximNivell && lvl.seguentNivell ? ` <span class="text-slate-500 font-semibold">/ ${lvl.seguentNivell.minXP}</span>` : ''}</span>
+                                <span class="text-[11px] text-slate-400 font-medium">
+                                    ${!lvl.esMaximNivell ? `Falten <strong class="text-slate-200">${lvl.puntsFalten} XP</strong>` : '👑 Rang Màxim'}
+                                </span>
+                            </div>
+                            <div class="w-full bg-slate-950 rounded-full h-2 border border-slate-800 overflow-hidden">
+                                <div class="bg-gradient-to-r from-blue-500 via-indigo-400 to-emerald-400 h-2 rounded-full transition-all duration-300" style="width: ${lvl.esMaximNivell ? 100 : lvl.percentatgeProgres}%"></div>
+                            </div>
+                            ${!lvl.esMaximNivell && lvl.seguentNivell ? `
+                                <span class="text-[10px] text-slate-400 block">Següent rang: <strong class="text-slate-300">${lvl.seguentNivell.nom}</strong> (${lvl.percentatgeProgres}%)</span>
+                            ` : ''}
+                        </div>
+
+                        <!-- Medalla Destacada / Sanció Activa (enllaç a Vitrina) -->
+                        <button type="button" id="btn-nav-pop-vitrina" class="w-full p-2.5 rounded-xl border ${isForcedPenaltyShown ? 'bg-rose-950/60 border-rose-500/70 hover:bg-rose-950/80' : 'bg-slate-950/80 border-slate-800 hover:border-amber-500/50'} flex items-center justify-between gap-2.5 text-left transition cursor-pointer">
+                            ${destacadaBadge ? `
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    <img src="${destacadaBadge.imatge}" alt="${destacadaBadge.nom}" class="w-8 h-8 rounded-lg object-contain border ${isForcedPenaltyShown ? 'border-rose-500 bg-rose-950' : 'border-amber-400/50 bg-slate-900'} flex-shrink-0" />
+                                    <div class="min-w-0">
+                                        <span class="text-[10px] font-black uppercase tracking-wider block ${isForcedPenaltyShown ? 'text-rose-300' : 'text-amber-300'}">${isForcedPenaltyShown ? '⚠️ Sanció activa' : '⭐ Insígnia destacada'}</span>
+                                        <span class="text-xs font-bold text-white truncate block">${destacadaBadge.nom}</span>
+                                        ${isForcedPenaltyShown && forcedPenalty?.textDurada ? `<span class="text-[10px] text-rose-300/90 block">${forcedPenalty.textDurada}</span>` : ''}
+                                    </div>
+                                </div>
+                                <span class="text-[11px] font-bold text-slate-400 flex-shrink-0">Vitrina →</span>
+                            ` : `
+                                <span class="text-xs font-bold text-slate-300">⭐ Tria la teua Insígnia Destacada</span>
+                                <span class="text-[11px] font-bold text-amber-300 flex-shrink-0">Vitrina →</span>
+                            `}
+                        </button>
+
+                        <!-- Botons d'acció ràpida (Avatar/VIP, So i Eixir) -->
+                        <div class="grid grid-cols-2 gap-2 pt-0.5">
+                            <button type="button" id="btn-change-avatar" class="px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700/80 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
+                                <span>🎭</span> <span>Avatar / VIP</span>
+                            </button>
+                            <button type="button" id="btn-toggle-sound" class="px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700/80 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
+                                <span>${state.soundEnabled ? '🔊' : '🔇'}</span> <span>${state.soundEnabled ? 'So: Actiu' : 'So: Mut'}</span>
+                            </button>
+                            <button type="button" id="btn-logout" class="col-span-2 px-3 py-2 rounded-xl bg-rose-950/50 hover:bg-rose-900/60 text-rose-300 hover:text-rose-200 border border-rose-800/60 text-xs font-extrabold flex items-center justify-center gap-1.5 transition cursor-pointer">
+                                <span>🚪</span> <span>Eixir de la sessió</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
             </div>
         `;
     } else if (isTeacher) {
@@ -6094,10 +6317,12 @@ function renderNavbar() {
 
                 <!-- Secció d'usuari i controls extres -->
                 <div class="flex items-center gap-2 sm:gap-2.5 flex-shrink-0">
-                    <!-- Botó So -->
-                    <button id="btn-toggle-sound" title="${state.soundEnabled ? 'Silenciar efectes de so' : 'Activar so'}" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-sm border border-slate-700 transition flex-shrink-0">
-                        ${state.soundEnabled ? '🔊' : '🔇'}
-                    </button>
+                    <!-- Botó So (amagat de la barra per a alumnat; disponible dins el desplegable del perfil) -->
+                    ${!isStudentNavbar ? `
+                        <button id="btn-toggle-sound" title="${state.soundEnabled ? 'Silenciar efectes de so' : 'Activar so'}" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-sm border border-slate-700 transition flex-shrink-0">
+                            ${state.soundEnabled ? '🔊' : '🔇'}
+                        </button>
+                    ` : ''}
 
                     <!-- Usuari / Login -->
                     ${userSection}
@@ -6114,61 +6339,93 @@ function renderNavbar() {
     `;
 
     // Connectar esdeveniments
+    const closeProfilePopover = () => {
+        isProfileMenuOpen = false;
+        const pop = document.getElementById('nav-profile-popover');
+        const chev = document.getElementById('nav-profile-chevron');
+        if (pop) pop.classList.add('hidden');
+        if (chev) chev.textContent = '▾';
+    };
+
+    document.getElementById('btn-nav-profile-toggle')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sound.playClick();
+        isProfileMenuOpen = !isProfileMenuOpen;
+        const pop = document.getElementById('nav-profile-popover');
+        const chev = document.getElementById('nav-profile-chevron');
+        const btn = document.getElementById('btn-nav-profile-toggle');
+        if (pop) pop.classList.toggle('hidden', !isProfileMenuOpen);
+        if (chev) chev.textContent = isProfileMenuOpen ? '▴' : '▾';
+        if (btn) btn.setAttribute('aria-expanded', isProfileMenuOpen ? 'true' : 'false');
+    });
+
     document.getElementById('nav-btn-back')?.addEventListener('click', () => {
+        closeProfilePopover();
         sound.playClick();
         state.goBack();
     });
     document.getElementById('nav-brand')?.addEventListener('click', () => {
+        closeProfilePopover();
         sound.playClick();
         state.setView('dashboard');
     });
     document.getElementById('nav-btn-dashboard')?.addEventListener('click', () => {
+        closeProfilePopover();
         sound.playClick();
         state.setView('dashboard');
     });
     document.getElementById('nav-btn-mecanografia')?.addEventListener('click', () => {
+        closeProfilePopover();
         sound.playClick();
         state.setView('mecanografia');
     });
     document.getElementById('nav-btn-ranquing')?.addEventListener('click', () => {
+        closeProfilePopover();
         sound.playClick();
         state.setView('ranquing');
     });
     document.getElementById('nav-btn-vitrina')?.addEventListener('click', () => {
+        closeProfilePopover();
         sound.playClick();
         state.setView('vitrina');
     });
     document.getElementById('nav-btn-tenda')?.addEventListener('click', () => {
+        closeProfilePopover();
         sound.playClick();
         state.setView('tenda');
     });
     document.getElementById('btn-nav-coins')?.addEventListener('click', () => {
+        closeProfilePopover();
         sound.playClick();
         state.setView('tenda');
     });
-    document.getElementById('btn-nav-level-badge')?.addEventListener('click', () => {
-        sound.playClick();
-        state.setView('vitrina');
-    });
-    document.getElementById('btn-nav-destacada')?.addEventListener('click', () => {
+    document.getElementById('btn-nav-pop-vitrina')?.addEventListener('click', () => {
+        closeProfilePopover();
         sound.playClick();
         state.setView('vitrina');
     });
 
-    document.getElementById('btn-toggle-sound')?.addEventListener('click', () => state.toggleSound());
+    document.getElementById('btn-toggle-sound')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        state.toggleSound();
+    });
 
     document.getElementById('btn-open-login')?.addEventListener('click', () => {
         window.dispatchEvent(new CustomEvent('open-login-modal'));
     });
 
-    document.getElementById('btn-logout')?.addEventListener('click', () => state.logout());
+    document.getElementById('btn-logout')?.addEventListener('click', () => {
+        closeProfilePopover();
+        state.logout();
+    });
 
-    document.getElementById('nav-btn-admin')?.addEventListener('click', () => state.setView('admin'));
-    document.getElementById('btn-nav-go-admin')?.addEventListener('click', () => state.setView('admin'));
-    document.getElementById('btn-user-admin-icon')?.addEventListener('click', () => state.setView('admin'));
-    document.getElementById('btn-user-admin-text')?.addEventListener('click', () => state.setView('admin'));
+    document.getElementById('nav-btn-admin')?.addEventListener('click', () => { closeProfilePopover(); state.setView('admin'); });
+    document.getElementById('btn-nav-go-admin')?.addEventListener('click', () => { closeProfilePopover(); state.setView('admin'); });
+    document.getElementById('btn-user-admin-icon')?.addEventListener('click', () => { closeProfilePopover(); state.setView('admin'); });
+    document.getElementById('btn-user-admin-text')?.addEventListener('click', () => { closeProfilePopover(); state.setView('admin'); });
 
     document.getElementById('btn-open-teacher-login')?.addEventListener('click', () => {
+        closeProfilePopover();
         if (state.currentTeacher) {
             state.isTeacherMode = true;
             state.setView('admin');
@@ -6177,12 +6434,15 @@ function renderNavbar() {
         }
     });
 
-    document.getElementById('btn-exit-teacher')?.addEventListener('click', () => state.exitTeacherMode());
-    document.getElementById('btn-exit-preview')?.addEventListener('click', () => state.exitPreviewMode());
+    document.getElementById('btn-exit-teacher')?.addEventListener('click', () => { closeProfilePopover(); state.exitTeacherMode(); });
+    document.getElementById('btn-exit-preview')?.addEventListener('click', () => { closeProfilePopover(); state.exitPreviewMode(); });
 
-    document.getElementById('btn-change-avatar')?.addEventListener('click', () => {
+    const openAvatarHandler = () => {
+        closeProfilePopover();
         window.dispatchEvent(new CustomEvent('open-avatar-modal'));
-    });
+    };
+    document.getElementById('btn-change-avatar')?.addEventListener('click', openAvatarHandler);
+    document.getElementById('btn-nav-pop-avatar')?.addEventListener('click', openAvatarHandler);
 }
 
     // -------------------------------------------------------------
@@ -8988,29 +9248,23 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                             <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-yellow-300 border border-yellow-600/40 text-[11px] font-bold">🪙 Tenda</span>
                         </div>
 
-                        <!-- Zona 3: Perfil compacte amb punts baix de la barra -->
-                        <div class="flex items-center gap-2 p-1.5 rounded-xl bg-indigo-950/60 border border-indigo-500/50" title="Zona 3: El teu perfil, rang, medalla destacada i àlies protegit">
-                            <span class="text-xs p-1 rounded bg-slate-800 text-slate-300" title="Control de So">🔊</span>
-                            <span class="text-xl" title="El teu Avatar">🤖</span>
-                            <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-950 font-black text-amber-400 border border-amber-500 shadow-sm" title="Emblema de Rang N1-N12">👑 N1</span>
-                            <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-950/90 text-amber-300 border border-amber-500/80 font-black flex items-center gap-0.5 shadow-sm" title="Insígnia Destacada Pública">
-                                <span>⭐</span> Destacada
-                            </span>
-                            <div class="text-left min-w-[85px]">
-                                <div class="flex items-center gap-1">
-                                    <span class="text-xs font-black text-white">CiberJoan</span>
-                                    <span class="text-[9px] px-1 rounded bg-blue-900 text-blue-200 font-bold">1B</span>
+                        <!-- Zona 3: Monedes + Píndola compacta desplegable -->
+                        <div class="flex items-center gap-1.5" title="Zona 3: Monedes i píndola compacta del perfil amb desplegable">
+                            <span class="px-2 py-1.5 rounded-xl bg-amber-950/70 border border-amber-500/60 text-amber-300 text-[11px] font-black">🪙 3</span>
+                            <div class="relative overflow-hidden flex items-center gap-1.5 px-2.5 py-1.5 rounded-2xl bg-indigo-950/60 border border-indigo-500/50">
+                                <span class="text-lg leading-none" title="El teu Avatar">🤖</span>
+                                <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-950 font-black text-amber-400 border border-amber-500/70" title="Emblema de Rang N1-N12">👑 N1</span>
+                                <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-950/90 text-amber-300 border border-amber-500/70 font-black" title="Medalla Destacada">⭐</span>
+                                <div class="text-left leading-tight">
+                                    <div class="flex items-center gap-1">
+                                        <span class="text-[11px] font-black text-white">CiberJoan</span>
+                                        <span class="text-[8px] px-1 rounded bg-blue-900 text-blue-200 font-bold">1B</span>
+                                    </div>
+                                    <span class="text-[9px] text-amber-400 font-black block">⚡ 150 XP</span>
                                 </div>
-                                <div class="flex items-center justify-between gap-1">
-                                    <span class="text-[10px] text-amber-400 font-black leading-none">⚡ 150 XP</span>
-                                    <span class="text-[9px] font-black text-amber-300 px-1 rounded bg-amber-950 border border-amber-500/60">🪙 3</span>
-                                </div>
-                                <div class="w-full bg-slate-950 rounded-full h-1 mt-1 border border-slate-700 overflow-hidden">
-                                    <div class="bg-gradient-to-r from-blue-500 to-emerald-400 h-1 w-3/4"></div>
-                                </div>
-                                <span class="text-[8px] text-slate-400 font-medium tracking-tight block mt-0.5">Falten 50 XP per a N2</span>
+                                <span class="text-[10px] text-slate-300 pl-0.5" title="Desplegar perfil, so i eixir">▾</span>
+                                <span class="absolute bottom-0 left-0 right-0 h-[2px] bg-slate-950"><span class="block h-full w-3/4 bg-gradient-to-r from-blue-500 to-emerald-400"></span></span>
                             </div>
-                            <span class="text-[10px] text-slate-400 px-1.5 py-0.5 rounded bg-slate-800 font-semibold">Eixir</span>
                         </div>
                     </div>
 
@@ -9194,8 +9448,8 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                                     🔒
                                 </div>
                                 <div>
-                                    <span class="text-xs font-bold text-slate-400 block">Velocista de Teclat</span>
-                                    <span class="text-[10px] text-slate-500">Supera 10 nivells de mecanografia</span>
+                                    <span class="text-xs font-bold text-slate-400 block">Mestre del Teclat</span>
+                                    <span class="text-[10px] text-slate-500">Supera les 25 lliçons del Gimnàs (+1 🪙)</span>
                                 </div>
                             </div>
                             <span class="text-[10px] font-bold text-slate-500 py-1">🔒 Bloquejada (Pendent d'assolir)</span>
@@ -9209,7 +9463,7 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
             return `
                 <div class="mt-4 p-3.5 sm:p-4 rounded-2xl bg-slate-950/80 border border-emerald-500/40 shadow-inner">
                     <div class="flex items-center justify-between text-[11px] font-black uppercase tracking-wider text-emerald-300 mb-2">
-                        <span>🔍 Captura Visual: El Rànquing, el Podi i els Filtres Avançats</span>
+                        <span>🔍 Captura Visual: El Rànquing, el Podi i els Filtres</span>
                         <span class="text-teal-400">Accés: «🏆 Rànquing»</span>
                     </div>
 
@@ -9239,20 +9493,24 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                                 🔘 Filtres del Rànquing:
                             </span>
                             <div class="flex flex-wrap gap-1.5 mb-2.5">
-                                <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[10px] font-bold">🌍 Global 1r d'ESO</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-bold">🏫 La meua Classe (BCE/FG/AD)</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-bold">👥 El meu Grup (1B, 1C...)</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[10px] font-bold">🏫 La meua Classe (per defecte)</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-bold">👥 El meu Grup (1B, 1F...)</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-[10px] font-bold">🌍 Global 1r d'ESO</span>
                             </div>
 
                             <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 block mb-1">
                                 🔘 Filtres de la Vitrina:
                             </span>
                             <div class="flex flex-wrap gap-1.5">
-                                <span class="px-2 py-0.5 rounded-md bg-purple-900/60 text-purple-200 border border-purple-700 text-[9px] font-bold">Totes</span>
-                                <span class="px-2 py-0.5 rounded-md bg-emerald-900/60 text-emerald-200 border border-emerald-700 text-[9px] font-bold">Meues (18/60)</span>
+                                <span class="px-2 py-0.5 rounded-md bg-blue-900/60 text-blue-200 border border-blue-700 text-[9px] font-bold">Totes</span>
+                                <span class="px-2 py-0.5 rounded-md bg-emerald-900/60 text-emerald-200 border border-emerald-700 text-[9px] font-bold">✓ Meues</span>
+                                <span class="px-2 py-0.5 rounded-md bg-cyan-900/60 text-cyan-200 border border-cyan-700 text-[9px] font-bold">💎 Trofeu Platí</span>
                                 <span class="px-2 py-0.5 rounded-md bg-indigo-900/60 text-indigo-200 border border-indigo-700 text-[9px] font-bold">👑 Nivells N1-N12</span>
-                                <span class="px-2 py-0.5 rounded-md bg-amber-900/60 text-amber-200 border border-amber-700 text-[9px] font-bold">🏆 Blocs i PRO</span>
-                                <span class="px-2 py-0.5 rounded-md bg-blue-900/60 text-blue-200 border border-blue-700 text-[9px] font-bold">💻 Curriculars</span>
+                                <span class="px-2 py-0.5 rounded-md bg-amber-900/60 text-amber-200 border border-amber-700 text-[9px] font-bold">🥇 PRO i Blocs</span>
+                                <span class="px-2 py-0.5 rounded-md bg-sky-900/60 text-sky-200 border border-sky-700 text-[9px] font-bold">🔵 Curriculars</span>
+                                <span class="px-2 py-0.5 rounded-md bg-purple-900/60 text-purple-200 border border-purple-700 text-[9px] font-bold">🟣 Especials</span>
+                                <span class="px-2 py-0.5 rounded-md bg-orange-900/60 text-orange-200 border border-orange-700 text-[9px] font-bold">⌨️ Mecanografia</span>
+                                <span class="px-2 py-0.5 rounded-md bg-yellow-900/60 text-yellow-200 border border-yellow-700 text-[9px] font-bold">🏆 Kahoot</span>
                             </div>
                         </div>
                     </div>
@@ -9268,45 +9526,42 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                         <span class="text-rose-400 font-bold">Accés: «⌨️ Gimnàs»</span>
                     </div>
 
-                    <!-- Avís de gimnàs en preparació -->
-                    <div class="p-3 rounded-xl bg-amber-950/60 border border-amber-500/70 text-amber-200 text-xs mb-3 flex items-start gap-2.5 text-left shadow-md">
-                        <span class="text-xl shrink-0">🚧</span>
-                        <div>
-                            <strong class="text-white block mb-0.5 uppercase tracking-wide">PRÒXIMAMENT DISPONIBLE:</strong>
-                            El Gimnàs està actualment en fase de preparació i ampliació pel professor. S'obrirà pròximament a mesura que avance el curs!
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3 text-left">
+                        <!-- Estat actual del Gimnàs -->
+                        <div class="p-3 rounded-xl bg-amber-950/50 border border-amber-500/60 text-amber-200 text-xs flex items-start gap-2.5">
+                            <span class="text-lg shrink-0">🔒</span>
+                            <div>
+                                <strong class="text-white block mb-0.5 uppercase tracking-wide text-[11px]">TANCAT DE MOMENT</strong>
+                                El professor obri els 5 blocs (de 5 en 5) al llarg del curs des del panell docent.
+                            </div>
+                        </div>
+
+                        <!-- Norma d'aula estricta -->
+                        <div class="p-3 rounded-xl bg-rose-950/60 border border-rose-600/70 text-rose-200 text-xs flex items-start gap-2.5">
+                            <span class="text-lg shrink-0">⛔</span>
+                            <div>
+                                <strong class="text-rose-300 block mb-0.5 uppercase tracking-wide text-[11px]">NORMA D'OR D'AULA</strong>
+                                Permés <u>NOMÉS quan ja has acabat i entregat</u> la tasca del dia!
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Avís de norma d'aula estricta -->
-                    <div class="p-3 rounded-xl bg-rose-950/60 border border-rose-600/70 text-rose-200 text-xs mb-3 flex items-start gap-2.5 text-left">
-                        <span class="text-xl shrink-0">⛔</span>
-                        <div>
-                            <strong class="text-rose-300 block mb-0.5 uppercase tracking-wide">NORMA D'OR DE L'AULA D'INFORMÀTICA:</strong>
-                            El Gimnàs és una eina d'ampliació pedagògica <u>ÚNICAMENT permesa quan ja has acabat i entregat la tasca de classe</u>. Si no has finalitzat el repte de hui, està prohibit obrir el gimnàs!
-                        </div>
-                    </div>
-
-                    <!-- Mockup de nivells i teclat -->
+                    <!-- Mockup dels 5 blocs i teclat -->
                     <div class="p-3 rounded-2xl bg-slate-900 border border-slate-800 text-left">
-                        <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 block mb-1.5">
-                            ⌨️ Selector dels 15 Nivells (Desbloquejats en blocs de 5 en 5 pel professor):
-                        </span>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="text-[10px] font-black uppercase tracking-wider text-slate-400">
+                                ⌨️ 5 Blocs Progressius (25 Lliçons × 3 fases)
+                            </span>
+                            <span class="text-[10px] font-bold text-amber-300 bg-amber-950/60 border border-amber-700/50 px-2 py-0.5 rounded-lg">
+                                🏆 Inclou Classificació pròpia + 5 Insígnies
+                            </span>
+                        </div>
                         <div class="flex flex-wrap gap-1.5 mb-3">
-                            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-500 border border-slate-800 text-xs font-bold flex items-center gap-1 opacity-70">
-                                🔒 Nivell 1 (Pendent d'obrir)
-                            </span>
-                            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-500 border border-slate-800 text-xs font-bold flex items-center gap-1 opacity-70">
-                                🔒 Nivell 2
-                            </span>
-                            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-500 border border-slate-800 text-xs font-bold flex items-center gap-1 opacity-70">
-                                🔒 Nivell 3
-                            </span>
-                            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-500 border border-slate-800 text-xs font-bold flex items-center gap-1 opacity-70">
-                                🔒 Nivell 4
-                            </span>
-                            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-500 border border-slate-800 text-xs font-bold flex items-center gap-1 opacity-70">
-                                🔒 Nivell 5
-                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-400 border border-slate-800 text-[11px] font-bold">🔒 B1: Fila Guia (1–5)</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-400 border border-slate-800 text-[11px] font-bold">🔒 B2: Superior (6–10)</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-400 border border-slate-800 text-[11px] font-bold">🔒 B3: Inferior (11–15)</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-400 border border-slate-800 text-[11px] font-bold">🔒 B4: Accents/Núm. (16–20)</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-400 border border-slate-800 text-[11px] font-bold">🔒 B5: Reptes TIC (21–25)</span>
                         </div>
 
                         <!-- Mini Teclat visual QWERTY de colors -->
@@ -9330,89 +9585,76 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
             return `
                 <div class="mt-4 p-3.5 sm:p-4 rounded-2xl bg-slate-950/80 border border-yellow-500/40 shadow-inner">
                     <div class="flex items-center justify-between text-[11px] font-black uppercase tracking-wider text-yellow-300 mb-2">
-                        <span>🔍 Captura Visual: Com accedir a la Tenda i utilitzar les CiberCoins</span>
-                        <span class="text-amber-400 font-bold">Nova Secció: «🪙 Tenda»</span>
+                        <span>🔍 Captura Visual: La Tenda i les CiberCoins</span>
+                        <span class="text-emerald-400 font-bold">✅ Ja en marxa!</span>
                     </div>
 
                     <!-- Indicador d'on polsar a la barra superior -->
-                    <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 mb-3 text-left">
-                        <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 block mb-2">
-                            👆 On has de polsar a la Barra Superior per a entrar a la teua Tenda:
+                    <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 mb-3 text-left">
+                        <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 block mb-1.5">
+                            👆 Dos accessos directes a la Barra Superior:
                         </span>
-                        <div class="flex flex-wrap items-center gap-3">
-                            <div class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-950/90 border-2 border-amber-400 text-amber-300 text-xs font-black ring-4 ring-amber-500/30 animate-pulse shadow-md">
-                                <span>🪙</span> Enllaç «🪙 Tenda» al menú central de navegació
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-950/90 border-2 border-amber-400 text-amber-300 text-xs font-black shadow-md">
+                                <span>🪙</span> Enllaç «🪙 Tenda»
                             </div>
-                            <span class="text-xs text-slate-500 font-bold">o també</span>
-                            <div class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-950 border-2 border-yellow-400 text-yellow-300 text-xs font-black ring-4 ring-yellow-500/30 shadow-md">
-                                <span>🪙</span> Sobre el teu Comptador de Monedes al perfil (a la dreta)
+                            <span class="text-xs text-slate-500 font-bold">o</span>
+                            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950 border-2 border-yellow-400 text-yellow-300 text-xs font-black shadow-md">
+                                <span>🪙</span> Comptador de Monedes al perfil
                             </div>
                         </div>
                     </div>
 
-                    <!-- Cartell d'estat de la Tenda -->
-                    <div class="p-3 rounded-xl bg-amber-950/60 border border-amber-500/70 text-amber-200 text-xs mb-3 flex items-start gap-2.5 text-left shadow-md">
-                        <span class="text-xl shrink-0">🚧</span>
+                    <!-- Estat operatiu de la Tenda -->
+                    <div class="p-3 rounded-xl bg-emerald-950/50 border border-emerald-500/60 text-emerald-200 text-xs mb-3 flex items-start gap-2.5 text-left">
+                        <span class="text-lg shrink-0">🛍️</span>
                         <div>
-                            <strong class="text-white block mb-0.5 uppercase tracking-wide">ESTAT ACTUAL: EN CONSTRUCCIÓ I DISSENY</strong>
-                            La Tenda està en preparació pel professorat per a establir les dates i normes dels privilegis. Pots anar acumulant CiberCoins i molt prompte podràs bescanviar-les!
+                            <strong class="text-white block mb-0.5 uppercase tracking-wide text-[11px]">TENDA EN MARXA I OPERATIVA (17 PRIVILEGIS)</strong>
+                            En bescanviar CiberCoins el professor rep l'avís al moment; el Pack d'Avatars i el Títol VIP s'activen a l'instant!
                         </div>
                     </div>
 
-                    <div class="space-y-3 p-3.5 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-yellow-950/40 border border-amber-500/50 text-left">
-                        <div class="flex items-center gap-3">
-                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-400 to-yellow-300 flex items-center justify-center text-2xl shadow-lg shadow-amber-500/40 shrink-0">
-                                🪙
-                            </div>
-                            <div>
-                                <span class="text-xs font-black uppercase tracking-wider text-amber-300 block">Monedes Digitals (CiberCoins)</span>
-                                <p class="text-xs text-slate-200">Saldo paral·lel per a bescanviar beneficis i privilegis cooperatius a l'aula.</p>
-                            </div>
-                        </div>
-
+                    <div class="space-y-3 p-3 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-yellow-950/40 border border-amber-500/50 text-left">
                         <!-- Principi Clau -->
                         <div class="p-2.5 rounded-xl bg-amber-950/70 border border-amber-500/60 text-amber-200 text-xs">
-                            ⚖️ <strong>Principi Inviolable:</strong> Les monedes mai resten punts XP ni fan baixar de nivell o rang. El teu prestigi i veterania (N1 a N12) són permanents!
+                            ⚖️ <strong>Saldo Paral·lel:</strong> Gastar CiberCoins <u>mai resta punts XP ni baixa de rang</u> (N1–N12)!
                         </div>
 
                         <!-- Botiga de Privilegis Mockup -->
                         <div>
                             <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 block mb-1.5">
-                                🛍️ Exemples de la Futura Botiga de Privilegis TIC (Preus reals: 1 o 2 monedes):
+                                🛍️ Exemples del Catàleg Real (1 a 3 CiberCoins):
                             </span>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
-                                    <div class="flex items-center gap-2">
-                                        <span class="text-base">🎵</span>
-                                        <span class="text-xs font-bold text-white">Triar música ambiental de treball</span>
+                                <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2 min-w-0">
+                                        <span class="text-base">🎭</span>
+                                        <span class="text-xs font-bold text-white truncate">Pack de 6 Avatars Exclusius</span>
                                     </div>
-                                    <span class="px-2 py-0.5 rounded-lg bg-amber-950 text-amber-300 font-black text-xs border border-amber-600">🪙 1 moneda</span>
+                                    <span class="px-2 py-0.5 rounded-lg bg-amber-950 text-amber-300 font-black text-xs border border-amber-600 shrink-0">🪙 1</span>
                                 </div>
-                                <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
-                                    <div class="flex items-center gap-2">
-                                        <span class="text-base">👥</span>
-                                        <span class="text-xs font-bold text-white">Triar company en una sessió de pràctiques</span>
+                                <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2 min-w-0">
+                                        <span class="text-base">🤝</span>
+                                        <span class="text-xs font-bold text-white truncate">Escollir parella o equip</span>
                                     </div>
-                                    <span class="px-2 py-0.5 rounded-lg bg-amber-950 text-amber-300 font-black text-xs border border-amber-600">🪙 1 moneda</span>
+                                    <span class="px-2 py-0.5 rounded-lg bg-amber-950 text-amber-300 font-black text-xs border border-amber-600 shrink-0">🪙 1</span>
                                 </div>
-                                <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
-                                    <div class="flex items-center gap-2">
-                                        <span class="text-base">🎮</span>
-                                        <span class="text-xs font-bold text-white">Temps extra de reptes / jocs educatius</span>
+                                <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2 min-w-0">
+                                        <span class="text-base">👑</span>
+                                        <span class="text-xs font-bold text-white truncate">Títol VIP al Rànquing</span>
                                     </div>
-                                    <span class="px-2 py-0.5 rounded-lg bg-amber-950 text-amber-300 font-black text-xs border border-amber-600">🪙 2 monedes</span>
+                                    <span class="px-2 py-0.5 rounded-lg bg-amber-950 text-amber-300 font-black text-xs border border-amber-600 shrink-0">🪙 2</span>
                                 </div>
-                                <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
-                                    <div class="flex items-center gap-2">
-                                        <span class="text-base">🏆</span>
-                                        <span class="text-xs font-bold text-white">Proposar una partida especial de Kahoot</span>
+                                <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2 min-w-0">
+                                        <span class="text-base">📈</span>
+                                        <span class="text-xs font-bold text-white truncate">+1 punt en una pràctica</span>
                                     </div>
-                                    <span class="px-2 py-0.5 rounded-lg bg-amber-950 text-amber-300 font-black text-xs border border-amber-600">🪙 2 monedes</span>
+                                    <span class="px-2 py-0.5 rounded-lg bg-amber-950 text-amber-300 font-black text-xs border border-amber-600 shrink-0">🪙 3</span>
                                 </div>
                             </div>
-                            <p class="text-[10px] text-amber-300/80 mt-2 text-center">
-                                ⭐ Les monedes són poques i preuades. S'aconsegueixen d'una en una (Blocs PRO, Kahoot Or, 3 últims nivells N10-N12, reptes especials i Trofeu Platí) i els beneficis costen 1 o 2!
-                            </p>
                         </div>
                     </div>
                 </div>
@@ -9446,24 +9688,94 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
         return '';
     };
 
-    const passosHtml = passos.map(p => `
-        <div class="p-5 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-md">
-            <div class="flex items-start gap-4">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr ${p.color} text-2xl flex items-center justify-center shrink-0 shadow-lg">
+    const renderStepBody = (p) => {
+        if (Array.isArray(p.punts) && p.punts.length > 0) {
+            return `
+                ${p.resum ? `<p class="text-xs sm:text-sm text-slate-300 font-medium mb-3">${p.resum}</p>` : ''}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${p.punts.map(pt => `
+                        <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-950/70 border border-slate-800/90">
+                            <span class="text-base shrink-0 leading-tight mt-0.5">${pt.icon || '•'}</span>
+                            <div class="text-xs text-slate-300 leading-snug">
+                                <strong class="text-white">${pt.clau}:</strong> ${pt.text}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+        return `<p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${p.desc || ''}</p>`;
+    };
+
+    const stationTabsHtml = passos.map((p, idx) => `
+        <button type="button" data-tour-tab="${p.pas}" class="tour-step-tab flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer whitespace-nowrap ${idx === 0 ? 'bg-blue-600 text-white border-blue-400 shadow-md' : 'bg-slate-900/90 text-slate-300 border-slate-800 hover:border-slate-600'}">
+            <span class="tour-tab-check text-[10px] font-black">${idx === 0 ? '●' : p.pas}</span>
+            <span>${p.icon}</span>
+            <span>${p.titolCurta || `Estació ${p.pas}`}</span>
+        </button>
+    `).join('');
+
+    const passosHtml = passos.map((p, idx) => `
+        <div class="tour-station-card p-5 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-md ${idx === 0 ? '' : 'hidden'}" data-tour-station="${p.pas}">
+            <div class="flex items-start gap-3.5 mb-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr ${p.color} text-2xl flex items-center justify-center shrink-0 shadow-lg">
                     ${p.icon}
                 </div>
                 <div class="flex-1 min-w-0">
-                    <span class="text-[11px] font-black uppercase tracking-wider text-slate-400 block mb-1">Estació ${p.pas}</span>
-                    <h4 class="text-base sm:text-lg font-bold text-white mb-1.5 leading-snug">${p.titol}</h4>
-                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${p.desc}</p>
+                    <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 block">Estació ${p.pas} de ${passos.length}</span>
+                    <h4 class="text-base sm:text-lg font-black text-white leading-snug">${p.titol}</h4>
                 </div>
             </div>
+            ${renderStepBody(p)}
             ${renderVisualMockupForStep(p.pas)}
+            <div class="tour-station-footer mt-4 pt-3.5 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                <button type="button" data-tour-nav="prev" class="btn-tour-step-nav px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${idx === 0 ? 'invisible pointer-events-none' : 'bg-slate-800/80 hover:bg-slate-700 text-slate-200 border-slate-700'}">
+                    ⬅️ Anterior
+                </button>
+                <span class="text-[11px] font-bold text-slate-400">${p.pas} / ${passos.length}</span>
+                ${idx < passos.length - 1 ? `
+                    <button type="button" data-tour-nav="next" class="btn-tour-step-nav px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-md transition cursor-pointer">
+                        Estació ${p.pas + 1}: ${passos[idx + 1].titolCurta || 'Següent'} ➔
+                    </button>
+                ` : `
+                    <button type="button" id="btn-tour-go-quiz" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white shadow-md transition cursor-pointer">
+                        ⚡ Anar al Test Final ↓
+                    </button>
+                `}
+            </div>
         </div>
     `).join('');
 
     const tourStudentId = (state.currentStudent && state.currentStudent.id) || 'convidat';
-    const tourDraftKey = `rdr_tour_quiz_${tourStudentId}`;
+    const tourDraftKey = `rdr_tour_quiz_v2_${tourStudentId}`;
+    const tourVisitedKey = `rdr_tour_visited_${tourStudentId}`;
+    const isDirectTeacherTour = state.isTeacherMode && !state.previewStudent;
+    const isPreviewSimTour = state.isPreviewSimulation ? state.isPreviewSimulation() : false;
+
+    const visitedTourSteps = new Set([1]);
+    if (isCompleted || isDirectTeacherTour) {
+        passos.forEach(p => visitedTourSteps.add(p.pas));
+    } else if (!isPreviewSimTour) {
+        try {
+            const savedVisited = JSON.parse(localStorage.getItem(tourVisitedKey) || '[]');
+            if (Array.isArray(savedVisited)) {
+                savedVisited.forEach(n => {
+                    const num = parseInt(n, 10);
+                    if (!isNaN(num) && num >= 1 && num <= passos.length) visitedTourSteps.add(num);
+                });
+            }
+        } catch (e) {}
+    }
+
+    const saveVisitedSteps = () => {
+        if (isPreviewSimTour) return;
+        try {
+            localStorage.setItem(tourVisitedKey, JSON.stringify([...visitedTourSteps]));
+        } catch (e) {}
+    };
+
+    const isQuizUnlockedInitial = visitedTourSteps.size >= passos.length;
+
     let savedTourAnswers = {};
     try {
         savedTourAnswers = JSON.parse(localStorage.getItem(tourDraftKey) || '{}') || {};
@@ -9471,13 +9783,25 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
         savedTourAnswers = {};
     }
 
+    const initialAnsweredCount = Object.keys(savedTourAnswers).filter(k => {
+        const idx = parseInt(k, 10);
+        return !isNaN(idx) && idx >= 0 && idx < quiz.length;
+    }).length;
+
     const quizHtml = quiz.map((q, qIdx) => {
         const savedOpt = savedTourAnswers[qIdx];
         return `
-        <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800" data-tour-q="${qIdx}">
-            <h5 class="text-xs sm:text-sm font-bold text-white mb-3">
-                <span class="text-amber-400 font-black mr-1">${qIdx + 1}.</span> ${q.pregunta}
-            </h5>
+        <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/80 border border-slate-800" data-tour-q="${qIdx}">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <h5 class="text-xs sm:text-sm font-bold text-white leading-snug flex-1 min-w-[200px]">
+                    <span class="text-amber-400 font-black mr-1">${qIdx + 1}.</span> ${q.pregunta}
+                </h5>
+                ${q.estacio ? `
+                    <button type="button" data-jump-station="${q.estacio}" class="btn-jump-station text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 hover:bg-blue-950 text-slate-300 hover:text-blue-300 border border-slate-700 hover:border-blue-500/60 transition cursor-pointer shrink-0" title="Consultar Estació ${q.estacio} a la guia">
+                        📍 ${q.etiqueta || `Estació ${q.estacio}`}
+                    </button>
+                ` : ''}
+            </div>
             <div class="space-y-2">
                 ${q.opcions.map((opt, oIdx) => {
                     const isChecked = savedOpt !== undefined && parseInt(savedOpt, 10) === oIdx;
@@ -9512,7 +9836,7 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                 </div>
             </div>
 
-            <div class="bg-gradient-to-r from-blue-950/80 via-slate-900 to-indigo-950/70 border border-blue-500/40 rounded-3xl p-6 sm:p-8 mb-8 shadow-xl">
+            <div class="bg-gradient-to-r from-blue-950/80 via-slate-900 to-indigo-950/70 border border-blue-500/40 rounded-3xl p-6 sm:p-7 mb-6 shadow-xl">
                 <div class="flex items-center gap-3 text-xs font-black text-blue-400 uppercase tracking-widest mb-2">
                     <span>${currentBloc.icon}</span> ${currentBloc.titol} • Repte Inicial
                 </div>
@@ -9524,20 +9848,65 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                 </p>
             </div>
 
-            <div class="space-y-6 mb-8">
-                <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
-                    <span>🗺️</span> Les ${passos.length} Estacions Clau de la Nova Plataforma:
-                </h3>
-                ${passosHtml}
+            <div id="tour-guide-section" class="space-y-4 mb-8">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+                        <span>🗺️</span> Guia Ràpida (${passos.length} Estacions)
+                    </h3>
+                    <div class="flex items-center gap-2">
+                        <span id="tour-visited-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-lg border ${isQuizUnlockedInitial ? 'bg-emerald-950/70 border-emerald-500/50 text-emerald-300' : 'bg-slate-900 border-slate-800 text-slate-300'}">
+                            ${isQuizUnlockedInitial ? '✓ ' : ''}${visitedTourSteps.size} / ${passos.length} visitades
+                        </span>
+                        <button type="button" id="btn-toggle-tour-all" class="${isQuizUnlockedInitial ? '' : 'hidden '}text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+                            📋 Veure totes
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Barra de pestanyes de les 7 estacions -->
+                <div id="tour-tabs-bar" class="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-thin">
+                    ${stationTabsHtml}
+                </div>
+
+                <div class="space-y-5">
+                    ${passosHtml}
+                </div>
             </div>
 
-            <div class="rounded-3xl bg-slate-900/90 border border-blue-500/40 p-6 sm:p-7 shadow-xl mb-8">
-                <div class="flex items-center gap-2.5 mb-2">
-                    <span class="text-2xl">⚡</span>
-                    <h3 class="text-base sm:text-lg font-black text-white">Comprovació Ràpida del Tour</h3>
+            <!-- Avís de bloqueig del Test fins a visitar les 7 estacions -->
+            <div id="tour-quiz-locked" class="${isQuizUnlockedInitial ? 'hidden ' : ''}rounded-3xl bg-slate-900/85 border-2 border-dashed border-slate-700 p-6 sm:p-7 text-center shadow-lg mb-8">
+                <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-slate-950 border border-slate-700 flex items-center justify-center text-3xl shadow-inner">
+                    🔒
+                </div>
+                <h3 class="text-base sm:text-lg font-black text-white mb-1">
+                    Test Final Bloquejat (${quiz.length} Preguntes)
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto mb-4">
+                    Recorre les <strong class="text-slate-200">${passos.length} estacions de la guia</strong> per desbloquejar automàticament el test i guanyar <strong class="text-amber-400">+${currentRepte.punts || 25} XP</strong>!
+                </p>
+                <div class="max-w-sm mx-auto mb-3">
+                    <div class="w-full bg-slate-950 rounded-full h-2 border border-slate-800 overflow-hidden">
+                        <div id="tour-lock-bar" class="bg-gradient-to-r from-blue-500 via-indigo-400 to-emerald-400 h-2 rounded-full transition-all duration-300" style="width: ${Math.round((visitedTourSteps.size / passos.length) * 100)}%"></div>
+                    </div>
+                    <span id="tour-lock-progress-text" class="text-[11px] font-bold text-blue-300 block mt-1.5">
+                        Has visitat ${visitedTourSteps.size} de ${passos.length} estacions
+                    </span>
+                </div>
+                <div id="tour-missing-stations" class="flex flex-wrap items-center justify-center gap-1.5 mt-3"></div>
+            </div>
+
+            <div id="tour-quiz-section" class="${isQuizUnlockedInitial ? '' : 'hidden '}rounded-3xl bg-slate-900/90 border border-blue-500/40 p-5 sm:p-7 shadow-xl mb-8 animate-fade-in">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-2xl">⚡</span>
+                        <h3 class="text-base sm:text-lg font-black text-white">Test Complet de la Plataforma (${quiz.length} Preguntes)</h3>
+                    </div>
+                    <span id="tour-answered-counter" class="text-xs font-black px-3 py-1 rounded-full bg-blue-950/80 border border-blue-500/50 text-blue-300">
+                        ${initialAnsweredCount} / ${quiz.length} respostes
+                    </span>
                 </div>
                 <p class="text-xs text-blue-300 font-medium mb-5">
-                    Respon correctament a les preguntes per a finalitzar el teu bateig digital i guanyar els teus primers <strong>+${currentRepte.punts || 25} XP</strong>!
+                    Demostra que coneixes tots els racons de la web per guanyar <strong>+${currentRepte.punts || 25} XP</strong>. Si dubtes en alguna pregunta, clica la seua etiqueta 📍 per consultar l'estació!
                 </p>
                 <div class="space-y-4 mb-5">
                     ${quizHtml}
@@ -9555,6 +9924,193 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
         state.goBack();
     });
 
+    // Navegació interactiva pas a pas per les 7 estacions (el test es desbloqueja en visitar les 7)
+    let activeTourStep = 1;
+    let showAllTourSteps = false;
+    let quizUnlockedNow = isQuizUnlockedInitial;
+
+    const getFirstMissingStation = () => {
+        for (const p of passos) {
+            if (!visitedTourSteps.has(p.pas)) return p;
+        }
+        return null;
+    };
+
+    const updateTourGuideUI = (scrollToGuide = false) => {
+        const cards = main.querySelectorAll('.tour-station-card');
+        const tabs = main.querySelectorAll('.tour-step-tab');
+        const toggleBtn = document.getElementById('btn-toggle-tour-all');
+        const visitedBadge = document.getElementById('tour-visited-badge');
+        const quizLockedEl = document.getElementById('tour-quiz-locked');
+        const quizSectionEl = document.getElementById('tour-quiz-section');
+        const lockBarEl = document.getElementById('tour-lock-bar');
+        const lockTextEl = document.getElementById('tour-lock-progress-text');
+        const missingWrapEl = document.getElementById('tour-missing-stations');
+        const goQuizBtn = document.getElementById('btn-tour-go-quiz');
+
+        saveVisitedSteps();
+
+        const allVisited = visitedTourSteps.size >= passos.length;
+        if (allVisited && !quizUnlockedNow) {
+            quizUnlockedNow = true;
+            sound.playSuccess();
+        }
+
+        cards.forEach(card => {
+            const stNum = parseInt(card.getAttribute('data-tour-station'), 10);
+            const footer = card.querySelector('.tour-station-footer');
+            if (showAllTourSteps && allVisited) {
+                card.classList.remove('hidden');
+                if (footer) footer.classList.add('hidden');
+            } else {
+                if (stNum === activeTourStep) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+                if (footer) footer.classList.remove('hidden');
+            }
+        });
+
+        tabs.forEach(tab => {
+            const stNum = parseInt(tab.getAttribute('data-tour-tab'), 10);
+            const isAct = !(showAllTourSteps && allVisited) && stNum === activeTourStep;
+            const isVis = visitedTourSteps.has(stNum);
+            const chk = tab.querySelector('.tour-tab-check');
+
+            if (isAct) {
+                tab.className = 'tour-step-tab flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer whitespace-nowrap bg-blue-600 text-white border-blue-400 shadow-md';
+                if (chk) chk.textContent = '●';
+            } else if (isVis) {
+                tab.className = 'tour-step-tab flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer whitespace-nowrap bg-emerald-950/60 text-emerald-300 border-emerald-700/60 hover:border-emerald-500';
+                if (chk) chk.textContent = '✓';
+            } else {
+                tab.className = 'tour-step-tab flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer whitespace-nowrap bg-slate-900/90 text-slate-300 border-slate-800 hover:border-slate-600';
+                if (chk) chk.textContent = String(stNum);
+            }
+        });
+
+        if (toggleBtn) {
+            if (allVisited) {
+                toggleBtn.classList.remove('hidden');
+                toggleBtn.textContent = showAllTourSteps ? '📖 Mode pas a pas' : '📋 Veure totes';
+            } else {
+                toggleBtn.classList.add('hidden');
+            }
+        }
+
+        if (visitedBadge) {
+            visitedBadge.textContent = `${allVisited ? '✓ ' : ''}${visitedTourSteps.size} / ${passos.length} visitades`;
+            visitedBadge.className = allVisited
+                ? 'text-[11px] font-bold px-2.5 py-1 rounded-lg border bg-emerald-950/70 border-emerald-500/50 text-emerald-300'
+                : 'text-[11px] font-bold px-2.5 py-1 rounded-lg border bg-slate-900 border-slate-800 text-slate-300';
+        }
+
+        if (allVisited) {
+            if (quizLockedEl) quizLockedEl.classList.add('hidden');
+            if (quizSectionEl) quizSectionEl.classList.remove('hidden');
+            if (goQuizBtn) {
+                goQuizBtn.textContent = '⚡ Començar el Test Final ↓';
+                goQuizBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white shadow-md transition cursor-pointer';
+            }
+        } else {
+            if (quizLockedEl) quizLockedEl.classList.remove('hidden');
+            if (quizSectionEl) quizSectionEl.classList.add('hidden');
+            const pct = Math.round((visitedTourSteps.size / passos.length) * 100);
+            if (lockBarEl) lockBarEl.style.width = `${pct}%`;
+            if (lockTextEl) lockTextEl.textContent = `Has visitat ${visitedTourSteps.size} de ${passos.length} estacions`;
+
+            const missingList = passos.filter(p => !visitedTourSteps.has(p.pas));
+            if (missingWrapEl) {
+                missingWrapEl.innerHTML = missingList.map(p => `
+                    <button type="button" data-missing-station="${p.pas}" class="btn-missing-station px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-blue-900/70 text-slate-300 hover:text-white border border-slate-700 hover:border-blue-500 text-[11px] font-bold transition cursor-pointer">
+                        ${p.icon} Falta Estació ${p.pas}: ${p.titolCurta || ''}
+                    </button>
+                `).join('');
+                missingWrapEl.querySelectorAll('.btn-missing-station').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const target = parseInt(btn.getAttribute('data-missing-station'), 10);
+                        if (isNaN(target)) return;
+                        sound.playClick();
+                        showAllTourSteps = false;
+                        activeTourStep = target;
+                        visitedTourSteps.add(target);
+                        updateTourGuideUI(true);
+                    });
+                });
+            }
+
+            const firstMissing = missingList[0];
+            if (goQuizBtn && firstMissing) {
+                goQuizBtn.textContent = `🔎 Falta Estació ${firstMissing.pas}: ${firstMissing.titolCurta || ''} ➔`;
+                goQuizBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-amber-600 to-orange-500 hover:from-amber-500 hover:to-orange-400 text-white shadow-md transition cursor-pointer';
+            }
+        }
+
+        if (scrollToGuide) {
+            document.getElementById('tour-guide-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    };
+
+    // Sincronitzar estat inicial (pestanyes, estacions pendents i botó de l'Estació 7)
+    updateTourGuideUI(false);
+
+    main.querySelectorAll('.tour-step-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            const targetStep = parseInt(tab.getAttribute('data-tour-tab'), 10);
+            if (isNaN(targetStep)) return;
+            sound.playClick();
+            showAllTourSteps = false;
+            activeTourStep = targetStep;
+            visitedTourSteps.add(targetStep);
+            updateTourGuideUI(false);
+        });
+    });
+
+    main.querySelectorAll('.btn-tour-step-nav').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const dir = btn.getAttribute('data-tour-nav');
+            const nextStep = dir === 'prev' ? Math.max(1, activeTourStep - 1) : Math.min(passos.length, activeTourStep + 1);
+            sound.playClick();
+            showAllTourSteps = false;
+            activeTourStep = nextStep;
+            visitedTourSteps.add(nextStep);
+            updateTourGuideUI(true);
+        });
+    });
+
+    document.getElementById('btn-toggle-tour-all')?.addEventListener('click', () => {
+        if (visitedTourSteps.size < passos.length) return;
+        sound.playClick();
+        showAllTourSteps = !showAllTourSteps;
+        updateTourGuideUI(false);
+    });
+
+    document.getElementById('btn-tour-go-quiz')?.addEventListener('click', () => {
+        sound.playClick();
+        const missing = getFirstMissingStation();
+        if (missing) {
+            showAllTourSteps = false;
+            activeTourStep = missing.pas;
+            visitedTourSteps.add(missing.pas);
+            updateTourGuideUI(true);
+            return;
+        }
+        document.getElementById('tour-quiz-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    main.querySelectorAll('.btn-jump-station').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const targetStep = parseInt(btn.getAttribute('data-jump-station'), 10);
+            if (isNaN(targetStep)) return;
+            sound.playClick();
+            showAllTourSteps = false;
+            activeTourStep = targetStep;
+            visitedTourSteps.add(targetStep);
+            updateTourGuideUI(true);
+        });
+    });
+
     // Inicialitzar la Mini Activitat Interactiva de Relacionar de la Barra Superior
     function initMatchActivity() {
         const colItems = document.getElementById('match-col-items');
@@ -9568,10 +10124,10 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
             { id: 'missio', text: '🗺️ Reptes', def: 'Accedir al mapa del curs i als 5 Blocs de treball' },
             { id: 'meca', text: '⌨️ Gimnàs', def: 'Espai de teclat per a practicar (en acabar la faena)' },
             { id: 'ranquing', text: '🏆 Rànquing', def: 'Consultar les posicions i punts XP de tota la classe' },
-            { id: 'vitrina', text: '🏅 Vitrina', def: 'Àlbum amb les 60 medalles i trofeus col·leccionables' },
+            { id: 'vitrina', text: '🏅 Vitrina', def: 'Àlbum amb totes les medalles i trofeus del curs' },
             { id: 'nivell', text: '👑 Emblema N1-N12', def: 'Mostra el teu rang i veterania d\'experiència actual' },
             { id: 'destacada', text: '⭐ Insígnia Destacada', def: 'La medalla pública que tries lluir davant de tothom' },
-            { id: 'tenda', text: '🪙 Tenda', def: 'Consultar CiberCoins i recompenses d\'aula' },
+            { id: 'tenda', text: '🪙 Tenda', def: 'Bescanviar CiberCoins per privilegis d\'aula' },
             { id: 'alies', text: '🔒 Àlies i Grup', def: 'La teua identitat protegida (mai el teu nom real)' }
         ];
 
@@ -9696,6 +10252,18 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
             }
             const summaryEl = document.getElementById('tour-submit-summary');
             if (summaryEl) summaryEl.classList.add('hidden');
+
+            const counterBadge = document.getElementById('tour-answered-counter');
+            if (counterBadge) {
+                const answeredNow = Object.keys(savedTourAnswers).filter(k => {
+                    const idx = parseInt(k, 10);
+                    return !isNaN(idx) && idx >= 0 && idx < quiz.length;
+                }).length;
+                counterBadge.textContent = `${answeredNow} / ${quiz.length} respostes`;
+                if (answeredNow === quiz.length) {
+                    counterBadge.className = 'text-xs font-black px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/60 text-emerald-300';
+                }
+            }
         });
     });
 

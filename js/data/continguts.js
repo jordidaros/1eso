@@ -14,115 +14,245 @@ export const BLOCS = [
                 id: 'B1_R0',
                 numero: 0,
                 titol: 'Tour Virtual: Benvinguts a la Plataforma TIC',
-                descripcio: 'Fes un recorregut guiat per aprendre com funciona la nova web: el teu perfil, els 12 nivells, la vitrina d\'insígnies, el rànquing i el gimnàs de mecanografia.',
+                descripcio: 'Recorregut ràpid en 7 estacions visuals per dominar la web: perfil, 28 tasques, vitrina, rànquing, gimnàs, tenda i convivència.',
                 punts: 25,
                 tipus: 'tour_virtual',
                 passosTour: [
                     {
                         pas: 1,
-                        titol: 'La Barra Superior (Navbar), Privadesa i el Teu Rang',
+                        titolCurta: 'Barra i Perfil',
+                        titol: 'La Barra Superior, Privadesa i el Teu Perfil',
                         icon: '👑',
                         color: 'from-blue-600 to-indigo-600',
-                        desc: 'La barra superior sempre t\'acompanya i s\'organitza d\'esquerra a dreta: a l\'esquerra el botó «Arrere» (quan estàs dins d\'un apartat) i el Logotip ⚡; al centre els 5 enllaços directes en 1 única paraula (🗺️ Reptes, ⌨️ Gimnàs, 🏆 Rànquing, 🏅 Vitrina, 🪙 Tenda); i a la dreta el control de So 🔊 i el teu Perfil. Al Perfil tens el teu Avatar, el teu Emblema de Nivell (N1 a N12), la teua ⭐ Insígnia Destacada, el teu Àlies protegit amb el teu Grup (mai el teu nom real!), el saldo de 🪙 CiberCoins, la barra de punts XP i els punts que et falten per a pujar de nivell.'
+                        resum: 'La barra superior sempre t\'acompanya per a moure\'t per tota la web en 1 clic.',
+                        punts: [
+                            { icon: '🧭', clau: 'Navegació directa', text: '⬅️ Arrere, Logotip ⚡ i els 5 apartats: Reptes, Gimnàs, Rànquing, Vitrina i Tenda.' },
+                            { icon: '🛡️', clau: 'Privadesa protegida', text: 'Sempre apareix el teu Àlies i Grup (mai el teu nom real ni el NIA).' },
+                            { icon: '👑', clau: 'Rang i Medalla', text: 'A la dreta veus les teues 🪙 CiberCoins, l\'Avatar, l\'Emblema de Nivell (N1–N12) i la ⭐ Destacada.' },
+                            { icon: '🎭', clau: 'Menú del Perfil (▾)', text: 'Clica la píndola del perfil per veure el progrés d\'XP, canviar Avatar/VIP, activar o silenciar el so i eixir.' }
+                        ]
                     },
                     {
                         pas: 2,
-                        titol: 'El Tauler de Reptes, el Panell de Tasques (28) i Navegació per Blocs',
+                        titolCurta: 'Tauler',
+                        titol: 'El Tauler de Reptes, les 28 Tasques i els 5 Blocs',
                         icon: '🚀',
                         color: 'from-indigo-600 to-purple-600',
-                        desc: 'S\'accedeix clicant a «🗺️ Reptes» o al logotip ⚡. A dalt de tot tens el botó d\'Acció Ràpida («🚀 Començar el Repte de hui ➔») per anar directe a la tasca de classe. Just a sota trobaràs el nou «📋 Panell de Seguiment de Tasques Curriculars (28 caselles)»: un indicador estil Aules on veuràs en verd amb ✓ cada tasca superada, en roig amb ✗ les tasques passades que no has aconseguit, i en blau les pendents de pròximes sessions, junt amb el teu percentatge. A més, pots explorar el temari mitjançant les pestanyes dels 5 Blocs (Identitat, Dispositius, Buscadors, Presentacions i Programació) per a consultar tasques i quin és el Bloc Actiu.'
+                        resum: 'És la pantalla d\'inici («🗺️ Reptes» o logotip ⚡) per començar la faena de hui.',
+                        punts: [
+                            { icon: '🚀', clau: 'Botó d\'Acció Ràpida', text: 'Polsa «Començar el Repte de hui» per entrar directe a la tasca de la sessió.' },
+                            { icon: '📋', clau: 'Panell de 28 Tasques', text: '🟩 Verd (✓) superada • 🟥 Roig (✗) tasca passada no superada • 🟦 Blau pendent futura.' },
+                            { icon: '📂', clau: '5 Blocs del Curs', text: 'Identitat, Dispositius, Buscadors, Presentacions i Programació (el Bloc Actiu destaca en color).' }
+                        ]
                     },
                     {
                         pas: 3,
+                        titolCurta: 'Vitrina',
                         titol: 'La Vitrina d\'Insígnies i la Medalla Destacada ⭐',
                         icon: '🏆',
                         color: 'from-amber-500 to-orange-600',
-                        desc: 'Pots anar a la Vitrina en qualsevol moment clicant a «🏅 Vitrina» a la barra o polsant sobre el teu emblema de nivell/estrela. Ací tens el teu àlbum amb les 60 medalles col·leccionables del curs amb aures de colors segons el mèrit. A més, a qualsevol insígnia que hages aconseguit pots fer clic al botó «⭐ Destacar» per a triar quina vols lluir públicament a la barra superior i al Rànquing davant de tota la classe!'
+                        resum: 'El teu àlbum amb totes les medalles col·leccionables («🏅 Vitrina» o sobre el teu emblema).',
+                        punts: [
+                            { icon: '⭐', clau: 'Destacar medalla', text: 'Clica «⭐ Destacar» en qualsevol insígnia guanyada per lluir-la a la barra i al Rànquing.' },
+                            { icon: '🥇', clau: 'Blocs PRO i Platí', text: 'Superar un bloc amb ≥ 9 dona 1 🪙; el 💎 Trofeu Platí (100% del curs) en dona 3 🪙.' },
+                            { icon: '🔎', clau: 'Filtres ràpids', text: 'Filtra per Meues, Platí, Nivells, Blocs/PRO, Curriculars, Especials, Mecanografia i Kahoot.' }
+                        ]
                     },
                     {
                         pas: 4,
-                        titol: 'El Rànquing de l\'Aula i els Filtres de Busca',
+                        titolCurta: 'Rànquing',
+                        titol: 'El Rànquing de l\'Aula i els Filtres',
                         icon: '🥇',
                         color: 'from-emerald-500 to-teal-600',
-                        desc: 'Entrant des de «🏆 Rànquing» pots consultar el podi d\'honor i els punts de tota la classe. Tant a la Vitrina com al Rànquing disposes de filtres avançats: a la Vitrina pots filtrar per «Meues», «Nivells N1-N12», «Blocs i PRO», «Curriculars» o «Especials/Podi»; i al Rànquing pots alternar entre la visió Global de 1r d\'ESO, la teua Classe (BCE, FG, AD) o el teu Grup específic.'
+                        resum: 'Consulta el podi d\'honor i la classificació d\'XP des de «🏆 Rànquing».',
+                        punts: [
+                            { icon: '🥇', clau: 'Podi Top 3', text: 'Mostra els 3 primers llocs amb àlies, rang N1–N12, insígnia destacada i Títol VIP.' },
+                            { icon: '🔘', clau: '3 Filtres de vista', text: 'Alterna entre 🏫 La meua Classe (per defecte), 👥 El meu Grup i 🌍 Global 1r d\'ESO.' },
+                            { icon: '⚡', clau: 'Pujada de nivell', text: 'Sumes XP amb reptes web, tasques d\'Aules, insígnies especials i lliçons del Gimnàs.' }
+                        ]
                     },
                     {
                         pas: 5,
-                        titol: 'El Gimnàs de Mecanografia (Pròximament disponible ⌨️)',
+                        titolCurta: 'Gimnàs',
+                        titol: 'El Gimnàs de Mecanografia ⌨️',
                         icon: '⌨️',
                         color: 'from-fuchsia-600 to-pink-600',
-                        desc: 'S\'accedirà des de «⌨️ Gimnàs». NORMA D\'OR D\'AULA: El Gimnàs és una activitat d\'ampliació i atenció a la diversitat EXCLUSIVA per a qui ja ha completat totes les tasques i reptes del dia! Consta de 25 lliçons progressives en 5 blocs de 5 (amb 3 fases per lliçó, precisió mínima i insígnies automàtiques de Bronze, Plata i Or + 1 CiberCoin).'
+                        resum: 'Entrena l\'escriptura al tacte des de «⌨️ Gimnàs» i puja al rànquing de velocitat.',
+                        punts: [
+                            { icon: '⛔', clau: 'Norma d\'or', text: 'NOMÉS es pot usar quan ja has acabat i entregat totes les tasques del dia!' },
+                            { icon: '🔒', clau: 'Tancat de moment', text: 'Ja està preparat, però el professor obri els 5 blocs (de 5 en 5) al llarg del curs.' },
+                            { icon: '⌨️', clau: '25 Lliçons progressives', text: '3 fases per lliçó amb precisió mínima, ordre seqüencial i 🏆 Classificació pròpia.' },
+                            { icon: '🏅', clau: '5 Insígnies automàtiques', text: 'Bronze, Plata, Mestre del Teclat (+1 🪙), Precisió Quirúrgica (100%) i Dit de Llamp (≥40 PPM).' }
+                        ]
                     },
                     {
                         pas: 6,
-                        titol: 'La Tenda de Recompenses (🪙 Tenda) i les Monedes Digitals',
+                        titolCurta: 'Tenda',
+                        titol: 'La Tenda de Recompenses i les CiberCoins 🪙',
                         icon: '🪙',
                         color: 'from-yellow-500 to-amber-600',
-                        desc: 'S\'accedeix clicant a «🪙 Tenda» a la barra superior o polsant sobre el teu comptador de monedes. A la Tenda trobaràs el teu saldo de Monedes Digitals (CiberCoins), guanyades per superar Blocs PRO (9+ a Aules), guanyar Kahoots, aconseguir els 3 últims nivells de rang (N10 a N12), reptes especials i bounties, o assolir el Trofeu Platí. A la tenda pots bescanviar-les per privilegis d\'aula (com triar lloc, pack de 6 avatars exclusius, parella de treball, +1 punt en una pràctica o triar tema de Kahoot). PRINCIPI SAGRAT: Les monedes mai resten punts XP ni fan baixar de rang!'
+                        resum: 'Ja en marxa! Entra des de «🪙 Tenda» o clicant el teu comptador de monedes.',
+                        punts: [
+                            { icon: '⚖️', clau: 'Principi inviolable', text: 'Gastar CiberCoins MAI resta punts XP ni baixa de rang: van en un saldo paral·lel!' },
+                            { icon: '🪙', clau: 'Com se\'n guanyen', text: 'Blocs PRO (≥ 9), 1r lloc Kahoot, nivells N10–N12, 25 lliçons del Gimnàs, reptes especials i Platí.' },
+                            { icon: '🛍️', clau: '17 Privilegis (1 a 3 🪙)', text: 'Triar lloc o parella, +1 punt en una pràctica, tema de Kahoot, Pack 6 Avatars o Títol VIP.' },
+                            { icon: '⚡', clau: 'Activació directa', text: 'En canviar un privilegi el professor rep l\'avís; els Avatars i Títol VIP s\'activen a l\'instant!' }
+                        ]
                     },
                     {
                         pas: 7,
-                        titol: 'Convivència Digital i Insígnies d\'Atenció (🔴 Reglament d\'Aula)',
+                        titolCurta: 'Convivència',
+                        titol: 'Convivència Digital i Reglament d\'Aula 🛡️',
                         icon: '🛡️',
                         color: 'from-rose-600 to-red-700',
-                        desc: 'Al peu de la teua Vitrina pots consultar sempre el Reglament de Convivència. Hi ha 4 insígnies PROGRESSIVES (El Pesat, Fora de Joc, Trencacables i Mòbilmaníac): cada vegada que se\'t crida l\'atenció sumes 1 avís (1/5…5/5) i perds -10 XP (o -20 XP amb el mòbil); si arribes a 5/5 reps la insígnia i queda bloquejada al Rànquing 14 dies! També hi ha 4 insígnies DIRECTES: Absent, Escapista i El Fotocòpia (-50 XP i bloqueig 7 dies) i El Troll per faltes greus (-100 XP i queda bloquejada al Rànquing TOT EL CURS!).'
+                        resum: 'Al peu de la Vitrina pots consultar sempre el Reglament i el teu expedient de conducta.',
+                        punts: [
+                            { icon: '🟡', clau: '4 Progressives (5 avisos)', text: 'El Pesat, Fora de Joc i Trencacables (-10 XP/avís); Mòbilmaníac (-20 XP/avís).' },
+                            { icon: '🔒', clau: 'Bloqueig al 5/5', text: 'En arribar a 5 avisos reps la insígnia i queda bloquejada al Rànquing 14 dies.' },
+                            { icon: '🔴', clau: '3 Directes (-50 XP)', text: 'Absent, Escapista i El Fotocòpia resten -50 XP i bloquegen la destacada 7 dies.' },
+                            { icon: '⛔', clau: 'El Troll (falta greu)', text: 'Resta -100 XP directament i queda bloquejada al Rànquing TOT EL CURS.' }
+                        ]
                     }
                 ],
                 quizTour: [
                     {
-                        pregunta: 'Com pots mostrar la teua insígnia favorita a tota la classe al Rànquing i a la barra superior?',
+                        estacio: 1,
+                        etiqueta: 'Estació 1 • Barra i Privadesa',
+                        pregunta: 'Per què a la barra superior i al Rànquing apareix el teu Àlies i Grup en lloc del teu nom real i NIA?',
                         opcions: [
-                            { text: 'Demanant-li-ho per escrit al director de l\'institut.', correcta: false, explicacio: 'No cal! Pots fer-ho tu mateix directament des de la teua Vitrina d\'Insígnies.' },
-                            { text: 'Entrant a la Vitrina d\'Insígnies i fent clic al botó «⭐ Destacar» de la meua medalla.', correcta: true, explicacio: 'Exacte! L\'alumnat pot triar en qualsevol moment quina medalla vol mostrar públicament.' },
-                            { text: 'No es pot fer, les insígnies són secretes i ningú les pot veure.', correcta: false, explicacio: 'Fals: la insígnia destacada és pública i visible per a tota la classe.' }
+                            { text: 'Perquè la plataforma no sap el teu nom real.', correcta: false, explicacio: 'El professorat sí que t\'identifica al panell docent; l\'àlies és una capa de protecció pública.' },
+                            { text: 'Per protegir la teua privadesa i identitat digital davant la resta de companys.', correcta: true, explicacio: 'Exacte! Així practiquem bones pràctiques de privadesa digital des del primer dia.' },
+                            { text: 'Perquè només els alumnes de nivell 12 poden mostrar el nom real.', correcta: false, explicacio: 'Fals: la privadesa amb àlies aplica a tot l\'alumnat en tots els nivells.' }
                         ]
                     },
                     {
-                        pregunta: 'Com pots saber quines de les 28 tasques curriculars tens pendents i quines tens superades a la teua pàgina principal?',
-                        opcions: [
-                            { text: 'Preguntant a secretaria cada matí abans d\'entrar a classe.', correcta: false, explicacio: 'No cal! La pròpia plataforma web t\'ho mostra actualitzat a la pàgina principal.' },
-                            { text: 'No es pot saber, les tasques són secretes.', correcta: false, explicacio: 'Fals: disposes d\'una barra amb les 28 caselles oficials del curs.' },
-                            { text: 'Al Panell de Seguiment de Tasques: les verdes amb ✓ són superades, les roges amb ✗ són tasques passades no aconseguides i les blaves pendents; en passar el ratolí veig el nom i detalls.', correcta: true, explicacio: 'Exacte! És una barra interactiva estil Aules que et mostra el progrés en temps real amb el codi de colors oficial.' }
-                        ]
-                    },
-                    {
-                        pregunta: 'Com pots accedir a la nova Tenda de Recompenses Digitals i consultar el teu saldo de CiberCoins?',
-                        opcions: [
-                            { text: 'Clicant sobre l\'enllaç «🪙 Tenda» a la barra superior de navegació o polsant sobre el meu comptador de monedes al perfil.', correcta: true, explicacio: 'Molt bé! Està accessible amb un sol clic des del menú superior per a consultar les teues monedes i el catàleg en preparació.' },
-                            { text: 'Anant a una botiga del carrer a comprar amb diners reals.', correcta: false, explicacio: 'Totalment fals: la plataforma és 100% educativa, gratuïta i només usa monedes fictícies de classe.' },
-                            { text: 'No existeix cap tenda a la web.', correcta: false, explicacio: 'Fals: la Tenda té el seu apartat oficial al menú superior.' }
-                        ]
-                    },
-                    {
-                        pregunta: 'Com es puja de nivell a la plataforma (des de N1 fins a N12 Llegenda Digital)?',
+                        estacio: 1,
+                        etiqueta: 'Estació 1 • Nivells i XP',
+                        pregunta: 'Com es puja de nivell a la plataforma (des de N1 Apagat fins a N12 Llegenda Digital)?',
                         opcions: [
                             { text: 'Esperant que passe el temps sense fer res.', correcta: false, explicacio: 'Els punts es guanyen amb l\'esforç i les tasques de classe!' },
-                            { text: 'Sumant punts XP completant reptes a la web, entregant tasques a Aules i superant nivells de mecanografia.', correcta: true, explicacio: 'Molt bé! Cada activitat oficial i repte et suma punts XP que et fan pujar automàticament d\'escala.' },
-                            { text: 'Pagant diners reals o comprant monedes.', correcta: false, explicacio: 'Totalment fals: la plataforma és 100% educativa i gratuïta.' }
+                            { text: 'Pagant diners reals o comprant monedes.', correcta: false, explicacio: 'Totalment fals: la plataforma és 100% educativa i gratuïta.' },
+                            { text: 'Sumant punts XP amb reptes web, tasques d\'Aules, insígnies i lliçons del Gimnàs.', correcta: true, explicacio: 'Molt bé! Cada activitat superada suma XP que et fa pujar automàticament de nivell.' }
                         ]
                     },
                     {
-                        pregunta: 'Quan arribes a l\'aula d\'informàtica, quina és la forma més ràpida de començar la faena sense perdre temps?',
+                        estacio: 2,
+                        etiqueta: 'Estació 2 • Acció Ràpida',
+                        pregunta: 'Quan arribes a l\'aula d\'informàtica, quina és la forma més ràpida de començar la faena de hui?',
                         opcions: [
-                            { text: 'Obrir 10 pestanyes de jocs i vídeos de YouTube.', correcta: false, explicacio: 'Recorda les normes de l\'aula: venim a aprofitar el temps i aprendre!' },
-                            { text: 'Esperar que el professor vinga al teu ordinador a obrir-te la tasca.', correcta: false, explicacio: 'Pots ser autònom i entrar amb un sol clic des del Tauler.' },
-                            { text: 'Polsar el botó destacat d\'Acció Ràpida que apareix a la part superior del Tauler («Començar el Repte de hui»).', correcta: true, explicacio: 'Molt bé! Amb 1 sol clic entres directament al treball de la sessió.' }
+                            { text: 'Polsar el botó destacat d\'Acció Ràpida a la part superior del Tauler («Començar el Repte de hui»).', correcta: true, explicacio: 'Molt bé! Amb 1 sol clic entres directament al treball de la sessió.' },
+                            { text: 'Obrir pestanyes de jocs i vídeos fins que t\'avise el professor.', correcta: false, explicacio: 'Recorda les normes de l\'aula: primer la faena de la sessió!' },
+                            { text: 'Esperar que el professor vinga al teu ordinador a obrir-te la tasca.', correcta: false, explicacio: 'Pots ser autònom i entrar en 1 clic des del Tauler.' }
                         ]
                     },
                     {
+                        estacio: 2,
+                        etiqueta: 'Estació 2 • Panell de 28 Tasques',
+                        pregunta: 'Què indica cada color al Panell de Seguiment de les 28 tasques curriculars del Tauler?',
+                        opcions: [
+                            { text: 'Verd (✓) = superada, Roig (✗) = tasca passada no superada, Blau = pendent futura.', correcta: true, explicacio: 'Exacte! A més, passant el ratolí per cada casella veus el nom i estat de la tasca.' },
+                            { text: 'Tots els colors signifiquen el mateix, són només decoratius.', correcta: false, explicacio: 'No! Cada color indica en temps real si la tasca està superada, pendent o no entregada.' },
+                            { text: 'Roig significa excel·lent (10) i verd significa suspesa.', correcta: false, explicacio: 'Al contrari! Verd amb ✓ és superada i roig amb ✗ és no superada.' }
+                        ]
+                    },
+                    {
+                        estacio: 3,
+                        etiqueta: 'Estació 3 • Vitrina',
+                        pregunta: 'Com pots mostrar la teua insígnia favorita a tota la classe al Rànquing i a la barra superior?',
+                        opcions: [
+                            { text: 'Demanant-li-ho per escrit al director de l\'institut.', correcta: false, explicacio: 'No cal! Pots fer-ho tu mateix directament des de la Vitrina.' },
+                            { text: 'No es pot fer, les insígnies són secretes i ningú les pot veure.', correcta: false, explicacio: 'Fals: la insígnia destacada és pública i visible per a tota la classe.' },
+                            { text: 'Entrant a «🏅 Vitrina» i clicant el botó «⭐ Destacar» de qualsevol medalla aconseguida.', correcta: true, explicacio: 'Exacte! Pots canviar la teua medalla destacada quan vulgues (si no tens cap bloqueig de convivència).' }
+                        ]
+                    },
+                    {
+                        estacio: 3,
+                        etiqueta: 'Estació 3 • Blocs PRO i Platí',
+                        pregunta: 'Quina recompensa extra atorga superar un Bloc en nivell PRO (nota ≥ 9) o aconseguir el Trofeu Platí (100%)?',
+                        opcions: [
+                            { text: 'Et reinicien els punts XP a zero per a tornar a començar el curs.', correcta: false, explicacio: 'Mai! Els teus punts i medalles sempre es conserven.' },
+                            { text: 'Monedes digitals CiberCoins (1 🪙 per cada Bloc PRO i 3 🪙 pel Trofeu Platí).', correcta: true, explicacio: 'Molt bé! L\'excel·lència als blocs i completar el 100% del curs premien amb CiberCoins per a la Tenda.' },
+                            { text: 'No dona cap recompensa ni reconeixement especial.', correcta: false, explicacio: 'Fals: tant els Blocs PRO com el Trofeu Platí donen CiberCoins!' }
+                        ]
+                    },
+                    {
+                        estacio: 4,
+                        etiqueta: 'Estació 4 • Rànquing',
+                        pregunta: 'Quines vistes pots triar als filtres de «🏆 Rànquing» per consultar la classificació?',
+                        opcions: [
+                            { text: 'La meua Classe (per defecte), El meu Grup específic i la vista Global de 1r d\'ESO.', correcta: true, explicacio: 'Exacte! Pots comparar-te amb la teua classe, amb el teu grup o amb tot 1r d\'ESO.' },
+                            { text: 'Només pots veure la teua pròpia fila, mai el podi dels companys.', correcta: false, explicacio: 'Fals: el Rànquing mostra el podi Top 3 i la taula completa amb àlies protegits.' },
+                            { text: 'Només mostra el rànquing del professorat del centre.', correcta: false, explicacio: 'Fals: el Rànquing és exclusiu per a l\'alumnat de 1r d\'ESO.' }
+                        ]
+                    },
+                    {
+                        estacio: 4,
+                        etiqueta: 'Estació 4 • Filtres de la Vitrina',
+                        pregunta: 'Per a què serveixen els filtres superiors dins de la Vitrina d\'Insígnies?',
+                        opcions: [
+                            { text: 'Per esborrar les medalles que no t\'agraden.', correcta: false, explicacio: 'Les medalles no s\'esborren: els filtres només serveixen per trobar-les més ràpid.' },
+                            { text: 'Per filtrar ràpidament per Meues, Trofeu Platí, Nivells, Blocs/PRO, Curriculars, Especials, Mecanografia o Kahoot.', correcta: true, explicacio: 'Molt bé! Així trobes en un segon qualsevol insígnia i veus què et falta per aconseguir.' },
+                            { text: 'Per transferir els teus punts XP a un altre company.', correcta: false, explicacio: 'Els punts XP són personals i intransferibles.' }
+                        ]
+                    },
+                    {
+                        estacio: 5,
+                        etiqueta: 'Estació 5 • Norma del Gimnàs',
                         pregunta: 'Quan està permés utilitzar el Gimnàs de Mecanografia a les classes?',
                         opcions: [
                             { text: 'En qualsevol moment, encara que no tingues el repte de classe entregat.', correcta: false, explicacio: 'No! La tasca del dia sempre és la prioritat absoluta.' },
-                            { text: 'Només quan ja has acabat totes les tasques i reptes del dia indicats pel professor.', correcta: true, explicacio: 'Molt bé! És una eina de pràctica per quan s\'ha complert la faena de la sessió.' },
-                            { text: 'Està prohibit tot el curs per a tothom.', correcta: false, explicacio: 'Fals: està permés per a practicar i sumar XP en acabar!' }
+                            { text: 'Està prohibit tot el curs per a tothom.', correcta: false, explicacio: 'Fals: quan el professor l\'òbriga, podràs practicar-hi en acabar la faena!' },
+                            { text: 'Només quan el professor l\'ha obert i ja has acabat i entregat totes les tasques del dia.', correcta: true, explicacio: 'Molt bé! És la norma d\'or del Gimnàs: primer la faena del dia, després entrenament de teclat.' }
                         ]
                     },
                     {
-                        pregunta: 'Què passarà amb el teu Nivell/Rang i els teus punts XP si en el futur gastes Monedes Digitals en un privilegi?',
+                        estacio: 5,
+                        etiqueta: 'Estació 5 • Funcionament del Gimnàs',
+                        pregunta: 'Com funciona el Gimnàs de Mecanografia quan el professor desbloqueja els blocs?',
                         opcions: [
-                            { text: 'Mai es restaran els teus punts XP ni baixaràs de rang: les monedes van en un saldo paral·lel!', correcta: true, explicacio: 'Exacte! El teu rang i veterania són intocables.' },
-                            { text: 'Tornaràs al Nivell 1 Apagat i perdràs totes les medalles.', correcta: false, explicacio: 'Totalment fals: les monedes no toquen mai el teu nivell d\'experiència.' },
-                            { text: 'Et posaran un expedient disciplinari.', correcta: false, explicacio: 'No! Les monedes són una recompensa voluntària per la bona convivència.' }
+                            { text: '25 lliçons en 5 blocs de 5 (3 fases per lliçó, precisió mínima), classificació pròpia i 5 insígnies automàtiques.', correcta: true, explicacio: 'Exacte! A més, completar les 25 lliçons et dona la insígnia Mestre del Teclat i 1 CiberCoin!' },
+                            { text: 'És un únic text sense precisió mínima, sense XP i sense insígnies.', correcta: false, explicacio: 'Fals: té 25 lliçons progressives, precisió mínima, XP i 5 insígnies automàtiques.' },
+                            { text: 'Pots saltar directament a la lliçó 25 sense fer les anteriors.', correcta: false, explicacio: 'No! Les lliçons segueixen un ordre seqüencial per aprendre bé cada fila del teclat.' }
+                        ]
+                    },
+                    {
+                        estacio: 6,
+                        etiqueta: 'Estació 6 • Tenda Operativa',
+                        pregunta: 'Com entres a la Tenda de Recompenses i què passa quan bescanvies CiberCoins per un privilegi?',
+                        opcions: [
+                            { text: 'S\'ha de pagar amb diners reals en una botiga del carrer.', correcta: false, explicacio: 'Totalment fals: la plataforma és 100% gratuïta i usa només CiberCoins guanyades a classe.' },
+                            { text: 'Des de «🪙 Tenda» o el comptador del perfil; el professor rep l\'avís al moment (i Avatars/Títol VIP s\'activen a l\'instant).', correcta: true, explicacio: 'Molt bé! La Tenda ja està operativa amb 17 privilegis d\'1 a 3 CiberCoins.' },
+                            { text: 'La Tenda no existeix ni es pot obrir des de la web.', correcta: false, explicacio: 'Fals: ja està en marxa al menú superior!' }
+                        ]
+                    },
+                    {
+                        estacio: 6,
+                        etiqueta: 'Estació 6 • Saldo Paral·lel',
+                        pregunta: 'Què passa amb el teu Nivell/Rang i els teus punts XP quan gastes CiberCoins a la Tenda?',
+                        opcions: [
+                            { text: 'Tornes al Nivell 1 Apagat i perds totes les medalles.', correcta: false, explicacio: 'Totalment fals: les monedes no toquen mai el teu nivell d\'experiència.' },
+                            { text: 'Cada CiberCoin gastada et resta 100 punts XP del Rànquing.', correcta: false, explicacio: 'Fals: els punts XP i les CiberCoins funcionen per separat.' },
+                            { text: 'Mai resten punts XP ni baixes de rang: les CiberCoins van en un saldo paral·lel!', correcta: true, explicacio: 'Exacte! El teu rang (N1 a N12) i els teus punts XP són intocables.' }
+                        ]
+                    },
+                    {
+                        estacio: 7,
+                        etiqueta: 'Estació 7 • Avisos Progressius',
+                        pregunta: 'Què passa amb les insígnies d\'atenció progressives (El Pesat, Fora de Joc, Trencacables i Mòbilmaníac)?',
+                        opcions: [
+                            { text: 'Cada avís resta XP (-10 XP, o -20 XP amb el mòbil) i al 5/5 reps la insígnia i queda bloquejada al Rànquing 14 dies.', correcta: true, explicacio: 'Exacte! Per això convé cuidar el material, aprofitar el temps i respectar les normes d\'aula.' },
+                            { text: 'Només són avisos de broma i no resten mai punts XP.', correcta: false, explicacio: 'Fals: cada avís descompta XP immediatament i acumula fins a 5/5.' },
+                            { text: 'Amb un sol avís et tanquen el compte per a tot l\'any.', correcta: false, explicacio: 'No: són progressives de 5 avisos (1/5 a 5/5) per donar marge de millora.' }
+                        ]
+                    },
+                    {
+                        estacio: 7,
+                        etiqueta: 'Estació 7 • Sancions Directes i El Troll',
+                        pregunta: 'Quina diferència té la falta greu «El Troll» respecte a les altres insígnies directes (Absent, Escapista i El Fotocòpia)?',
+                        opcions: [
+                            { text: 'El Troll suma +100 XP de premi per fer riure la classe.', correcta: false, explicacio: 'En absolut! És la sanció més greu per conductes irrespectuoses o parts d\'ordre.' },
+                            { text: 'El Troll resta -100 XP i bloqueja la destacada TOT EL CURS (les altres directes resten -50 XP i bloquegen 7 dies).', correcta: true, explicacio: 'Correcte! Respectar companys, professorat i fer treball propi garanteix un expedient impecable.' },
+                            { text: 'Totes les insígnies d\'atenció només duren 1 hora i no resten XP.', correcta: false, explicacio: 'Fals: les directes resten -50 XP (7 dies) i El Troll resta -100 XP tot el curs.' }
                         ]
                     }
                 ]
