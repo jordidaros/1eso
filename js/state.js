@@ -26,19 +26,19 @@ export const VIRTUAL_DEMO_STUDENT = {
     insigniaDestacada: 'EN_04',
     ultimNivellNotificat: 4,
     insigniesNotificades: ['B1_OK', 'B1_PRO', 'B2_R1', 'ESP_01', 'ESP_02', 'KHT_01', 'EN_04'],
-    escapeEstat: {
-        _convivencia: {
-            avisos: {
-                'EN_06': 3, // Fora de Joc: 3/5 avisos (-30 XP)
-                'EN_02': 2  // El Pesat: 2/5 avisos (-20 XP)
-            },
-            destacadaBloquejada: {
-                badgeId: 'EN_04', // Escapista bloquejada com a destacada (exemple visual)
-                permanent: false,
-                fins: null // S'assigna dinàmicament a +5 dies en startPreviewMode
-            }
+    escapeEstat: {},
+    convivencia: {
+        avisos: {
+            'EN_06': 3, // Fora de Joc: 3/5 avisos (-30 XP)
+            'EN_02': 2  // El Pesat: 2/5 avisos (-20 XP)
+        },
+        destacadaBloquejada: {
+            badgeId: 'EN_04', // Escapista bloquejada com a destacada (exemple visual)
+            permanent: false,
+            fins: null // S'assigna dinàmicament a +5 dies en startPreviewMode
         }
     },
+    titolVip: null,
     mecaStats: {
         maxLevel: 5,
         records: {
@@ -289,60 +289,10 @@ class AppState {
         localStorage.setItem('rdr_students', JSON.stringify(clean));
     }
 
-    // Sincronitza les insígnies curriculars oficials atorgades pel professorat als grups de FG i BCE
+    // Assegura les insígnies de nivell (N1..N12) coherents amb l'XP de cada alumne
     syncOfficialBadges() {
         if (!Array.isArray(this.students)) return;
         let modified = false;
-
-        const allOfficials = [...OFFICIAL_FG_BADGES, ...OFFICIAL_BCE_BADGES];
-        allOfficials.forEach(official => {
-            // Cercar si l'alumne ja existeix (per coincidència dels termes clau del nom)
-            const student = this.students.find(s => {
-                if (s.isVirtualDemo) return false;
-                const norm = (s.nomReal || s.alies || '')
-                    .toLowerCase()
-                    .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-                return official.pattern.every(word => norm.includes(word));
-            });
-
-            if (student) {
-                student.insignies = student.insignies || [];
-                let studentModified = false;
-                official.badges.forEach(bId => {
-                    if (!student.insignies.includes(bId)) {
-                        student.insignies.push(bId);
-                        studentModified = true;
-                    }
-                });
-
-                // Assegurar que els punts XP reflecteixen com a mínim les seues insígnies
-                const badgePts = this.getStudentBadgePoints(student);
-                if ((student.punts || 0) < badgePts) {
-                    student.punts = badgePts;
-                    studentModified = true;
-                }
-                if (studentModified) modified = true;
-            } else {
-                // Si encara no està creat a la base de dades local, afegir-lo com a alumne oficial
-                this.students.push({
-                    id: official.id,
-                    nomReal: official.nomReal,
-                    nia: official.nia || ('108220' + official.id.replace('s-fg-', '')),
-                    password: 'ies1234',
-                    pin: '1234',
-                    alies: '',
-                    classeId: official.classeId,
-                    grupId: official.grupId,
-                    avatar: official.avatar || 'robot-1',
-                    onboardingCompletat: false,
-                    punts: official.badges.length * 50,
-                    punts_aules: official.badges.length * 50,
-                    insignies: [...official.badges],
-                    mecaStats: { maxLevel: 0, records: {} }
-                });
-                modified = true;
-            }
-        });
 
         // Assegurar automàticament les insígnies/emblemes de nivell (N1 fins a N{curLevel}) per a tot l'alumnat
         this.students.forEach(student => {
@@ -584,29 +534,34 @@ class AppState {
     }
 
     restoreSession() {
-        const savedStudent = localStorage.getItem('rdr_session_student');
-        if (savedStudent) {
+        // Si Supabase està actiu, exigir un token de sessió vàlid (es revalida en syncWithCloud)
+        if (supabaseManager.isCloudActive && !supabaseManager.authToken) {
+            localStorage.removeItem('rdr_session_student');
+            localStorage.removeItem('rdr_session_teacher');
+            return;
+        }
+        const savedTeacher = localStorage.getItem('rdr_session_teacher');
+        if (savedTeacher && (!supabaseManager.isCloudActive || supabaseManager.authRole === 'teacher')) {
             try {
-                const s = JSON.parse(savedStudent);
-                // Buscar l'estat actualitzat de l'alumne
-                const found = this.students.find(st => st.id === s.id || (st.nia && s.nia && st.nia === s.nia));
-                if (found) {
-                    this.currentStudent = found;
-                    this.checkAndAwardLevelCoins(this.currentStudent);
+                const t = JSON.parse(savedTeacher);
+                if (t && t.id) {
+                    const found = this.teachers.find(th => th.id === t.id || th.username === t.username) || t;
+                    this.currentTeacher = found;
+                    this.isTeacherMode = true;
+                    this.currentStudent = null;
+                    localStorage.removeItem('rdr_session_student');
+                    return;
                 }
             } catch(e) {}
         }
-        const savedTeacher = localStorage.getItem('rdr_session_teacher');
-        if (savedTeacher) {
+        const savedStudent = localStorage.getItem('rdr_session_student');
+        if (savedStudent && (!supabaseManager.isCloudActive || supabaseManager.authRole === 'student')) {
             try {
-                const t = JSON.parse(savedTeacher);
-                const found = this.teachers.find(th => th.id === t.id || th.username === t.username);
-                if (found) {
-                    this.currentTeacher = found;
-                    this.isTeacherMode = true;
-                    // En mode professor, netejar qualsevol sessió residual d'alumne
-                    this.currentStudent = null;
-                    localStorage.removeItem('rdr_session_student');
+                const s = JSON.parse(savedStudent);
+                if (s && s.id) {
+                    const found = this.students.find(st => st.id === s.id || (st.nia && s.nia && st.nia === s.nia)) || s;
+                    this.currentStudent = found;
+                    this.checkAndAwardLevelCoins(this.currentStudent);
                 }
             } catch(e) {}
         }
@@ -615,51 +570,85 @@ class AppState {
     async syncWithCloud() {
         if (!supabaseManager.isCloudActive) return;
         try {
-            const cloudTeachers = await supabaseManager.getProfessors();
-            if (Array.isArray(cloudTeachers) && cloudTeachers.length > 0) {
-                this.teachers = cloudTeachers;
-                this.saveTeachers();
-                if (this.currentTeacher) {
-                    const updatedT = this.teachers.find(t => t.id === this.currentTeacher.id);
-                    if (updatedT) {
-                        this.currentTeacher = updatedT;
-                        localStorage.setItem('rdr_session_teacher', JSON.stringify(updatedT));
+            // 1. Validar sessió activa al servidor abans de carregar dades protegides
+            if (supabaseManager.authToken) {
+                const validation = await supabaseManager.validateSession();
+                if (!validation.ok && !validation.networkError) {
+                    // Sessió caducada o revocada: netejar estat local i tornar al Login Gate
+                    this.currentStudent = null;
+                    this.currentTeacher = null;
+                    this.isTeacherMode = false;
+                    this.previewStudent = null;
+                    this.students = [];
+                    localStorage.removeItem('rdr_session_student');
+                    localStorage.removeItem('rdr_session_teacher');
+                    localStorage.removeItem('rdr_students');
+                    localStorage.removeItem('rdr_teachers');
+                    this.notify();
+                    return;
+                } else if (validation.ok && validation.role === 'teacher' && validation.professor) {
+                    this.currentTeacher = validation.professor;
+                    this.isTeacherMode = true;
+                    this.currentStudent = null;
+                    localStorage.setItem('rdr_session_teacher', JSON.stringify(validation.professor));
+                } else if (validation.ok && validation.role === 'student' && validation.alumne && !this.previewStudent) {
+                    this.currentStudent = validation.alumne;
+                    this.isTeacherMode = false;
+                    this.currentTeacher = null;
+                    localStorage.setItem('rdr_session_student', JSON.stringify(validation.alumne));
+                }
+            }
+
+            // 2. Dades protegides (només si hi ha sessió vàlida)
+            if (supabaseManager.authToken && supabaseManager.authRole === 'teacher') {
+                const cloudTeachers = await supabaseManager.getProfessors();
+                if (Array.isArray(cloudTeachers) && cloudTeachers.length > 0) {
+                    this.teachers = cloudTeachers;
+                    this.saveTeachers();
+                    if (this.currentTeacher) {
+                        const updatedT = this.teachers.find(t => t.id === this.currentTeacher.id);
+                        if (updatedT) {
+                            this.currentTeacher = updatedT;
+                            localStorage.setItem('rdr_session_teacher', JSON.stringify(updatedT));
+                        }
                     }
                 }
             }
 
-            const cloudStudents = await supabaseManager.getAlumnes();
-            if (Array.isArray(cloudStudents) && cloudStudents.length > 0) {
-                this.students = cloudStudents.filter(s => !s.isVirtualDemo && s.id !== VIRTUAL_DEMO_STUDENT.id);
-                this.syncOfficialBadges();
-                this.saveStudents();
-                // Actualitzar sessió activa d'alumne si n'hi ha (excepte simulació virtual)
-                if (this.currentStudent && !this.currentStudent.isVirtualDemo) {
-                    const updatedIdx = this.students.findIndex(st =>
-                        st.id === this.currentStudent.id ||
-                        (st.nia && this.currentStudent.nia && st.nia === this.currentStudent.nia)
-                    );
-                    if (updatedIdx >= 0) {
-                        const cloudSelf = this.students[updatedIdx];
-                        // Evitar sobreescriure un rècord acabat de guardar localment mentre Supabase processa l'upsert
-                        const recentlySavedLocal = this._lastLocalStudentSaveAt && (Date.now() - this._lastLocalStudentSaveAt) < 5000;
-                        if (recentlySavedLocal && (this.currentStudent.punts || 0) >= (cloudSelf.punts || 0)) {
-                            this.students[updatedIdx] = { ...this.currentStudent };
-                        } else {
-                            this.currentStudent = cloudSelf;
-                            if (!this.previewStudent) {
-                                localStorage.setItem('rdr_session_student', JSON.stringify(cloudSelf));
+            if (supabaseManager.authToken) {
+                const cloudStudents = await supabaseManager.getAlumnes();
+                if (Array.isArray(cloudStudents) && cloudStudents.length > 0) {
+                    this.students = cloudStudents.filter(s => !s.isVirtualDemo && s.id !== VIRTUAL_DEMO_STUDENT.id);
+                    this.syncOfficialBadges();
+                    this.saveStudents();
+                    // Actualitzar sessió activa d'alumne si n'hi ha (excepte simulació virtual)
+                    if (this.currentStudent && !this.currentStudent.isVirtualDemo) {
+                        const updatedIdx = this.students.findIndex(st =>
+                            st.id === this.currentStudent.id ||
+                            (st.nia && this.currentStudent.nia && st.nia === this.currentStudent.nia)
+                        );
+                        if (updatedIdx >= 0) {
+                            const cloudSelf = this.students[updatedIdx];
+                            // Evitar sobreescriure un rècord acabat de guardar localment mentre Supabase processa l'upsert
+                            const recentlySavedLocal = this._lastLocalStudentSaveAt && (Date.now() - this._lastLocalStudentSaveAt) < 5000;
+                            if (recentlySavedLocal && (this.currentStudent.punts || 0) >= (cloudSelf.punts || 0)) {
+                                this.students[updatedIdx] = { ...this.currentStudent };
+                            } else {
+                                this.currentStudent = cloudSelf;
+                                if (!this.previewStudent) {
+                                    localStorage.setItem('rdr_session_student', JSON.stringify(cloudSelf));
+                                }
                             }
                         }
                     }
                 }
             }
 
+            // 3. Dades públiques de configuració i catàlegs
             const cloudConfig = await supabaseManager.getConfiguracioAula();
             if (cloudConfig) {
                 this.classConfig = cloudConfig;
                 this.saveClassConfig();
-                // Sincronitzar el nivell màxim de mecanografia de la classe activa
                 const refClasse = (this.currentStudent && this.currentStudent.classeId) || 'BCE';
                 if (cloudConfig[refClasse] && typeof cloudConfig[refClasse].mecaMaxLevel === 'number') {
                     this.mecaMaxUnlockedLevel = cloudConfig[refClasse].mecaMaxLevel;
@@ -667,16 +656,24 @@ class AppState {
                 }
             }
 
-            const cloudProgress = await supabaseManager.getProgresReptes();
-            if (cloudProgress) {
-                this.progress = { ...this.progress, ...cloudProgress };
-                this.saveProgress();
-            }
-
-            const cloudTasques = await supabaseManager.getTasquesEntregades();
-            if (cloudTasques) {
-                this.tasquesEntregades = cloudTasques;
-                this.saveTasquesEntregades();
+            if (supabaseManager.authToken) {
+                const [cloudProgress, cloudTasques, cloudAdquirits] = await Promise.all([
+                    supabaseManager.getProgresReptes(),
+                    supabaseManager.getTasquesEntregades(),
+                    supabaseManager.getBeneficisAdquirits()
+                ]);
+                if (cloudProgress) {
+                    this.progress = { ...this.progress, ...cloudProgress };
+                    this.saveProgress();
+                }
+                if (cloudTasques) {
+                    this.tasquesEntregades = cloudTasques;
+                    this.saveTasquesEntregades();
+                }
+                if (Array.isArray(cloudAdquirits)) {
+                    this.beneficisAdquirits = cloudAdquirits;
+                    this.saveBeneficisAdquirits();
+                }
             }
 
             const cloudBeneficis = await supabaseManager.getBeneficisCataleg();
@@ -685,13 +682,6 @@ class AppState {
                 localStorage.setItem('rdr_beneficis_cataleg', JSON.stringify(cloudBeneficis));
             }
 
-            const cloudAdquirits = await supabaseManager.getBeneficisAdquirits();
-            if (Array.isArray(cloudAdquirits)) {
-                this.beneficisAdquirits = cloudAdquirits;
-                this.saveBeneficisAdquirits();
-            }
-
-            // Carregar catàleg d'insígnies i sincronitzar estat activa/inactiva de Supabase
             const cloudInsignies = await supabaseManager.getInsigniesCataleg();
             if (Array.isArray(cloudInsignies) && cloudInsignies.length > 0) {
                 this.inactiveBadges = cloudInsignies
@@ -700,8 +690,10 @@ class AppState {
                 this.saveInactiveBadges();
             }
 
-            // Sincronitzar el catàleg oficial d'insígnies amb Supabase (respectant inactives)
-            await supabaseManager.syncCatalegInsignies(INSIGNIES);
+            // Només el professorat sincronitza el catàleg oficial d'insígnies cap a Supabase
+            if (supabaseManager.authRole === 'teacher') {
+                await supabaseManager.syncCatalegInsignies(INSIGNIES);
+            }
 
             this.notify();
             if (this.isTeacherMode && !this.previewStudent) {
@@ -909,8 +901,8 @@ class AppState {
         this.notify();
     }
 
-    // Autenticació d'alumnes mitjançant NIA i contrasenya alfanumèrica
-    loginStudent(nia, password, classeId = null) {
+    // Autenticació segura d'alumnes al servidor mitjançant NIA i contrasenya
+    async loginStudent(nia, password, classeId = null) {
         const cleanNia = (nia || '').toString().trim();
         const cleanPass = (password || '').toString().trim();
 
@@ -921,44 +913,34 @@ class AppState {
             return { ok: false, error: 'Has d\'introduir la teua contrasenya.' };
         }
 
-        // Busca per NIA o per PIN (compatibilitat)
-        let student = this.students.find(s => {
-            if (s.isVirtualDemo) return false;
-            const matchesNia = s.nia && s.nia.toString().trim().toLowerCase() === cleanNia.toLowerCase();
-            const matchesPin = s.pin && s.pin.toString().trim() === cleanNia;
-            if (classeId) {
-                return (matchesNia || matchesPin) && s.classeId === classeId;
-            }
-            return matchesNia || matchesPin;
-        });
-
-        if (!student) {
-            return { ok: false, error: `No s'ha trobat cap alumne amb el NIA "${cleanNia}". Consulta amb el teu professor.` };
+        if (!supabaseManager.isCloudActive) {
+            return { ok: false, error: 'Cal connexió a Internet per a verificar el teu NIA i contrasenya.' };
         }
 
-        // Comprovació estricta de la contrasenya real de l'alumne
-        const expectedPass = (student.password || student.pin || '').toString().trim();
-        const validPassword = expectedPass.length > 0 && expectedPass === cleanPass;
-
-        if (!validPassword) {
-            return { ok: false, error: 'Contrasenya incorrecta. Comprova les majúscules i minúscules.' };
+        const res = await supabaseManager.loginAlumne(cleanNia, cleanPass, classeId);
+        if (!res.ok || !res.alumne) {
+            return { ok: false, error: res.error || 'NIA o contrasenya incorrectes.' };
         }
 
+        const student = res.alumne;
         const needsOnboarding = !student.onboardingCompletat || !student.alies;
-        student.ultimAcces = new Date().toISOString();
         this.currentStudent = student;
         this.isTeacherMode = false;
         this.currentTeacher = null;
+        this.previewStudent = null;
         localStorage.removeItem('rdr_session_teacher');
+        localStorage.removeItem('rdr_teachers');
         localStorage.setItem('rdr_session_student', JSON.stringify(student));
-        this.saveStudents();
-        supabaseManager.saveAlumne(student);
+
+        // Carregar rànquing públic, progrés i configuració d'aula ara que la sessió està autenticada
+        await this.syncWithCloud();
+
         sound.playSuccess();
-        return { ok: true, student, needsOnboarding };
+        return { ok: true, student: this.currentStudent || student, needsOnboarding };
     }
 
     // Compatibilitat amb l'antic mètode de login per PIN
-    loginWithPin(classeId, pin) {
+    async loginWithPin(classeId, pin) {
         return this.loginStudent(pin, pin, classeId);
     }
 
@@ -992,12 +974,15 @@ class AppState {
         return { ok: true };
     }
 
-    // Gestió d'estat de Convivència (avisos progressius 1/5..5/5 i bloqueig temporal/permanent de destacada)
+    // Gestió d'estat de Convivència (columna pròpia `convivencia`, amb fallback per a dades antigues)
     getStudentConvivencia(student) {
-        if (!student || !student.escapeEstat || !student.escapeEstat._convivencia) {
+        if (!student) return { avisos: {}, destacadaBloquejada: null };
+        const c = (student.convivencia && typeof student.convivencia === 'object')
+            ? student.convivencia
+            : (student.escapeEstat && student.escapeEstat._convivencia ? student.escapeEstat._convivencia : null);
+        if (!c) {
             return { avisos: {}, destacadaBloquejada: null };
         }
-        const c = student.escapeEstat._convivencia;
         return {
             avisos: (c.avisos && typeof c.avisos === 'object') ? c.avisos : {},
             destacadaBloquejada: c.destacadaBloquejada || null
@@ -1005,16 +990,21 @@ class AppState {
     }
 
     ensureStudentConvivencia(student) {
-        if (!student.escapeEstat || typeof student.escapeEstat !== 'object') {
-            student.escapeEstat = {};
+        if (!student.convivencia || typeof student.convivencia !== 'object') {
+            const legacy = (student.escapeEstat && student.escapeEstat._convivencia && typeof student.escapeEstat._convivencia === 'object')
+                ? student.escapeEstat._convivencia
+                : null;
+            student.convivencia = legacy
+                ? { avisos: { ...(legacy.avisos || {}) }, destacadaBloquejada: legacy.destacadaBloquejada || null }
+                : { avisos: {}, destacadaBloquejada: null };
         }
-        if (!student.escapeEstat._convivencia || typeof student.escapeEstat._convivencia !== 'object') {
-            student.escapeEstat._convivencia = { avisos: {}, destacadaBloquejada: null };
+        if (student.escapeEstat && student.escapeEstat._convivencia) {
+            delete student.escapeEstat._convivencia;
         }
-        if (!student.escapeEstat._convivencia.avisos) {
-            student.escapeEstat._convivencia.avisos = {};
+        if (!student.convivencia.avisos || typeof student.convivencia.avisos !== 'object') {
+            student.convivencia.avisos = {};
         }
-        return student.escapeEstat._convivencia;
+        return student.convivencia;
     }
 
     getPenaltyWarningsCount(student, badgeId) {
@@ -1421,14 +1411,14 @@ class AppState {
         }
         if (updates.titolVipText !== undefined) {
             const cleanVip = (updates.titolVipText || '').toString().replace(/[<>\r\n]/g, '').trim().slice(0, 24);
-            if (!student.escapeEstat || typeof student.escapeEstat !== 'object') {
-                student.escapeEstat = {};
+            if (student.escapeEstat && student.escapeEstat._titolVip) {
+                delete student.escapeEstat._titolVip;
             }
             if (!cleanVip) {
-                delete student.escapeEstat._titolVip;
+                student.titolVip = null;
             } else {
-                const prev = student.escapeEstat._titolVip || {};
-                student.escapeEstat._titolVip = {
+                const prev = student.titolVip || {};
+                student.titolVip = {
                     text: cleanVip,
                     color: updates.titolVipColor || prev.color || 'amber',
                     icona: updates.titolVipIcona || prev.icona || '👑',
@@ -1457,7 +1447,7 @@ class AppState {
         return removed;
     }
 
-    // Canviar contrasenya del professor (guardada a Supabase)
+    // Canviar contrasenya del professor (verificada i guardada directament al servidor Supabase)
     async changeTeacherPassword(teacherId, currentPassword, newPassword, isAdminOverride = false) {
         const teacher = this.teachers.find(t => t.id === teacherId);
         if (!teacher) return { ok: false, error: 'Compte docent no trobat.' };
@@ -1466,22 +1456,20 @@ class AppState {
         if (cleanNew.length < 4) {
             return { ok: false, error: 'La nova contrasenya ha de tindre com a mínim 4 caràcters.' };
         }
-        if (!isAdminOverride && teacher.password !== (currentPassword || '').toString().trim()) {
-            return { ok: false, error: 'La contrasenya actual no és correcta.' };
-        }
 
-        teacher.password = cleanNew;
-        this.saveTeachers();
-        if (this.currentTeacher && this.currentTeacher.id === teacher.id) {
-            this.currentTeacher = { ...teacher };
-            localStorage.setItem('rdr_session_teacher', JSON.stringify(this.currentTeacher));
+        const res = await supabaseManager.saveProfessor({
+            id: teacher.id,
+            currentPassword: isAdminOverride ? '' : (currentPassword || '').toString().trim(),
+            newPassword: cleanNew
+        }, 'change_password');
+        if (!res.ok) {
+            return { ok: false, error: res.error || 'No s\'ha pogut actualitzar la contrasenya.' };
         }
-        await supabaseManager.saveProfessor(teacher);
         this.notify();
         return { ok: true, teacher };
     }
 
-    // Crear o actualitzar un compte docent (només admin)
+    // Crear o actualitzar un compte docent (només admin, verificat al servidor)
     async addOrUpdateTeacher({ id, username, nom, password, rol = 'professor', classes = [], icon = '👨‍🏫' }) {
         const cleanUser = (username || '').toString().trim().toLowerCase();
         const cleanNom = (nom || '').toString().trim();
@@ -1504,12 +1492,16 @@ class AppState {
             id: finalId,
             username: cleanUser,
             nom: cleanNom,
-            password: cleanPass || (existing ? existing.password : 'ies2026'),
             rol: rol === 'admin' ? 'admin' : 'professor',
             classes: Array.isArray(classes) && classes.length > 0 ? classes : ['BCE'],
             icon: rol === 'admin' ? '⚙️' : (icon || '👨‍🏫'),
             actiu: true
         };
+
+        const res = await supabaseManager.saveProfessor({ ...profObj, newPassword: cleanPass }, 'upsert');
+        if (!res.ok) {
+            return { ok: false, error: res.error || 'No s\'ha pogut guardar el compte docent.' };
+        }
 
         if (existing) {
             Object.assign(existing, profObj);
@@ -1517,7 +1509,6 @@ class AppState {
             this.teachers.push(profObj);
         }
         this.saveTeachers();
-        await supabaseManager.saveProfessor(profObj);
         this.notify();
         return { ok: true, teacher: profObj };
     }
@@ -1530,7 +1521,10 @@ class AppState {
         const teacher = this.teachers.find(t => t.id === teacherId);
         if (!teacher) return { ok: false, error: 'Professor no trobat.' };
 
-        await supabaseManager.saveProfessor({ ...teacher, actiu: false });
+        const res = await supabaseManager.saveProfessor({ id: teacherId, actiu: false }, 'deactivate');
+        if (!res.ok) {
+            return { ok: false, error: res.error || 'No s\'ha pogut desactivar el compte.' };
+        }
         this.teachers = this.teachers.filter(t => t.id !== teacherId);
         this.saveTeachers();
         this.notify();
@@ -1546,14 +1540,19 @@ class AppState {
         this.currentStudent = null;
         this.isTeacherMode = false;
         this.currentTeacher = null;
+        this.previewStudent = null;
+        this.students = [];
         localStorage.removeItem('rdr_session_student');
         localStorage.removeItem('rdr_session_teacher');
+        localStorage.removeItem('rdr_students');
+        localStorage.removeItem('rdr_teachers');
+        supabaseManager.logoutSession();
         sound.playClick();
         this.setView('dashboard');
     }
 
-    // Mode Professor (Accés estricte amb contrasenya real des de Supabase/estat)
-    enterTeacherMode(username, password) {
+    // Mode Professor (Accés estricte verificat al servidor Supabase mitjançant RPC segura)
+    async enterTeacherMode(username, password) {
         const cleanUser = (username || '').toString().trim().toLowerCase();
         const cleanPass = (password || '').toString().trim();
 
@@ -1562,27 +1561,32 @@ class AppState {
             return { ok: false, error: 'Introdueix el teu usuari i la teua contrasenya.' };
         }
 
-        const teacher = this.teachers.find(t => t.username.toLowerCase() === cleanUser || t.id.toLowerCase() === cleanUser);
-        if (!teacher) {
+        if (!supabaseManager.isCloudActive) {
             sound.playError();
-            return { ok: false, error: 'Usuari o contrasenya incorrectes.' };
+            return { ok: false, error: 'Cal connexió a Internet per a verificar les credencials docents.' };
         }
 
-        if (cleanPass === (teacher.password || '').toString().trim()) {
-            this.currentTeacher = teacher;
-            this.isTeacherMode = true;
-            this.currentStudent = null;
-            this.previewStudent = null;
-            localStorage.removeItem('rdr_session_student');
-            localStorage.setItem('rdr_session_teacher', JSON.stringify(teacher));
-            sound.playSuccess();
-            this.setView('admin');
-            setTimeout(() => this.pollTeacherPurchases(), 400);
-            return { ok: true, teacher };
-        } else {
+        const res = await supabaseManager.loginProfessor(cleanUser, cleanPass);
+        if (!res.ok || !res.professor) {
             sound.playError();
-            return { ok: false, error: 'Usuari o contrasenya incorrectes.' };
+            return { ok: false, error: res.error || 'Usuari o contrasenya incorrectes.' };
         }
+
+        const teacher = res.professor;
+        this.currentTeacher = teacher;
+        this.isTeacherMode = true;
+        this.currentStudent = null;
+        this.previewStudent = null;
+        localStorage.removeItem('rdr_session_student');
+        localStorage.setItem('rdr_session_teacher', JSON.stringify(teacher));
+
+        // Carregar immediatament llistat d'alumnat i professorat ara que el token docent és actiu
+        await this.syncWithCloud();
+
+        sound.playSuccess();
+        this.setView('admin');
+        setTimeout(() => this.pollTeacherPurchases(), 400);
+        return { ok: true, teacher };
     }
 
     exitTeacherMode() {
@@ -1590,7 +1594,11 @@ class AppState {
         this.isTeacherMode = false;
         this.previewStudent = null;
         this.savedTeacher = null;
+        this.students = [];
         localStorage.removeItem('rdr_session_teacher');
+        localStorage.removeItem('rdr_students');
+        localStorage.removeItem('rdr_teachers');
+        supabaseManager.logoutSession();
         sound.playClick();
         this.setView('dashboard');
     }
@@ -2034,17 +2042,17 @@ class AppState {
                 insignies: [...VIRTUAL_DEMO_STUDENT.insignies],
                 insigniesNotificades: [...VIRTUAL_DEMO_STUDENT.insigniesNotificades],
                 mecaStats: JSON.parse(JSON.stringify(VIRTUAL_DEMO_STUDENT.mecaStats)),
-                escapeEstat: {
-                    _convivencia: {
-                        avisos: { 'EN_06': 3, 'EN_02': 2 },
-                        destacadaBloquejada: {
-                            badgeId: 'EN_04',
-                            permanent: false,
-                            fins: new Date(Date.now() + 5 * 86400000).toISOString(),
-                            atorgatEl: new Date().toISOString()
-                        }
+                escapeEstat: {},
+                convivencia: {
+                    avisos: { 'EN_06': 3, 'EN_02': 2 },
+                    destacadaBloquejada: {
+                        badgeId: 'EN_04',
+                        permanent: false,
+                        fins: new Date(Date.now() + 5 * 86400000).toISOString(),
+                        atorgatEl: new Date().toISOString()
                     }
-                }
+                },
+                titolVip: null
             };
             this._previewSavedProgress = { studentId: student.id, existed: false, data: null };
             // Progrés virtual en memòria (mai guardat ni enviat a Supabase)
@@ -2579,10 +2587,13 @@ class AppState {
         };
     }
 
-    // Obtindre el Títol VIP actiu d'un alumne (emmagatzemat a escapeEstat._titolVip)
+    // Obtindre el Títol VIP actiu d'un alumne (columna pròpia `titol_vip`, amb fallback per a dades antigues)
     getStudentTitolVip(student) {
-        if (!student || !student.escapeEstat || !student.escapeEstat._titolVip) return null;
-        const raw = student.escapeEstat._titolVip;
+        if (!student) return null;
+        const raw = (student.titolVip && typeof student.titolVip === 'object')
+            ? student.titolVip
+            : (student.escapeEstat && student.escapeEstat._titolVip ? student.escapeEstat._titolVip : null);
+        if (!raw) return null;
         const text = (raw.text || '').toString().trim();
         if (!text) return null;
         const palette = this.getVipTitlePalette();
@@ -2623,14 +2634,14 @@ class AppState {
         const safeColor = palette.colors[color] ? color : 'amber';
         const safeIcon = palette.icons.includes(icona) ? icona : '👑';
 
-        if (!this.currentStudent.escapeEstat || typeof this.currentStudent.escapeEstat !== 'object') {
-            this.currentStudent.escapeEstat = {};
+        if (this.currentStudent.escapeEstat && this.currentStudent.escapeEstat._titolVip) {
+            delete this.currentStudent.escapeEstat._titolVip;
         }
 
         if (!cleanText) {
-            delete this.currentStudent.escapeEstat._titolVip;
+            this.currentStudent.titolVip = null;
         } else {
-            this.currentStudent.escapeEstat._titolVip = {
+            this.currentStudent.titolVip = {
                 text: cleanText,
                 color: safeColor,
                 icona: safeIcon,
@@ -2646,7 +2657,10 @@ class AppState {
 
         const idx = this.students.findIndex(s => s.id === this.currentStudent.id);
         if (idx >= 0) {
-            this.students[idx].escapeEstat = JSON.parse(JSON.stringify(this.currentStudent.escapeEstat));
+            this.students[idx].titolVip = this.currentStudent.titolVip ? { ...this.currentStudent.titolVip } : null;
+            if (this.students[idx].escapeEstat && this.students[idx].escapeEstat._titolVip) {
+                delete this.students[idx].escapeEstat._titolVip;
+            }
         }
         this._lastLocalStudentSaveAt = Date.now();
         this.saveStudents();

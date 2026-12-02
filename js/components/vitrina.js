@@ -182,7 +182,7 @@ export function renderVitrina() {
                         <img 
                             src="${b.imatge}" 
                             alt="${b.nom}" 
-                            class="w-full h-full object-contain ${(isLevel || isPlatinum || b.categoria === 'ESPECIAL' || b.categoria === 'MECANOGRAFIA' || (b.categoria && b.categoria.startsWith('KAHOOT')) || b.categoria === 'PENALITZACIO' || (b.imatge && b.imatge.endsWith('.svg'))) ? 'rounded-2xl border border-slate-700/40' : ''} transition-transform duration-300 hover:scale-105 ${!isUnlocked ? 'grayscale contrast-75' : ''}"
+                            class="w-full h-full object-contain ${(isLevel || isPlatinum || b.categoria === 'ESPECIAL' || b.categoria === 'MECANOGRAFIA' || (b.categoria && b.categoria.startsWith('KAHOOT')) || b.categoria === 'PENALITZACIO' || ['B1_R0','B1_FINAL','B4_P1','B4_P2','B5_P1','B1_A1','B1_A2','B1_A3','B1_A4','B1_A5','B1_A6'].includes(b.id) || (b.imatge && b.imatge.endsWith('.svg'))) ? 'rounded-2xl border border-slate-700/40' : ''} transition-transform duration-300 hover:scale-105 ${!isUnlocked ? 'grayscale contrast-75' : ''}"
                             style="${isUnlocked ? (isLevel ? 'filter: drop-shadow(0 0 10px rgba(99,102,241,0.7));' : 'filter: drop-shadow(0 0 8px rgba(0,0,0,0.5));') : ''}"
                             loading="lazy"
                         />

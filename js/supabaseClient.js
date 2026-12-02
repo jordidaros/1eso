@@ -1,10 +1,12 @@
-// Client d'integració amb Supabase (v2.0) amb fallback automàtic a emmagatzematge local
+// Client d'integració amb Supabase (v2.1 — RLS endurit, RPCs segures i columnes netes)
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export class SupabaseManager {
     constructor() {
         this.url = localStorage.getItem('rdr_supabase_url') || 'https://jxscssjkcnvjlilftdom.supabase.co';
         this.anonKey = localStorage.getItem('rdr_supabase_key') || 'sb_publishable_2S0Xwvte5naru5fIFt-Qrg_uvKw7MaW';
+        this.authToken = localStorage.getItem('rdr_auth_token') || null;
+        this.authRole = localStorage.getItem('rdr_auth_role') || null; // 'teacher' | 'student' | null
         this.client = null;
         this.isCloudActive = false;
         this.init();
@@ -12,6 +14,22 @@ export class SupabaseManager {
 
     isValidUuid(val) {
         return typeof val === 'string' && UUID_REGEX.test(val);
+    }
+
+    setAuthSession(token, role) {
+        this.authToken = token || null;
+        this.authRole = role || null;
+        if (this.authToken && this.authRole) {
+            localStorage.setItem('rdr_auth_token', this.authToken);
+            localStorage.setItem('rdr_auth_role', this.authRole);
+        } else {
+            localStorage.removeItem('rdr_auth_token');
+            localStorage.removeItem('rdr_auth_role');
+        }
+    }
+
+    clearAuthSession() {
+        this.setAuthSession(null, null);
     }
 
     init() {
@@ -46,6 +64,7 @@ export class SupabaseManager {
         this.anonKey = '';
         localStorage.removeItem('rdr_supabase_url');
         localStorage.removeItem('rdr_supabase_key');
+        this.clearAuthSession();
         this.client = null;
         this.isCloudActive = false;
     }
@@ -68,7 +87,7 @@ export class SupabaseManager {
 
             if (error) {
                 if (error.code === 'PGRST116' || error.message?.includes('does not exist') || error.code === '42P01') {
-                    return { ok: false, error: 'S\'ha connectat a Supabase, però la taula "configuracio_aula" no s\'ha trobat. Recorda executar l\'esquema a l\'SQL Editor de Supabase (fitxer supabase_schema.sql).' };
+                    return { ok: false, error: 'S\'ha connectat a Supabase, però la taula "configuracio_aula" no s\'ha trobat. Executa l\'esquema a l\'SQL Editor de Supabase.' };
                 }
                 if (error.code === '401' || error.message?.includes('JWT') || error.message?.includes('apikey')) {
                     return { ok: false, error: 'La clau d\'API no és vàlida o no té permisos. Revisa la clau Publishable Key.' };
@@ -81,26 +100,171 @@ export class SupabaseManager {
         }
     }
 
+    // Mapeig normalitzat d'un registre d'alumne (separa escape_estat, convivencia i titol_vip)
+    mapAlumneRow(d, isPublicRanking = false) {
+        if (!d || typeof d !== 'object') return null;
+        const rawEscape = (d.escape_estat && typeof d.escape_estat === 'object') ? { ...d.escape_estat } : {};
+        const legacyConv = rawEscape._convivencia;
+        const legacyVip = rawEscape._titolVip;
+        delete rawEscape._convivencia;
+        delete rawEscape._titolVip;
+
+        const rawConv = (d.convivencia && typeof d.convivencia === 'object')
+            ? d.convivencia
+            : (legacyConv && typeof legacyConv === 'object' ? legacyConv : { avisos: {}, destacadaBloquejada: null });
+        const rawVip = d.titol_vip !== undefined && d.titol_vip !== null
+            ? d.titol_vip
+            : (legacyVip || null);
+
+        return {
+            id: d.id,
+            nomReal: isPublicRanking ? '' : (d.nom_real || ''),
+            nia: isPublicRanking ? '' : (d.nia || d.pin || ''),
+            password: isPublicRanking ? '' : (d.password || ''),
+            alies: d.alies || '',
+            pin: isPublicRanking ? '' : (d.pin || d.password || ''),
+            classeId: d.classe_id,
+            grupId: d.grup_id,
+            avatar: d.avatar || 'robot-1',
+            onboardingCompletat: !!d.onboarding_completat,
+            punts: d.punts_totals || 0,
+            puntsAules: d.punts_aules || 0,
+            punts_aules: d.punts_aules || 0,
+            puntsWeb: d.punts_web || Math.max(0, (d.punts_totals || 0) - (d.punts_aules || 0)),
+            monedes: d.monedes || 0,
+            monedesAcumulades: d.monedes_acumulades || 0,
+            insignies: Array.isArray(d.insignies) ? d.insignies : [],
+            insigniaDestacada: d.insignia_destacada || null,
+            ultimNivellNotificat: d.ultim_nivell_notificat || 1,
+            insigniesNotificades: Array.isArray(d.insignies_notificades) ? d.insignies_notificades : [],
+            mecaStats: d.meca_stats || { maxLevel: 0, records: {} },
+            escapeEstat: rawEscape,
+            convivencia: {
+                avisos: (rawConv.avisos && typeof rawConv.avisos === 'object') ? rawConv.avisos : {},
+                destacadaBloquejada: rawConv.destacadaBloquejada || null
+            },
+            titolVip: rawVip,
+            ultimAcces: d.ultim_acces || null
+        };
+    }
+
+    mapProfessorRow(p) {
+        if (!p || typeof p !== 'object') return null;
+        return {
+            id: p.id,
+            username: p.username,
+            nom: p.nom,
+            rol: p.rol || 'professor',
+            classes: Array.isArray(p.classes) ? p.classes : [],
+            icon: p.icona || '👨‍🏫'
+        };
+    }
+
     // ----------------------------------------------------------------------
-    // 1. PROFESSORS (Usuaris docents i administradors)
+    // 0. AUTENTICACIÓ SEGURA AL SERVIDOR (RPCs SECURITY DEFINER)
+    // ----------------------------------------------------------------------
+    async loginProfessor(username, password) {
+        if (!this.isCloudActive || !this.client) {
+            return { ok: false, error: 'Sense connexió amb el servidor (Supabase).' };
+        }
+        try {
+            const { data, error } = await this.client.rpc('rpc_login_professor', {
+                p_username: username,
+                p_password: password
+            });
+            if (error) {
+                console.warn('Error RPC login professor:', error);
+                if (error.code === 'PGRST202' || error.message?.includes('rpc_login_professor')) {
+                    return { ok: false, error: 'Falta executar la migració SQL de seguretat (supabase_security_migration.sql) a Supabase.' };
+                }
+                return { ok: false, error: 'Error de connexió verificant les credencials.' };
+            }
+            if (data && data.ok && data.token && data.professor) {
+                this.setAuthSession(data.token, 'teacher');
+                return { ok: true, professor: this.mapProfessorRow(data.professor) };
+            }
+            return { ok: false, error: (data && data.error) || 'Usuari o contrasenya incorrectes.' };
+        } catch(e) {
+            console.warn('Error de xarxa en login professor', e);
+            return { ok: false, error: 'Error de xarxa en connectar amb Supabase.' };
+        }
+    }
+
+    async loginAlumne(nia, password, classeId = null) {
+        if (!this.isCloudActive || !this.client) {
+            return { ok: false, error: 'Sense connexió amb el servidor (Supabase).' };
+        }
+        try {
+            const { data, error } = await this.client.rpc('rpc_login_alumne', {
+                p_nia: nia,
+                p_password: password,
+                p_classe_id: classeId || null
+            });
+            if (error) {
+                console.warn('Error RPC login alumne:', error);
+                if (error.code === 'PGRST202' || error.message?.includes('rpc_login_alumne')) {
+                    return { ok: false, error: 'La plataforma està actualitzant la seguretat. Avisa al professor.' };
+                }
+                return { ok: false, error: 'Error de connexió en iniciar sessió.' };
+            }
+            if (data && data.ok && data.token && data.alumne) {
+                this.setAuthSession(data.token, 'student');
+                return { ok: true, alumne: this.mapAlumneRow(data.alumne, false) };
+            }
+            return { ok: false, error: (data && data.error) || 'NIA o contrasenya incorrectes.' };
+        } catch(e) {
+            console.warn('Error de xarxa en login alumne', e);
+            return { ok: false, error: 'Error de xarxa en connectar amb Supabase.' };
+        }
+    }
+
+    async validateSession() {
+        if (!this.isCloudActive || !this.client || !this.authToken) return { ok: false };
+        try {
+            const { data, error } = await this.client.rpc('rpc_validate_session', {
+                p_token: this.authToken
+            });
+            if (error || !data || !data.ok) {
+                this.clearAuthSession();
+                return { ok: false };
+            }
+            if (data.role === 'teacher' && data.professor) {
+                this.setAuthSession(this.authToken, 'teacher');
+                return { ok: true, role: 'teacher', professor: this.mapProfessorRow(data.professor) };
+            }
+            if (data.role === 'student' && data.alumne) {
+                this.setAuthSession(this.authToken, 'student');
+                return { ok: true, role: 'student', alumne: this.mapAlumneRow(data.alumne, false) };
+            }
+            this.clearAuthSession();
+            return { ok: false };
+        } catch(e) {
+            console.warn('Error validant sessió amb Supabase', e);
+            return { ok: false, networkError: true };
+        }
+    }
+
+    async logoutSession() {
+        const token = this.authToken;
+        this.clearAuthSession();
+        if (!this.isCloudActive || !this.client || !token) return true;
+        try {
+            await this.client.rpc('rpc_logout_session', { p_token: token });
+        } catch(e) {}
+        return true;
+    }
+
+    // ----------------------------------------------------------------------
+    // 1. PROFESSORS (Només accessibles per docents autenticats; mai retorna contrasenyes)
     // ----------------------------------------------------------------------
     async getProfessors() {
-        if (!this.isCloudActive || !this.client) return null;
+        if (!this.isCloudActive || !this.client || this.authRole !== 'teacher' || !this.authToken) return null;
         try {
-            const { data, error } = await this.client
-                .from('professors')
-                .select('*')
-                .eq('actiu', true);
-            if (!error && Array.isArray(data) && data.length > 0) {
-                return data.map(p => ({
-                    id: p.id,
-                    username: p.username,
-                    nom: p.nom,
-                    password: p.password,
-                    rol: p.rol || 'professor',
-                    classes: Array.isArray(p.classes) ? p.classes : [],
-                    icon: p.icona || '👨‍🏫'
-                }));
+            const { data, error } = await this.client.rpc('rpc_admin_get_professors', {
+                p_token: this.authToken
+            });
+            if (!error && Array.isArray(data)) {
+                return data.map(p => this.mapProfessorRow(p));
             }
         } catch(e) {
             console.warn('Error llegint professors de Supabase', e);
@@ -108,71 +272,71 @@ export class SupabaseManager {
         return null;
     }
 
-    async saveProfessor(prof) {
-        if (!this.isCloudActive || !this.client) return false;
+    async saveProfessor(prof, action = 'upsert') {
+        if (!this.isCloudActive || !this.client || this.authRole !== 'teacher' || !this.authToken) {
+            return { ok: false, error: 'Cal una sessió docent activa.' };
+        }
         try {
-            const { error } = await this.client
-                .from('professors')
-                .upsert({
-                    id: prof.id,
-                    username: prof.username,
-                    nom: prof.nom,
-                    password: prof.password,
-                    rol: prof.rol || 'professor',
-                    classes: prof.classes || [],
-                    icona: prof.icon || prof.icona || '👨‍🏫',
-                    actiu: prof.actiu !== false,
-                    actualitzat_el: new Date().toISOString()
-                }, { onConflict: 'id' });
+            const payload = {
+                action,
+                id: prof.id,
+                username: prof.username,
+                nom: prof.nom,
+                rol: prof.rol || 'professor',
+                classes: prof.classes || [],
+                icona: prof.icon || prof.icona || '👨‍🏫',
+                actiu: prof.actiu !== false,
+                current_password: prof.currentPassword || '',
+                new_password: prof.newPassword || prof.password || ''
+            };
+            const { data, error } = await this.client.rpc('rpc_admin_save_professor', {
+                p_token: this.authToken,
+                p_data: payload
+            });
             if (error) {
                 console.warn('Error guardant professor a Supabase:', error);
-                return false;
+                return { ok: false, error: error.message || 'Error guardant el compte docent.' };
             }
-            return true;
+            if (data && data.ok) return { ok: true };
+            return { ok: false, error: (data && data.error) || 'No s\'ha pogut guardar el compte docent.' };
         } catch(e) {
             console.warn('Error de xarxa guardant professor', e);
-            return false;
+            return { ok: false, error: 'Error de xarxa guardant el compte docent.' };
         }
     }
 
     // ----------------------------------------------------------------------
-    // 2. ALUMNES (Perfil, XP, Monedes, Insígnies, Notificacions i Progrés)
+    // 2. ALUMNES (Docents: dades completes | Alumnes: rànquing públic + perfil propi)
     // ----------------------------------------------------------------------
     async getAlumnes() {
-        if (!this.isCloudActive || !this.client) return null;
+        if (!this.isCloudActive || !this.client || !this.authToken) return null;
         try {
-            const { data, error } = await this.client
-                .from('alumnes')
-                .select('*')
-                .order('punts_totals', { ascending: false });
-            if (!error && data) {
-                return data
-                    .filter(d => d.actiu !== false)
-                    .map(d => ({
-                        id: d.id,
-                        nomReal: d.nom_real || '',
-                        nia: d.nia || d.pin || '',
-                        password: d.password || d.pin || 'ies1234',
-                        alies: d.alies || '',
-                        pin: d.pin || d.password || '',
-                        classeId: d.classe_id,
-                        grupId: d.grup_id,
-                        avatar: d.avatar || 'robot-1',
-                        onboardingCompletat: !!d.onboarding_completat,
-                        punts: d.punts_totals || 0,
-                        puntsAules: d.punts_aules || 0,
-                        punts_aules: d.punts_aules || 0,
-                        puntsWeb: d.punts_web || Math.max(0, (d.punts_totals || 0) - (d.punts_aules || 0)),
-                        monedes: d.monedes || 0,
-                        monedesAcumulades: d.monedes_acumulades || 0,
-                        insignies: Array.isArray(d.insignies) ? d.insignies : [],
-                        insigniaDestacada: d.insignia_destacada || null,
-                        ultimNivellNotificat: d.ultim_nivell_notificat || 1,
-                        insigniesNotificades: Array.isArray(d.insignies_notificades) ? d.insignies_notificades : [],
-                        mecaStats: d.meca_stats || { maxLevel: 0, records: {} },
-                        escapeEstat: d.escape_estat || {},
-                        ultimAcces: d.ultim_acces || null
-                    }));
+            if (this.authRole === 'teacher') {
+                const { data, error } = await this.client.rpc('rpc_admin_get_alumnes', {
+                    p_token: this.authToken
+                });
+                if (!error && Array.isArray(data)) {
+                    return data.map(d => this.mapAlumneRow(d, false));
+                }
+                return null;
+            }
+            if (this.authRole === 'student') {
+                const [rankRes, selfRes] = await Promise.all([
+                    this.client.rpc('rpc_get_ranquing_public', { p_token: this.authToken }),
+                    this.client.rpc('rpc_alumne_get_self', { p_token: this.authToken })
+                ]);
+                if (!rankRes.error && Array.isArray(rankRes.data)) {
+                    const selfMapped = (!selfRes.error && selfRes.data) ? this.mapAlumneRow(selfRes.data, false) : null;
+                    const list = rankRes.data.map(d => {
+                        if (selfMapped && d.id === selfMapped.id) return selfMapped;
+                        return this.mapAlumneRow(d, true);
+                    });
+                    if (selfMapped && !list.some(s => s.id === selfMapped.id)) {
+                        list.push(selfMapped);
+                    }
+                    return list;
+                }
+                return null;
             }
         } catch(e) {
             console.warn('Error llegint alumnes de Supabase', e);
@@ -181,7 +345,7 @@ export class SupabaseManager {
     }
 
     async saveAlumne(alumne) {
-        if (!this.isCloudActive || !this.client) return null;
+        if (!this.isCloudActive || !this.client || !this.authToken || !alumne) return null;
         try {
             const puntsAules = typeof alumne.punts_aules === 'number'
                 ? alumne.punts_aules
@@ -189,10 +353,19 @@ export class SupabaseManager {
             const puntsTotals = alumne.punts || 0;
             const puntsWeb = Math.max(0, puntsTotals - puntsAules);
 
+            const cleanEscape = (alumne.escapeEstat && typeof alumne.escapeEstat === 'object') ? { ...alumne.escapeEstat } : {};
+            delete cleanEscape._convivencia;
+            delete cleanEscape._titolVip;
+
+            const cleanConv = (alumne.convivencia && typeof alumne.convivencia === 'object')
+                ? alumne.convivencia
+                : { avisos: {}, destacadaBloquejada: null };
+            const cleanVip = alumne.titolVip !== undefined ? alumne.titolVip : null;
+
             const payload = {
                 nom_real: alumne.nomReal || alumne.nom_real || '',
                 nia: alumne.nia || alumne.pin || null,
-                password: alumne.password || alumne.pin || 'ies2026',
+                password: alumne.password || '',
                 alies: alumne.alies || null,
                 pin: alumne.pin || alumne.password || null,
                 classe_id: alumne.classeId,
@@ -209,30 +382,28 @@ export class SupabaseManager {
                 ultim_nivell_notificat: alumne.ultimNivellNotificat || 1,
                 insignies_notificades: Array.isArray(alumne.insigniesNotificades) ? alumne.insigniesNotificades : [],
                 meca_stats: alumne.mecaStats || { maxLevel: 0, records: {} },
-                escape_estat: alumne.escapeEstat || {},
-                actualitzat_el: new Date().toISOString()
+                escape_estat: cleanEscape,
+                convivencia: cleanConv,
+                titol_vip: cleanVip
             };
 
-            if (alumne.ultimAcces) {
-                payload.ultim_acces = alumne.ultimAcces;
-            }
             if (this.isValidUuid(alumne.id)) {
                 payload.id = alumne.id;
             }
 
-            const onConflictField = alumne.nia ? 'nia' : 'id';
-            const { data, error } = await this.client
-                .from('alumnes')
-                .upsert(payload, { onConflict: onConflictField })
-                .select();
+            const rpcName = this.authRole === 'teacher' ? 'rpc_admin_save_alumne' : 'rpc_alumne_save_self';
+            const { data, error } = await this.client.rpc(rpcName, {
+                p_token: this.authToken,
+                p_data: payload
+            });
 
             if (error) {
-                console.error('Error pujant alumne a Supabase:', error);
+                console.error(`Error pujant alumne a Supabase (${rpcName}):`, error);
                 return null;
             }
-            if (data && data[0]) {
-                alumne.id = data[0].id;
-                return data[0];
+            if (data && data.id) {
+                alumne.id = data.id;
+                return data;
             }
         } catch(e) {
             console.warn('Error en xarxa Supabase guardant alumne', e);
@@ -241,10 +412,13 @@ export class SupabaseManager {
     }
 
     async deleteAlumne(id) {
-        if (!this.isCloudActive || !this.client || !this.isValidUuid(id)) return false;
+        if (!this.isCloudActive || !this.client || !this.isValidUuid(id) || this.authRole !== 'teacher' || !this.authToken) return false;
         try {
-            await this.client.from('alumnes').delete().eq('id', id);
-            return true;
+            const { data, error } = await this.client.rpc('rpc_admin_delete_alumne', {
+                p_token: this.authToken,
+                p_alumne_id: id
+            });
+            return !error && !!data;
         } catch(e) {
             console.warn('Error esborrant alumne a Supabase', e);
         }
@@ -388,13 +562,14 @@ export class SupabaseManager {
     }
 
     async updateInsigniaActiva(insigniaId, activa) {
-        if (!this.isCloudActive || !this.client) return false;
+        if (!this.isCloudActive || !this.client || this.authRole !== 'teacher' || !this.authToken) return false;
         try {
-            const { error } = await this.client
-                .from('insignies_cataleg')
-                .update({ activa: !!activa, actualitzat_el: new Date().toISOString() })
-                .eq('id', insigniaId);
-            return !error;
+            const { data, error } = await this.client.rpc('rpc_admin_update_insignia_activa', {
+                p_token: this.authToken,
+                p_insignia_id: insigniaId,
+                p_activa: !!activa
+            });
+            return !error && !!data;
         } catch(e) {
             console.warn('Error actualitzant estat d\'insígnia a Supabase', e);
             return false;
@@ -402,19 +577,8 @@ export class SupabaseManager {
     }
 
     async syncCatalegInsignies(insigniesList = []) {
-        if (!this.isCloudActive || !this.client || !Array.isArray(insigniesList) || insigniesList.length === 0) return false;
+        if (!this.isCloudActive || !this.client || this.authRole !== 'teacher' || !this.authToken || !Array.isArray(insigniesList) || insigniesList.length === 0) return false;
         try {
-            // Respectar l'estat 'activa' preexistent configurat pel professor
-            let existingMap = new Map();
-            try {
-                const { data: existingRows } = await this.client
-                    .from('insignies_cataleg')
-                    .select('id, activa');
-                if (Array.isArray(existingRows)) {
-                    existingMap = new Map(existingRows.map(r => [r.id, r.activa]));
-                }
-            } catch(e) {}
-
             const rows = insigniesList.map((b, idx) => ({
                 id: b.id,
                 nom: b.nom,
@@ -426,14 +590,14 @@ export class SupabaseManager {
                 descripcio: b.descripcio || '',
                 descripcio_aules: b.descripcioAules || null,
                 ordre: idx + 1,
-                activa: existingMap.has(b.id) ? !!existingMap.get(b.id) : (b.activa !== undefined ? !!b.activa : true),
-                actualitzat_el: new Date().toISOString()
+                activa: b.activa !== undefined ? !!b.activa : true
             }));
-            const { error } = await this.client
-                .from('insignies_cataleg')
-                .upsert(rows, { onConflict: 'id' });
+            const { data, error } = await this.client.rpc('rpc_admin_sync_cataleg_insignies', {
+                p_token: this.authToken,
+                p_rows: rows
+            });
             if (error) console.warn('Error sincronitzant catàleg d\'insígnies:', error);
-            return !error;
+            return !error && !!data;
         } catch(e) {
             console.warn('Error sincronitzant catàleg d\'insígnies', e);
             return false;
@@ -464,14 +628,14 @@ export class SupabaseManager {
     }
 
     async deleteAlumneInsignia(alumneId, insigniaId) {
-        if (!this.isCloudActive || !this.client || !this.isValidUuid(alumneId)) return false;
+        if (!this.isCloudActive || !this.client || !this.isValidUuid(alumneId) || this.authRole !== 'teacher' || !this.authToken) return false;
         try {
-            await this.client
-                .from('alumne_insignies')
-                .delete()
-                .eq('alumne_id', alumneId)
-                .eq('insignia_id', insigniaId);
-            return true;
+            const { data, error } = await this.client.rpc('rpc_admin_delete_alumne_insignia', {
+                p_token: this.authToken,
+                p_alumne_id: alumneId,
+                p_insignia_id: insigniaId
+            });
+            return !error && !!data;
         } catch(e) {
             console.warn('Error retirant alumne_insignies', e);
             return false;
@@ -597,22 +761,16 @@ export class SupabaseManager {
     }
 
     async actualitzarEstatBenefici(adquisicioId, nouEstat, gestionatPer = null, notesDocent = null) {
-        if (!this.isCloudActive || !this.client || !this.isValidUuid(adquisicioId)) return false;
+        if (!this.isCloudActive || !this.client || !this.isValidUuid(adquisicioId) || this.authRole !== 'teacher' || !this.authToken) return false;
         try {
-            const now = new Date().toISOString();
-            const updateData = {
-                estat: nouEstat,
-                gestionat_per: gestionatPer,
-                notes_docent: notesDocent,
-                actualitzat_el: now
-            };
-            if (nouEstat === 'consumit') updateData.consumit_el = now;
-
-            const { error } = await this.client
-                .from('beneficis_adquirits')
-                .update(updateData)
-                .eq('id', adquisicioId);
-            return !error;
+            const { data, error } = await this.client.rpc('rpc_admin_update_benefici', {
+                p_token: this.authToken,
+                p_adquisicio_id: adquisicioId,
+                p_estat: nouEstat,
+                p_gestionat_per: gestionatPer,
+                p_notes_docent: notesDocent
+            });
+            return !error && !!data;
         } catch(e) {
             console.warn('Error actualitzant estat de benefici', e);
             return false;
@@ -648,22 +806,18 @@ export class SupabaseManager {
     }
 
     async saveConfiguracioAula(classeId, reptesOberts, mecanografiaOberta = false, extras = {}) {
-        if (!this.isCloudActive || !this.client) return false;
+        if (!this.isCloudActive || !this.client || this.authRole !== 'teacher' || !this.authToken) return false;
         try {
-            const payload = {
-                classe_id: classeId,
-                reptes_oberts: reptesOberts,
-                mecanografia_oberta: !!mecanografiaOberta,
-                actualitzat_el: new Date().toISOString()
-            };
-            if (typeof extras.mecaMaxLevel === 'number') payload.meca_max_level = extras.mecaMaxLevel;
-            if (typeof extras.botigaOberta === 'boolean') payload.botiga_oberta = extras.botigaOberta;
-            if (extras.blocActiuManual !== undefined) payload.bloc_actiu_manual = extras.blocActiuManual;
-
-            const { error } = await this.client
-                .from('configuracio_aula')
-                .upsert(payload, { onConflict: 'classe_id' });
-            return !error;
+            const { data, error } = await this.client.rpc('rpc_admin_save_configuracio_aula', {
+                p_token: this.authToken,
+                p_classe_id: classeId,
+                p_reptes_oberts: reptesOberts,
+                p_mecanografia_oberta: !!mecanografiaOberta,
+                p_meca_max_level: typeof extras.mecaMaxLevel === 'number' ? extras.mecaMaxLevel : null,
+                p_botiga_oberta: typeof extras.botigaOberta === 'boolean' ? extras.botigaOberta : null,
+                p_bloc_actiu_manual: extras.blocActiuManual !== undefined ? extras.blocActiuManual : null
+            });
+            return !error && !!data;
         } catch(e) {
             console.warn('Error actualitzant configuració d\'aula a Supabase', e);
             return false;

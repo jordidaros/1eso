@@ -132,13 +132,18 @@ export function renderLoginGate() {
         renderLoginGate();
     });
 
-    document.getElementById('form-gate-student')?.addEventListener('submit', (e) => {
+    document.getElementById('form-gate-student')?.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const btn = e.target.querySelector('button[type="submit"]');
+        const err = document.getElementById('gate-student-error');
+        if (err) err.classList.add('hidden');
+        const origLabel = btn ? btn.innerHTML : '';
+        if (btn) { btn.disabled = true; btn.innerHTML = '⏳ Verificant...'; }
         const nia = document.getElementById('gate-nia').value.trim();
         const pass = document.getElementById('gate-student-pass').value.trim();
-        const res = state.loginStudent(nia, pass);
+        const res = await state.loginStudent(nia, pass);
         if (!res.ok) {
-            const err = document.getElementById('gate-student-error');
+            if (btn) { btn.disabled = false; btn.innerHTML = origLabel; }
             if (err) {
                 err.textContent = res.error || 'Dades d\'accés incorrectes.';
                 err.classList.remove('hidden');
@@ -154,13 +159,18 @@ export function renderLoginGate() {
         }
     });
 
-    document.getElementById('form-gate-teacher')?.addEventListener('submit', (e) => {
+    document.getElementById('form-gate-teacher')?.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const btn = e.target.querySelector('button[type="submit"]');
+        const err = document.getElementById('gate-teacher-error');
+        if (err) err.classList.add('hidden');
+        const origLabel = btn ? btn.innerHTML : '';
+        if (btn) { btn.disabled = true; btn.innerHTML = '⏳ Verificant...'; }
         const user = document.getElementById('gate-teacher-user').value.trim();
         const pass = document.getElementById('gate-teacher-pass').value.trim();
-        const res = state.enterTeacherMode(user, pass);
+        const res = await state.enterTeacherMode(user, pass);
         if (!res.ok) {
-            const err = document.getElementById('gate-teacher-error');
+            if (btn) { btn.disabled = false; btn.innerHTML = origLabel; }
             if (err) {
                 err.textContent = res.error || 'Usuari o contrasenya incorrectes.';
                 err.classList.remove('hidden');
@@ -247,16 +257,23 @@ export function showLoginModal() {
         setTimeout(() => checkAndShowStudentNewsModal(state.currentStudent), 300);
     });
 
-    document.getElementById('form-student-login')?.addEventListener('submit', (e) => {
+    document.getElementById('form-student-login')?.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const btn = e.target.querySelector('button[type="submit"]');
+        const err = document.getElementById('login-error');
+        if (err) err.classList.add('hidden');
+        const origLabel = btn ? btn.innerHTML : '';
+        if (btn) { btn.disabled = true; btn.innerHTML = '⏳ Verificant...'; }
         const nia = document.getElementById('login-nia').value.trim();
         const pass = document.getElementById('login-password').value.trim();
 
-        const res = state.loginStudent(nia, pass);
+        const res = await state.loginStudent(nia, pass);
         if (!res.ok) {
-            const err = document.getElementById('login-error');
-            err.textContent = res.error || 'Dades d\'accés incorrectes.';
-            err.classList.remove('hidden');
+            if (btn) { btn.disabled = false; btn.innerHTML = origLabel; }
+            if (err) {
+                err.textContent = res.error || 'Dades d\'accés incorrectes.';
+                err.classList.remove('hidden');
+            }
             return;
         }
 
@@ -857,15 +874,20 @@ export function showTeacherModal() {
 
     document.getElementById('modal-close')?.addEventListener('click', closeModal);
 
-    document.getElementById('form-teacher-login')?.addEventListener('submit', (e) => {
+    document.getElementById('form-teacher-login')?.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const btn = e.target.querySelector('button[type="submit"]');
+        const err = document.getElementById('teacher-error');
+        if (err) err.classList.add('hidden');
+        const origLabel = btn ? btn.innerHTML : '';
+        if (btn) { btn.disabled = true; btn.innerHTML = '⏳ Verificant...'; }
         const user = document.getElementById('teacher-user').value;
         const pass = document.getElementById('teacher-pass').value;
-        const res = state.enterTeacherMode(user, pass);
+        const res = await state.enterTeacherMode(user, pass);
         if (res.ok) {
             closeModal();
         } else {
-            const err = document.getElementById('teacher-error');
+            if (btn) { btn.disabled = false; btn.innerHTML = origLabel; }
             if (err) {
                 err.textContent = res.error || 'Usuari o contrasenya incorrectes.';
                 err.classList.remove('hidden');

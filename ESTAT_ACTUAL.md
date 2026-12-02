@@ -1,15 +1,26 @@
-# Estat del Projecte i Full de Ruta
+﻿# Estat del Projecte i Full de Ruta
 
 **Projecte:** Plataforma Web Educativa - *Taller de Relacions Digitals Responsables (1r ESO)*  
 **Centre:** IES Benigasló (Curs 2026-2027)  
 **Professors:** Jordi Daròs i Alfonso  
-**Data d'actualització:** 2 de desembre de 2026 (00:18)
+**Data d'actualització:** 2 de desembre de 2026 (08:47)
 
 ---
 
 ## 📌 Estat Actual de la Plataforma
 
-0. **Actualitzacions recents (1–2 de desembre de 2026 — Sessió nocturna):**
+0. **Actualitzacions recents (2 de desembre de 2026 — Sessió de matí):**
+   - **Enduriment de Seguretat RGPD + Estructura Neta de Supabase (`v2.1`):**
+     - **Neteja del repositori públic de GitHub:** Eliminades totes les dades reals d'alumnat (noms, NIAs, notes) i contrasenyes docents de `defaultStudents.js`, `bundle.js` i `README.md`. Creat `.gitignore` per a excloure `scratch/`, `Continguts/` i fitxers Excel (`*.xlsx`) de pujades futures.
+     - **Columnes dedicades a `alumnes`:** Separats `convivencia` i `titol_vip` en columnes JSONB pròpies (amb migració automàtica des d'`escape_estat`, que ara queda exclusiu per a l'Escape Room).
+     - **RLS + RPCs `SECURITY DEFINER` (`supabase_security_migration.sql`):** Tancat l'accés directe anònim a `professors`, `alumnes` i `vista_resum_alumnes`; verificació de credencials al servidor amb tokens de sessió (12 h); el rànquing públic d'alumnat (`rpc_get_ranquing_public`) només retorna àlies, avatars, punts, insígnies i títol VIP (mai `nom_real`, `nia` ni `password`); les accions docents i canvis de configuració/tenda queden protegits per sessió docent; i en tancar sessió es neteja el `localStorage` d'alumnes/professors.
+   - **Tanda 2B (Sense Especials) d'Imatges 3D Completada (12/12 → `46/80` en 3D definitiu, `0` SVG fora d'Especials!):**
+     - Generats, optimitzats (`512×512` JPG, 28–40 KB) i sincronitzats a Supabase (`insignies_cataleg`): **`MEC_05`** (*Dit de Llamp*, tancant `5/5` Mecanografia en hexàgon net sense ales), les **5 activitats que tenien SVG provisional** (`B1_R0` Tour Virtual, `B1_FINAL` Escape Room, `B4_P1` Creador de Meravelles, `B4_P2` Director Creatiu, `B5_P1` Enginyer de Blocs) i les **6 primeres activitats del Bloc 1** (`B1_A1`–`B1_A6`: Mailer, Auler, Perfilat, OneDriver, Horari Digital, Connectat).
+     - **Nou criteri estètic aplicat (feedback docent):** Escut cibernètic homogeni gris metàl·lic + neó blau/cian per a totes les activitats curriculars, **sense ales, sense corones ni escalada de nivells**, amb icona central 3D neta i llegible fins i tot en mida menuda. Retirats els 6 SVG substituïts (`80/80` fitxers verificats, `missing=0`).
+     - **Especials aparcades de moment:** Es deixen pendents per al final (`ESP_07`–`ESP_13` + revisió/simplificació d'`ESP_01`–`ESP_06` sense ales ni jerarquia de nivells).
+     - Compilat `js/bundle.js`, actualitzat `vitrina.js` (`rounded-2xl` als 11 nous escuts 3D) i `index.html?v=20261202_0817`. Pròxim reinici de quota d'imatges: `~13:15 h`.
+
+0.0a. **Actualitzacions prèvies (1–2 de desembre de 2026 — Sessió nocturna):**
    - **Tanda 2A d'Imatges 3D (11/12 completades → `34/80` definitives!):**
      - Generats, optimitzats (`512×512` JPG, 39–61 KB) i sincronitzats a Supabase (`insignies_cataleg`): **`TROFEU_PLATI`** (*Trofeu Platí 100%*), **4 de Mecanografia** (`MEC_01`–`MEC_04`: Bronze, Plata, Or i Precisió Quirúrgica) i **6 Especials** (`ESP_01`–`ESP_06`, amb ribet or a `ESP_04` i `ESP_05`), retirant els 11 SVG provisionals antics (`80/80` fitxers verificats, `missing=0`).
      - Pendent per a la pròxima tanda (reinici de quota a les `05:05 h`): **`MEC_05`** (*Dit de Llamp*) + **Tanda 2B** (`ESP_07`–`ESP_13`, `B1_R0`, `B1_FINAL`, `B4_P1`, `B4_P2`, `B5_P1`).
@@ -44,7 +55,7 @@
        - *Tanda 1 (12 imatges):* `N11` definitiva 3D + **3 Podi Kahoot** (medalles circulars amb llorer i `1`/`2`/`3`) + **8 Negatives / Convivència** (octògons d'alerta neó roig, amb *El Troll* blindat amb punxes).
        - *Tanda 2 (13 imatges):* **12 Especials** (`ESP_01`–`ESP_12`, blasons-estrella morats amb ribet or a `ESP_04`/`ESP_05`/`ESP_10`) + **Trofeu Platí** propi (`Ins_Trofeu_Plati.jpg`, separat d'`ESP_07`).
    - **Correcció crítica de Mecanografia i Reversió a Supabase:**
-     - Corregit el bloqueig real quan `mecaMaxLevel = 0` (sense caixa d'escriptura activa), separat el valor real de classe (`getClassMecaMaxLevel`) del rol docent, limitat l'atorgament d'XP a **1 sola vegada per nivell superat**, i revertits a Supabase els 58 registres i punts indeguts dels 13 alumnes d'FG (conservant els +25 XP del Tour `B1_R0` i retirant el `N5` a Juan Pablo).
+     - Corregit el bloqueig real quan `mecaMaxLevel = 0` (sense caixa d'escriptura activa), separat el valor real de classe (`getClassMecaMaxLevel`) del rol docent, limitat l'atorgament d'XP a **1 sola vegada per nivell superat**, i revertits a Supabase els 58 registres i punts indeguts dels 13 alumnes d'FG (conservant els +25 XP del Tour `B1_R0` i reajustant nivells).
    - **Tenda de CiberCoins 100% Operativa (17 Privilegis + Pack de 6 Avatars):**
      - Oberta a Supabase (`botiga_oberta = true`) amb 17 privilegis (incloent `+1 punt en una pràctica`, `Escollir parella`, `Escollir temàtica Kahoot` i `🎭 Pack de 6 Avatars Exclusius` per `1 🪙` amb desbloqueig automàtic al selector d'avatars).
      - Nova pestanya **`🛍️ Compres Tenda`** al Panell Docent (llistat global + aprovar/aplicar/retornar 🪙), interruptor d'obertura a Control d'Aula i **finestra emergent automàtica** cada 15 s al docent quan entra una nova compra.
@@ -64,7 +75,7 @@
      - **Escut al motor de reptes (`repteEngine.js`):** Protecció que bloqueja qualsevol intent d'executar un repte tancat via URL o historial, redirigint directament al Dashboard.
      - **Gestor conjunt per a docents (`👥 Totes les meues classes`):** Afegit un botó a la pestanya Control d'Aula per a poder obrir o tancar qualsevol repte a tots els grups del professor simultàniament amb un sol clic sense desincronitzacions.
    - **Importació i Sincronització de Qualificacions d'Aules (Grups BCE i FG a Supabase):**
-     - Sincronitzats els 17 alumnes del grup FG (amb la correcció de Mateo amb nota 10 a la tasca 8 i sense comptar l'alumna Ari) i els 16 alumnes del grup BCE a la base de dades cloud de Supabase (`alumnes` i `alumne_insignies`).
+     - Sincronitzats els 17 alumnes del grup FG i els 16 alumnes del grup BCE a la base de dades cloud de Supabase (`alumnes` i `alumne_insignies`).
      - Criteri de superació aplicat rigorosament: qualificació inferior a 5 no rep insígnia.
      - **Atorgament automàtic d'Emblemes de Nivell:** Tots els alumnes tenen garantits els seus emblemes de rang oficials (`N1`, `N2`, `N3`, `N4`) en funció dels punts XP acumulats. Auditades 589 assignacions d'insígnies a Supabase amb 0 discrepàncies.
    - **Millores i Correccions a l'Escape Room Digital (`B1_FINAL`):**
@@ -227,13 +238,11 @@
 ## 🚀 Tasques Pendents (Alineades amb `TODO.md` — 31 completades • 4 pendents)
 
 ### 1. Prioritari per a deixar la web al 100%
-- **`6.2` Homogeneïtzació completa de les 80 insígnies en estil 3D fosc-neó (`23/80` definitives • `57` pendents en 5 tandes):**
-  - **Ja definitives en 3D (23):** `N1`–`N12` (12), Podi Kahoot `KHT_01`–`KHT_03` (3) i Negatives `EN_01`–`EN_08` (8).
-  - **Tanda 2A (12 — a partir de les `00:05 h`):** `MEC_01`–`MEC_05` (5) + `TROFEU_PLATI` (1) + `ESP_01`–`ESP_06` (6). *(SVG provisional actiu)*
-  - **Tanda 2B (12 — +5 h):** `ESP_07`–`ESP_13` (7) + `B1_R0`, `B1_FINAL`, `B4_P1`, `B4_P2`, `B5_P1` (5). *(SVG provisional actiu)*
-  - **Tanda 3A (12 — +5 h):** Homogeneïtzació de les 12 activitats del Bloc 1 (`B1_A1`–`B1_A12`).
-  - **Tanda 3B (11 — +5 h):** Homogeneïtzació de les 7 activitats del Bloc 2 (`B2_R1`–`B2_R7`) i les 4 del Bloc 3 (`B3_P1`–`B3_P4`).
-  - **Tanda 3C (10 — +5 h):** Homogeneïtzació dels 5 Blocs Superats (`B1_OK`–`B5_OK`) i els 5 Blocs PRO (`B1_PRO`–`B5_PRO`).
+- **`6.2` Homogeneïtzació completa de les 80 insígnies en estil 3D fosc-neó (`46/80` en 3D • `34` pendents + revisió d'Especials sense ales/nivells):**
+  - **✅ Ja definitives en 3D (46):** `N1`–`N12` (12), Podi Kahoot `KHT_01`–`KHT_03` (3), Negatives `EN_01`–`EN_08` (8), `TROFEU_PLATI` (1), `5/5` Mecanografia (`MEC_01`–`MEC_05`), 11 Activitats en escut cibernètic net (`B1_R0`, `B1_FINAL`, `B4_P1`, `B4_P2`, `B5_P1`, `B1_A1`–`B1_A6`) i 6 Especials (`ESP_01`–`ESP_06`, pendents de revisió estilística més senzilla).
+  - **⏳ Pròxima tanda (`~13:15 h`, 12 imatges):** `B1_A7`–`B1_A12` (6 restants de Bloc 1) + `B2_R1`–`B2_R6` (6 primeres de Bloc 2), mateix escut cibernètic blau/cian net sense ales.
+  - **⏳ Següent tanda (11 imatges):** `B2_R7` (1) + `B3_P1`–`B3_P4` (4) + `B1_OK`–`B5_OK` (5 Blocs Superats en verd esmeralda net) + `B1_PRO` (1) — o bé `B2_R7`+`B3_P1`–`P4` (5) i després `10` de Bloc (`B1_OK`–`B5_OK` + `B1_PRO`–`B5_PRO`).
+  - **⏳ Especials (aparcades per al final):** `ESP_07`–`ESP_13` (7) + redisseny simplificat d'`ESP_01`–`ESP_06` sense ales ni escalada de nivells.
 
 ### 2. No Prioritari de Moment (Pròximes Fases / Futur)
 - **`5.7` Grup AD (Alfonso) i contrasenya:** Importar alumnat i qualificacions del grup AD quan el docent les facilite, i canviar la contrasenya inicial del compte `alfonso`.

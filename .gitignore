@@ -1,0 +1,14 @@
+# Fitxers interns, temporals, SQL i documents docents (es mantenen al teu OneDrive, NO pugen a GitHub públic)
+scratch/
+Continguts/
+*.xlsx
+*.xls
+*.sql
+~$*
+ESTAT_ACTUAL.md
+TODO.md
+MANUAL_GITHUB.md
+build_bundle.ps1
+INICIAR_PLATAFORMA.bat
+.DS_Store
+Thumbs.db

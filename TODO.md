@@ -1,19 +1,18 @@
 # 📋 Llistat de Tasques Pendents (TODO)
 **Plataforma Interactiva: Taller de Relacions Digitals Responsables (1r d'ESO)**  
 **Centre:** IES Benigasló • **Professors:** Jordi Daròs i Alfonso  
-*Darrera actualització: 2 de desembre de 2026 (00:18)*
+*Darrera actualització: 2 de desembre de 2026 (08:20)*
 
 ---
 
 ## 🎯 Resum Ràpid de Pendents (31 completades • 4 pendents)
 
 ### 🔥 Prioritari per a deixar la web al 100%
-- [ ] **`6.2` Homogeneïtzació completa al 100% de les 80 insígnies en estil 3D fosc-neó (`34/80` definitives • `46` pendents en 4 tandes):**
-  - **✅ Ja definitives en 3D (34):** 12/12 Nivells (`N1`–`N12`), 3/3 Podi Kahoot (`KHT_01`–`KHT_03`), 8/8 Negatives (`EN_01`–`EN_08`), Trofeu Platí (`TROFEU_PLATI`), 4/5 Mecanografia (`MEC_01`–`MEC_04`) i 6/13 Especials (`ESP_01`–`ESP_06`).
-  - **⏳ Pròxima tanda — Tanda 2B + `MEC_05` (13 imatges, a partir de demà / `05:05 h`):** `MEC_05` (*Dit de Llamp*) + 7 Especials (`ESP_07`–`ESP_13`) + 5 Activitats sense imatge pròpia (`B1_R0`, `B1_FINAL`, `B4_P1`, `B4_P2`, `B5_P1`). *(Ja tenen SVG provisional; es pot dividir si el límit és 11–12)*
-  - **⏳ Tanda 3A (12):** Homogeneïtzar les 12 activitats del Bloc 1 (`B1_A1`–`B1_A12`).
-  - **⏳ Tanda 3B (11):** Homogeneïtzar les 7 activitats del Bloc 2 (`B2_R1`–`B2_R7`) + 4 del Bloc 3 (`B3_P1`–`B3_P4`).
-  - **⏳ Tanda 3C (10):** Homogeneïtzar els 5 Blocs Superats (`B1_OK`–`B5_OK`, verd esmeralda) + 5 Blocs PRO (`B1_PRO`–`B5_PRO`, or reial).
+- [ ] **`6.2` Homogeneïtzació completa al 100% de les 80 insígnies en estil 3D fosc-neó (`46/80` en 3D • `34` pendents + revisió d'Especials):**
+  - **✅ Ja en 3D (46):** 12/12 Nivells (`N1`–`N12`), 3/3 Podi Kahoot (`KHT_01`–`KHT_03`), 8/8 Negatives (`EN_01`–`EN_08`), Trofeu Platí (`TROFEU_PLATI`), **5/5 Mecanografia** (`MEC_01`–`MEC_05`), **11 Activitats en escut blau/cian net** (`B1_R0`, `B1_FINAL`, `B4_P1`, `B4_P2`, `B5_P1`, `B1_A1`–`B1_A6`) i 6 Especials (`ESP_01`–`ESP_06`, a simplificar més avant sense ales ni jerarquia de nivells).
+  - **⏳ Pròxima tanda (`~13:15 h`, 12 imatges):** `B1_A7`–`B1_A12` (6 restants de Bloc 1) + `B2_R1`–`B2_R6` (6 primeres de Bloc 2), mateix escut cibernètic blau/cian net sense ales ni corones.
+  - **⏳ Següent tanda (10–11 imatges):** `B2_R7` (1) + `B3_P1`–`B3_P4` (4) + Blocs Superats (`B1_OK`–`B5_OK`, 5) / Blocs PRO (`B1_PRO`–`B5_PRO`, 5).
+  - **⏳ Especials (aparcades de moment):** `ESP_07`–`ESP_13` (7) + simplificació d'`ESP_01`–`ESP_06` amb estil net homogeni (sense ales ni escalada de nivells).
 
 ### 📦 No Prioritari de Moment (Pròximes Fases / Futur)
 - [ ] **`5.7` Grup AD (Alfonso) i canvi de contrasenya d'`alfonso`** *(quan el docent facilite el llistat i notes)*.
@@ -32,6 +31,11 @@
   - Contrasenyes de `jordi` i `admin` ja canviades a Supabase; pendent només que `alfonso` canvie la seua des de `🔐 Usuaris i Accés`.
 - [x] **1.3. Creació i Gestió d'Usuaris:**
   - Alta individual, importació massiva intel·ligent des d'Ítaca/Excel (detecció automàtica de NIA/grup i opció d'usar el NIA com a clau inicial), modal d'edició d'alumne (`✏️` nom, NIA, grup, contrasenya, àlies, monedes o baixa) i gestió de comptes docents a la pestanya `🔐 Usuaris i Accés`.
+
+- [x] **1.4. Enduriment RGPD, Neteja de GitHub i RLS + RPCs a Supabase (`v2.1`):**
+  - Eliminades totes les dades reals d'alumnat i contrasenyes per defecte de `defaultStudents.js`, `bundle.js` i `README.md`, i creat `.gitignore` per a `scratch/`, `Continguts/` i `*.xlsx`.
+  - Separades les columnes `convivencia` i `titol_vip` a `alumnes` (alliberant `escape_estat` exclusivament per a l'Escape Room).
+  - Preparat `supabase_security_migration.sql` amb RLS tancat sobre `professors`, `alumnes` i `vista_resum_alumnes`, login i sessions per RPC `SECURITY DEFINER`, rànquing públic sense dades personals i neteja de `localStorage` en tancar sessió.
 
 ---
 

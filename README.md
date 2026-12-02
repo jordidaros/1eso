@@ -35,21 +35,15 @@ La plataforma està desenvolupada amb tecnologia web moderna sense dependències
    - Pots fer doble clic sobre el fitxer `index.html` o obrir-lo amb qualsevol navegador web modern (Chrome, Edge, Firefox, Brave).
    - Si tens l'extensió *Live Server* al VS Code, només has de fer clic amb el botó dret sobre `index.html` i triar *«Open with Live Server»*.
 
-2. **Accés del Professorat (Icona 🔒 a la part superior dreta):**
-   - **Professors disponibles:**
-     - Usuari: `jordi` | Contrasenya: `ies2026` ➔ Controla les classes **BCE** (Grups 1B, 1C, 1E) i **FG** (Grups 1F, 1G).
-     - Usuari: `alfonso` | Contrasenya: `ies2026` ➔ Controla la classe **AD** (Grups 1A, 1D).
-     - Usuari Administrador: `admin` | Contrasenya: `ies2026` ➔ Control global de totes les classes i configuració de Supabase.
+2. **Accés del Professorat:**
+   - **Comptes docents gestionats a Supabase** (les contrasenyes es verifiquen directament al servidor i mai es guarden al codi públic):
+     - `jordi` ➔ Controla les classes **BCE** (Grups 1B, 1C, 1E) i **FG** (Grups 1F, 1G).
+     - `alfonso` ➔ Controla la classe **AD** (Grups 1A, 1D).
+     - `admin` ➔ Control global de totes les classes, comptes docents i configuració de Supabase.
 
-3. **Accés de l'Alumnat (Botó «Entra amb el teu NIA»):**
-   - L'alumnat s'identifica amb el seu **NIA** i una **contrasenya alfanumèrica** inicial:
-     - **Alumne actiu amb perfil ja configurat:**
-       - NIA: `10821001` | Contrasenya: `ies1234` (Àlies: *CiberÀlex*, Classe BCE, Grup 1B). En este cas disposa també d'un botó d'**Accés Directe ⚡**.
-       - NIA: `10821011` | Contrasenya: `ies1234` (Àlies: *AinaBit*, Classe FG, Grup 1F).
-       - NIA: `10821021` | Contrasenya: `ies1234` (Àlies: *PixelMarc*, Classe AD, Grup 1A).
-     - **Prova del flux de primer accés (Onboarding):**
-       - NIA: `10821099` | Contrasenya: `ies2026` (o `ies1234`) (Alumne de prova: *Joan Ferrandis*, Grup 1B).
-       - En entrar, se li demanarà triar el seu **Àlies de joc** públic i el seu **Avatar**. Una vegada guardat, ja gaudirà d'accés directe.
+3. **Accés de l'Alumnat:**
+   - L'alumnat s'identifica amb el seu **NIA** i la seua **contrasenya personal** facilitada pel professorat.
+   - En el primer accés (Onboarding), tria el seu **Àlies públic de joc** (sense cognoms reals) i el seu **Avatar**.
 
 ---
 
@@ -59,7 +53,7 @@ La plataforma funciona **100% de manera autònoma en mode local** amb memòria a
 
 1. Crea un projecte gratuït a [Supabase.com](https://supabase.com).
 2. Entra a l'apartat *SQL Editor* de Supabase i copia/apega el contingut del fitxer `supabase_schema.sql` per a crear o actualitzar les taules i polítiques de seguretat (el script és idempotent i es pot reexecutar sense errors).
-3. Entra com a `admin` (Contrasenya: `ies2026`) fent clic al cadenat `🔒`.
+3. Entra com a `admin` amb la teua contrasenya d'administrador.
 4. Ves a la pestanya **«☁️ Núvol (Supabase)»** (només visible per a `admin`) i apega la teua *URL* i la teua *Anon Public Key*.
 5. A partir d'eixe moment, totes les notes, obertures de reptes i rànquings es guardaran en temps real en el teu núvol.
 

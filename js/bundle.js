@@ -3,30 +3,29 @@
     // -------------------------------------------------------------
     // 1. DADES INICIALS D'ALUMNES I CLASSES
     // -------------------------------------------------------------
-// Dades inicials d'alumnes, professors i classes per a provar i usar la plataforma
+// Estructura base de classes, grups i avatars de la plataforma
+// Nota de privadesa (RGPD): totes les dades reals d'alumnat i credencials docents
+// es gestionen exclusivament a Supabase i MAI es guarden dins del codi públic.
 
 const DEFAULT_TEACHERS = [
-    { 
-        id: 'jordi', 
-        username: 'jordi', 
-        nom: 'Jordi Daròs', 
-        password: 'ies2026', 
+    {
+        id: 'jordi',
+        username: 'jordi',
+        nom: 'Jordi Daròs',
         classes: ['BCE', 'FG'],
         icon: '👨‍🏫'
     },
-    { 
-        id: 'alfonso', 
-        username: 'alfonso', 
-        nom: 'Alfonso', 
-        password: 'ies2026', 
+    {
+        id: 'alfonso',
+        username: 'alfonso',
+        nom: 'Alfonso',
         classes: ['AD'],
         icon: '👨‍🏫'
     },
-    { 
-        id: 'admin', 
-        username: 'admin', 
-        nom: 'Administrador (Totes les classes)', 
-        password: 'ies2026', 
+    {
+        id: 'admin',
+        username: 'admin',
+        nom: 'Administrador (Totes les classes)',
         classes: ['BCE', 'FG', 'AD'],
         icon: '⚙️'
     }
@@ -67,411 +66,10 @@ const AVATARS = [
     { id: 'vip-alien', icon: '👾', nom: 'Invader Retro', packId: 'BEN_PACK_AVATARS_1' }
 ];
 
-// Insígnies oficials atorgades pel professorat per a la Classe FG (1r ESO F i 1r ESO G)
-const OFFICIAL_FG_BADGES = [
-    {
-        id: 's-fg-01',
-        pattern: ['albalat', 'dario'],
-        nomReal: 'Albalat Crisán, Dario',
-        classeId: 'FG',
-        grupId: '1F',
-        avatar: 'robot-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
-    },
-    {
-        id: 's-fg-02',
-        pattern: ['belmonte', 'martina'],
-        nomReal: 'Belmonte Cepeda, Martina',
-        classeId: 'FG',
-        grupId: '1F',
-        avatar: 'cat-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
-    },
-    {
-        id: 's-fg-04',
-        pattern: ['berzosa', 'alan'],
-        nomReal: 'Berzosa Alfaro, Alan',
-        classeId: 'FG',
-        grupId: '1F',
-        avatar: 'gamer-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A7', 'B1_A12']
-    },
-    {
-        id: 's-fg-05',
-        pattern: ['forner', 'carlos'],
-        nomReal: 'Forner Vicente, Carlos',
-        classeId: 'FG',
-        grupId: '1F',
-        avatar: 'fox-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
-    },
-    {
-        id: 's-fg-06',
-        pattern: ['garcia', 'carles'],
-        nomReal: 'García de la Fuente, Carles',
-        classeId: 'FG',
-        grupId: '1F',
-        avatar: 'dragon-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
-    },
-    {
-        id: 's-fg-07',
-        pattern: ['garvi', 'alba'],
-        nomReal: 'Garví Viñas, Alba',
-        classeId: 'FG',
-        grupId: '1F',
-        avatar: 'owl-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
-    },
-    {
-        id: 's-fg-08',
-        pattern: ['gor', 'gonzalo'],
-        nomReal: 'Gor García, Gonzalo',
-        classeId: 'FG',
-        grupId: '1F',
-        avatar: 'rocket-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A12']
-    },
-    {
-        id: 's-fg-09',
-        pattern: ['loaiza', 'luciana'],
-        nomReal: 'Loaiza Osorio, Luciana',
-        classeId: 'FG',
-        grupId: '1F',
-        avatar: 'cat-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
-    },
-    {
-        id: 's-fg-10',
-        pattern: ['lopez', 'chloe'],
-        nomReal: 'López Hernández, Chloe',
-        classeId: 'FG',
-        grupId: '1G',
-        avatar: 'star-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11']
-    },
-    {
-        id: 's-fg-11',
-        pattern: ['monfort', 'marc'],
-        nomReal: 'Monfort Hidalgo, Marc',
-        classeId: 'FG',
-        grupId: '1G',
-        avatar: 'robot-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11']
-    },
-    {
-        id: 's-fg-12',
-        pattern: ['puertas', 'thais'],
-        nomReal: 'Puertas Beltrán, Thais',
-        classeId: 'FG',
-        grupId: '1G',
-        avatar: 'fox-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A12']
-    },
-    {
-        id: 's-fg-13',
-        pattern: ['rodriguez', 'alex'],
-        nomReal: 'Rodríguez Cabañero, Àlex',
-        classeId: 'FG',
-        grupId: '1G',
-        avatar: 'gamer-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
-    },
-    {
-        id: 's-fg-14',
-        pattern: ['rogla', 'roi'],
-        nomReal: 'Roglá Rovira, Roi',
-        classeId: 'FG',
-        grupId: '1G',
-        avatar: 'rocket-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
-    },
-    {
-        id: 's-fg-15',
-        pattern: ['serra', 'marc'],
-        nomReal: 'Serra Villa, Marc',
-        classeId: 'FG',
-        grupId: '1G',
-        avatar: 'dragon-1',
-        badges: ['B1_A2', 'B1_A3', 'B1_A4', 'B1_A6', 'B1_A7', 'B1_A12']
-    },
-    {
-        id: 's-fg-16',
-        pattern: ['torres', 'juan pablo'],
-        nomReal: 'Torres Barberá, Juan Pablo',
-        classeId: 'FG',
-        grupId: '1G',
-        avatar: 'owl-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
-    },
-    {
-        id: 's-fg-17',
-        pattern: ['villena', 'mateo'],
-        nomReal: 'Villena Mechó, Mateo',
-        classeId: 'FG',
-        grupId: '1G',
-        avatar: 'fox-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
-    },
-    {
-        id: 's-fg-18',
-        pattern: ['vivas', 'julen'],
-        nomReal: 'Vivas Mascarós, Julen',
-        classeId: 'FG',
-        grupId: '1G',
-        avatar: 'robot-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
-    }
-];
-
-// Insígnies oficials atorgades pel professorat per a la Classe BCE (1r ESO B, 1r ESO C i 1r ESO E)
-const OFFICIAL_BCE_BADGES = [
-    {
-        id: 's-bce-01',
-        pattern: ['almela', 'aran'],
-        nomReal: 'Almela Moya, Àran',
-        nia: '11529252',
-        classeId: 'BCE',
-        grupId: '1C',
-        avatar: 'robot-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
-    },
-    {
-        id: 's-bce-02',
-        pattern: ['alonso', 'chitu'],
-        nomReal: 'Alonso Chitu, Joaquín Albert (Ximo)',
-        nia: '11446376',
-        classeId: 'BCE',
-        grupId: '1B',
-        avatar: 'gamer-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8']
-    },
-    {
-        id: 's-bce-03',
-        pattern: ['andreu', 'julen'],
-        nomReal: 'Andreu Esteve, Julen',
-        nia: '11456272',
-        classeId: 'BCE',
-        grupId: '1B',
-        avatar: 'rocket-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
-    },
-    {
-        id: 's-bce-04',
-        pattern: ['aouache', 'nour'],
-        nomReal: 'Aouache Hallil, Nour',
-        nia: '11449213',
-        classeId: 'BCE',
-        grupId: '1C',
-        avatar: 'cat-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
-    },
-    {
-        id: 's-bce-05',
-        pattern: ['arnau', 'marc'],
-        nomReal: 'Arnau Ferreres, Marc',
-        nia: '11512454',
-        classeId: 'BCE',
-        grupId: '1C',
-        avatar: 'fox-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
-    },
-    {
-        id: 's-bce-06',
-        pattern: ['berenguer', 'danna'],
-        nomReal: 'Berenguer Casares, Danna',
-        nia: '11530352',
-        classeId: 'BCE',
-        grupId: '1E',
-        avatar: 'star-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A11', 'B1_A12']
-    },
-    {
-        id: 's-bce-07',
-        pattern: ['callau', 'manuel'],
-        nomReal: 'Callau Cabezudo, Manuel',
-        nia: '11508493',
-        classeId: 'BCE',
-        grupId: '1C',
-        avatar: 'owl-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
-    },
-    {
-        id: 's-bce-08',
-        pattern: ['campos', 'josep'],
-        nomReal: 'Campos Segarra, Josep',
-        nia: '11495076',
-        classeId: 'BCE',
-        grupId: '1B',
-        avatar: 'dragon-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A5', 'B1_A7', 'B1_A12']
-    },
-    {
-        id: 's-bce-09',
-        pattern: ['espinosa', 'erik'],
-        nomReal: 'Espinosa Monzonís, Erik',
-        nia: '11546499',
-        classeId: 'BCE',
-        grupId: '1C',
-        avatar: 'gamer-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9']
-    },
-    {
-        id: 's-bce-10',
-        pattern: ['galindo', 'unai'],
-        nomReal: 'Galindo Ventura, Unai',
-        nia: '11541217',
-        classeId: 'BCE',
-        grupId: '1E',
-        avatar: 'robot-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
-    },
-    {
-        id: 's-bce-11',
-        pattern: ['munoz', 'yeray'],
-        nomReal: 'Muñoz Silvestre, Yeray',
-        nia: '11530599',
-        classeId: 'BCE',
-        grupId: '1B',
-        avatar: 'rocket-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A10', 'B1_A11', 'B1_A12']
-    },
-    {
-        id: 's-bce-12',
-        pattern: ['nikolaus', 'vega'],
-        nomReal: 'Nikolaus Hervás, Vega',
-        nia: '11495095',
-        classeId: 'BCE',
-        grupId: '1B',
-        avatar: 'cat-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
-    },
-    {
-        id: 's-bce-13',
-        pattern: ['plaza', 'hector'],
-        nomReal: 'Plaza Hernández, Héctor',
-        nia: '11538548',
-        classeId: 'BCE',
-        grupId: '1E',
-        avatar: 'owl-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
-    },
-    {
-        id: 's-bce-14',
-        pattern: ['saez', 'joan'],
-        nomReal: 'Sáez Reolid, Joan',
-        nia: '11517614',
-        classeId: 'BCE',
-        grupId: '1E',
-        avatar: 'fox-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
-    },
-    {
-        id: 's-bce-15',
-        pattern: ['serrano', 'ruben'],
-        nomReal: 'Serrano Sánchez, Rubén',
-        nia: '11495521',
-        classeId: 'BCE',
-        grupId: '1E',
-        avatar: 'dragon-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8']
-    },
-    {
-        id: 's-bce-16',
-        pattern: ['traves', 'anna'],
-        nomReal: 'Través Gaspar, Anna',
-        nia: '11515864',
-        classeId: 'BCE',
-        grupId: '1E',
-        avatar: 'star-1',
-        badges: ['B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5', 'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11', 'B1_A12']
-    }
-];
-
-const DEFAULT_STUDENTS = [
-    // Alumne de Prova per a test i revisió del sistema
-    { 
-        id: 's-test-01', nomReal: 'Usuari de Prova', nia: '10829999', password: 'ies1234', pin: '1234', alies: 'TesterPro', classeId: 'BCE', grupId: '1B', avatar: 'robot-1', onboardingCompletat: true, 
-        punts: 825, punts_aules: 550,
-        insignies: ['B1_OK', 'B1_PRO', 'ESP_01', 'ESP_02', 'ESP_03', 'KHT_01'],
-        insigniaDestacada: 'KHT_01',
-        mecaStats: { maxLevel: 5, records: { 'mec-1': { maxPpm: 42, bestPrecisio: 98, completions: 3 } } }
-    },
-    
-    // Classe BCE (Professor: Jordi Daròs - 1r ESO B, 1r ESO C i 1r ESO E - Alumnat Oficial amb insígnies assignades)
-    ...OFFICIAL_BCE_BADGES.map(s => {
-        const pts = s.badges.length * 50;
-        const curLvl = pts >= 600 ? 4 : (pts >= 300 ? 3 : (pts >= 100 ? 2 : 1));
-        const levelBadges = [];
-        for (let i = 1; i <= curLvl; i++) levelBadges.push(`N${i}`);
-        return {
-            id: s.id,
-            nomReal: s.nomReal,
-            nia: s.nia,
-            password: 'ies1234',
-            pin: '1234',
-            alies: '',
-            classeId: s.classeId,
-            grupId: s.grupId,
-            avatar: s.avatar || 'robot-1',
-            onboardingCompletat: false,
-            punts: pts,
-            punts_aules: pts,
-            insignies: ['ESP_01', ...s.badges, ...levelBadges],
-            mecaStats: { maxLevel: 0, records: {} }
-        };
-    }),
-    
-    // Classe FG (Professor: Jordi Daròs - 1r ESO F i 1r ESO G - Alumnat Oficial amb insígnies assignades)
-    ...OFFICIAL_FG_BADGES.map((s, idx) => {
-        const pts = s.badges.length * 50;
-        const curLvl = pts >= 600 ? 4 : (pts >= 300 ? 3 : (pts >= 100 ? 2 : 1));
-        const levelBadges = [];
-        for (let i = 1; i <= curLvl; i++) levelBadges.push(`N${i}`);
-        return {
-            id: s.id,
-            nomReal: s.nomReal,
-            nia: '108220' + (idx < 9 ? '0' : '') + (idx + 1),
-            password: 'ies1234',
-            pin: '1234',
-            alies: '',
-            classeId: s.classeId,
-            grupId: s.grupId,
-            avatar: s.avatar || 'robot-1',
-            onboardingCompletat: false,
-            punts: pts,
-            punts_aules: pts,
-            insignies: ['ESP_01', ...s.badges, ...levelBadges],
-            mecaStats: { maxLevel: 0, records: {} }
-        };
-    }),
-
-    // Classe AD (Professor: Alfonso)
-    { 
-        id: 's-a-01', nomReal: 'Carla Segarra Ramos', nia: '10821010', password: 'ies1234', pin: '1234', alies: 'CarlaNet', classeId: 'AD', grupId: '1A', avatar: 'rocket-1', onboardingCompletat: true, punts: 470,
-        mecaStats: {
-            maxLevel: 5,
-            records: {
-                'mec-1': { maxPpm: 41, bestPrecisio: 98, completions: 3 },
-                'mec-2': { maxPpm: 38, bestPrecisio: 96, completions: 2 },
-                'mec-3': { maxPpm: 35, bestPrecisio: 94, completions: 2 },
-                'mec-4': { maxPpm: 33, bestPrecisio: 93, completions: 1 },
-                'mec-5': { maxPpm: 30, bestPrecisio: 91, completions: 1 }
-            }
-        }
-    },
-    { 
-        id: 's-d-01', nomReal: 'David Blasco Llorens', nia: '10821011', password: 'ies1234', pin: '1234', alies: 'DavidRAM', classeId: 'AD', grupId: '1D', avatar: 'dragon-1', onboardingCompletat: true, punts: 410,
-        mecaStats: {
-            maxLevel: 3,
-            records: {
-                'mec-1': { maxPpm: 36, bestPrecisio: 95, completions: 2 },
-                'mec-2': { maxPpm: 33, bestPrecisio: 93, completions: 2 },
-                'mec-3': { maxPpm: 30, bestPrecisio: 92, completions: 1 }
-            }
-        }
-    }
-];
+// Buit per privadesa: tot l'alumnat i les seues insígnies provenen exclusivament de Supabase
+const OFFICIAL_FG_BADGES = [];
+const OFFICIAL_BCE_BADGES = [];
+const DEFAULT_STUDENTS = [];
 
 // Funció auxiliar per a calcular el resum estadístic de mecanografia d'un alumne
 function calculateMecaSummary(student) {
@@ -2200,13 +1798,15 @@ const sound = new SoundFX();
     // -------------------------------------------------------------
     // 5. CLIENT SUPABASE
     // -------------------------------------------------------------
-// Client d'integració amb Supabase (v2.0) amb fallback automàtic a emmagatzematge local
+// Client d'integració amb Supabase (v2.1 — RLS endurit, RPCs segures i columnes netes)
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 class SupabaseManager {
     constructor() {
         this.url = localStorage.getItem('rdr_supabase_url') || 'https://jxscssjkcnvjlilftdom.supabase.co';
         this.anonKey = localStorage.getItem('rdr_supabase_key') || 'sb_publishable_2S0Xwvte5naru5fIFt-Qrg_uvKw7MaW';
+        this.authToken = localStorage.getItem('rdr_auth_token') || null;
+        this.authRole = localStorage.getItem('rdr_auth_role') || null; // 'teacher' | 'student' | null
         this.client = null;
         this.isCloudActive = false;
         this.init();
@@ -2214,6 +1814,22 @@ class SupabaseManager {
 
     isValidUuid(val) {
         return typeof val === 'string' && UUID_REGEX.test(val);
+    }
+
+    setAuthSession(token, role) {
+        this.authToken = token || null;
+        this.authRole = role || null;
+        if (this.authToken && this.authRole) {
+            localStorage.setItem('rdr_auth_token', this.authToken);
+            localStorage.setItem('rdr_auth_role', this.authRole);
+        } else {
+            localStorage.removeItem('rdr_auth_token');
+            localStorage.removeItem('rdr_auth_role');
+        }
+    }
+
+    clearAuthSession() {
+        this.setAuthSession(null, null);
     }
 
     init() {
@@ -2248,6 +1864,7 @@ class SupabaseManager {
         this.anonKey = '';
         localStorage.removeItem('rdr_supabase_url');
         localStorage.removeItem('rdr_supabase_key');
+        this.clearAuthSession();
         this.client = null;
         this.isCloudActive = false;
     }
@@ -2270,7 +1887,7 @@ class SupabaseManager {
 
             if (error) {
                 if (error.code === 'PGRST116' || error.message?.includes('does not exist') || error.code === '42P01') {
-                    return { ok: false, error: 'S\'ha connectat a Supabase, però la taula "configuracio_aula" no s\'ha trobat. Recorda executar l\'esquema a l\'SQL Editor de Supabase (fitxer supabase_schema.sql).' };
+                    return { ok: false, error: 'S\'ha connectat a Supabase, però la taula "configuracio_aula" no s\'ha trobat. Executa l\'esquema a l\'SQL Editor de Supabase.' };
                 }
                 if (error.code === '401' || error.message?.includes('JWT') || error.message?.includes('apikey')) {
                     return { ok: false, error: 'La clau d\'API no és vàlida o no té permisos. Revisa la clau Publishable Key.' };
@@ -2283,26 +1900,171 @@ class SupabaseManager {
         }
     }
 
+    // Mapeig normalitzat d'un registre d'alumne (separa escape_estat, convivencia i titol_vip)
+    mapAlumneRow(d, isPublicRanking = false) {
+        if (!d || typeof d !== 'object') return null;
+        const rawEscape = (d.escape_estat && typeof d.escape_estat === 'object') ? { ...d.escape_estat } : {};
+        const legacyConv = rawEscape._convivencia;
+        const legacyVip = rawEscape._titolVip;
+        delete rawEscape._convivencia;
+        delete rawEscape._titolVip;
+
+        const rawConv = (d.convivencia && typeof d.convivencia === 'object')
+            ? d.convivencia
+            : (legacyConv && typeof legacyConv === 'object' ? legacyConv : { avisos: {}, destacadaBloquejada: null });
+        const rawVip = d.titol_vip !== undefined && d.titol_vip !== null
+            ? d.titol_vip
+            : (legacyVip || null);
+
+        return {
+            id: d.id,
+            nomReal: isPublicRanking ? '' : (d.nom_real || ''),
+            nia: isPublicRanking ? '' : (d.nia || d.pin || ''),
+            password: isPublicRanking ? '' : (d.password || ''),
+            alies: d.alies || '',
+            pin: isPublicRanking ? '' : (d.pin || d.password || ''),
+            classeId: d.classe_id,
+            grupId: d.grup_id,
+            avatar: d.avatar || 'robot-1',
+            onboardingCompletat: !!d.onboarding_completat,
+            punts: d.punts_totals || 0,
+            puntsAules: d.punts_aules || 0,
+            punts_aules: d.punts_aules || 0,
+            puntsWeb: d.punts_web || Math.max(0, (d.punts_totals || 0) - (d.punts_aules || 0)),
+            monedes: d.monedes || 0,
+            monedesAcumulades: d.monedes_acumulades || 0,
+            insignies: Array.isArray(d.insignies) ? d.insignies : [],
+            insigniaDestacada: d.insignia_destacada || null,
+            ultimNivellNotificat: d.ultim_nivell_notificat || 1,
+            insigniesNotificades: Array.isArray(d.insignies_notificades) ? d.insignies_notificades : [],
+            mecaStats: d.meca_stats || { maxLevel: 0, records: {} },
+            escapeEstat: rawEscape,
+            convivencia: {
+                avisos: (rawConv.avisos && typeof rawConv.avisos === 'object') ? rawConv.avisos : {},
+                destacadaBloquejada: rawConv.destacadaBloquejada || null
+            },
+            titolVip: rawVip,
+            ultimAcces: d.ultim_acces || null
+        };
+    }
+
+    mapProfessorRow(p) {
+        if (!p || typeof p !== 'object') return null;
+        return {
+            id: p.id,
+            username: p.username,
+            nom: p.nom,
+            rol: p.rol || 'professor',
+            classes: Array.isArray(p.classes) ? p.classes : [],
+            icon: p.icona || '👨‍🏫'
+        };
+    }
+
     // ----------------------------------------------------------------------
-    // 1. PROFESSORS (Usuaris docents i administradors)
+    // 0. AUTENTICACIÓ SEGURA AL SERVIDOR (RPCs SECURITY DEFINER)
+    // ----------------------------------------------------------------------
+    async loginProfessor(username, password) {
+        if (!this.isCloudActive || !this.client) {
+            return { ok: false, error: 'Sense connexió amb el servidor (Supabase).' };
+        }
+        try {
+            const { data, error } = await this.client.rpc('rpc_login_professor', {
+                p_username: username,
+                p_password: password
+            });
+            if (error) {
+                console.warn('Error RPC login professor:', error);
+                if (error.code === 'PGRST202' || error.message?.includes('rpc_login_professor')) {
+                    return { ok: false, error: 'Falta executar la migració SQL de seguretat (supabase_security_migration.sql) a Supabase.' };
+                }
+                return { ok: false, error: 'Error de connexió verificant les credencials.' };
+            }
+            if (data && data.ok && data.token && data.professor) {
+                this.setAuthSession(data.token, 'teacher');
+                return { ok: true, professor: this.mapProfessorRow(data.professor) };
+            }
+            return { ok: false, error: (data && data.error) || 'Usuari o contrasenya incorrectes.' };
+        } catch(e) {
+            console.warn('Error de xarxa en login professor', e);
+            return { ok: false, error: 'Error de xarxa en connectar amb Supabase.' };
+        }
+    }
+
+    async loginAlumne(nia, password, classeId = null) {
+        if (!this.isCloudActive || !this.client) {
+            return { ok: false, error: 'Sense connexió amb el servidor (Supabase).' };
+        }
+        try {
+            const { data, error } = await this.client.rpc('rpc_login_alumne', {
+                p_nia: nia,
+                p_password: password,
+                p_classe_id: classeId || null
+            });
+            if (error) {
+                console.warn('Error RPC login alumne:', error);
+                if (error.code === 'PGRST202' || error.message?.includes('rpc_login_alumne')) {
+                    return { ok: false, error: 'La plataforma està actualitzant la seguretat. Avisa al professor.' };
+                }
+                return { ok: false, error: 'Error de connexió en iniciar sessió.' };
+            }
+            if (data && data.ok && data.token && data.alumne) {
+                this.setAuthSession(data.token, 'student');
+                return { ok: true, alumne: this.mapAlumneRow(data.alumne, false) };
+            }
+            return { ok: false, error: (data && data.error) || 'NIA o contrasenya incorrectes.' };
+        } catch(e) {
+            console.warn('Error de xarxa en login alumne', e);
+            return { ok: false, error: 'Error de xarxa en connectar amb Supabase.' };
+        }
+    }
+
+    async validateSession() {
+        if (!this.isCloudActive || !this.client || !this.authToken) return { ok: false };
+        try {
+            const { data, error } = await this.client.rpc('rpc_validate_session', {
+                p_token: this.authToken
+            });
+            if (error || !data || !data.ok) {
+                this.clearAuthSession();
+                return { ok: false };
+            }
+            if (data.role === 'teacher' && data.professor) {
+                this.setAuthSession(this.authToken, 'teacher');
+                return { ok: true, role: 'teacher', professor: this.mapProfessorRow(data.professor) };
+            }
+            if (data.role === 'student' && data.alumne) {
+                this.setAuthSession(this.authToken, 'student');
+                return { ok: true, role: 'student', alumne: this.mapAlumneRow(data.alumne, false) };
+            }
+            this.clearAuthSession();
+            return { ok: false };
+        } catch(e) {
+            console.warn('Error validant sessió amb Supabase', e);
+            return { ok: false, networkError: true };
+        }
+    }
+
+    async logoutSession() {
+        const token = this.authToken;
+        this.clearAuthSession();
+        if (!this.isCloudActive || !this.client || !token) return true;
+        try {
+            await this.client.rpc('rpc_logout_session', { p_token: token });
+        } catch(e) {}
+        return true;
+    }
+
+    // ----------------------------------------------------------------------
+    // 1. PROFESSORS (Només accessibles per docents autenticats; mai retorna contrasenyes)
     // ----------------------------------------------------------------------
     async getProfessors() {
-        if (!this.isCloudActive || !this.client) return null;
+        if (!this.isCloudActive || !this.client || this.authRole !== 'teacher' || !this.authToken) return null;
         try {
-            const { data, error } = await this.client
-                .from('professors')
-                .select('*')
-                .eq('actiu', true);
-            if (!error && Array.isArray(data) && data.length > 0) {
-                return data.map(p => ({
-                    id: p.id,
-                    username: p.username,
-                    nom: p.nom,
-                    password: p.password,
-                    rol: p.rol || 'professor',
-                    classes: Array.isArray(p.classes) ? p.classes : [],
-                    icon: p.icona || '👨‍🏫'
-                }));
+            const { data, error } = await this.client.rpc('rpc_admin_get_professors', {
+                p_token: this.authToken
+            });
+            if (!error && Array.isArray(data)) {
+                return data.map(p => this.mapProfessorRow(p));
             }
         } catch(e) {
             console.warn('Error llegint professors de Supabase', e);
@@ -2310,71 +2072,71 @@ class SupabaseManager {
         return null;
     }
 
-    async saveProfessor(prof) {
-        if (!this.isCloudActive || !this.client) return false;
+    async saveProfessor(prof, action = 'upsert') {
+        if (!this.isCloudActive || !this.client || this.authRole !== 'teacher' || !this.authToken) {
+            return { ok: false, error: 'Cal una sessió docent activa.' };
+        }
         try {
-            const { error } = await this.client
-                .from('professors')
-                .upsert({
-                    id: prof.id,
-                    username: prof.username,
-                    nom: prof.nom,
-                    password: prof.password,
-                    rol: prof.rol || 'professor',
-                    classes: prof.classes || [],
-                    icona: prof.icon || prof.icona || '👨‍🏫',
-                    actiu: prof.actiu !== false,
-                    actualitzat_el: new Date().toISOString()
-                }, { onConflict: 'id' });
+            const payload = {
+                action,
+                id: prof.id,
+                username: prof.username,
+                nom: prof.nom,
+                rol: prof.rol || 'professor',
+                classes: prof.classes || [],
+                icona: prof.icon || prof.icona || '👨‍🏫',
+                actiu: prof.actiu !== false,
+                current_password: prof.currentPassword || '',
+                new_password: prof.newPassword || prof.password || ''
+            };
+            const { data, error } = await this.client.rpc('rpc_admin_save_professor', {
+                p_token: this.authToken,
+                p_data: payload
+            });
             if (error) {
                 console.warn('Error guardant professor a Supabase:', error);
-                return false;
+                return { ok: false, error: error.message || 'Error guardant el compte docent.' };
             }
-            return true;
+            if (data && data.ok) return { ok: true };
+            return { ok: false, error: (data && data.error) || 'No s\'ha pogut guardar el compte docent.' };
         } catch(e) {
             console.warn('Error de xarxa guardant professor', e);
-            return false;
+            return { ok: false, error: 'Error de xarxa guardant el compte docent.' };
         }
     }
 
     // ----------------------------------------------------------------------
-    // 2. ALUMNES (Perfil, XP, Monedes, Insígnies, Notificacions i Progrés)
+    // 2. ALUMNES (Docents: dades completes | Alumnes: rànquing públic + perfil propi)
     // ----------------------------------------------------------------------
     async getAlumnes() {
-        if (!this.isCloudActive || !this.client) return null;
+        if (!this.isCloudActive || !this.client || !this.authToken) return null;
         try {
-            const { data, error } = await this.client
-                .from('alumnes')
-                .select('*')
-                .order('punts_totals', { ascending: false });
-            if (!error && data) {
-                return data
-                    .filter(d => d.actiu !== false)
-                    .map(d => ({
-                        id: d.id,
-                        nomReal: d.nom_real || '',
-                        nia: d.nia || d.pin || '',
-                        password: d.password || d.pin || 'ies1234',
-                        alies: d.alies || '',
-                        pin: d.pin || d.password || '',
-                        classeId: d.classe_id,
-                        grupId: d.grup_id,
-                        avatar: d.avatar || 'robot-1',
-                        onboardingCompletat: !!d.onboarding_completat,
-                        punts: d.punts_totals || 0,
-                        puntsAules: d.punts_aules || 0,
-                        punts_aules: d.punts_aules || 0,
-                        puntsWeb: d.punts_web || Math.max(0, (d.punts_totals || 0) - (d.punts_aules || 0)),
-                        monedes: d.monedes || 0,
-                        monedesAcumulades: d.monedes_acumulades || 0,
-                        insignies: Array.isArray(d.insignies) ? d.insignies : [],
-                        insigniaDestacada: d.insignia_destacada || null,
-                        ultimNivellNotificat: d.ultim_nivell_notificat || 1,
-                        insigniesNotificades: Array.isArray(d.insignies_notificades) ? d.insignies_notificades : [],
-                        mecaStats: d.meca_stats || { maxLevel: 0, records: {} },
-                        escapeEstat: d.escape_estat || {},
-                        ultimAcces: d.ultim_acces || null
-                    }));
+            if (this.authRole === 'teacher') {
+                const { data, error } = await this.client.rpc('rpc_admin_get_alumnes', {
+                    p_token: this.authToken
+                });
+                if (!error && Array.isArray(data)) {
+                    return data.map(d => this.mapAlumneRow(d, false));
+                }
+                return null;
+            }
+            if (this.authRole === 'student') {
+                const [rankRes, selfRes] = await Promise.all([
+                    this.client.rpc('rpc_get_ranquing_public', { p_token: this.authToken }),
+                    this.client.rpc('rpc_alumne_get_self', { p_token: this.authToken })
+                ]);
+                if (!rankRes.error && Array.isArray(rankRes.data)) {
+                    const selfMapped = (!selfRes.error && selfRes.data) ? this.mapAlumneRow(selfRes.data, false) : null;
+                    const list = rankRes.data.map(d => {
+                        if (selfMapped && d.id === selfMapped.id) return selfMapped;
+                        return this.mapAlumneRow(d, true);
+                    });
+                    if (selfMapped && !list.some(s => s.id === selfMapped.id)) {
+                        list.push(selfMapped);
+                    }
+                    return list;
+                }
+                return null;
             }
         } catch(e) {
             console.warn('Error llegint alumnes de Supabase', e);
@@ -2383,7 +2145,7 @@ class SupabaseManager {
     }
 
     async saveAlumne(alumne) {
-        if (!this.isCloudActive || !this.client) return null;
+        if (!this.isCloudActive || !this.client || !this.authToken || !alumne) return null;
         try {
             const puntsAules = typeof alumne.punts_aules === 'number'
                 ? alumne.punts_aules
@@ -2391,10 +2153,19 @@ class SupabaseManager {
             const puntsTotals = alumne.punts || 0;
             const puntsWeb = Math.max(0, puntsTotals - puntsAules);
 
+            const cleanEscape = (alumne.escapeEstat && typeof alumne.escapeEstat === 'object') ? { ...alumne.escapeEstat } : {};
+            delete cleanEscape._convivencia;
+            delete cleanEscape._titolVip;
+
+            const cleanConv = (alumne.convivencia && typeof alumne.convivencia === 'object')
+                ? alumne.convivencia
+                : { avisos: {}, destacadaBloquejada: null };
+            const cleanVip = alumne.titolVip !== undefined ? alumne.titolVip : null;
+
             const payload = {
                 nom_real: alumne.nomReal || alumne.nom_real || '',
                 nia: alumne.nia || alumne.pin || null,
-                password: alumne.password || alumne.pin || 'ies2026',
+                password: alumne.password || '',
                 alies: alumne.alies || null,
                 pin: alumne.pin || alumne.password || null,
                 classe_id: alumne.classeId,
@@ -2411,30 +2182,28 @@ class SupabaseManager {
                 ultim_nivell_notificat: alumne.ultimNivellNotificat || 1,
                 insignies_notificades: Array.isArray(alumne.insigniesNotificades) ? alumne.insigniesNotificades : [],
                 meca_stats: alumne.mecaStats || { maxLevel: 0, records: {} },
-                escape_estat: alumne.escapeEstat || {},
-                actualitzat_el: new Date().toISOString()
+                escape_estat: cleanEscape,
+                convivencia: cleanConv,
+                titol_vip: cleanVip
             };
 
-            if (alumne.ultimAcces) {
-                payload.ultim_acces = alumne.ultimAcces;
-            }
             if (this.isValidUuid(alumne.id)) {
                 payload.id = alumne.id;
             }
 
-            const onConflictField = alumne.nia ? 'nia' : 'id';
-            const { data, error } = await this.client
-                .from('alumnes')
-                .upsert(payload, { onConflict: onConflictField })
-                .select();
+            const rpcName = this.authRole === 'teacher' ? 'rpc_admin_save_alumne' : 'rpc_alumne_save_self';
+            const { data, error } = await this.client.rpc(rpcName, {
+                p_token: this.authToken,
+                p_data: payload
+            });
 
             if (error) {
-                console.error('Error pujant alumne a Supabase:', error);
+                console.error(`Error pujant alumne a Supabase (${rpcName}):`, error);
                 return null;
             }
-            if (data && data[0]) {
-                alumne.id = data[0].id;
-                return data[0];
+            if (data && data.id) {
+                alumne.id = data.id;
+                return data;
             }
         } catch(e) {
             console.warn('Error en xarxa Supabase guardant alumne', e);
@@ -2443,10 +2212,13 @@ class SupabaseManager {
     }
 
     async deleteAlumne(id) {
-        if (!this.isCloudActive || !this.client || !this.isValidUuid(id)) return false;
+        if (!this.isCloudActive || !this.client || !this.isValidUuid(id) || this.authRole !== 'teacher' || !this.authToken) return false;
         try {
-            await this.client.from('alumnes').delete().eq('id', id);
-            return true;
+            const { data, error } = await this.client.rpc('rpc_admin_delete_alumne', {
+                p_token: this.authToken,
+                p_alumne_id: id
+            });
+            return !error && !!data;
         } catch(e) {
             console.warn('Error esborrant alumne a Supabase', e);
         }
@@ -2590,13 +2362,14 @@ class SupabaseManager {
     }
 
     async updateInsigniaActiva(insigniaId, activa) {
-        if (!this.isCloudActive || !this.client) return false;
+        if (!this.isCloudActive || !this.client || this.authRole !== 'teacher' || !this.authToken) return false;
         try {
-            const { error } = await this.client
-                .from('insignies_cataleg')
-                .update({ activa: !!activa, actualitzat_el: new Date().toISOString() })
-                .eq('id', insigniaId);
-            return !error;
+            const { data, error } = await this.client.rpc('rpc_admin_update_insignia_activa', {
+                p_token: this.authToken,
+                p_insignia_id: insigniaId,
+                p_activa: !!activa
+            });
+            return !error && !!data;
         } catch(e) {
             console.warn('Error actualitzant estat d\'insígnia a Supabase', e);
             return false;
@@ -2604,19 +2377,8 @@ class SupabaseManager {
     }
 
     async syncCatalegInsignies(insigniesList = []) {
-        if (!this.isCloudActive || !this.client || !Array.isArray(insigniesList) || insigniesList.length === 0) return false;
+        if (!this.isCloudActive || !this.client || this.authRole !== 'teacher' || !this.authToken || !Array.isArray(insigniesList) || insigniesList.length === 0) return false;
         try {
-            // Respectar l'estat 'activa' preexistent configurat pel professor
-            let existingMap = new Map();
-            try {
-                const { data: existingRows } = await this.client
-                    .from('insignies_cataleg')
-                    .select('id, activa');
-                if (Array.isArray(existingRows)) {
-                    existingMap = new Map(existingRows.map(r => [r.id, r.activa]));
-                }
-            } catch(e) {}
-
             const rows = insigniesList.map((b, idx) => ({
                 id: b.id,
                 nom: b.nom,
@@ -2628,14 +2390,14 @@ class SupabaseManager {
                 descripcio: b.descripcio || '',
                 descripcio_aules: b.descripcioAules || null,
                 ordre: idx + 1,
-                activa: existingMap.has(b.id) ? !!existingMap.get(b.id) : (b.activa !== undefined ? !!b.activa : true),
-                actualitzat_el: new Date().toISOString()
+                activa: b.activa !== undefined ? !!b.activa : true
             }));
-            const { error } = await this.client
-                .from('insignies_cataleg')
-                .upsert(rows, { onConflict: 'id' });
+            const { data, error } = await this.client.rpc('rpc_admin_sync_cataleg_insignies', {
+                p_token: this.authToken,
+                p_rows: rows
+            });
             if (error) console.warn('Error sincronitzant catàleg d\'insígnies:', error);
-            return !error;
+            return !error && !!data;
         } catch(e) {
             console.warn('Error sincronitzant catàleg d\'insígnies', e);
             return false;
@@ -2666,14 +2428,14 @@ class SupabaseManager {
     }
 
     async deleteAlumneInsignia(alumneId, insigniaId) {
-        if (!this.isCloudActive || !this.client || !this.isValidUuid(alumneId)) return false;
+        if (!this.isCloudActive || !this.client || !this.isValidUuid(alumneId) || this.authRole !== 'teacher' || !this.authToken) return false;
         try {
-            await this.client
-                .from('alumne_insignies')
-                .delete()
-                .eq('alumne_id', alumneId)
-                .eq('insignia_id', insigniaId);
-            return true;
+            const { data, error } = await this.client.rpc('rpc_admin_delete_alumne_insignia', {
+                p_token: this.authToken,
+                p_alumne_id: alumneId,
+                p_insignia_id: insigniaId
+            });
+            return !error && !!data;
         } catch(e) {
             console.warn('Error retirant alumne_insignies', e);
             return false;
@@ -2799,22 +2561,16 @@ class SupabaseManager {
     }
 
     async actualitzarEstatBenefici(adquisicioId, nouEstat, gestionatPer = null, notesDocent = null) {
-        if (!this.isCloudActive || !this.client || !this.isValidUuid(adquisicioId)) return false;
+        if (!this.isCloudActive || !this.client || !this.isValidUuid(adquisicioId) || this.authRole !== 'teacher' || !this.authToken) return false;
         try {
-            const now = new Date().toISOString();
-            const updateData = {
-                estat: nouEstat,
-                gestionat_per: gestionatPer,
-                notes_docent: notesDocent,
-                actualitzat_el: now
-            };
-            if (nouEstat === 'consumit') updateData.consumit_el = now;
-
-            const { error } = await this.client
-                .from('beneficis_adquirits')
-                .update(updateData)
-                .eq('id', adquisicioId);
-            return !error;
+            const { data, error } = await this.client.rpc('rpc_admin_update_benefici', {
+                p_token: this.authToken,
+                p_adquisicio_id: adquisicioId,
+                p_estat: nouEstat,
+                p_gestionat_per: gestionatPer,
+                p_notes_docent: notesDocent
+            });
+            return !error && !!data;
         } catch(e) {
             console.warn('Error actualitzant estat de benefici', e);
             return false;
@@ -2850,22 +2606,18 @@ class SupabaseManager {
     }
 
     async saveConfiguracioAula(classeId, reptesOberts, mecanografiaOberta = false, extras = {}) {
-        if (!this.isCloudActive || !this.client) return false;
+        if (!this.isCloudActive || !this.client || this.authRole !== 'teacher' || !this.authToken) return false;
         try {
-            const payload = {
-                classe_id: classeId,
-                reptes_oberts: reptesOberts,
-                mecanografia_oberta: !!mecanografiaOberta,
-                actualitzat_el: new Date().toISOString()
-            };
-            if (typeof extras.mecaMaxLevel === 'number') payload.meca_max_level = extras.mecaMaxLevel;
-            if (typeof extras.botigaOberta === 'boolean') payload.botiga_oberta = extras.botigaOberta;
-            if (extras.blocActiuManual !== undefined) payload.bloc_actiu_manual = extras.blocActiuManual;
-
-            const { error } = await this.client
-                .from('configuracio_aula')
-                .upsert(payload, { onConflict: 'classe_id' });
-            return !error;
+            const { data, error } = await this.client.rpc('rpc_admin_save_configuracio_aula', {
+                p_token: this.authToken,
+                p_classe_id: classeId,
+                p_reptes_oberts: reptesOberts,
+                p_mecanografia_oberta: !!mecanografiaOberta,
+                p_meca_max_level: typeof extras.mecaMaxLevel === 'number' ? extras.mecaMaxLevel : null,
+                p_botiga_oberta: typeof extras.botigaOberta === 'boolean' ? extras.botigaOberta : null,
+                p_bloc_actiu_manual: extras.blocActiuManual !== undefined ? extras.blocActiuManual : null
+            });
+            return !error && !!data;
         } catch(e) {
             console.warn('Error actualitzant configuració d\'aula a Supabase', e);
             return false;
@@ -3146,7 +2898,7 @@ const INSIGNIES = [
     { id: 'TROFEU_PLATI', nom: 'Trofeu Platí (100%)', categoria: 'PLATINUM', punts: 0, monedes: 3, imatge: 'assets/insignies/Ins_Trofeu_Plati.jpg', descripcio: 'Atorgada automàticament a l\'alumnat que aconseguisca el 100% dels mèrits actius del curs: 10 de Bloc, 28 de Reptes Curriculars, 12 de Nivell, les Especials actives i almenys la Medalla d\'Or al Kahoot. Recompensa: 3 CiberCoins.' },
 
     // Bloc 1: Activitats Aules i Web
-    { id: 'B1_R0', nom: 'B1 - Tour Virtual', categoria: 'ACTIVITAT', punts: 25, monedes: 0, imatge: 'assets/insignies/Ins_B1_R0_TourVirtual.svg', descripcio: 'Atorgada en completar el Tour Virtual interactiu i descobrir el funcionament de la plataforma web. Aporta 25 punts d\'experiència (XP).' },
+    { id: 'B1_R0', nom: 'B1 - Tour Virtual', categoria: 'ACTIVITAT', punts: 25, monedes: 0, imatge: 'assets/insignies/Ins_B1_R0_TourVirtual.jpg', descripcio: 'Atorgada en completar el Tour Virtual interactiu i descobrir el funcionament de la plataforma web. Aporta 25 punts d\'experiència (XP).' },
     { id: 'B1_A1', nom: 'B1 - Mailer', categoria: 'ACTIVITAT', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Act_01_Mailer.jpg', descripcio: 'Atorgada en completar i superar l\'activitat 1 (Envia correu amb imatge) del Bloc 1 (Identitat Digital) a Aules amb una qualificació igual o superior a 5. Aporta 50 punts d\'experiència (XP).' },
     { id: 'B1_A2', nom: 'B1 - Auler', categoria: 'ACTIVITAT', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Act_02_Auler.jpg', descripcio: 'Atorgada en completar i superar l\'activitat 2 (Penja imatge a Aules) del Bloc 1 (Identitat Digital) a Aules amb una qualificació igual o superior a 5. Aporta 50 punts d\'experiència (XP).' },
     { id: 'B1_A3', nom: 'B1 - Perfilat', categoria: 'ACTIVITAT', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Act_03_Perfilat.jpg', descripcio: 'Atorgada en completar i superar l\'activitat 3 (Canvia el perfil) del Bloc 1 (Identitat Digital) a Aules amb una qualificació igual o superior a 5. Aporta 50 punts d\'experiència (XP).' },
@@ -3159,7 +2911,7 @@ const INSIGNIES = [
     { id: 'B1_A10', nom: 'B1 - Netiquetat', categoria: 'ACTIVITAT', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Act_10_Netiquetat.jpg', descripcio: 'Atorgada en completar i superar l\'activitat 10 (Normes de netiqueta) del Bloc 1 (Identitat Digital) a Aules amb una qualificació igual o superior a 5. Aporta 50 punts d\'experiència (XP).' },
     { id: 'B1_A11', nom: 'B1 - Influencer', categoria: 'ACTIVITAT', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Act_11_Influencer.jpg', descripcio: 'Atorgada en completar i superar l\'activitat 11 (Influencer responsable) del Bloc 1 (Identitat Digital) a Aules amb una qualificació igual o superior a 5. Aporta 50 punts d\'experiència (XP).' },
     { id: 'B1_A12', nom: 'B1 - Test Superat', categoria: 'ACTIVITAT', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Act_12_TestSuperat.jpg', descripcio: 'Atorgada en completar i superar l\'activitat 12 (Qüestionari d\'avaluació B1) del Bloc 1 (Identitat Digital) a Aules amb una qualificació igual o superior a 5. Aporta 50 punts d\'experiència (XP).' },
-    { id: 'B1_FINAL', nom: 'B1 - Escape Room', categoria: 'ACTIVITAT', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_B1_Final_EscapeRoom.svg', descripcio: 'Atorgada en resoldre amb èxit totes les fases de l\'Escape Room digital del Bloc 1 (Identitat Digital) a la web. Aporta 50 punts d\'experiència (XP).' },
+    { id: 'B1_FINAL', nom: 'B1 - Escape Room', categoria: 'ACTIVITAT', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_B1_Final_EscapeRoom.jpg', descripcio: 'Atorgada en resoldre amb èxit totes les fases de l\'Escape Room digital del Bloc 1 (Identitat Digital) a la web. Aporta 50 punts d\'experiència (XP).' },
 
     // Bloc 2: Tasques i Reptes d'Aules (Word / Pràctica)
     { id: 'B2_R1', nom: 'B2 - Estructurador Digital', categoria: 'ACTIVITAT', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_B2R1.png', descripcio: 'Atorgada en completar i superar el Repte 1 (Estructura bàsica i introducció) del Bloc 2 (Dispositius Digitals) a Aules amb una qualificació igual o superior a 5. Aporta 50 punts d\'experiència (XP).' },
@@ -3177,11 +2929,11 @@ const INSIGNIES = [
     { id: 'B3_P4', nom: 'B3 - Valler Expert', categoria: 'ACTIVITAT', punts: 100, monedes: 0, imatge: 'assets/insignies/Ins_B3_P4.jpg', descripcio: 'Atorgada en completar i superar la pràctica 4 (Coneix La Vall) del Bloc 3 (Buscadors Web) a Aules amb una qualificació igual o superior a 5. Aporta 100 punts d\'experiència (XP).' },
 
     // Bloc 4: Tasques de Presentacions Digitals a Aules
-    { id: 'B4_P1', nom: 'B4 - Creador de Meravelles', categoria: 'ACTIVITAT', punts: 100, monedes: 0, imatge: 'assets/insignies/Ins_B4_P1_CreadorMeravelles.svg', descripcio: 'Atorgada en completar i superar la pràctica 1 (Les Meravelles del Món) del Bloc 4 (Presentacions Digitals) a Aules amb una qualificació igual o superior a 5. Aporta 100 punts d\'experiència (XP).' },
-    { id: 'B4_P2', nom: 'B4 - Director Creatiu', categoria: 'ACTIVITAT', punts: 300, monedes: 0, imatge: 'assets/insignies/Ins_B4_P2_DirectorCreatiu.svg', descripcio: 'Atorgada en completar i superar el treball individual (Presentació pròpia) del Bloc 4 (Presentacions Digitals) a Aules amb una qualificació igual o superior a 5. Aporta 300 punts d\'experiència (XP).' },
+    { id: 'B4_P1', nom: 'B4 - Creador de Meravelles', categoria: 'ACTIVITAT', punts: 100, monedes: 0, imatge: 'assets/insignies/Ins_B4_P1_CreadorMeravelles.jpg', descripcio: 'Atorgada en completar i superar la pràctica 1 (Les Meravelles del Món) del Bloc 4 (Presentacions Digitals) a Aules amb una qualificació igual o superior a 5. Aporta 100 punts d\'experiència (XP).' },
+    { id: 'B4_P2', nom: 'B4 - Director Creatiu', categoria: 'ACTIVITAT', punts: 300, monedes: 0, imatge: 'assets/insignies/Ins_B4_P2_DirectorCreatiu.jpg', descripcio: 'Atorgada en completar i superar el treball individual (Presentació pròpia) del Bloc 4 (Presentacions Digitals) a Aules amb una qualificació igual o superior a 5. Aporta 300 punts d\'experiència (XP).' },
 
     // Bloc 5: Tasques de Pensament Computacional i Programació a Aules
-    { id: 'B5_P1', nom: 'B5 - Enginyer de Blocs', categoria: 'ACTIVITAT', punts: 300, monedes: 0, imatge: 'assets/insignies/Ins_B5_P1_EnginyerBlocs.svg', descripcio: 'Atorgada en completar i superar els reptes de programació a Code.org del Bloc 5 (Pensament Computacional i Programació) amb una qualificació igual o superior a 5. Aporta 300 punts d\'experiència (XP).' },
+    { id: 'B5_P1', nom: 'B5 - Enginyer de Blocs', categoria: 'ACTIVITAT', punts: 300, monedes: 0, imatge: 'assets/insignies/Ins_B5_P1_EnginyerBlocs.jpg', descripcio: 'Atorgada en completar i superar els reptes de programació a Code.org del Bloc 5 (Pensament Computacional i Programació) amb una qualificació igual o superior a 5. Aporta 300 punts d\'experiència (XP).' },
 
     // Insígnies de Superació de Blocs (OK = Verd, PRO = Daurat)
     { id: 'B1_OK', nom: 'Bloc 1 Superat', categoria: 'SUPERAT', punts: 0, monedes: 0, imatge: 'assets/insignies/Ins_B1A_IdentitatDigital.jpg', descripcio: 'Insígnia atorgada a l\'alumnat que supere els continguts del Bloc 1 (Identitat Digital) amb una qualificació igual o superior a 5. No atorga punts d\'XP.' },
@@ -3214,7 +2966,7 @@ const INSIGNIES = [
     { id: 'MEC_02', nom: 'MECA - Mecanògraf Plata', categoria: 'MECANOGRAFIA', punts: 0, monedes: 0, imatge: 'assets/insignies/Ins_Mec_02_Plata.jpg', descripcio: 'Insígnia atorgada automàticament en completar el Bloc 4 (lliçons 1 a 20) del Gimnàs de Mecanografia, dominant majúscules, accents valencians, puntuació i nombres.' },
     { id: 'MEC_03', nom: 'MECA - Mestre del Teclat', categoria: 'MECANOGRAFIA', punts: 0, monedes: 1, imatge: 'assets/insignies/Ins_Mec_03_Or.jpg', descripcio: 'Insígnia d\'excel·lència atorgada automàticament en completar les 25 lliçons del Gimnàs de Mecanografia (Bloc 5 inclòs). Recompensa: 1 CiberCoin!' },
     { id: 'MEC_04', nom: 'MECA - Precisió Quirúrgica', categoria: 'MECANOGRAFIA', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Mec_04_PrecisioQuirurgica.jpg', descripcio: 'Insígnia de mecanografia atorgada automàticament en completar una lliçó sencera del Gimnàs (totes les fases) amb un 100% de precisió (0 errades). Aporta 50 punts d\'experiència (XP).' },
-    { id: 'MEC_05', nom: 'MECA - Dit de Llamp', categoria: 'MECANOGRAFIA', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Mec_05_DitDeLlamp.svg', descripcio: 'Insígnia de mecanografia atorgada automàticament en superar una lliçó del Gimnàs amb una velocitat igual o superior a 40 PPM i una precisió mínima del 95%. Aporta 50 punts d\'experiència (XP).' },
+    { id: 'MEC_05', nom: 'MECA - Dit de Llamp', categoria: 'MECANOGRAFIA', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Mec_05_DitDeLlamp.jpg', descripcio: 'Insígnia de mecanografia atorgada automàticament en superar una lliçó del Gimnàs amb una velocitat igual o superior a 40 PPM i una precisió mínima del 95%. Aporta 50 punts d\'experiència (XP).' },
 
     // Kahoots (Podi d'Aula)
     { id: 'KHT_01', nom: 'KHT - Guanyador de Kahoot', categoria: 'KAHOOT_1', punts: 100, monedes: 1, imatge: 'assets/insignies/ins_kahoot_1.jpg', descripcio: 'Primer lloc (Medalla d\'Or) a la partida o torneig competitiu de Kahoot a l\'aula. Atorga 100 XP i 1 CiberCoin.' },
@@ -3381,19 +3133,19 @@ const VIRTUAL_DEMO_STUDENT = {
     insigniaDestacada: 'EN_04',
     ultimNivellNotificat: 4,
     insigniesNotificades: ['B1_OK', 'B1_PRO', 'B2_R1', 'ESP_01', 'ESP_02', 'KHT_01', 'EN_04'],
-    escapeEstat: {
-        _convivencia: {
-            avisos: {
-                'EN_06': 3, // Fora de Joc: 3/5 avisos (-30 XP)
-                'EN_02': 2  // El Pesat: 2/5 avisos (-20 XP)
-            },
-            destacadaBloquejada: {
-                badgeId: 'EN_04', // Escapista bloquejada com a destacada (exemple visual)
-                permanent: false,
-                fins: null // S'assigna dinàmicament a +5 dies en startPreviewMode
-            }
+    escapeEstat: {},
+    convivencia: {
+        avisos: {
+            'EN_06': 3, // Fora de Joc: 3/5 avisos (-30 XP)
+            'EN_02': 2  // El Pesat: 2/5 avisos (-20 XP)
+        },
+        destacadaBloquejada: {
+            badgeId: 'EN_04', // Escapista bloquejada com a destacada (exemple visual)
+            permanent: false,
+            fins: null // S'assigna dinàmicament a +5 dies en startPreviewMode
         }
     },
+    titolVip: null,
     mecaStats: {
         maxLevel: 5,
         records: {
@@ -3644,60 +3396,10 @@ class AppState {
         localStorage.setItem('rdr_students', JSON.stringify(clean));
     }
 
-    // Sincronitza les insígnies curriculars oficials atorgades pel professorat als grups de FG i BCE
+    // Assegura les insígnies de nivell (N1..N12) coherents amb l'XP de cada alumne
     syncOfficialBadges() {
         if (!Array.isArray(this.students)) return;
         let modified = false;
-
-        const allOfficials = [...OFFICIAL_FG_BADGES, ...OFFICIAL_BCE_BADGES];
-        allOfficials.forEach(official => {
-            // Cercar si l'alumne ja existeix (per coincidència dels termes clau del nom)
-            const student = this.students.find(s => {
-                if (s.isVirtualDemo) return false;
-                const norm = (s.nomReal || s.alies || '')
-                    .toLowerCase()
-                    .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-                return official.pattern.every(word => norm.includes(word));
-            });
-
-            if (student) {
-                student.insignies = student.insignies || [];
-                let studentModified = false;
-                official.badges.forEach(bId => {
-                    if (!student.insignies.includes(bId)) {
-                        student.insignies.push(bId);
-                        studentModified = true;
-                    }
-                });
-
-                // Assegurar que els punts XP reflecteixen com a mínim les seues insígnies
-                const badgePts = this.getStudentBadgePoints(student);
-                if ((student.punts || 0) < badgePts) {
-                    student.punts = badgePts;
-                    studentModified = true;
-                }
-                if (studentModified) modified = true;
-            } else {
-                // Si encara no està creat a la base de dades local, afegir-lo com a alumne oficial
-                this.students.push({
-                    id: official.id,
-                    nomReal: official.nomReal,
-                    nia: official.nia || ('108220' + official.id.replace('s-fg-', '')),
-                    password: 'ies1234',
-                    pin: '1234',
-                    alies: '',
-                    classeId: official.classeId,
-                    grupId: official.grupId,
-                    avatar: official.avatar || 'robot-1',
-                    onboardingCompletat: false,
-                    punts: official.badges.length * 50,
-                    punts_aules: official.badges.length * 50,
-                    insignies: [...official.badges],
-                    mecaStats: { maxLevel: 0, records: {} }
-                });
-                modified = true;
-            }
-        });
 
         // Assegurar automàticament les insígnies/emblemes de nivell (N1 fins a N{curLevel}) per a tot l'alumnat
         this.students.forEach(student => {
@@ -3939,29 +3641,34 @@ class AppState {
     }
 
     restoreSession() {
-        const savedStudent = localStorage.getItem('rdr_session_student');
-        if (savedStudent) {
+        // Si Supabase està actiu, exigir un token de sessió vàlid (es revalida en syncWithCloud)
+        if (supabaseManager.isCloudActive && !supabaseManager.authToken) {
+            localStorage.removeItem('rdr_session_student');
+            localStorage.removeItem('rdr_session_teacher');
+            return;
+        }
+        const savedTeacher = localStorage.getItem('rdr_session_teacher');
+        if (savedTeacher && (!supabaseManager.isCloudActive || supabaseManager.authRole === 'teacher')) {
             try {
-                const s = JSON.parse(savedStudent);
-                // Buscar l'estat actualitzat de l'alumne
-                const found = this.students.find(st => st.id === s.id || (st.nia && s.nia && st.nia === s.nia));
-                if (found) {
-                    this.currentStudent = found;
-                    this.checkAndAwardLevelCoins(this.currentStudent);
+                const t = JSON.parse(savedTeacher);
+                if (t && t.id) {
+                    const found = this.teachers.find(th => th.id === t.id || th.username === t.username) || t;
+                    this.currentTeacher = found;
+                    this.isTeacherMode = true;
+                    this.currentStudent = null;
+                    localStorage.removeItem('rdr_session_student');
+                    return;
                 }
             } catch(e) {}
         }
-        const savedTeacher = localStorage.getItem('rdr_session_teacher');
-        if (savedTeacher) {
+        const savedStudent = localStorage.getItem('rdr_session_student');
+        if (savedStudent && (!supabaseManager.isCloudActive || supabaseManager.authRole === 'student')) {
             try {
-                const t = JSON.parse(savedTeacher);
-                const found = this.teachers.find(th => th.id === t.id || th.username === t.username);
-                if (found) {
-                    this.currentTeacher = found;
-                    this.isTeacherMode = true;
-                    // En mode professor, netejar qualsevol sessió residual d'alumne
-                    this.currentStudent = null;
-                    localStorage.removeItem('rdr_session_student');
+                const s = JSON.parse(savedStudent);
+                if (s && s.id) {
+                    const found = this.students.find(st => st.id === s.id || (st.nia && s.nia && st.nia === s.nia)) || s;
+                    this.currentStudent = found;
+                    this.checkAndAwardLevelCoins(this.currentStudent);
                 }
             } catch(e) {}
         }
@@ -3970,51 +3677,85 @@ class AppState {
     async syncWithCloud() {
         if (!supabaseManager.isCloudActive) return;
         try {
-            const cloudTeachers = await supabaseManager.getProfessors();
-            if (Array.isArray(cloudTeachers) && cloudTeachers.length > 0) {
-                this.teachers = cloudTeachers;
-                this.saveTeachers();
-                if (this.currentTeacher) {
-                    const updatedT = this.teachers.find(t => t.id === this.currentTeacher.id);
-                    if (updatedT) {
-                        this.currentTeacher = updatedT;
-                        localStorage.setItem('rdr_session_teacher', JSON.stringify(updatedT));
+            // 1. Validar sessió activa al servidor abans de carregar dades protegides
+            if (supabaseManager.authToken) {
+                const validation = await supabaseManager.validateSession();
+                if (!validation.ok && !validation.networkError) {
+                    // Sessió caducada o revocada: netejar estat local i tornar al Login Gate
+                    this.currentStudent = null;
+                    this.currentTeacher = null;
+                    this.isTeacherMode = false;
+                    this.previewStudent = null;
+                    this.students = [];
+                    localStorage.removeItem('rdr_session_student');
+                    localStorage.removeItem('rdr_session_teacher');
+                    localStorage.removeItem('rdr_students');
+                    localStorage.removeItem('rdr_teachers');
+                    this.notify();
+                    return;
+                } else if (validation.ok && validation.role === 'teacher' && validation.professor) {
+                    this.currentTeacher = validation.professor;
+                    this.isTeacherMode = true;
+                    this.currentStudent = null;
+                    localStorage.setItem('rdr_session_teacher', JSON.stringify(validation.professor));
+                } else if (validation.ok && validation.role === 'student' && validation.alumne && !this.previewStudent) {
+                    this.currentStudent = validation.alumne;
+                    this.isTeacherMode = false;
+                    this.currentTeacher = null;
+                    localStorage.setItem('rdr_session_student', JSON.stringify(validation.alumne));
+                }
+            }
+
+            // 2. Dades protegides (només si hi ha sessió vàlida)
+            if (supabaseManager.authToken && supabaseManager.authRole === 'teacher') {
+                const cloudTeachers = await supabaseManager.getProfessors();
+                if (Array.isArray(cloudTeachers) && cloudTeachers.length > 0) {
+                    this.teachers = cloudTeachers;
+                    this.saveTeachers();
+                    if (this.currentTeacher) {
+                        const updatedT = this.teachers.find(t => t.id === this.currentTeacher.id);
+                        if (updatedT) {
+                            this.currentTeacher = updatedT;
+                            localStorage.setItem('rdr_session_teacher', JSON.stringify(updatedT));
+                        }
                     }
                 }
             }
 
-            const cloudStudents = await supabaseManager.getAlumnes();
-            if (Array.isArray(cloudStudents) && cloudStudents.length > 0) {
-                this.students = cloudStudents.filter(s => !s.isVirtualDemo && s.id !== VIRTUAL_DEMO_STUDENT.id);
-                this.syncOfficialBadges();
-                this.saveStudents();
-                // Actualitzar sessió activa d'alumne si n'hi ha (excepte simulació virtual)
-                if (this.currentStudent && !this.currentStudent.isVirtualDemo) {
-                    const updatedIdx = this.students.findIndex(st =>
-                        st.id === this.currentStudent.id ||
-                        (st.nia && this.currentStudent.nia && st.nia === this.currentStudent.nia)
-                    );
-                    if (updatedIdx >= 0) {
-                        const cloudSelf = this.students[updatedIdx];
-                        // Evitar sobreescriure un rècord acabat de guardar localment mentre Supabase processa l'upsert
-                        const recentlySavedLocal = this._lastLocalStudentSaveAt && (Date.now() - this._lastLocalStudentSaveAt) < 5000;
-                        if (recentlySavedLocal && (this.currentStudent.punts || 0) >= (cloudSelf.punts || 0)) {
-                            this.students[updatedIdx] = { ...this.currentStudent };
-                        } else {
-                            this.currentStudent = cloudSelf;
-                            if (!this.previewStudent) {
-                                localStorage.setItem('rdr_session_student', JSON.stringify(cloudSelf));
+            if (supabaseManager.authToken) {
+                const cloudStudents = await supabaseManager.getAlumnes();
+                if (Array.isArray(cloudStudents) && cloudStudents.length > 0) {
+                    this.students = cloudStudents.filter(s => !s.isVirtualDemo && s.id !== VIRTUAL_DEMO_STUDENT.id);
+                    this.syncOfficialBadges();
+                    this.saveStudents();
+                    // Actualitzar sessió activa d'alumne si n'hi ha (excepte simulació virtual)
+                    if (this.currentStudent && !this.currentStudent.isVirtualDemo) {
+                        const updatedIdx = this.students.findIndex(st =>
+                            st.id === this.currentStudent.id ||
+                            (st.nia && this.currentStudent.nia && st.nia === this.currentStudent.nia)
+                        );
+                        if (updatedIdx >= 0) {
+                            const cloudSelf = this.students[updatedIdx];
+                            // Evitar sobreescriure un rècord acabat de guardar localment mentre Supabase processa l'upsert
+                            const recentlySavedLocal = this._lastLocalStudentSaveAt && (Date.now() - this._lastLocalStudentSaveAt) < 5000;
+                            if (recentlySavedLocal && (this.currentStudent.punts || 0) >= (cloudSelf.punts || 0)) {
+                                this.students[updatedIdx] = { ...this.currentStudent };
+                            } else {
+                                this.currentStudent = cloudSelf;
+                                if (!this.previewStudent) {
+                                    localStorage.setItem('rdr_session_student', JSON.stringify(cloudSelf));
+                                }
                             }
                         }
                     }
                 }
             }
 
+            // 3. Dades públiques de configuració i catàlegs
             const cloudConfig = await supabaseManager.getConfiguracioAula();
             if (cloudConfig) {
                 this.classConfig = cloudConfig;
                 this.saveClassConfig();
-                // Sincronitzar el nivell màxim de mecanografia de la classe activa
                 const refClasse = (this.currentStudent && this.currentStudent.classeId) || 'BCE';
                 if (cloudConfig[refClasse] && typeof cloudConfig[refClasse].mecaMaxLevel === 'number') {
                     this.mecaMaxUnlockedLevel = cloudConfig[refClasse].mecaMaxLevel;
@@ -4022,16 +3763,24 @@ class AppState {
                 }
             }
 
-            const cloudProgress = await supabaseManager.getProgresReptes();
-            if (cloudProgress) {
-                this.progress = { ...this.progress, ...cloudProgress };
-                this.saveProgress();
-            }
-
-            const cloudTasques = await supabaseManager.getTasquesEntregades();
-            if (cloudTasques) {
-                this.tasquesEntregades = cloudTasques;
-                this.saveTasquesEntregades();
+            if (supabaseManager.authToken) {
+                const [cloudProgress, cloudTasques, cloudAdquirits] = await Promise.all([
+                    supabaseManager.getProgresReptes(),
+                    supabaseManager.getTasquesEntregades(),
+                    supabaseManager.getBeneficisAdquirits()
+                ]);
+                if (cloudProgress) {
+                    this.progress = { ...this.progress, ...cloudProgress };
+                    this.saveProgress();
+                }
+                if (cloudTasques) {
+                    this.tasquesEntregades = cloudTasques;
+                    this.saveTasquesEntregades();
+                }
+                if (Array.isArray(cloudAdquirits)) {
+                    this.beneficisAdquirits = cloudAdquirits;
+                    this.saveBeneficisAdquirits();
+                }
             }
 
             const cloudBeneficis = await supabaseManager.getBeneficisCataleg();
@@ -4040,13 +3789,6 @@ class AppState {
                 localStorage.setItem('rdr_beneficis_cataleg', JSON.stringify(cloudBeneficis));
             }
 
-            const cloudAdquirits = await supabaseManager.getBeneficisAdquirits();
-            if (Array.isArray(cloudAdquirits)) {
-                this.beneficisAdquirits = cloudAdquirits;
-                this.saveBeneficisAdquirits();
-            }
-
-            // Carregar catàleg d'insígnies i sincronitzar estat activa/inactiva de Supabase
             const cloudInsignies = await supabaseManager.getInsigniesCataleg();
             if (Array.isArray(cloudInsignies) && cloudInsignies.length > 0) {
                 this.inactiveBadges = cloudInsignies
@@ -4055,8 +3797,10 @@ class AppState {
                 this.saveInactiveBadges();
             }
 
-            // Sincronitzar el catàleg oficial d'insígnies amb Supabase (respectant inactives)
-            await supabaseManager.syncCatalegInsignies(INSIGNIES);
+            // Només el professorat sincronitza el catàleg oficial d'insígnies cap a Supabase
+            if (supabaseManager.authRole === 'teacher') {
+                await supabaseManager.syncCatalegInsignies(INSIGNIES);
+            }
 
             this.notify();
             if (this.isTeacherMode && !this.previewStudent) {
@@ -4264,8 +4008,8 @@ class AppState {
         this.notify();
     }
 
-    // Autenticació d'alumnes mitjançant NIA i contrasenya alfanumèrica
-    loginStudent(nia, password, classeId = null) {
+    // Autenticació segura d'alumnes al servidor mitjançant NIA i contrasenya
+    async loginStudent(nia, password, classeId = null) {
         const cleanNia = (nia || '').toString().trim();
         const cleanPass = (password || '').toString().trim();
 
@@ -4276,44 +4020,34 @@ class AppState {
             return { ok: false, error: 'Has d\'introduir la teua contrasenya.' };
         }
 
-        // Busca per NIA o per PIN (compatibilitat)
-        let student = this.students.find(s => {
-            if (s.isVirtualDemo) return false;
-            const matchesNia = s.nia && s.nia.toString().trim().toLowerCase() === cleanNia.toLowerCase();
-            const matchesPin = s.pin && s.pin.toString().trim() === cleanNia;
-            if (classeId) {
-                return (matchesNia || matchesPin) && s.classeId === classeId;
-            }
-            return matchesNia || matchesPin;
-        });
-
-        if (!student) {
-            return { ok: false, error: `No s'ha trobat cap alumne amb el NIA "${cleanNia}". Consulta amb el teu professor.` };
+        if (!supabaseManager.isCloudActive) {
+            return { ok: false, error: 'Cal connexió a Internet per a verificar el teu NIA i contrasenya.' };
         }
 
-        // Comprovació estricta de la contrasenya real de l'alumne
-        const expectedPass = (student.password || student.pin || '').toString().trim();
-        const validPassword = expectedPass.length > 0 && expectedPass === cleanPass;
-
-        if (!validPassword) {
-            return { ok: false, error: 'Contrasenya incorrecta. Comprova les majúscules i minúscules.' };
+        const res = await supabaseManager.loginAlumne(cleanNia, cleanPass, classeId);
+        if (!res.ok || !res.alumne) {
+            return { ok: false, error: res.error || 'NIA o contrasenya incorrectes.' };
         }
 
+        const student = res.alumne;
         const needsOnboarding = !student.onboardingCompletat || !student.alies;
-        student.ultimAcces = new Date().toISOString();
         this.currentStudent = student;
         this.isTeacherMode = false;
         this.currentTeacher = null;
+        this.previewStudent = null;
         localStorage.removeItem('rdr_session_teacher');
+        localStorage.removeItem('rdr_teachers');
         localStorage.setItem('rdr_session_student', JSON.stringify(student));
-        this.saveStudents();
-        supabaseManager.saveAlumne(student);
+
+        // Carregar rànquing públic, progrés i configuració d'aula ara que la sessió està autenticada
+        await this.syncWithCloud();
+
         sound.playSuccess();
-        return { ok: true, student, needsOnboarding };
+        return { ok: true, student: this.currentStudent || student, needsOnboarding };
     }
 
     // Compatibilitat amb l'antic mètode de login per PIN
-    loginWithPin(classeId, pin) {
+    async loginWithPin(classeId, pin) {
         return this.loginStudent(pin, pin, classeId);
     }
 
@@ -4347,12 +4081,15 @@ class AppState {
         return { ok: true };
     }
 
-    // Gestió d'estat de Convivència (avisos progressius 1/5..5/5 i bloqueig temporal/permanent de destacada)
+    // Gestió d'estat de Convivència (columna pròpia `convivencia`, amb fallback per a dades antigues)
     getStudentConvivencia(student) {
-        if (!student || !student.escapeEstat || !student.escapeEstat._convivencia) {
+        if (!student) return { avisos: {}, destacadaBloquejada: null };
+        const c = (student.convivencia && typeof student.convivencia === 'object')
+            ? student.convivencia
+            : (student.escapeEstat && student.escapeEstat._convivencia ? student.escapeEstat._convivencia : null);
+        if (!c) {
             return { avisos: {}, destacadaBloquejada: null };
         }
-        const c = student.escapeEstat._convivencia;
         return {
             avisos: (c.avisos && typeof c.avisos === 'object') ? c.avisos : {},
             destacadaBloquejada: c.destacadaBloquejada || null
@@ -4360,16 +4097,21 @@ class AppState {
     }
 
     ensureStudentConvivencia(student) {
-        if (!student.escapeEstat || typeof student.escapeEstat !== 'object') {
-            student.escapeEstat = {};
+        if (!student.convivencia || typeof student.convivencia !== 'object') {
+            const legacy = (student.escapeEstat && student.escapeEstat._convivencia && typeof student.escapeEstat._convivencia === 'object')
+                ? student.escapeEstat._convivencia
+                : null;
+            student.convivencia = legacy
+                ? { avisos: { ...(legacy.avisos || {}) }, destacadaBloquejada: legacy.destacadaBloquejada || null }
+                : { avisos: {}, destacadaBloquejada: null };
         }
-        if (!student.escapeEstat._convivencia || typeof student.escapeEstat._convivencia !== 'object') {
-            student.escapeEstat._convivencia = { avisos: {}, destacadaBloquejada: null };
+        if (student.escapeEstat && student.escapeEstat._convivencia) {
+            delete student.escapeEstat._convivencia;
         }
-        if (!student.escapeEstat._convivencia.avisos) {
-            student.escapeEstat._convivencia.avisos = {};
+        if (!student.convivencia.avisos || typeof student.convivencia.avisos !== 'object') {
+            student.convivencia.avisos = {};
         }
-        return student.escapeEstat._convivencia;
+        return student.convivencia;
     }
 
     getPenaltyWarningsCount(student, badgeId) {
@@ -4776,14 +4518,14 @@ class AppState {
         }
         if (updates.titolVipText !== undefined) {
             const cleanVip = (updates.titolVipText || '').toString().replace(/[<>\r\n]/g, '').trim().slice(0, 24);
-            if (!student.escapeEstat || typeof student.escapeEstat !== 'object') {
-                student.escapeEstat = {};
+            if (student.escapeEstat && student.escapeEstat._titolVip) {
+                delete student.escapeEstat._titolVip;
             }
             if (!cleanVip) {
-                delete student.escapeEstat._titolVip;
+                student.titolVip = null;
             } else {
-                const prev = student.escapeEstat._titolVip || {};
-                student.escapeEstat._titolVip = {
+                const prev = student.titolVip || {};
+                student.titolVip = {
                     text: cleanVip,
                     color: updates.titolVipColor || prev.color || 'amber',
                     icona: updates.titolVipIcona || prev.icona || '👑',
@@ -4812,7 +4554,7 @@ class AppState {
         return removed;
     }
 
-    // Canviar contrasenya del professor (guardada a Supabase)
+    // Canviar contrasenya del professor (verificada i guardada directament al servidor Supabase)
     async changeTeacherPassword(teacherId, currentPassword, newPassword, isAdminOverride = false) {
         const teacher = this.teachers.find(t => t.id === teacherId);
         if (!teacher) return { ok: false, error: 'Compte docent no trobat.' };
@@ -4821,22 +4563,20 @@ class AppState {
         if (cleanNew.length < 4) {
             return { ok: false, error: 'La nova contrasenya ha de tindre com a mínim 4 caràcters.' };
         }
-        if (!isAdminOverride && teacher.password !== (currentPassword || '').toString().trim()) {
-            return { ok: false, error: 'La contrasenya actual no és correcta.' };
-        }
 
-        teacher.password = cleanNew;
-        this.saveTeachers();
-        if (this.currentTeacher && this.currentTeacher.id === teacher.id) {
-            this.currentTeacher = { ...teacher };
-            localStorage.setItem('rdr_session_teacher', JSON.stringify(this.currentTeacher));
+        const res = await supabaseManager.saveProfessor({
+            id: teacher.id,
+            currentPassword: isAdminOverride ? '' : (currentPassword || '').toString().trim(),
+            newPassword: cleanNew
+        }, 'change_password');
+        if (!res.ok) {
+            return { ok: false, error: res.error || 'No s\'ha pogut actualitzar la contrasenya.' };
         }
-        await supabaseManager.saveProfessor(teacher);
         this.notify();
         return { ok: true, teacher };
     }
 
-    // Crear o actualitzar un compte docent (només admin)
+    // Crear o actualitzar un compte docent (només admin, verificat al servidor)
     async addOrUpdateTeacher({ id, username, nom, password, rol = 'professor', classes = [], icon = '👨‍🏫' }) {
         const cleanUser = (username || '').toString().trim().toLowerCase();
         const cleanNom = (nom || '').toString().trim();
@@ -4859,12 +4599,16 @@ class AppState {
             id: finalId,
             username: cleanUser,
             nom: cleanNom,
-            password: cleanPass || (existing ? existing.password : 'ies2026'),
             rol: rol === 'admin' ? 'admin' : 'professor',
             classes: Array.isArray(classes) && classes.length > 0 ? classes : ['BCE'],
             icon: rol === 'admin' ? '⚙️' : (icon || '👨‍🏫'),
             actiu: true
         };
+
+        const res = await supabaseManager.saveProfessor({ ...profObj, newPassword: cleanPass }, 'upsert');
+        if (!res.ok) {
+            return { ok: false, error: res.error || 'No s\'ha pogut guardar el compte docent.' };
+        }
 
         if (existing) {
             Object.assign(existing, profObj);
@@ -4872,7 +4616,6 @@ class AppState {
             this.teachers.push(profObj);
         }
         this.saveTeachers();
-        await supabaseManager.saveProfessor(profObj);
         this.notify();
         return { ok: true, teacher: profObj };
     }
@@ -4885,7 +4628,10 @@ class AppState {
         const teacher = this.teachers.find(t => t.id === teacherId);
         if (!teacher) return { ok: false, error: 'Professor no trobat.' };
 
-        await supabaseManager.saveProfessor({ ...teacher, actiu: false });
+        const res = await supabaseManager.saveProfessor({ id: teacherId, actiu: false }, 'deactivate');
+        if (!res.ok) {
+            return { ok: false, error: res.error || 'No s\'ha pogut desactivar el compte.' };
+        }
         this.teachers = this.teachers.filter(t => t.id !== teacherId);
         this.saveTeachers();
         this.notify();
@@ -4901,14 +4647,19 @@ class AppState {
         this.currentStudent = null;
         this.isTeacherMode = false;
         this.currentTeacher = null;
+        this.previewStudent = null;
+        this.students = [];
         localStorage.removeItem('rdr_session_student');
         localStorage.removeItem('rdr_session_teacher');
+        localStorage.removeItem('rdr_students');
+        localStorage.removeItem('rdr_teachers');
+        supabaseManager.logoutSession();
         sound.playClick();
         this.setView('dashboard');
     }
 
-    // Mode Professor (Accés estricte amb contrasenya real des de Supabase/estat)
-    enterTeacherMode(username, password) {
+    // Mode Professor (Accés estricte verificat al servidor Supabase mitjançant RPC segura)
+    async enterTeacherMode(username, password) {
         const cleanUser = (username || '').toString().trim().toLowerCase();
         const cleanPass = (password || '').toString().trim();
 
@@ -4917,27 +4668,32 @@ class AppState {
             return { ok: false, error: 'Introdueix el teu usuari i la teua contrasenya.' };
         }
 
-        const teacher = this.teachers.find(t => t.username.toLowerCase() === cleanUser || t.id.toLowerCase() === cleanUser);
-        if (!teacher) {
+        if (!supabaseManager.isCloudActive) {
             sound.playError();
-            return { ok: false, error: 'Usuari o contrasenya incorrectes.' };
+            return { ok: false, error: 'Cal connexió a Internet per a verificar les credencials docents.' };
         }
 
-        if (cleanPass === (teacher.password || '').toString().trim()) {
-            this.currentTeacher = teacher;
-            this.isTeacherMode = true;
-            this.currentStudent = null;
-            this.previewStudent = null;
-            localStorage.removeItem('rdr_session_student');
-            localStorage.setItem('rdr_session_teacher', JSON.stringify(teacher));
-            sound.playSuccess();
-            this.setView('admin');
-            setTimeout(() => this.pollTeacherPurchases(), 400);
-            return { ok: true, teacher };
-        } else {
+        const res = await supabaseManager.loginProfessor(cleanUser, cleanPass);
+        if (!res.ok || !res.professor) {
             sound.playError();
-            return { ok: false, error: 'Usuari o contrasenya incorrectes.' };
+            return { ok: false, error: res.error || 'Usuari o contrasenya incorrectes.' };
         }
+
+        const teacher = res.professor;
+        this.currentTeacher = teacher;
+        this.isTeacherMode = true;
+        this.currentStudent = null;
+        this.previewStudent = null;
+        localStorage.removeItem('rdr_session_student');
+        localStorage.setItem('rdr_session_teacher', JSON.stringify(teacher));
+
+        // Carregar immediatament llistat d'alumnat i professorat ara que el token docent és actiu
+        await this.syncWithCloud();
+
+        sound.playSuccess();
+        this.setView('admin');
+        setTimeout(() => this.pollTeacherPurchases(), 400);
+        return { ok: true, teacher };
     }
 
     exitTeacherMode() {
@@ -4945,7 +4701,11 @@ class AppState {
         this.isTeacherMode = false;
         this.previewStudent = null;
         this.savedTeacher = null;
+        this.students = [];
         localStorage.removeItem('rdr_session_teacher');
+        localStorage.removeItem('rdr_students');
+        localStorage.removeItem('rdr_teachers');
+        supabaseManager.logoutSession();
         sound.playClick();
         this.setView('dashboard');
     }
@@ -5389,17 +5149,17 @@ class AppState {
                 insignies: [...VIRTUAL_DEMO_STUDENT.insignies],
                 insigniesNotificades: [...VIRTUAL_DEMO_STUDENT.insigniesNotificades],
                 mecaStats: JSON.parse(JSON.stringify(VIRTUAL_DEMO_STUDENT.mecaStats)),
-                escapeEstat: {
-                    _convivencia: {
-                        avisos: { 'EN_06': 3, 'EN_02': 2 },
-                        destacadaBloquejada: {
-                            badgeId: 'EN_04',
-                            permanent: false,
-                            fins: new Date(Date.now() + 5 * 86400000).toISOString(),
-                            atorgatEl: new Date().toISOString()
-                        }
+                escapeEstat: {},
+                convivencia: {
+                    avisos: { 'EN_06': 3, 'EN_02': 2 },
+                    destacadaBloquejada: {
+                        badgeId: 'EN_04',
+                        permanent: false,
+                        fins: new Date(Date.now() + 5 * 86400000).toISOString(),
+                        atorgatEl: new Date().toISOString()
                     }
-                }
+                },
+                titolVip: null
             };
             this._previewSavedProgress = { studentId: student.id, existed: false, data: null };
             // Progrés virtual en memòria (mai guardat ni enviat a Supabase)
@@ -5934,10 +5694,13 @@ class AppState {
         };
     }
 
-    // Obtindre el Títol VIP actiu d'un alumne (emmagatzemat a escapeEstat._titolVip)
+    // Obtindre el Títol VIP actiu d'un alumne (columna pròpia `titol_vip`, amb fallback per a dades antigues)
     getStudentTitolVip(student) {
-        if (!student || !student.escapeEstat || !student.escapeEstat._titolVip) return null;
-        const raw = student.escapeEstat._titolVip;
+        if (!student) return null;
+        const raw = (student.titolVip && typeof student.titolVip === 'object')
+            ? student.titolVip
+            : (student.escapeEstat && student.escapeEstat._titolVip ? student.escapeEstat._titolVip : null);
+        if (!raw) return null;
         const text = (raw.text || '').toString().trim();
         if (!text) return null;
         const palette = this.getVipTitlePalette();
@@ -5978,14 +5741,14 @@ class AppState {
         const safeColor = palette.colors[color] ? color : 'amber';
         const safeIcon = palette.icons.includes(icona) ? icona : '👑';
 
-        if (!this.currentStudent.escapeEstat || typeof this.currentStudent.escapeEstat !== 'object') {
-            this.currentStudent.escapeEstat = {};
+        if (this.currentStudent.escapeEstat && this.currentStudent.escapeEstat._titolVip) {
+            delete this.currentStudent.escapeEstat._titolVip;
         }
 
         if (!cleanText) {
-            delete this.currentStudent.escapeEstat._titolVip;
+            this.currentStudent.titolVip = null;
         } else {
-            this.currentStudent.escapeEstat._titolVip = {
+            this.currentStudent.titolVip = {
                 text: cleanText,
                 color: safeColor,
                 icona: safeIcon,
@@ -6001,7 +5764,10 @@ class AppState {
 
         const idx = this.students.findIndex(s => s.id === this.currentStudent.id);
         if (idx >= 0) {
-            this.students[idx].escapeEstat = JSON.parse(JSON.stringify(this.currentStudent.escapeEstat));
+            this.students[idx].titolVip = this.currentStudent.titolVip ? { ...this.currentStudent.titolVip } : null;
+            if (this.students[idx].escapeEstat && this.students[idx].escapeEstat._titolVip) {
+                delete this.students[idx].escapeEstat._titolVip;
+            }
         }
         this._lastLocalStudentSaveAt = Date.now();
         this.saveStudents();
@@ -7190,7 +6956,7 @@ function renderVitrina() {
                         <img 
                             src="${b.imatge}" 
                             alt="${b.nom}" 
-                            class="w-full h-full object-contain ${(isLevel || isPlatinum || b.categoria === 'ESPECIAL' || b.categoria === 'MECANOGRAFIA' || (b.categoria && b.categoria.startsWith('KAHOOT')) || b.categoria === 'PENALITZACIO' || (b.imatge && b.imatge.endsWith('.svg'))) ? 'rounded-2xl border border-slate-700/40' : ''} transition-transform duration-300 hover:scale-105 ${!isUnlocked ? 'grayscale contrast-75' : ''}"
+                            class="w-full h-full object-contain ${(isLevel || isPlatinum || b.categoria === 'ESPECIAL' || b.categoria === 'MECANOGRAFIA' || (b.categoria && b.categoria.startsWith('KAHOOT')) || b.categoria === 'PENALITZACIO' || ['B1_R0','B1_FINAL','B4_P1','B4_P2','B5_P1','B1_A1','B1_A2','B1_A3','B1_A4','B1_A5','B1_A6'].includes(b.id) || (b.imatge && b.imatge.endsWith('.svg'))) ? 'rounded-2xl border border-slate-700/40' : ''} transition-transform duration-300 hover:scale-105 ${!isUnlocked ? 'grayscale contrast-75' : ''}"
                             style="${isUnlocked ? (isLevel ? 'filter: drop-shadow(0 0 10px rgba(99,102,241,0.7));' : 'filter: drop-shadow(0 0 8px rgba(0,0,0,0.5));') : ''}"
                             loading="lazy"
                         />
@@ -16059,13 +15825,18 @@ function renderLoginGate() {
         renderLoginGate();
     });
 
-    document.getElementById('form-gate-student')?.addEventListener('submit', (e) => {
+    document.getElementById('form-gate-student')?.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const btn = e.target.querySelector('button[type="submit"]');
+        const err = document.getElementById('gate-student-error');
+        if (err) err.classList.add('hidden');
+        const origLabel = btn ? btn.innerHTML : '';
+        if (btn) { btn.disabled = true; btn.innerHTML = '⏳ Verificant...'; }
         const nia = document.getElementById('gate-nia').value.trim();
         const pass = document.getElementById('gate-student-pass').value.trim();
-        const res = state.loginStudent(nia, pass);
+        const res = await state.loginStudent(nia, pass);
         if (!res.ok) {
-            const err = document.getElementById('gate-student-error');
+            if (btn) { btn.disabled = false; btn.innerHTML = origLabel; }
             if (err) {
                 err.textContent = res.error || 'Dades d\'accés incorrectes.';
                 err.classList.remove('hidden');
@@ -16081,13 +15852,18 @@ function renderLoginGate() {
         }
     });
 
-    document.getElementById('form-gate-teacher')?.addEventListener('submit', (e) => {
+    document.getElementById('form-gate-teacher')?.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const btn = e.target.querySelector('button[type="submit"]');
+        const err = document.getElementById('gate-teacher-error');
+        if (err) err.classList.add('hidden');
+        const origLabel = btn ? btn.innerHTML : '';
+        if (btn) { btn.disabled = true; btn.innerHTML = '⏳ Verificant...'; }
         const user = document.getElementById('gate-teacher-user').value.trim();
         const pass = document.getElementById('gate-teacher-pass').value.trim();
-        const res = state.enterTeacherMode(user, pass);
+        const res = await state.enterTeacherMode(user, pass);
         if (!res.ok) {
-            const err = document.getElementById('gate-teacher-error');
+            if (btn) { btn.disabled = false; btn.innerHTML = origLabel; }
             if (err) {
                 err.textContent = res.error || 'Usuari o contrasenya incorrectes.';
                 err.classList.remove('hidden');
@@ -16174,16 +15950,23 @@ function showLoginModal() {
         setTimeout(() => checkAndShowStudentNewsModal(state.currentStudent), 300);
     });
 
-    document.getElementById('form-student-login')?.addEventListener('submit', (e) => {
+    document.getElementById('form-student-login')?.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const btn = e.target.querySelector('button[type="submit"]');
+        const err = document.getElementById('login-error');
+        if (err) err.classList.add('hidden');
+        const origLabel = btn ? btn.innerHTML : '';
+        if (btn) { btn.disabled = true; btn.innerHTML = '⏳ Verificant...'; }
         const nia = document.getElementById('login-nia').value.trim();
         const pass = document.getElementById('login-password').value.trim();
 
-        const res = state.loginStudent(nia, pass);
+        const res = await state.loginStudent(nia, pass);
         if (!res.ok) {
-            const err = document.getElementById('login-error');
-            err.textContent = res.error || 'Dades d\'accés incorrectes.';
-            err.classList.remove('hidden');
+            if (btn) { btn.disabled = false; btn.innerHTML = origLabel; }
+            if (err) {
+                err.textContent = res.error || 'Dades d\'accés incorrectes.';
+                err.classList.remove('hidden');
+            }
             return;
         }
 
@@ -16784,15 +16567,20 @@ function showTeacherModal() {
 
     document.getElementById('modal-close')?.addEventListener('click', closeModal);
 
-    document.getElementById('form-teacher-login')?.addEventListener('submit', (e) => {
+    document.getElementById('form-teacher-login')?.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const btn = e.target.querySelector('button[type="submit"]');
+        const err = document.getElementById('teacher-error');
+        if (err) err.classList.add('hidden');
+        const origLabel = btn ? btn.innerHTML : '';
+        if (btn) { btn.disabled = true; btn.innerHTML = '⏳ Verificant...'; }
         const user = document.getElementById('teacher-user').value;
         const pass = document.getElementById('teacher-pass').value;
-        const res = state.enterTeacherMode(user, pass);
+        const res = await state.enterTeacherMode(user, pass);
         if (res.ok) {
             closeModal();
         } else {
-            const err = document.getElementById('teacher-error');
+            if (btn) { btn.disabled = false; btn.innerHTML = origLabel; }
             if (err) {
                 err.textContent = res.error || 'Usuari o contrasenya incorrectes.';
                 err.classList.remove('hidden');
