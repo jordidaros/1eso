@@ -2457,6 +2457,13 @@ class AppState {
         if (!this.isBotigaOberta(student.classeId)) {
             return { ok: false, error: 'La Tenda està tancada temporalment pel professorat.' };
         }
+        const activeSanction = this.getActiveForcedPenaltyBadge(student);
+        if (activeSanction) {
+            return {
+                ok: false,
+                error: `🔒 Tens la Tenda tancada temporalment per la sanció «${activeSanction.badge.nom}» (${activeSanction.textDurada}). Les teues CiberCoins continuen intactes.`
+            };
+        }
         if (beneficiId === 'BEN_PACK_AVATARS_1' && this.hasStudentUnlockedBenefici(student.id, beneficiId)) {
             return { ok: false, error: 'Ja tens este Pack de 6 Avatars desbloquejat! Pots triar-los des del teu avatar a la barra superior.' };
         }

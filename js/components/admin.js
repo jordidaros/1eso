@@ -79,29 +79,29 @@ export function renderAdmin() {
     ).length;
 
     const navTabsHtml = `
-        <div class="flex flex-wrap gap-2 mb-6 border-b border-slate-800 pb-3">
-            <button data-tab="control" class="btn-admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${activeAdminTab === 'control' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
-                🎛️ Control d'Aula (Obrir/Tancar)
+        <div class="flex flex-wrap items-center gap-1.5 mb-6 border-b border-slate-800 pb-3">
+            <button data-tab="control" title="Control d'Aula (Obrir/Tancar reptes, mecanografia i tenda)" class="btn-admin-tab px-3 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap ${activeAdminTab === 'control' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                🎛️ Tasques
             </button>
-            <button data-tab="matriu" class="btn-admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${activeAdminTab === 'matriu' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
-                📋 Matriu de Tasques (28)
+            <button data-tab="matriu" title="Matriu de Tasques (28 activitats)" class="btn-admin-tab px-3 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap ${activeAdminTab === 'matriu' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                📋 Matriu
             </button>
-            <button data-tab="notes" class="btn-admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${activeAdminTab === 'notes' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
-                📊 Qualificacions i CSV
+            <button data-tab="notes" title="Qualificacions, XP, Insígnies i exportació CSV" class="btn-admin-tab px-3 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap ${activeAdminTab === 'notes' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                📊 Qualificacions
             </button>
-            <button data-tab="compres" class="btn-admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center gap-1.5 ${activeAdminTab === 'compres' ? 'bg-amber-500 text-slate-950 shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
-                <span>🛍️ Compres Tenda</span>
+            <button data-tab="compres" title="Compres de la Tenda de CiberCoins" class="btn-admin-tab px-3 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap flex items-center gap-1.5 ${activeAdminTab === 'compres' ? 'bg-amber-500 text-slate-950 shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                <span>🛍️ Compres</span>
                 ${pendingPurchasesCount > 0 ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-black ${activeAdminTab === 'compres' ? 'bg-slate-950 text-amber-300' : 'bg-amber-400 text-slate-950 animate-pulse'}">${pendingPurchasesCount}</span>` : ''}
             </button>
-            <button data-tab="usuaris" class="btn-admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${activeAdminTab === 'usuaris' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
-                🔐 Usuaris i Accés
+            <button data-tab="usuaris" title="Usuaris, Alumnat i Comptes Docents" class="btn-admin-tab px-3 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap ${activeAdminTab === 'usuaris' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                🔐 Usuaris
             </button>
-            <button data-tab="insignies" class="btn-admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${activeAdminTab === 'insignies' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
-                🏅 Catàleg d'Insígnies
+            <button data-tab="insignies" title="Catàleg d'Insígnies i estat per alumne" class="btn-admin-tab px-3 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap ${activeAdminTab === 'insignies' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                🏅 Insígnies
             </button>
             ${isAdmin ? `
-            <button data-tab="supabase" class="btn-admin-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${activeAdminTab === 'supabase' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
-                ☁️ Núvol (Supabase)
+            <button data-tab="supabase" title="Configuració del Núvol (Supabase)" class="btn-admin-tab px-3 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap ${activeAdminTab === 'supabase' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                ☁️ Núvol
             </button>
             ` : ''}
         </div>

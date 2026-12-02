@@ -1,11 +1,11 @@
 # 📋 Llistat de Tasques Pendents (TODO)
 **Plataforma Interactiva: Taller de Relacions Digitals Responsables (1r d'ESO)**  
 **Centre:** IES Benigasló • **Professors:** Jordi Daròs i Alfonso  
-*Darrera actualització: 2 de desembre de 2026 (08:20)*
+*Darrera actualització: 2 de desembre de 2026 (09:53)*
 
 ---
 
-## 🎯 Resum Ràpid de Pendents (31 completades • 4 pendents)
+## 🎯 Resum Ràpid de Pendents (32 completades • 6 pendents)
 
 ### 🔥 Prioritari per a deixar la web al 100%
 - [ ] **`6.2` Homogeneïtzació completa al 100% de les 80 insígnies en estil 3D fosc-neó (`46/80` en 3D • `34` pendents + revisió d'Especials):**
@@ -13,6 +13,8 @@
   - **⏳ Pròxima tanda (`~13:15 h`, 12 imatges):** `B1_A7`–`B1_A12` (6 restants de Bloc 1) + `B2_R1`–`B2_R6` (6 primeres de Bloc 2), mateix escut cibernètic blau/cian net sense ales ni corones.
   - **⏳ Següent tanda (10–11 imatges):** `B2_R7` (1) + `B3_P1`–`B3_P4` (4) + Blocs Superats (`B1_OK`–`B5_OK`, 5) / Blocs PRO (`B1_PRO`–`B5_PRO`, 5).
   - **⏳ Especials (aparcades de moment):** `ESP_07`–`ESP_13` (7) + simplificació d'`ESP_01`–`ESP_06` amb estil net homogeni (sense ales ni escalada de nivells).
+- [ ] **`3.5` Segona barra de progrés d'Activitats Opcionals (Alumnat i Panell Docent):** Afegir una barra inferior específica per a reflectir activitats opcionals (els 5 blocs del Gimnàs de Mecanografia + altres tasques opcionals del curs), diferenciant les no-fetes amb un color propi distint del blau de les curriculars (i sense penalitzar en roig).
+- [ ] **`1.5` Reinici net de l'historial de GitHub (1 únic commit `v1.0`):** Una vegada completades les 80/80 insígnies 3D, reiniciar la branca `main` amb 1 sol commit net (sense fitxers interns ni commits antics amb dades d'alumnat) per començar des de la web 100% acabada.
 
 ### 📦 No Prioritari de Moment (Pròximes Fases / Futur)
 - [ ] **`5.7` Grup AD (Alfonso) i canvi de contrasenya d'`alfonso`** *(quan el docent facilite el llistat i notes)*.
@@ -61,6 +63,9 @@
   - Subtext amb barra de progrés: `[████████░░░░░░] 450 / 600 XP • Falten 150 punts per a ser Explorador de carpetes`.
 - [x] **3.4. Panell de Seguiment de les 28 Tasques Curriculars de l'Alumnat (Estil Moodle / Aules):**
   - Barra interactiva de 28 caselles directament al tauler principal amb tres estats visuals: verd (superada amb insígnia), roig (tasca ja finalitzada a Aules sense superació) i blau/gris (pendent/futura).
+- [ ] **3.5. Segona Barra de Progrés per a Activitats Opcionals (Alumnat i Panell Docent):**
+  - Ampliar el seguiment visual tant al Dashboard de l'alumne com a la Matriu del Panell Docent amb una segona barra inferior dedicada a activitats opcionals (els 5 blocs del Gimnàs de Mecanografia + altres activitats opcionals del curs, com Sopa de Lletres, Superador, etc.).
+  - Utilitzar un color distint del blau curricular (p. ex. morat/àmbar suau) per a les caselles opcionals pendents/no-fetes (i verd o taronja brillant en completar-les), deixant clar que no són obligatòries.
 
 ---
 

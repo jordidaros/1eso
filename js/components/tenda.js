@@ -34,6 +34,8 @@ export function renderTenda() {
     const monedesAcumulades = student ? (student.monedesAcumulades || 0) : 0;
     const isDirectTeacher = isTeacher && !state.previewStudent;
     const isBotigaOberta = state.isBotigaOberta(student ? student.classeId : null);
+    const activeSanction = student ? state.getActiveForcedPenaltyBadge(student) : null;
+    const canBuyInShop = isBotigaOberta && !activeSanction;
 
     // Catàleg oficial de beneficis carregat des de state / Supabase (ordenat per ordre i cost)
     const catalegActiu = (Array.isArray(state.beneficisCataleg) ? state.beneficisCataleg : [])
@@ -162,8 +164,30 @@ export function renderTenda() {
                 </div>
             </div>
 
-            <!-- Estat de la Tenda (Oberta o Tancada) -->
-            ${isBotigaOberta ? `
+            <!-- Estat de la Tenda (Congelada per sanció, Oberta o Tancada) -->
+            ${activeSanction ? `
+                <div class="p-6 sm:p-7 rounded-3xl bg-gradient-to-r from-rose-950/75 via-slate-900/95 to-rose-950/60 border-2 border-rose-500/70 shadow-xl mb-8">
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-5">
+                        <div class="flex items-center gap-4 text-center sm:text-left">
+                            <img src="${activeSanction.badge.imatge}" alt="${activeSanction.badge.nom}" class="w-16 h-16 object-contain rounded-2xl border-2 border-rose-500/70 bg-slate-950 flex-shrink-0 shadow-lg" />
+                            <div>
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-[10px] font-black uppercase tracking-wider mb-1 border border-rose-500/50">
+                                    🔒 Tenda Congelada per Sanció de Convivència
+                                </div>
+                                <h2 class="text-lg sm:text-xl font-black text-white">
+                                    No pots bescanviar privilegis mentre dure «${activeSanction.badge.nom}»
+                                </h2>
+                                <p class="text-xs text-slate-300 mt-1 max-w-2xl leading-relaxed">
+                                    Estat del bloqueig: <strong class="text-rose-300">${activeSanction.textDurada}</strong>. Les teues <strong class="text-amber-300">${monedesDisponibles} CiberCoins</strong> continuen intactes i podràs tornar a comprar quan finalitze la sanció.
+                                </p>
+                            </div>
+                        </div>
+                        <button id="btn-tenda-go-vitrina-conv" type="button" class="px-4 py-2.5 rounded-xl bg-rose-600/90 hover:bg-rose-500 text-white text-xs font-black shadow-lg transition whitespace-nowrap cursor-pointer">
+                            ⚖️ Veure Convivència ➔
+                        </button>
+                    </div>
+                </div>
+            ` : (isBotigaOberta ? `
                 <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-emerald-950/50 via-slate-900/90 to-amber-950/40 border border-emerald-500/50 shadow-xl mb-8">
                     <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
                         <div class="flex items-center gap-4 text-center sm:text-left">
@@ -208,7 +232,7 @@ export function renderTenda() {
                         </div>
                     </div>
                 </div>
-            `}
+            `)}
 
             ${myPurchasesHtml}
 
@@ -251,6 +275,11 @@ export function renderTenda() {
                                     👑 Configurar Títol ➔
                                 </button>
                             `;
+                        } else if (activeSanction) {
+                            actionFooterHtml = `
+                                <span class="text-[10px] font-black text-rose-400 flex items-center gap-1">🔒 Sanció activa</span>
+                                <button disabled class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-950/60 text-rose-300/70 border border-rose-800/60 cursor-not-allowed">Bloquejada</button>
+                            `;
                         } else if (!isBotigaOberta) {
                             actionFooterHtml = `
                                 <span class="text-[10px] font-black text-amber-400/90 flex items-center gap-1">🔒 Tancada</span>
@@ -277,7 +306,7 @@ export function renderTenda() {
                             `;
                         }
                         return `
-                        <div class="p-5 rounded-2xl bg-slate-900/90 border ${canAfford && isBotigaOberta ? 'border-amber-500/50 hover:border-amber-400 shadow-amber-950/30' : 'border-slate-800/90 hover:border-slate-700'} transition-all flex flex-col justify-between shadow-lg relative overflow-hidden group">
+                        <div class="p-5 rounded-2xl bg-slate-900/90 border ${canAfford && canBuyInShop ? 'border-amber-500/50 hover:border-amber-400 shadow-amber-950/30' : 'border-slate-800/90 hover:border-slate-700'} transition-all flex flex-col justify-between shadow-lg relative overflow-hidden group">
                             <div class="flex items-start justify-between gap-3 mb-3">
                                 <div class="w-12 h-12 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
                                     ${rec.icona}
@@ -374,6 +403,13 @@ export function renderTenda() {
     document.getElementById('btn-tenda-go-admin-compres')?.addEventListener('click', () => {
         sound.playClick();
         window.dispatchEvent(new CustomEvent('open-admin-tab', { detail: { tab: 'compres' } }));
+    });
+    document.getElementById('btn-tenda-go-vitrina-conv')?.addEventListener('click', () => {
+        sound.playClick();
+        state.setView('vitrina');
+        setTimeout(() => {
+            document.getElementById('seccio-convivencia')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
     });
 
     // Obrir selector d'avatars si ja té el pack comprat

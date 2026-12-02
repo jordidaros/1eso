@@ -650,7 +650,7 @@ export function renderVitrina() {
                     <span>📋</span> Reglament Oficial de Convivència i Insígnies d'Atenció (IES Benigasló)
                 </h4>
                 <p class="text-xs text-slate-400 leading-relaxed">
-                    A classe d'informàtica existeixen dos tipus d'incidències: <strong class="text-amber-300">Progressives</strong> (et donen marge de rectificació fins a 5 avisos, però cada avís resta XP) i <strong class="text-rose-300">Directes</strong> (s'apliquen immediatament). Quan reps una insígnia negativa completa, queda <strong class="text-white">bloquejada com a insígnia destacada</strong> al Rànquing i no te la podràs llevar fins que passe el temps de sanció!
+                    A classe d'informàtica existeixen dos tipus d'incidències: <strong class="text-amber-300">Progressives</strong> (et donen marge de rectificació fins a 5 avisos, però cada avís resta XP) i <strong class="text-rose-300">Directes</strong> (s'apliquen immediatament). Quan reps una insígnia negativa completa, queda <strong class="text-white">bloquejada com a insígnia destacada</strong> al Rànquing i <strong class="text-rose-300">la Tenda de Recompenses queda congelada</strong> (sense perdre les teues CiberCoins) fins que finalitze la sanció!
                 </p>
             </div>
 
@@ -722,7 +722,7 @@ export function renderVitrina() {
                             ${student ? `La Col·lecció de <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-300">${student.alies}</span> 🏆` : 'Catàleg Oficial d\'Insígnies 🏆'}
                         </h1>
                         <p class="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-xl leading-relaxed">
-                            Completa reptes a l'aula, aconsegueix bones qualificacions i destaca en mecanografia per a col·leccionar totes les medalles del curs!
+                            Completa reptes a l'aula, destaca en mecanografia i mantín una conducta exemplar per col·leccionar totes les medalles i conservar l'expedient net!
                         </p>
                     </div>
 
@@ -746,47 +746,66 @@ export function renderVitrina() {
                     </div>
                 </div>
 
-                <!-- Botó per a tornar al Tauler -->
-                <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
-                    <button id="btn-vitrina-tornar" class="text-xs font-bold text-slate-400 hover:text-white flex items-center gap-1.5 transition">
-                        <span>⬅️</span> Tornar al Mapa de la Missió
-                    </button>
+                <!-- Peu de la capçalera: retorn, accés ràpid a Normes de Convivència i medalla destacada -->
+                <div class="mt-6 pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button id="btn-vitrina-tornar" class="text-xs font-bold text-slate-400 hover:text-white flex items-center gap-1.5 transition">
+                            <span>⬅️</span> Tornar al Mapa
+                        </button>
+                        <span class="text-slate-700 hidden sm:inline">•</span>
+                        <button id="btn-vitrina-go-convivencia" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold border transition ${
+                            student && (studentPenalties.length > 0 || warningsInProgress.length > 0)
+                                ? 'bg-rose-950/70 hover:bg-rose-900/70 border-rose-500/60 text-rose-200 shadow-sm'
+                                : 'bg-slate-900/80 hover:bg-slate-800 border-emerald-500/40 text-emerald-300'
+                        }">
+                            ${student && (studentPenalties.length > 0 || warningsInProgress.length > 0)
+                                ? `<span>⚠️</span> Normes de Convivència (${[
+                                    studentPenalties.length > 0 ? `${studentPenalties.length} ${studentPenalties.length === 1 ? 'sanció' : 'sancions'}` : '',
+                                    warningsInProgress.length > 0 ? `${warningsInProgress.reduce((s, w) => s + w.count, 0)} avisos` : ''
+                                  ].filter(Boolean).join(' · ')}) <span>↓</span>`
+                                : (student
+                                    ? `<span>🛡️</span> Normes de Convivència (Expedient net) <span>↓</span>`
+                                    : `<span>⚖️</span> Normes de Convivència <span>↓</span>`
+                                  )
+                            }
+                        </button>
+                    </div>
                     ${student && student.insigniaDestacada ? `
                         <div class="text-xs text-amber-300 font-bold flex items-center gap-1.5">
-                            <span>⭐</span> Destacada al teu perfil: <strong>${[...INSIGNIES, ...NIVELLS.map(n => ({ id: n.codi, nom: n.nom }))].find(i => i.id === student.insigniaDestacada)?.nom || 'Insígnia'}</strong>
+                            <span>⭐</span> Destacada: <strong>${[...INSIGNIES, ...NIVELLS.map(n => ({ id: n.codi, nom: n.nom }))].find(i => i.id === student.insigniaDestacada)?.nom || 'Insígnia'}</strong>
                         </div>
                     ` : ''}
                 </div>
             </div>
 
-            <!-- Filtres per categoria (Exclusius de mèrits) -->
-            <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 scrollbar-thin">
-                <button data-filter="totes" class="btn-filter px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${currentFilter === 'totes' ? 'bg-blue-600 text-white border-blue-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">
+            <!-- Filtres per categoria (Exclusius de mèrits — compactes sense scroll) -->
+            <div class="flex flex-wrap items-center gap-1.5 mb-6">
+                <button data-filter="totes" class="btn-filter px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${currentFilter === 'totes' ? 'bg-blue-600 text-white border-blue-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">
                     Totes (${totalBadgesCount})
                 </button>
-                <button data-filter="desbloquejades" class="btn-filter px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${currentFilter === 'desbloquejades' ? 'bg-emerald-600 text-white border-emerald-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">
+                <button data-filter="desbloquejades" class="btn-filter px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${currentFilter === 'desbloquejades' ? 'bg-emerald-600 text-white border-emerald-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">
                     ✓ Meues (${unlockedCount})
                 </button>
-                <button data-filter="plati" class="btn-filter px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${currentFilter === 'plati' ? 'bg-cyan-600 text-white border-cyan-300 shadow-md' : 'bg-slate-900/80 text-cyan-300 border-cyan-800/60 hover:text-cyan-100'}">
-                    💎 Trofeu Platí (${countPlati})
+                <button data-filter="plati" class="btn-filter px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${currentFilter === 'plati' ? 'bg-cyan-600 text-white border-cyan-300 shadow-md' : 'bg-slate-900/80 text-cyan-300 border-cyan-800/60 hover:text-cyan-100'}">
+                    💎 Platí (${countPlati})
                 </button>
-                <button data-filter="nivells" class="btn-filter px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${currentFilter === 'nivells' ? 'bg-indigo-600 text-white border-indigo-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">
-                    👑 Nivells de Rang (${countNivells})
+                <button data-filter="nivells" class="btn-filter px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${currentFilter === 'nivells' ? 'bg-indigo-600 text-white border-indigo-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">
+                    👑 Nivells (${countNivells})
                 </button>
-                <button data-filter="pro" class="btn-filter px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${currentFilter === 'pro' ? 'bg-amber-600 text-white border-amber-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">
-                    🥇 PRO i Blocs (${countPro})
+                <button data-filter="pro" class="btn-filter px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${currentFilter === 'pro' ? 'bg-amber-600 text-white border-amber-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">
+                    🥇 Blocs (${countPro})
                 </button>
-                <button data-filter="activitats" class="btn-filter px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${currentFilter === 'activitats' ? 'bg-cyan-600 text-white border-cyan-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">
-                    🔵 Reptes Curriculars (${countActivitats})
+                <button data-filter="activitats" class="btn-filter px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${currentFilter === 'activitats' ? 'bg-cyan-600 text-white border-cyan-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">
+                    🔵 Reptes (${countActivitats})
                 </button>
-                <button data-filter="especials" class="btn-filter px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${currentFilter === 'especials' ? 'bg-purple-600 text-white border-purple-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">
-                    🟣 Especials de Mèrit (${countEspecials})
+                <button data-filter="especials" class="btn-filter px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${currentFilter === 'especials' ? 'bg-purple-600 text-white border-purple-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">
+                    🟣 Especials (${countEspecials})
                 </button>
-                <button data-filter="mecanografia" class="btn-filter px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${currentFilter === 'mecanografia' ? 'bg-orange-600 text-white border-orange-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">
+                <button data-filter="mecanografia" class="btn-filter px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${currentFilter === 'mecanografia' ? 'bg-orange-600 text-white border-orange-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">
                     ⌨️ Mecanografia (${countMecanografia})
                 </button>
-                <button data-filter="kahoots" class="btn-filter px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${currentFilter === 'kahoots' ? 'bg-yellow-600 text-white border-yellow-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">
-                    🏆 Podi Kahoot (${countKahoots})
+                <button data-filter="kahoots" class="btn-filter px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${currentFilter === 'kahoots' ? 'bg-yellow-600 text-white border-yellow-400 shadow-md' : 'bg-slate-900/80 text-slate-400 border-slate-800 hover:text-slate-200'}">
+                    🏆 Kahoot (${countKahoots})
                 </button>
             </div>
 
@@ -796,7 +815,7 @@ export function renderVitrina() {
             </div>
 
             <!-- SECCIÓ INDEPENDENT: CONVIVÈNCIA I INCIDÈNCIES -->
-            <div class="mt-12 pt-8 border-t border-slate-800">
+            <div id="seccio-convivencia" class="mt-12 pt-8 border-t border-slate-800 scroll-mt-20">
                 <div class="mb-4">
                     <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Convivència i Responsabilitat Digital</span>
                     <h2 class="text-xl font-black text-white">Registre de Conducta a l'Aula Informàtica</h2>
@@ -815,6 +834,11 @@ export function renderVitrina() {
     document.getElementById('btn-vitrina-tornar')?.addEventListener('click', () => {
         sound.playClick();
         state.goBack();
+    });
+
+    document.getElementById('btn-vitrina-go-convivencia')?.addEventListener('click', () => {
+        sound.playClick();
+        document.getElementById('seccio-convivencia')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
     document.getElementById('btn-toggle-penalties-guide')?.addEventListener('click', () => {
@@ -937,7 +961,7 @@ function showBadgeDetailModal(badge, isUnlocked, isDestacada) {
 
                 <div class="text-center">
                     <div class="relative w-36 h-36 mx-auto mb-4 flex items-center justify-center">
-                        <img src="${badge.imatge}" alt="${badge.nom}" class="w-full h-full object-contain ${(isLevel || badge.categoria === 'MECANOGRAFIA' || (badge.categoria && badge.categoria.startsWith('KAHOOT')) || badge.categoria === 'PENALITZACIO') ? 'rounded-2xl border border-slate-700/50' : ''} ${!isUnlocked ? 'grayscale contrast-75' : ''}" style="${isUnlocked ? (isLevel ? 'filter: drop-shadow(0 0 16px rgba(99,102,241,0.8));' : 'filter: drop-shadow(0 0 12px rgba(0,0,0,0.6));') : ''}" />
+                        <img src="${badge.imatge}" alt="${badge.nom}" class="w-full h-full object-contain ${(isLevel || badge.categoria === 'PLATINUM' || badge.categoria === 'ESPECIAL' || badge.categoria === 'MECANOGRAFIA' || (badge.categoria && badge.categoria.startsWith('KAHOOT')) || badge.categoria === 'PENALITZACIO' || ['B1_R0','B1_FINAL','B4_P1','B4_P2','B5_P1','B1_A1','B1_A2','B1_A3','B1_A4','B1_A5','B1_A6'].includes(badge.id) || (badge.imatge && badge.imatge.endsWith('.svg'))) ? 'rounded-2xl border border-slate-700/50' : ''} ${!isUnlocked ? 'grayscale contrast-75' : ''}" style="${isUnlocked ? (isLevel ? 'filter: drop-shadow(0 0 16px rgba(99,102,241,0.8));' : 'filter: drop-shadow(0 0 12px rgba(0,0,0,0.6));') : ''}" />
                         ${!isUnlocked ? `
                             <div class="absolute inset-0 bg-slate-950/60 rounded-2xl flex items-center justify-center backdrop-blur-[1px]">
                                 <span class="text-4xl filter drop-shadow">🔒</span>

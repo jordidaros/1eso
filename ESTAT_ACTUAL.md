@@ -3,13 +3,17 @@
 **Projecte:** Plataforma Web Educativa - *Taller de Relacions Digitals Responsables (1r ESO)*  
 **Centre:** IES Benigasló (Curs 2026-2027)  
 **Professors:** Jordi Daròs i Alfonso  
-**Data d'actualització:** 2 de desembre de 2026 (08:47)
+**Data d'actualització:** 2 de desembre de 2026 (09:53)
 
 ---
 
 ## 📌 Estat Actual de la Plataforma
 
 0. **Actualitzacions recents (2 de desembre de 2026 — Sessió de matí):**
+   - **Millores d'UX i Reglament de Convivència + Tenda (`v2.1.1`):**
+     - **Tenda congelada durant sancions actives (`state.js`, `tenda.js`, `vitrina.js`, `repteEngine.js`):** Mentre un alumne tinga una sanció activa bloquejant la destacada (7 dies directes, 14 dies progressives 5/5 o tot el curs *El Troll*), les seues CiberCoins continuen intactes però no pot bescanviar privilegis a la Tenda (bàner informatiu roig + botons bloquejats + actualització del Reglament i Estació 7 del Tour).
+     - **Vitrina més neta i accessible (`vitrina.js`):** Eliminat l'scroll horitzontal dels filtres d'insígnies (noms curts en 1 sola fila amb `flex-wrap`), afegit accés directe adaptatiu `🛡️/⚠️ Normes de Convivència ↓` a la capçalera Hero (amb *scroll* suau a `#seccio-convivencia`) i vores arredonides `rounded-2xl` al modal de detall de les noves insígnies 3D.
+     - **Panell Docent en 1 sola fila (`admin.js`):** Pestanyes compactades a noms breus amb *tooltip* (`🎛️ Tasques`, `📋 Matriu`, `📊 Qualificacions`, `🛍️ Compres`, `🔐 Usuaris`, `🏅 Insígnies`, `☁️ Núvol`). Compilat `js/bundle.js` i actualitzat `index.html?v=20261202_0952`.
    - **Enduriment de Seguretat RGPD + Estructura Neta de Supabase (`v2.1`):**
      - **Neteja del repositori públic de GitHub:** Eliminades totes les dades reals d'alumnat (noms, NIAs, notes) i contrasenyes docents de `defaultStudents.js`, `bundle.js` i `README.md`. Creat `.gitignore` per a excloure `scratch/`, `Continguts/` i fitxers Excel (`*.xlsx`) de pujades futures.
      - **Columnes dedicades a `alumnes`:** Separats `convivencia` i `titol_vip` en columnes JSONB pròpies (amb migració automàtica des d'`escape_estat`, que ara queda exclusiu per a l'Escape Room).
@@ -235,7 +239,7 @@
 
 ---
 
-## 🚀 Tasques Pendents (Alineades amb `TODO.md` — 31 completades • 4 pendents)
+## 🚀 Tasques Pendents (Alineades amb `TODO.md` — 32 completades • 6 pendents)
 
 ### 1. Prioritari per a deixar la web al 100%
 - **`6.2` Homogeneïtzació completa de les 80 insígnies en estil 3D fosc-neó (`46/80` en 3D • `34` pendents + revisió d'Especials sense ales/nivells):**
@@ -243,6 +247,8 @@
   - **⏳ Pròxima tanda (`~13:15 h`, 12 imatges):** `B1_A7`–`B1_A12` (6 restants de Bloc 1) + `B2_R1`–`B2_R6` (6 primeres de Bloc 2), mateix escut cibernètic blau/cian net sense ales.
   - **⏳ Següent tanda (11 imatges):** `B2_R7` (1) + `B3_P1`–`B3_P4` (4) + `B1_OK`–`B5_OK` (5 Blocs Superats en verd esmeralda net) + `B1_PRO` (1) — o bé `B2_R7`+`B3_P1`–`P4` (5) i després `10` de Bloc (`B1_OK`–`B5_OK` + `B1_PRO`–`B5_PRO`).
   - **⏳ Especials (aparcades per al final):** `ESP_07`–`ESP_13` (7) + redisseny simplificat d'`ESP_01`–`ESP_06` sense ales ni escalada de nivells.
+- **`3.5` Segona barra de progrés d'Activitats Opcionals (Alumnat i Panell Docent):** Afegir una barra inferior per als 5 blocs del Gimnàs de Mecanografia i altres activitats opcionals del curs, amb un color propi per a les no-fetes distint del blau de les curriculars.
+- **`1.5` Reinici net de l'historial de GitHub (1 únic commit `v1.0`):** En acabar les 80/80 insígnies 3D, reiniciar `main` en un sol commit net.
 
 ### 2. No Prioritari de Moment (Pròximes Fases / Futur)
 - **`5.7` Grup AD (Alfonso) i contrasenya:** Importar alumnat i qualificacions del grup AD quan el docent les facilite, i canviar la contrasenya inicial del compte `alfonso`.

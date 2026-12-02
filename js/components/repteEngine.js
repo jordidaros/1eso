@@ -1132,6 +1132,9 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                             </ul>
                         </div>
                     </div>
+                    <div class="text-[10px] text-rose-200/90 bg-rose-950/40 border border-rose-700/40 rounded-xl px-3 py-2 font-bold">
+                        🛍️ Mentre tingues una sanció activa, les teues CiberCoins no es perden però la <strong>Tenda de Recompenses queda congelada</strong> fins que finalitze el bloqueig.
+                    </div>
                 </div>
             `;
         }
