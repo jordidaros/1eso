@@ -12769,14 +12769,14 @@ function renderAdmin() {
 
     const navTabsHtml = `
         <div class="flex flex-wrap items-center gap-1.5 mb-6 border-b border-slate-800 pb-3">
-            <button data-tab="control" title="Control d'Aula (Obrir/Tancar reptes, mecanografia i tenda)" class="btn-admin-tab px-3 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap ${activeAdminTab === 'control' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
-                🎛️ Tasques
+            <button data-tab="control" title="Control d'Aula: obrir o tancar blocs, reptes, mecanografia i tenda" class="btn-admin-tab px-3 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap ${activeAdminTab === 'control' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                🎛️ Blocs
             </button>
-            <button data-tab="matriu" title="Matriu de Tasques (28 activitats)" class="btn-admin-tab px-3 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap ${activeAdminTab === 'matriu' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
-                📋 Matriu
+            <button data-tab="matriu" title="Seguiment i matriu de les 28 tasques curriculars" class="btn-admin-tab px-3 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap ${activeAdminTab === 'matriu' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                📋 Tasques
             </button>
-            <button data-tab="notes" title="Qualificacions, XP, Insígnies i exportació CSV" class="btn-admin-tab px-3 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap ${activeAdminTab === 'notes' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
-                📊 Qualificacions
+            <button data-tab="notes" title="Punts XP, Monedes, Insígnies, qualificacions i exportació CSV" class="btn-admin-tab px-3 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap ${activeAdminTab === 'notes' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                📊 Punts
             </button>
             <button data-tab="compres" title="Compres de la Tenda de CiberCoins" class="btn-admin-tab px-3 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap flex items-center gap-1.5 ${activeAdminTab === 'compres' ? 'bg-amber-500 text-slate-950 shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
                 <span>🛍️ Compres</span>
@@ -14134,6 +14134,7 @@ function renderInsigniesTab() {
     const countKahoots = INSIGNIES.filter(b => b.categoria && b.categoria.startsWith('KAHOOT')).length;
     const countPlati = INSIGNIES.filter(b => b.categoria === 'PLATINUM').length;
     const countPenals = INSIGNIES.filter(b => b.categoria === 'PENALITZACIO').length;
+    const countInactives = INSIGNIES.filter(b => inactiveBadges.includes(b.id)).length;
 
     // Filtre per text i per categoria
     const q = (insigniaSearchQuery || '').toLowerCase().trim();
@@ -14146,6 +14147,7 @@ function renderInsigniesTab() {
         if (insigniaFilterCat === 'KAHOOT' && (!b.categoria || !b.categoria.startsWith('KAHOOT'))) return false;
         if (insigniaFilterCat === 'PLATINUM' && b.categoria !== 'PLATINUM') return false;
         if (insigniaFilterCat === 'PENALITZACIO' && b.categoria !== 'PENALITZACIO') return false;
+        if (insigniaFilterCat === 'INACTIVES' && !inactiveBadges.includes(b.id)) return false;
 
         // Filtre cerca
         if (q) {
@@ -14338,23 +14340,23 @@ function renderInsigniesTab() {
                 <div class="flex flex-wrap items-center gap-2">
                     <span class="text-[11px] font-black uppercase tracking-wider text-indigo-300 mr-1">🏫 Classe:</span>
                     ${teacherClasses.map(c => `
-                        <button type="button" data-ins-classe="${c.id}" class="btn-sel-insignies-classe px-3 py-1.5 rounded-xl text-xs font-black transition cursor-pointer ${selectedClasseForInsignies === c.id ? 'bg-indigo-600 text-white shadow' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                        <button type="button" data-ins-classe="${c.id}" class="btn-sel-insignies-classe inline-flex items-center justify-center h-8 px-3 rounded-xl text-xs font-black whitespace-nowrap transition cursor-pointer ${selectedClasseForInsignies === c.id ? 'bg-indigo-600 text-white shadow' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
                             ${c.id}
                         </button>
                     `).join('')}
                     ${teacherClasses.length > 1 ? `
-                        <button type="button" data-ins-classe="TOTES_MEUES" class="btn-sel-insignies-classe px-3 py-1.5 rounded-xl text-xs font-black transition cursor-pointer ${selectedClasseForInsignies === 'TOTES_MEUES' ? 'bg-indigo-600 text-white shadow' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                        <button type="button" data-ins-classe="TOTES_MEUES" class="btn-sel-insignies-classe inline-flex items-center justify-center h-8 px-3 rounded-xl text-xs font-black whitespace-nowrap transition cursor-pointer ${selectedClasseForInsignies === 'TOTES_MEUES' ? 'bg-indigo-600 text-white shadow' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
                             👥 Totes
                         </button>
                     ` : ''}
 
                     <span class="hidden sm:inline text-slate-700 mx-1">|</span>
                     <span class="text-[11px] font-black uppercase tracking-wider text-slate-400 mr-1">Grup:</span>
-                    <button type="button" data-ins-grup="TOTS" class="btn-sel-insignies-grup px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${selectedGrupForInsignies === 'TOTS' ? 'bg-purple-600 text-white' : 'bg-slate-800 text-slate-400 hover:text-white'}">
+                    <button type="button" data-ins-grup="TOTS" class="btn-sel-insignies-grup inline-flex items-center justify-center h-8 px-3 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer ${selectedGrupForInsignies === 'TOTS' ? 'bg-purple-600 text-white shadow' : 'bg-slate-800 text-slate-400 hover:text-white'}">
                         Tots
                     </button>
                     ${availableGrupsInsignies.map(g => `
-                        <button type="button" data-ins-grup="${g}" class="btn-sel-insignies-grup px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${selectedGrupForInsignies === g ? 'bg-purple-600 text-white' : 'bg-slate-800 text-slate-400 hover:text-white'}">
+                        <button type="button" data-ins-grup="${g}" class="btn-sel-insignies-grup inline-flex items-center justify-center h-8 px-3 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer ${selectedGrupForInsignies === g ? 'bg-purple-600 text-white shadow' : 'bg-slate-800 text-slate-400 hover:text-white'}">
                             1r ${g.replace('1', '')}
                         </button>
                     `).join('')}
@@ -14365,39 +14367,42 @@ function renderInsigniesTab() {
             </div>
 
             <!-- Barra de Filtres i Cerca -->
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-slate-900/80 p-3 rounded-2xl border border-slate-800">
-                <!-- Filtres per Categoria -->
-                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-thin">
-                    <button data-cat="ALL" class="btn-filter-insignies-cat px-3 py-1.5 rounded-xl text-xs font-black transition ${insigniaFilterCat === 'ALL' ? 'bg-purple-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+            <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2 bg-slate-900/80 p-2.5 rounded-2xl border border-slate-800">
+                <!-- Filtres per Categoria (1 sola línia i mateixa altura) -->
+                <div class="flex flex-wrap lg:flex-nowrap items-center gap-1">
+                    <button type="button" data-cat="ALL" class="btn-filter-insignies-cat inline-flex items-center justify-center gap-1 h-8 px-2 rounded-xl text-[11px] font-black whitespace-nowrap border transition cursor-pointer ${insigniaFilterCat === 'ALL' ? 'bg-purple-600 text-white border-purple-400/70 shadow' : 'bg-slate-800 text-slate-300 border-slate-700/60 hover:bg-slate-700'}">
                         Totes (${totalBadges})
                     </button>
-                    <button data-cat="PLATINUM" class="btn-filter-insignies-cat px-3 py-1.5 rounded-xl text-xs font-black transition ${insigniaFilterCat === 'PLATINUM' ? 'bg-cyan-600 text-white border border-cyan-400' : 'bg-slate-800 text-cyan-300 hover:bg-slate-700'}">
-                        💎 Trofeu Platí (${countPlati})
+                    <button type="button" data-cat="PLATINUM" class="btn-filter-insignies-cat inline-flex items-center justify-center gap-1 h-8 px-2 rounded-xl text-[11px] font-black whitespace-nowrap border transition cursor-pointer ${insigniaFilterCat === 'PLATINUM' ? 'bg-cyan-600 text-white border-cyan-400 shadow' : 'bg-slate-800 text-cyan-300 border-slate-700/60 hover:bg-slate-700'}">
+                        💎 Platí (${countPlati})
                     </button>
-                    <button data-cat="BLOCS" class="btn-filter-insignies-cat px-3 py-1.5 rounded-xl text-xs font-black transition ${insigniaFilterCat === 'BLOCS' ? 'bg-amber-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
-                        🥇 Blocs i PRO (${countBlocs})
+                    <button type="button" data-cat="BLOCS" class="btn-filter-insignies-cat inline-flex items-center justify-center gap-1 h-8 px-2 rounded-xl text-[11px] font-black whitespace-nowrap border transition cursor-pointer ${insigniaFilterCat === 'BLOCS' ? 'bg-amber-600 text-white border-amber-400/70 shadow' : 'bg-slate-800 text-slate-300 border-slate-700/60 hover:bg-slate-700'}">
+                        🥇 Blocs (${countBlocs})
                     </button>
-                    <button data-cat="ACTIVITATS" class="btn-filter-insignies-cat px-3 py-1.5 rounded-xl text-xs font-black transition ${insigniaFilterCat === 'ACTIVITATS' ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                    <button type="button" data-cat="ACTIVITATS" class="btn-filter-insignies-cat inline-flex items-center justify-center gap-1 h-8 px-2 rounded-xl text-[11px] font-black whitespace-nowrap border transition cursor-pointer ${insigniaFilterCat === 'ACTIVITATS' ? 'bg-blue-600 text-white border-blue-400/70 shadow' : 'bg-slate-800 text-slate-300 border-slate-700/60 hover:bg-slate-700'}">
                         🔵 Reptes (${countActivitats})
                     </button>
-                    <button data-cat="ESPECIALS" class="btn-filter-insignies-cat px-3 py-1.5 rounded-xl text-xs font-black transition ${insigniaFilterCat === 'ESPECIALS' ? 'bg-purple-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                    <button type="button" data-cat="ESPECIALS" class="btn-filter-insignies-cat inline-flex items-center justify-center gap-1 h-8 px-2 rounded-xl text-[11px] font-black whitespace-nowrap border transition cursor-pointer ${insigniaFilterCat === 'ESPECIALS' ? 'bg-purple-600 text-white border-purple-400/70 shadow' : 'bg-slate-800 text-slate-300 border-slate-700/60 hover:bg-slate-700'}">
                         🟣 Especials (${countEspecials})
                     </button>
-                    <button data-cat="MECANOGRAFIA" class="btn-filter-insignies-cat px-3 py-1.5 rounded-xl text-xs font-black transition ${insigniaFilterCat === 'MECANOGRAFIA' ? 'bg-orange-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
-                        ⌨️ Mecanografia (${countMecanografia})
+                    <button type="button" data-cat="MECANOGRAFIA" class="btn-filter-insignies-cat inline-flex items-center justify-center gap-1 h-8 px-2 rounded-xl text-[11px] font-black whitespace-nowrap border transition cursor-pointer ${insigniaFilterCat === 'MECANOGRAFIA' ? 'bg-orange-600 text-white border-orange-400/70 shadow' : 'bg-slate-800 text-slate-300 border-slate-700/60 hover:bg-slate-700'}">
+                        ⌨️ Meca (${countMecanografia})
                     </button>
-                    <button data-cat="KAHOOT" class="btn-filter-insignies-cat px-3 py-1.5 rounded-xl text-xs font-black transition ${insigniaFilterCat === 'KAHOOT' ? 'bg-yellow-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                    <button type="button" data-cat="KAHOOT" class="btn-filter-insignies-cat inline-flex items-center justify-center gap-1 h-8 px-2 rounded-xl text-[11px] font-black whitespace-nowrap border transition cursor-pointer ${insigniaFilterCat === 'KAHOOT' ? 'bg-yellow-600 text-white border-yellow-400/70 shadow' : 'bg-slate-800 text-slate-300 border-slate-700/60 hover:bg-slate-700'}">
                         🏆 Kahoots (${countKahoots})
                     </button>
-                    <button data-cat="PENALITZACIO" class="btn-filter-insignies-cat px-3 py-1.5 rounded-xl text-xs font-black transition ${insigniaFilterCat === 'PENALITZACIO' ? 'bg-rose-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
-                        🔴 Incidències (${countPenals})
+                    <button type="button" data-cat="PENALITZACIO" class="btn-filter-insignies-cat inline-flex items-center justify-center gap-1 h-8 px-2 rounded-xl text-[11px] font-black whitespace-nowrap border transition cursor-pointer ${insigniaFilterCat === 'PENALITZACIO' ? 'bg-rose-600 text-white border-rose-400/70 shadow' : 'bg-slate-800 text-slate-300 border-slate-700/60 hover:bg-slate-700'}">
+                        🔴 Negatives (${countPenals})
+                    </button>
+                    <button type="button" data-cat="INACTIVES" class="btn-filter-insignies-cat inline-flex items-center justify-center gap-1 h-8 px-2 rounded-xl text-[11px] font-black whitespace-nowrap border transition cursor-pointer ${insigniaFilterCat === 'INACTIVES' ? 'bg-slate-600 text-white border-amber-400/80 shadow' : 'bg-slate-800 text-amber-300 border-slate-700/60 hover:bg-slate-700'}">
+                        🙈 Inactives (${countInactives})
                     </button>
                 </div>
 
-                <!-- Input Cerca -->
-                <div class="relative sm:w-64">
-                    <input id="input-search-insignies" type="text" value="${insigniaSearchQuery}" placeholder="Cerca insígnia..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 pl-8" />
-                    <span class="absolute left-2.5 top-2 text-slate-500 text-xs">🔍</span>
+                <!-- Input Buscar compacte -->
+                <div class="relative lg:w-32 flex-shrink-0">
+                    <input id="input-search-insignies" type="text" value="${insigniaSearchQuery}" placeholder="Buscar..." class="w-full h-8 bg-slate-950 border border-slate-700 rounded-xl pr-2 pl-7 text-[11px] text-white placeholder-slate-500 focus:outline-none focus:border-purple-500" />
+                    <span class="absolute left-2 top-2 text-slate-500 text-[11px]">🔍</span>
                 </div>
             </div>
 
@@ -14975,7 +14980,7 @@ function setupTabEvents() {
             const bId = card.getAttribute('data-card-badge-id');
             if (!bId) return;
             sound.playClick();
-            openBadgeHoldersModal(bId, selectedClasseForInsignies, 'holders', selectedGrupForInsignies);
+            openBadgeHoldersModal(bId, selectedClasseForInsignies, 'missing', selectedGrupForInsignies);
         });
     });
 
@@ -15581,8 +15586,8 @@ function showBulkBadgeModal() {
     });
 }
 
-// Modal per consultar tots els alumnes que han aconseguit (o encara no tenen) una insígnia concreta
-function openBadgeHoldersModal(badgeId, filterClasse = 'TOTES_MEUES', activeSubTab = 'holders', filterGrup = 'TOTS') {
+// Modal per consultar tots els alumnes que tenen pendent (o ja han aconseguit) una insígnia concreta
+function openBadgeHoldersModal(badgeId, filterClasse = 'TOTES_MEUES', activeSubTab = 'missing', filterGrup = 'TOTS') {
     const badge = INSIGNIES.find(b => b.id === badgeId);
     const container = document.getElementById('modal-container');
     if (!badge || !container) return;
@@ -15685,11 +15690,11 @@ function openBadgeHoldersModal(badgeId, filterClasse = 'TOTES_MEUES', activeSubT
                         </div>
 
                         <div class="flex items-center gap-1.5">
-                            <button type="button" data-bh-tab="holders" class="btn-bh-tab px-3 py-1.5 rounded-xl text-xs font-black transition cursor-pointer ${activeSubTab === 'holders' ? 'bg-emerald-600 text-white shadow' : 'bg-slate-800 text-slate-400 hover:text-white'}">
-                                ✅ La tenen (${holders.length})
-                            </button>
                             <button type="button" data-bh-tab="missing" class="btn-bh-tab px-3 py-1.5 rounded-xl text-xs font-black transition cursor-pointer ${activeSubTab === 'missing' ? 'bg-amber-600 text-white shadow' : 'bg-slate-800 text-slate-400 hover:text-white'}">
                                 ⏳ Pendents (${missing.length})
+                            </button>
+                            <button type="button" data-bh-tab="holders" class="btn-bh-tab px-3 py-1.5 rounded-xl text-xs font-black transition cursor-pointer ${activeSubTab === 'holders' ? 'bg-emerald-600 text-white shadow' : 'bg-slate-800 text-slate-400 hover:text-white'}">
+                                ✅ La tenen (${holders.length})
                             </button>
                         </div>
                     </div>
