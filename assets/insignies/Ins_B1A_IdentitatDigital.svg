@@ -1,0 +1,77 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.36"/>
+      <stop offset="54%" stop-color="#059669" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#060d19" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metalBevel" x1="14%" y1="8%" x2="86%" y2="92%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="32%" stop-color="#94a3b8"/>
+      <stop offset="68%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="metalInner" x1="86%" y1="12%" x2="14%" y2="88%">
+      <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="neonGlow" x="-22%" y="-22%" width="144%" height="144%">
+      <feGaussianBlur stdDeviation="5.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="iconGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="innerCircleClip">
+      <circle cx="256" cy="256" r="144"/>
+    </clipPath>
+  </defs>
+
+  <!-- Deep dark navy canvas + ambient radial glow -->
+  <rect width="512" height="512" fill="#060d19"/>
+  <rect width="512" height="512" fill="url(#bgAura)"/>
+
+
+  <!-- Outer metallic beveled circular medallion -->
+  <circle cx="256" cy="256" r="186" fill="url(#metalBevel)" stroke="#1e293b" stroke-width="3"/>
+  <circle cx="256" cy="256" r="170" fill="url(#metalInner)"/>
+
+  <!-- 4 subtle cyber bezel notches (N/S/E/W) -->
+  <g fill="#34d399" opacity="0.75">
+    <rect x="251" y="72" width="10" height="14" rx="2"/>
+    <rect x="251" y="426" width="10" height="14" rx="2"/>
+    <rect x="72" y="251" width="14" height="10" rx="2"/>
+    <rect x="426" y="251" width="14" height="10" rx="2"/>
+  </g>
+
+  <!-- Split matte dark circular interior -->
+  <g clip-path="url(#innerCircleClip)">
+    <rect x="100" y="100" width="156" height="312" fill="#0a2b22"/>
+    <rect x="256" y="100" width="156" height="312" fill="#051913"/>
+  </g>
+
+  <!-- Double neon inner rings -->
+  <circle cx="256" cy="256" r="158" fill="none" stroke="#10b981" stroke-width="5.5" filter="url(#neonGlow)"/>
+  <circle cx="256" cy="256" r="144" fill="none" stroke="#6ee7b7" stroke-width="2.5" opacity="0.95"/>
+
+  <!-- Central glowing vector icon -->
+  <g filter="url(#iconGlow)">
+    <g fill="none" stroke="#34d399" stroke-width="8" stroke-linecap="round" transform="translate(0,4)">
+      <path d="M204,228 C204,196 227,174 256,174 C285,174 308,196 308,228 C308,266 306,296 294,322"/>
+      <path d="M184,254 C184,200 216,154 256,154 C296,154 328,200 328,254 C328,278 324,296 318,312" stroke="#a7f3d0" opacity="0.85"/>
+      <path d="M224,234 C224,212 238,196 256,196 C274,196 288,212 288,234 C288,274 282,306 266,334"/>
+      <path d="M244,238 C244,226 249,218 256,218 C263,218 268,226 268,238 C268,272 260,302 242,328" stroke="#a7f3d0"/>
+      <path d="M204,254 C204,284 200,304 190,320"/>
+      <path d="M224,262 C224,290 218,314 208,332" stroke="#a7f3d0"/>
+    </g>
+  </g>
+
+
+  <!-- Subtle emerald completion checkmark at bottom -->
+  <g filter="url(#iconGlow)">
+    <circle cx="256" cy="422" r="20" fill="#051a14" stroke="#34d399" stroke-width="4"/>
+    <path d="M245,422 L253,430 L268,414" fill="none" stroke="#a7f3d0" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

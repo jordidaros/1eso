@@ -1,0 +1,66 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.34"/>
+      <stop offset="52%" stop-color="#0284c7" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#060d19" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metalBevel" x1="12%" y1="6%" x2="88%" y2="94%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="32%" stop-color="#94a3b8"/>
+      <stop offset="68%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="metalInner" x1="88%" y1="10%" x2="12%" y2="90%">
+      <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="iconGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="innerClip">
+      <path d="M256,112 L372,158 L372,262 C372,338 320,392 256,422 C192,392 140,338 140,262 L140,158 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Deep dark navy canvas + ambient radial glow -->
+  <rect width="512" height="512" fill="#060d19"/>
+  <rect width="512" height="512" fill="url(#bgAura)"/>
+
+  <!-- Outer metallic beveled cyber shield -->
+  <path d="M256,64 L406,124 L406,262 C406,356 340,420 256,456 C172,420 106,356 106,262 L106,124 Z"
+        fill="url(#metalBevel)" stroke="#1e293b" stroke-width="3" stroke-linejoin="miter"/>
+  <path d="M256,78 L392,134 L392,262 C392,348 332,408 256,441 C180,408 120,348 120,262 L120,134 Z"
+        fill="url(#metalInner)"/>
+
+  <!-- Split matte dark interior -->
+  <g clip-path="url(#innerClip)">
+    <rect x="130" y="100" width="126" height="335" fill="#102040"/>
+    <rect x="256" y="100" width="126" height="335" fill="#081226"/>
+  </g>
+
+  <!-- Double neon inner trim -->
+  <path d="M256,94 L382,145 L382,262 C382,342 326,399 256,431 C186,399 130,342 130,262 L130,145 Z"
+        fill="none" stroke="#38bdf8" stroke-width="5" stroke-linejoin="round" filter="url(#neonGlow)"/>
+  <path d="M256,108 L372,155 L372,262 C372,336 320,390 256,420 C192,390 140,336 140,262 L140,155 Z"
+        fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-linejoin="round" opacity="0.95"/>
+
+
+  <!-- Central glowing vector icon -->
+  <g filter="url(#iconGlow)">
+    <!-- Mountain Valley + Map Pin (Coneix La Vall) -->
+    <path d="M174,324 L224,254 L256,288 L292,246 L338,324 Z"
+          fill="#0ea5e9" fill-opacity="0.26" stroke="#38bdf8" stroke-width="6.5" stroke-linejoin="round"/>
+    <!-- Map Pin hovering over valley -->
+    <path d="M256,266 C256,266 296,228 296,198 C296,176 278,158 256,158 C234,158 216,176 216,198 C216,228 256,266 256,266 Z"
+          fill="#081226" fill-opacity="0.88" stroke="#67e8f9" stroke-width="7" stroke-linejoin="round"/>
+    <circle cx="256" cy="198" r="15" fill="#67e8f9"/>
+  </g>
+
+</svg>

@@ -3,13 +3,19 @@
 **Projecte:** Plataforma Web Educativa - *Taller de Relacions Digitals Responsables (1r ESO)*  
 **Centre:** IES Benigasló (Curs 2026-2027)  
 **Professors:** Jordi Daròs i Alfonso  
-**Data d'actualització:** 2 de desembre de 2026 (09:53)
+**Data d'actualització:** 2 de desembre de 2026 (13:54)
 
 ---
 
 ## 📌 Estat Actual de la Plataforma
 
-0. **Actualitzacions recents (2 de desembre de 2026 — Sessió de matí):**
+0. **Actualitzacions recents (2 de desembre de 2026 — Sessió de matí/migdia):**
+   - **Substitució provisional dels 19 escuts retro pixelats per SVG vectorials fosc-neó (`0` escuts retro a tota la web!):**
+     - Generats **19 SVG vectorials `512×512`** en estil fosc-neó (`#060d19`, escut cibernètic metàl·lic amb doble neó, sense text ni emojis) per a **`B2_R3`–`B2_R7`** i **`B3_P1`–`B3_P4`** (9 escuts blau/cian), **`B1_OK`–`B5_OK`** (5 escuts verd esmeralda) i **`B1_PRO`–`B5_PRO`** (5 escuts or reial amb estrella superior). Retirats els 19 fitxers retro antics, actualitzat `gamificacio.js`, compilat `js/bundle.js` i actualitzat `index.html?v=20261202_1354` (`80/80` verificats, `missing=0`).
+   - **Tanda 3A parcial d'Imatges 3D Completada (8/12 abans d'esgotar quota setmanal → `54/80` en 3D definitiu, Bloc 1 al 100% (14/14)!):**
+     - Generats, optimitzats (`512×512` JPG, 27–32 KB) i integrats amb el mateix escut cibernètic gris metàl·lic + doble neó blau/cian net (sense ales ni corones): les **6 activitats restants del Bloc 1** (`B1_A7`–`B1_A12`: Avatar Creat, Investigador, Cibersegur, Netiquetat, Influencer, Test Superat — deixant **tot el Bloc 1 al 100% en 3D**) i les **2 primeres del Bloc 2** (`B2_R1` Estructurador Digital i `B2_R2` Tècnic de Hardware, passant de `.png` a `.jpg` i retirant els antics `.png`).
+     - Actualitzats `gamificacio.js`, `vitrina.js` (`rounded-2xl` a targeta i modal), compilat `js/bundle.js` i actualitzat `index.html?v=20261202_1326` (`80/80` fitxers verificats, `missing=0`). En iniciar sessió docent, `state.js` sincronitza automàticament les 2 rutes `.jpg` noves a `insignies_cataleg` de Supabase.
+     - **Quota d'imatges esgotada (límit setmanal):** El model d'imatges (`gemini-3.1-flash-image`) ha reportat reinici de quota el **8 de desembre de 2026 a les 14:05 h** (`13:05 UTC`). Queden pendents `B2_R3`–`B2_R7` (5), `B3_P1`–`B3_P4` (4), `B1_OK`–`B5_OK` (5), `B1_PRO`–`B5_PRO` (5) i les Especials (`ESP_07`–`ESP_13` + simplificació d'`ESP_01`–`ESP_06`).
    - **Millores d'UX i Reglament de Convivència + Tenda (`v2.1.1`):**
      - **Tenda congelada durant sancions actives (`state.js`, `tenda.js`, `vitrina.js`, `repteEngine.js`):** Mentre un alumne tinga una sanció activa bloquejant la destacada (7 dies directes, 14 dies progressives 5/5 o tot el curs *El Troll*), les seues CiberCoins continuen intactes però no pot bescanviar privilegis a la Tenda (bàner informatiu roig + botons bloquejats + actualització del Reglament i Estació 7 del Tour).
      - **Vitrina més neta i accessible (`vitrina.js`):** Eliminat l'scroll horitzontal dels filtres d'insígnies (noms curts en 1 sola fila amb `flex-wrap`), afegit accés directe adaptatiu `🛡️/⚠️ Normes de Convivència ↓` a la capçalera Hero (amb *scroll* suau a `#seccio-convivencia`) i vores arredonides `rounded-2xl` al modal de detall de les noves insígnies 3D.
@@ -242,11 +248,13 @@
 ## 🚀 Tasques Pendents (Alineades amb `TODO.md` — 32 completades • 6 pendents)
 
 ### 1. Prioritari per a deixar la web al 100%
-- **`6.2` Homogeneïtzació completa de les 80 insígnies en estil 3D fosc-neó (`46/80` en 3D • `34` pendents + revisió d'Especials sense ales/nivells):**
-  - **✅ Ja definitives en 3D (46):** `N1`–`N12` (12), Podi Kahoot `KHT_01`–`KHT_03` (3), Negatives `EN_01`–`EN_08` (8), `TROFEU_PLATI` (1), `5/5` Mecanografia (`MEC_01`–`MEC_05`), 11 Activitats en escut cibernètic net (`B1_R0`, `B1_FINAL`, `B4_P1`, `B4_P2`, `B5_P1`, `B1_A1`–`B1_A6`) i 6 Especials (`ESP_01`–`ESP_06`, pendents de revisió estilística més senzilla).
-  - **⏳ Pròxima tanda (`~13:15 h`, 12 imatges):** `B1_A7`–`B1_A12` (6 restants de Bloc 1) + `B2_R1`–`B2_R6` (6 primeres de Bloc 2), mateix escut cibernètic blau/cian net sense ales.
-  - **⏳ Següent tanda (11 imatges):** `B2_R7` (1) + `B3_P1`–`B3_P4` (4) + `B1_OK`–`B5_OK` (5 Blocs Superats en verd esmeralda net) + `B1_PRO` (1) — o bé `B2_R7`+`B3_P1`–`P4` (5) i després `10` de Bloc (`B1_OK`–`B5_OK` + `B1_PRO`–`B5_PRO`).
-  - **⏳ Especials (aparcades per al final):** `ESP_07`–`ESP_13` (7) + redisseny simplificat d'`ESP_01`–`ESP_06` sense ales ni escalada de nivells.
+- **`6.2` Homogeneïtzació completa de les 80 insígnies en estil 3D fosc-neó (`54/80` en 3D • `26` en SVG fosc-neó provisional • `0` escuts retro • `33` imatges 3D pendents incloent regeneració simplificada d'`ESP_01`–`06` i `MEC_04`):**
+  - **✅ Ja en 3D (54):** `N1`–`N12` (12), Podi Kahoot `KHT_01`–`KHT_03` (3), Negatives `EN_01`–`EN_08` (8), `TROFEU_PLATI` (1), `5/5` Mecanografia (`MEC_01`–`MEC_05`, amb `MEC_04` anotada per a simplificar a l'estil net de `MEC_05`), **19 Activitats en escut cibernètic net** (**14/14 Bloc 1 al 100%**: `B1_R0`, `B1_A1`–`B1_A12`, `B1_FINAL`; `B2_R1`–`B2_R2`; `B4_P1`, `B4_P2`, `B5_P1`) i 6 Especials (`ESP_01`–`ESP_06`, a regenerar simplificades).
+  - **🗓️ Calendari estimat (reinici quota `dimarts 08/12 · 14:05 h`, 33 imatges en 4 tandes):**
+    - **Tanda 3B (`dim. 08/12 · 14:10 h`, 9 imatges):** `B2_R3`–`B2_R7` (5) + `B3_P1`–`B3_P4` (4) → 100% Activitats (`63/80`).
+    - **Tanda 4 (`dim. 08/12 · ~19:15 h`, 10 imatges):** `B1_OK`–`B5_OK` (5 medallons rodons verd esmeralda) + `B1_PRO`–`B5_PRO` (5 medallons rodons or reial sense llorer) → 100% Blocs (`73/80`).
+    - **Tanda 5A (`dimec. 09/12 · matí`, 7 imatges):** `ESP_07`–`ESP_13` en morat net sense ales → **80/80 en 3D**.
+    - **Tanda 5B (`dimec. 09/12 · vesprada`, 7 imatges):** Regeneració simplificada d'`ESP_01`–`ESP_06` sense ales ni jerarquia + `MEC_04` (*Precisió Quirúrgica*) en hexàgon net ambre/taronja com `MEC_05` → **80/80 100% homogènies**.
 - **`3.5` Segona barra de progrés d'Activitats Opcionals (Alumnat i Panell Docent):** Afegir una barra inferior per als 5 blocs del Gimnàs de Mecanografia i altres activitats opcionals del curs, amb un color propi per a les no-fetes distint del blau de les curriculars.
 - **`1.5` Reinici net de l'historial de GitHub (1 únic commit `v1.0`):** En acabar les 80/80 insígnies 3D, reiniciar `main` en un sol commit net.
 

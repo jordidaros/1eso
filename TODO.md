@@ -1,18 +1,21 @@
 # 📋 Llistat de Tasques Pendents (TODO)
 **Plataforma Interactiva: Taller de Relacions Digitals Responsables (1r d'ESO)**  
 **Centre:** IES Benigasló • **Professors:** Jordi Daròs i Alfonso  
-*Darrera actualització: 2 de desembre de 2026 (09:53)*
+*Darrera actualització: 2 de desembre de 2026 (13:54)*
 
 ---
 
 ## 🎯 Resum Ràpid de Pendents (32 completades • 6 pendents)
 
 ### 🔥 Prioritari per a deixar la web al 100%
-- [ ] **`6.2` Homogeneïtzació completa al 100% de les 80 insígnies en estil 3D fosc-neó (`46/80` en 3D • `34` pendents + revisió d'Especials):**
-  - **✅ Ja en 3D (46):** 12/12 Nivells (`N1`–`N12`), 3/3 Podi Kahoot (`KHT_01`–`KHT_03`), 8/8 Negatives (`EN_01`–`EN_08`), Trofeu Platí (`TROFEU_PLATI`), **5/5 Mecanografia** (`MEC_01`–`MEC_05`), **11 Activitats en escut blau/cian net** (`B1_R0`, `B1_FINAL`, `B4_P1`, `B4_P2`, `B5_P1`, `B1_A1`–`B1_A6`) i 6 Especials (`ESP_01`–`ESP_06`, a simplificar més avant sense ales ni jerarquia de nivells).
-  - **⏳ Pròxima tanda (`~13:15 h`, 12 imatges):** `B1_A7`–`B1_A12` (6 restants de Bloc 1) + `B2_R1`–`B2_R6` (6 primeres de Bloc 2), mateix escut cibernètic blau/cian net sense ales ni corones.
-  - **⏳ Següent tanda (10–11 imatges):** `B2_R7` (1) + `B3_P1`–`B3_P4` (4) + Blocs Superats (`B1_OK`–`B5_OK`, 5) / Blocs PRO (`B1_PRO`–`B5_PRO`, 5).
-  - **⏳ Especials (aparcades de moment):** `ESP_07`–`ESP_13` (7) + simplificació d'`ESP_01`–`ESP_06` amb estil net homogeni (sense ales ni escalada de nivells).
+- [ ] **`6.2` Homogeneïtzació completa al 100% de les 80 insígnies en estil 3D fosc-neó (`54/80` en 3D • `26` en SVG fosc-neó provisional • `0` escuts retro pixelats! • `33` imatges 3D pendents incloent simplificació d'`ESP_01`–`06` i `MEC_04`):**
+  - **✅ Ja en 3D definitiu (47 + 7 a simplificar = 54):** 12/12 Nivells (`N1`–`N12`), 3/3 Podi Kahoot (`KHT_01`–`KHT_03`), 8/8 Negatives (`EN_01`–`EN_08`), Trofeu Platí (`TROFEU_PLATI`), **5/5 Mecanografia** (`MEC_01`–`MEC_05`, amb `MEC_04` *Precisió Quirúrgica* anotada per a simplificar com l'hexàgon net de `MEC_05`), **19 Activitats en escut blau/cian net** (**14/14 Bloc 1 al 100%**: `B1_R0`, `B1_A1`–`B1_A12`, `B1_FINAL`; `B2_R1`–`B2_R2`; `B4_P1`, `B4_P2`, `B5_P1`) i 6 Especials (`ESP_01`–`ESP_06`, previstes per a regenerar simplificades sense ales ni jerarquia).
+  - **✅ Substitució provisional completada (`0` escuts retro pixelats):** Generats **19 SVG vectorials fosc-neó** (`B2_R3`–`B2_R7`, `B3_P1`–`B3_P4` en escut blau/cian; `B1_OK`–`B5_OK` en **medalló rodó** verd esmeralda; `B1_PRO`–`B5_PRO` en **medalló rodó** or reial amb anell tecnològic i estrella) que se sumen als 7 SVG d'`ESP_07`–`ESP_13`. Retirats els 19 fitxers retro antics.
+  - **🗓️ Calendari estimat de generació 3D (reinici de quota setmanal: dimarts `8 des. 2026 · 14:05 h`, 33 imatges totals en 4 tandes cada ~5 h):**
+    - [ ] **Tanda 3B — Dimarts 8 des. · `14:10 h` (9 imatges):** `B2_R3`–`B2_R7` (5) + `B3_P1`–`B3_P4` (4) → tanca el **100% de les 28 Activitats Curriculars en 3D** (`63/80`).
+    - [ ] **Tanda 4 — Dimarts 8 des. · `~19:15 h` (10 imatges):** `B1_OK`–`B5_OK` (5 **medallons rodons** verd esmeralda) + `B1_PRO`–`B5_PRO` (5 **medallons rodons** or reial sense llorer) → tanca el **100% de Blocs i PRO en 3D** (`73/80`).
+    - [ ] **Tanda 5A — Dimecres 9 des. · matí *(o dim. 8 `~00:20 h`)* (7 imatges):** `ESP_07`–`ESP_13` en nou estil morat net (sense ales ni escalada) → **80/80 en 3D**!
+    - [ ] **Tanda 5B — Dimecres 9 des. · vesprada *(+5 h)* (7 imatges):** Regeneració simplificada d'`ESP_01`–`ESP_06` (6, mateix estil morat net sense ales ni jerarquia) + **`MEC_04` (*Precisió Quirúrgica*)** simplificada en hexàgon net ambre/taronja (mateix marc que `MEC_05`, diana neta sobre tecla, sense punxes ni sobrecàrrega) → **80/80 100% homogeneïtzades**!
 - [ ] **`3.5` Segona barra de progrés d'Activitats Opcionals (Alumnat i Panell Docent):** Afegir una barra inferior específica per a reflectir activitats opcionals (els 5 blocs del Gimnàs de Mecanografia + altres tasques opcionals del curs), diferenciant les no-fetes amb un color propi distint del blau de les curriculars (i sense penalitzar en roig).
 - [ ] **`1.5` Reinici net de l'historial de GitHub (1 únic commit `v1.0`):** Una vegada completades les 80/80 insígnies 3D, reiniciar la branca `main` amb 1 sol commit net (sense fitxers interns ni commits antics amb dades d'alumnat) per començar des de la web 100% acabada.
 
@@ -132,14 +135,15 @@
   - **Escape Room Digital (`B1_FINAL` - 🏆 +50 XP):** 4 fases interactives depurades i control d'accés estricte per classe.
 - [ ] **6.1. Continguts del Bloc 2 (a partir del Repte 2: Maquinari / Hardware) i següents Blocs (3, 4 i 5) *(No prioritari de moment)*:**
   - Desenvolupar el Repte 2 (`B2_R2`) fins al Repte 7 (`B2_R7`) seguint l'estructura d'èxit del Repte 1, i posteriorment els reptes dels Blocs 3, 4 i 5.
-- [ ] **6.2. Disseny i redisseny gràfic d'insígnies (en curs — Tanda 1 completada + 24 SVG provisionals llestos!):**
-  - ~~**Tanda 1 (12 imatges — COMPLETADA ✅):** `N11 - Ciberguardià Digital` 3D definitiva (12/12 nivells complets!), **3 de Podi Kahoot** (medalles circulars amb llorer i `1`/`2`/`3`) i **8 Negatives / Convivència** (octògons d'alerta neó roig, *El Troll* blindat amb punxes; eliminats tots els SVG provisionals i fitxers antics).~~
-  - ~~**Fase Intermèdia SVG (24 imatges — COMPLETADA ✅):** Generats 24 SVG vectorials 512×512 en estil fosc-neó (`#0b1120`, sense text ni emojis) per a `MEC_01`–`MEC_05`, `TROFEU_PLATI`, `ESP_01`–`ESP_13`, `B1_R0`, `B1_FINAL`, `B4_P1`, `B4_P2` i `B5_P1`, sincronitzats a Supabase i a la Vitrina (`rounded-2xl`).~~
-  - **Tanda 2A (12 imatges 3D — finestra a partir de les `00:05 h`):** `MEC_01`–`MEC_05` (5) + `TROFEU_PLATI` (1) + `ESP_01`–`ESP_06` (6).
-  - **Tanda 2B (12 imatges 3D — +5 h):** `ESP_07`–`ESP_13` (7) + `B1_R0`, `B1_FINAL`, `B4_P1`, `B4_P2`, `B5_P1` (5).
-  - **Tanda 3A (12 imatges 3D — +5 h):** Homogeneïtzació de les 12 activitats del Bloc 1 (`B1_A1`–`B1_A12`, escut cibernètic blau/cian).
-  - **Tanda 3B (11 imatges 3D — +5 h):** Homogeneïtzació de les 7 activitats del Bloc 2 (`B2_R1`–`B2_R7`) i les 4 del Bloc 3 (`B3_P1`–`B3_P4`).
-  - **Tanda 3C (10 imatges 3D — +5 h):** Homogeneïtzació dels 5 Blocs Superats (`B1_OK`–`B5_OK`, verd esmeralda) i els 5 Blocs PRO (`B1_PRO`–`B5_PRO`, or reial). Total final: **80/80 insígnies 100% homogènies!**
+- [ ] **6.2. Disseny i redisseny gràfic d'insígnies (`54/80` en 3D • `26` en SVG fosc-neó provisional • `0` retro pixelats!):**
+  - ~~**Tanda 1 (12 imatges — COMPLETADA ✅):** `N11 - Ciberguardià Digital` 3D definitiva (12/12 nivells complets!), **3 de Podi Kahoot** i **8 Negatives / Convivència**.~~
+  - ~~**Tanda 2A (11 imatges — COMPLETADA ✅):** `TROFEU_PLATI`, `MEC_01`–`MEC_04` i `ESP_01`–`ESP_06` (a regenerar simplificades al final).~~
+  - ~~**Tanda 2B (12 imatges — COMPLETADA ✅):** `MEC_05` (5/5 Meca!), `B1_R0`, `B1_FINAL`, `B4_P1`, `B4_P2`, `B5_P1` i `B1_A1`–`B1_A6`.~~
+  - ~~**Tanda 3A parcial + 19 SVG provisionals (COMPLETADA ✅ — 02/12):** 8 imatges 3D (`B1_A7`–`B1_A12` tancant Bloc 1 al 100% + `B2_R1`–`B2_R2`) i substitució dels 19 escuts retro pixelats restants per SVG vectorials fosc-neó (`B2_R3`–`B2_R7`, `B3_P1`–`B3_P4`, `B1_OK`–`B5_OK`, `B1_PRO`–`B5_PRO`).~~
+  - **Tanda 3B — Dimarts 8 des. · `14:10 h` (9 imatges 3D):** `B2_R3`–`B2_R7` (5) + `B3_P1`–`B3_P4` (4) → 100% Activitats Curriculares (`63/80`).
+  - **Tanda 4 — Dimarts 8 des. · `~19:15 h` (10 imatges 3D):** `B1_OK`–`B5_OK` (5 verd esmeralda) + `B1_PRO`–`B5_PRO` (5 or reial) → 100% Blocs i PRO (`73/80`).
+  - **Tanda 5A — Dimecres 9 des. · matí (7 imatges 3D):** `ESP_07`–`ESP_13` en nou estil morat net sense ales → **80/80 en 3D**.
+  - **Tanda 5B — Dimecres 9 des. · vesprada (7 imatges 3D):** Regeneració simplificada d'`ESP_01`–`ESP_06` sense ales ni jerarquia de nivells + `MEC_04` (*Precisió Quirúrgica*) en hexàgon net ambre/taronja com `MEC_05` → **80/80 100% homogènies!**
 - [x] **6.3. Nou Gimnàs de Mecanografia (estil AgileFingers — 25 Lliçons en 5 Blocs de 5):**
   - 25 lliçons progressives × 3 fases obligatòries (75 exercicis de 120–260 caràcters), 500 XP exactes (15/25/30 XP), control de precisió/PPM mínims (88%→92%, 15→22 PPM), ordre seqüencial obligatori, teclat visual en directe i control docent de 5 blocs (`0 / 5 / 10 / 15 / 20 / 25`).
   - Afegides 6 noves insígnies i categoria pròpia **`⌨️ MECANOGRAFIA`** a Vitrina, filtres, Catàleg Docent i Supabase: `MEC_01` (Bronze Blocs 1–3), `MEC_02` (Plata Bloc 4), `MEC_03` (Mestre del Teclat Bloc 5 + `1 🪙`), `MEC_04` (Precisió Quirúrgica 100%, +50 XP), `MEC_05` (Dit de Llamp ≥40 PPM i ≥95%, +50 XP) i `ESP_13` (Ciberciutadà Exemplar, desactivada per defecte a Supabase).
