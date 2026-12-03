@@ -777,33 +777,43 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                             </span>
                         </div>
 
-                        <!-- Mockup del Nou Panell de Seguiment de Tasques (28 caselles) -->
-                        <div class="p-3.5 rounded-xl bg-slate-950/90 border border-emerald-500/50 shadow-md text-left">
-                            <div class="flex items-center justify-between gap-2 mb-2">
+                        <!-- Mockup del Panell Unificat de Seguiment (28 Oficials + Opcionals + Gimnàs) -->
+                        <div class="p-3.5 rounded-xl bg-slate-950/90 border border-emerald-500/50 shadow-md text-left space-y-2">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
                                 <div class="flex items-center gap-1.5 text-xs font-black text-emerald-300">
-                                    <span>📋</span> Nou: Panell de Tasques Curriculars (28 Caselles)
+                                    <span>📋</span> Panell de Tasques i Progrés (Oficials + Opcionals + Gimnàs)
                                 </div>
-                                <span class="text-xs font-bold text-amber-300">11/28 superades (39%)</span>
+                                <span class="text-xs font-bold text-amber-300">11/28 oficials (39%)</span>
                             </div>
-                            <div class="flex items-center gap-1 overflow-x-auto pb-1">
-                                <span class="w-6 h-6 rounded bg-[#5cb85c] text-white flex items-center justify-center font-black text-[10px] shadow" title="B1_R0: Tour Virtual - Superada">✓</span>
-                                <span class="w-6 h-6 rounded bg-[#5cb85c] text-white flex items-center justify-center font-black text-[10px] shadow" title="B1_A1: Mailer - Superada">✓</span>
-                                <span class="w-6 h-6 rounded bg-[#5cb85c] text-white flex items-center justify-center font-black text-[10px] shadow" title="B1_A2: Auler - Superada">✓</span>
-                                <span class="w-6 h-6 rounded bg-[#c9302c] text-white flex items-center justify-center font-black text-[10px] shadow" title="B1_A3: Perfilat - No superada (Tasca passada)">✗</span>
-                                <span class="w-6 h-6 rounded bg-[#5cb85c] text-white flex items-center justify-center font-black text-[10px] shadow" title="B1_A4: OneDriver - Superada">✓</span>
-                                <span class="w-6 h-6 rounded bg-[#5cb85c] text-white flex items-center justify-center font-black text-[10px] shadow" title="B1_A5: Horari Digital - Superada">✓</span>
-                                <span class="w-6 h-6 rounded bg-[#c9302c] text-white flex items-center justify-center font-black text-[10px] shadow" title="B1_A6: Connectat - No superada (Tasca passada)">✗</span>
-                                <span class="w-6 h-6 rounded bg-[#004b87] text-blue-300/40 flex items-center justify-center text-[10px]" title="B1_A7: Avatar Creat - Pendent"></span>
-                                <span class="w-6 h-6 rounded bg-[#5cb85c] text-white flex items-center justify-center font-black text-[10px] shadow" title="B1_A8: Investigador - Superada">✓</span>
-                                <span class="w-6 h-6 rounded bg-[#5cb85c] text-white flex items-center justify-center font-black text-[10px] shadow" title="B1_A9: Cibersegur - Superada">✓</span>
-                                <span class="w-6 h-6 rounded bg-[#004b87] text-blue-300/40 flex items-center justify-center text-[10px]" title="B1_A10: Netiquetat - Pendent"></span>
-                                <span class="w-6 h-6 rounded bg-[#004b87] text-blue-300/40 flex items-center justify-center text-[10px]" title="B1_A11: Influencer - Pendent"></span>
-                                <span class="w-6 h-6 rounded bg-[#5cb85c] text-white flex items-center justify-center font-black text-[10px] shadow" title="B1_A12: Test Superat - Superada">✓</span>
-                                <span class="w-6 h-6 rounded bg-[#004b87] text-blue-300/40 flex items-center justify-center text-[10px]" title="B1_FINAL: Escape Room - Pendent"></span>
-                                <span class="text-xs font-bold text-slate-400 pl-1">...fins a 28!</span>
+                            <!-- Fila 1: Oficials -->
+                            <div class="flex items-center gap-1 overflow-x-auto pb-0.5">
+                                <span class="w-6 h-6 rounded bg-[#5cb85c] text-white flex items-center justify-center font-black text-[10px] shadow shrink-0" title="B1_R0: Tour Virtual - Superada">✓</span>
+                                <span class="w-6 h-6 rounded bg-[#5cb85c] text-white flex items-center justify-center font-black text-[10px] shadow shrink-0" title="B1_A1: Mailer - Superada">✓</span>
+                                <span class="w-6 h-6 rounded bg-[#5cb85c] text-white flex items-center justify-center font-black text-[10px] shadow shrink-0" title="B1_A2: Auler - Superada">✓</span>
+                                <span class="w-6 h-6 rounded bg-[#c9302c] text-white flex items-center justify-center font-black text-[10px] shadow shrink-0" title="B1_A3: Perfilat - No superada (Tasca passada)">✗</span>
+                                <span class="w-6 h-6 rounded bg-[#5cb85c] text-white flex items-center justify-center font-black text-[10px] shadow shrink-0" title="B1_A4: OneDriver - Superada">✓</span>
+                                <span class="w-6 h-6 rounded bg-[#5cb85c] text-white flex items-center justify-center font-black text-[10px] shadow shrink-0" title="B1_A5: Horari Digital - Superada">✓</span>
+                                <span class="w-6 h-6 rounded bg-[#c9302c] text-white flex items-center justify-center font-black text-[10px] shadow shrink-0" title="B1_A6: Connectat - No superada (Tasca passada)">✗</span>
+                                <span class="w-6 h-6 rounded bg-[#004b87] text-blue-200/70 flex items-center justify-center text-[9px] shrink-0" title="B1_A7: Avatar Creat - Pendent">⏳</span>
+                                <span class="w-6 h-6 rounded bg-[#5cb85c] text-white flex items-center justify-center font-black text-[10px] shadow shrink-0" title="B1_A8: Investigador - Superada">✓</span>
+                                <span class="w-6 h-6 rounded bg-[#5cb85c] text-white flex items-center justify-center font-black text-[10px] shadow shrink-0" title="B1_A9: Cibersegur - Superada">✓</span>
+                                <span class="w-6 h-6 rounded bg-[#004b87] text-blue-200/70 flex items-center justify-center text-[9px] shrink-0" title="B1_A10: Netiquetat - Pendent">⏳</span>
+                                <span class="w-6 h-6 rounded bg-[#004b87] text-blue-200/70 flex items-center justify-center text-[9px] shrink-0" title="B1_A11: Influencer - Pendent">⏳</span>
+                                <span class="w-6 h-6 rounded bg-[#5cb85c] text-white flex items-center justify-center font-black text-[10px] shadow shrink-0" title="B1_A12: Test Superat - Superada">✓</span>
+                                <span class="w-6 h-6 rounded bg-[#004b87] text-blue-200/70 flex items-center justify-center text-[9px] shrink-0" title="B1_FINAL: Escape Room - Pendent">⏳</span>
+                                <span class="text-[11px] font-bold text-slate-400 pl-1 whitespace-nowrap">...fins a 28!</span>
                             </div>
-                            <p class="text-[10px] text-slate-400 mt-1">
-                                🟩 Verd amb ✓ = Superada (≥ 5) • 🟥 Roig amb ✗ = No superada (tasca passada a Aules) • 🟦 Blau = Pendent futura • Passa el ratolí per veure el nom de cada tasca!
+                            <!-- Fila 2: Opcionals + Barres de progrés del Gimnàs -->
+                            <div class="flex items-center gap-1.5 pt-1.5 border-t border-slate-800/80 overflow-x-auto">
+                                <span class="h-6 px-2 rounded bg-slate-600 border border-slate-400/70 text-slate-100 text-[10px] font-black flex items-center justify-center shrink-0" title="Opcional tancada / fora de termini (sense creu)">🔒 Joc B1</span>
+                                <span class="w-px h-5 bg-slate-700 shrink-0"></span>
+                                <span class="relative overflow-hidden flex-1 min-w-[66px] h-6 px-2 rounded bg-slate-800 border border-orange-500/80 text-orange-100 text-[10px] font-black flex items-center justify-center"><span class="absolute inset-y-0 left-0 bg-[#f97316]" style="width:60%"></span><span class="relative z-10 drop-shadow">Meca B1</span></span>
+                                <span class="flex-1 min-w-[66px] h-6 px-2 rounded bg-slate-800 border border-orange-500/80 text-orange-200 text-[10px] font-black flex items-center justify-center">Meca B2</span>
+                                <span class="flex-1 min-w-[66px] h-6 px-2 rounded bg-slate-900 border border-slate-700 text-slate-400 text-[10px] font-black flex items-center justify-center">⏳ Meca B3</span>
+                                <span class="text-[9px] font-black text-right leading-tight pl-1 shrink-0"><span class="text-slate-300 block">0/1 opt.</span><span class="text-orange-300 block">0/5 gym</span></span>
+                            </div>
+                            <p class="text-[10px] text-slate-400">
+                                🟩 Verd (✓) Superada • 🟥 Roig (✗) Oficial no superada • 🟦 Blau (⏳) Pendent • ⬜ Gris (🔒) Opcional tancada • 🟧 Barra taronja Progrés del Gimnàs!
                             </p>
                         </div>
 
@@ -978,12 +988,12 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3 text-left">
-                        <!-- Estat actual del Gimnàs -->
-                        <div class="p-3 rounded-xl bg-amber-950/50 border border-amber-500/60 text-amber-200 text-xs flex items-start gap-2.5">
-                            <span class="text-lg shrink-0">🔒</span>
+                        <!-- Obertura progressiva del Gimnàs -->
+                        <div class="p-3 rounded-xl bg-orange-950/45 border border-orange-500/60 text-orange-100 text-xs flex items-start gap-2.5">
+                            <span class="text-lg shrink-0">🔓</span>
                             <div>
-                                <strong class="text-white block mb-0.5 uppercase tracking-wide text-[11px]">TANCAT DE MOMENT</strong>
-                                El professor obri els 5 blocs (de 5 en 5) al llarg del curs des del panell docent.
+                                <strong class="text-white block mb-0.5 uppercase tracking-wide text-[11px]">OBERTURA PROGRESSIVA (5 BLOCS)</strong>
+                                El professorat obri els 5 blocs (de 5 en 5 lliçons) al llarg del curs i pots vore el teu progrés taronja al Tauler.
                             </div>
                         </div>
 
@@ -1004,11 +1014,11 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                                 ⌨️ 5 Blocs Progressius (25 Lliçons × 3 fases)
                             </span>
                             <span class="text-[10px] font-bold text-amber-300 bg-amber-950/60 border border-amber-700/50 px-2 py-0.5 rounded-lg">
-                                🏆 Inclou Classificació pròpia + 5 Insígnies
+                                🥇 +1 🪙 al 1r de classe en Precisió / Dit de Llamp (Blocs 4–5)
                             </span>
                         </div>
                         <div class="flex flex-wrap gap-1.5 mb-3">
-                            <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-400 border border-slate-800 text-[11px] font-bold">🔒 B1: Fila Guia (1–5)</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-orange-200 border border-orange-500/80 text-[11px] font-bold">⌨️ B1: Fila Guia (1–5)</span>
                             <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-400 border border-slate-800 text-[11px] font-bold">🔒 B2: Superior (6–10)</span>
                             <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-400 border border-slate-800 text-[11px] font-bold">🔒 B3: Inferior (11–15)</span>
                             <span class="px-2.5 py-1 rounded-lg bg-slate-950 text-slate-400 border border-slate-800 text-[11px] font-bold">🔒 B4: Accents/Núm. (16–20)</span>
@@ -1060,7 +1070,7 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                     <div class="p-3 rounded-xl bg-emerald-950/50 border border-emerald-500/60 text-emerald-200 text-xs mb-3 flex items-start gap-2.5 text-left">
                         <span class="text-lg shrink-0">🛍️</span>
                         <div>
-                            <strong class="text-white block mb-0.5 uppercase tracking-wide text-[11px]">TENDA EN MARXA I OPERATIVA (17 PRIVILEGIS)</strong>
+                            <strong class="text-white block mb-0.5 uppercase tracking-wide text-[11px]">TENDA EN MARXA I OPERATIVA (19 PRIVILEGIS)</strong>
                             En bescanviar CiberCoins el professor rep l'avís al moment; el Pack d'Avatars i el Títol VIP s'activen a l'instant!
                         </div>
                     </div>
@@ -1074,7 +1084,7 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                         <!-- Botiga de Privilegis Mockup -->
                         <div>
                             <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 block mb-1.5">
-                                🛍️ Exemples del Catàleg Real (1 a 3 CiberCoins):
+                                🛍️ Exemples del Catàleg Real (1 a 5 CiberCoins):
                             </span>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                 <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-2">
@@ -1103,7 +1113,7 @@ function renderTourVirtual(main, currentBloc, currentRepte) {
                                         <span class="text-base">📈</span>
                                         <span class="text-xs font-bold text-white truncate">+1 punt en una pràctica</span>
                                     </div>
-                                    <span class="px-2 py-0.5 rounded-lg bg-amber-950 text-amber-300 font-black text-xs border border-amber-600 shrink-0">🪙 3</span>
+                                    <span class="px-2 py-0.5 rounded-lg bg-amber-950 text-amber-300 font-black text-xs border border-amber-600 shrink-0">🪙 2</span>
                                 </div>
                             </div>
                         </div>

@@ -729,13 +729,31 @@ export class SupabaseManager {
             const { data, error } = await this.client
                 .from('beneficis_cataleg')
                 .select('*')
-                .eq('actiu', true)
                 .order('ordre', { ascending: true });
             if (!error && Array.isArray(data)) return data;
         } catch(e) {
             console.warn('Error llegint catàleg de beneficis', e);
         }
         return null;
+    }
+
+    async updateBeneficiActiu(beneficiId, actiu) {
+        if (!this.isCloudActive || !this.client || this.authRole !== 'teacher' || !this.authToken) return false;
+        try {
+            const { data, error } = await this.client.rpc('rpc_admin_update_benefici_actiu', {
+                p_token: this.authToken,
+                p_benefici_id: beneficiId,
+                p_actiu: !!actiu
+            });
+            if (error) {
+                console.warn('Error actualitzant benefici actiu a Supabase (revisa rpc_admin_update_benefici_actiu):', error);
+                return false;
+            }
+            return !!data;
+        } catch(e) {
+            console.warn('Error actualitzant estat de benefici a Supabase', e);
+            return false;
+        }
     }
 
     async getBeneficisAdquirits(alumneId = null) {

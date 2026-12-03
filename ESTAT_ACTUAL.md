@@ -3,15 +3,22 @@
 **Projecte:** Plataforma Web Educativa - *Taller de Relacions Digitals Responsables (1r ESO)*  
 **Centre:** IES Benigasló (Curs 2026-2027)  
 **Professors:** Jordi Daròs i Alfonso  
-**Data d'actualització:** 3 de desembre de 2026 (18:08)
+**Data d'actualització:** 3 de desembre de 2026 (22:50)
 
 ---
 
 ## 📌 Estat Actual de la Plataforma
 
-0. **Actualitzacions recents (3 de desembre de 2026 — Sessió de vesprada):**
-   - **Segona Barra de Progrés d'Activitats Opcionals (`3.5` — `gamificacio.js`, `state.js`, `dashboard.js`, `admin.js`):**
-     - Afegida tant al Tauler de l'alumne com a la Matriu docent (`📋 Tasques`) amb **`B1 - Joc de Programació`** (vinculada automàticament a la insígnia `ESP_07` *Superador* i marcada per defecte com a **passada/tancada en gris `⊘`**, sense penalitzar mai en roig, configurable a `⚙️ Tasques Passades`) + els **5 Blocs del Gimnàs de Mecanografia** (`Meca B1`–`Meca B5`: verd `✓` en 5/5, àmbar `X/5` en progrés, morat disponible — color diferenciat del blau curricular — i accés directe al Gimnàs en clicar).
+0. **Actualitzacions recents (3 de desembre de 2026 — Sessió de vesprada/nit):**
+   - **Tenda ampliada a 19 privilegis + Gestió Actiu/Amagat dins de `🛍️ Compres` (`admin.js`, `state.js`, `tenda.js`, `supabaseClient.js`, `supabase_security_migration.sql`):**
+     - Afegit el panell desplegable **`⚙️ Catàleg Tenda (X/19 actius)`** dins de `🛍️ Compres` (filtres `Tots / Actius / Amagats` + `👁️ Actiu` / `🙈 Amagat` sincronitzat a Supabase via `rpc_admin_update_benefici_actiu`).
+     - Actualitzat el catàleg a **19 privilegis (`1 a 5 🪙`)** i sincronitzat a Supabase: `BEN_EXPOSICIO` sense referència al Bloc 4, `BEN_TECNIC` atorgant automàticament `ESP_02` (*Mentor Digital*, +50 XP), `BEN_COMODI` a `1 🪙`, `BEN_PUNT_EXTRA` a `2 🪙`, `BEN_KAHOOT` amb tema triat pel professor, `BEN_JOCS` i `BEN_JOCS_CLASSE` a `15 min` de *joc lliure*, i dos nous: **`BEN_INSIGNIA_ESPECIAL` (`3 🪙`)** i **`BEN_INSIGNIA_KAHOOT_OR` (`5 🪙`, atorgament automàtic de `KHT_01` +100 XP sense duplicats)**.
+   - **Vitrina amb Progrés cap al Trofeu Platí (`vitrina.js`):**
+     - Nova barra principal destacada **`💎 Progrés Trofeu Platí`** (`X / 68` actius, excloent Plata/Bronze Kahoot i el propi Platí) + barra secundària discreta **`🎖️ Total col·lecció`** (`Y / 71`).
+   - **Panell Unificat de Tasques i Progrés + Icones + Colors Refinats (`3.5` — `dashboard.js`, `admin.js`) i Tour Virtual (`B1_R0`) al dia:**
+     - **Vista d'Alumne unificada (`dashboard.js`):** Les 28 tasques curriculars i la barra d'Opcionals + Gimnàs ara van **una just baix de l'altra** dins del mateix contenidor, amb **capçalera unificada**, **un únic quadre de detall interactiu** i **una sola llegenda compartida** idèntica a la del panell docent.
+     - **Colors, icones i barres de progrés homogenis (`dashboard.js` i `admin.js`):** Curriculars i blocs de Meca pendents d'obrir amb **`⏳`**; activitat opcional passada/tancada en **gris neutre sòlid (`slate-600`) amb `🔒`** (sense creu); els 5 blocs del **Gimnàs de Mecanografia** com a **barres de progrés** (pista fosca neta `slate-800` amb vora taronja + farciment **taronja viu `#f97316`**, verd `✓` al `5/5`); i comptadors finals **separats** (`0/1 opt.` i `0/5 gym`).
+     - **Tour Virtual (`B1_R0` — `continguts.js`, `repteEngine.js`) actualitzat per al curs que ve:** Actualitzades Estació 2 (panell unificat amb `⏳` / `🔒` i barres taronges), Estació 5 (obertura progressiva del Gimnàs + `MEC_04`/`MEC_05` Blocs 4–5 + `🥇 +1 🪙` al 1r de classe) i Estació 6 (Tenda amb 19 privilegis d'1 a 5 🪙). Compilat `js/bundle.js` i actualitzat `index.html?v=20261203_2250`.
    - **Correcció definitiva del teclat del Gimnàs de Mecanografia (`mecanografia.js`):**
      - Implementada captura híbrida robusta amb escolta global `keydown` (ja no es perd el focus en clicar el teclat visual o fora de la caixa) + input auxiliar fora de flux amb protecció `isComposing` / `compositionend` per a accents i equips LliureX/IBus.
      - Afegida detecció en temps real de **`⚠️ Bloq Mayús` (Caps Lock)**, flaix roig visual al cursor i missatge instantani de la tecla polsada vs esperada quan s'equivoca (incloent avís específic de majúscules/minúscules), i corregit l'indicador del rànquing (`Lliçó X / 25`).

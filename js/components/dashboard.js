@@ -212,69 +212,164 @@ export function renderDashboard() {
 
     // Càlcul del seguiment de les Activitats Opcionals (Joc de Programació B1 + 5 Blocs de Mecanografia)
     const optProg = state.getStudentOptionalTasksProgress(student);
+    const optNormalItems = optProg.items.filter(o => o.tipus === 'insignia');
+    const optGymItems = optProg.items.filter(o => o.tipus === 'mecanografia');
+    const optNormalDone = optNormalItems.filter(o => o.status === 'done').length;
+    const optGymDone = optGymItems.filter(o => o.status === 'done').length;
 
-    const optionalBarHtml = `
-            <!-- Segona barra: Activitats Opcionals (sense penalització en roig) -->
-            <div class="mt-5 pt-5 border-t border-slate-800/90">
-                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-3">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-xl bg-violet-500/20 border border-violet-500/40 flex items-center justify-center text-base flex-shrink-0">
-                            ⭐
-                        </div>
-                        <div>
-                            <div class="flex items-center gap-2 flex-wrap">
-                                <h4 class="text-sm sm:text-base font-black text-white">
-                                    Activitats Opcionals
-                                </h4>
-                                <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-violet-950/80 text-violet-300 border border-violet-500/50">
-                                    XP Extra • Sense penalització
-                                </span>
-                            </div>
-                            <p class="text-[11px] text-slate-400">
-                                Activitats voluntàries per guanyar punts i insígnies extra. No resten ni apareixen en roig si no es fan.
-                            </p>
-                        </div>
+    const tasksPanelHtml = `
+        <div class="mb-8 p-5 sm:p-6 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-xl relative overflow-hidden">
+            <!-- Capçalera Unificada del Panell -->
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-xl flex-shrink-0 shadow-inner">
+                        📋
                     </div>
-                    <div class="flex items-center gap-2.5">
-                        <span class="text-xs text-slate-300 font-bold">
-                            <strong class="text-emerald-400 font-black">${optProg.doneCount}</strong> / ${optProg.totalCount} completades
-                        </span>
-                        <span class="px-2.5 py-0.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-black ${optProg.pct >= 80 ? 'text-emerald-400' : (optProg.pct > 0 ? 'text-violet-300' : 'text-slate-400')}">
-                            ${optProg.pct}%
-                        </span>
+                    <div>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <h3 class="text-base sm:text-lg font-black text-white">
+                                Seguiment de Tasques i Progrés
+                            </h3>
+                            <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-blue-900/60 text-blue-300 border border-blue-600/50">
+                                ${totalTasksCount} Oficials
+                            </span>
+                            <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-slate-700/80 text-slate-200 border border-slate-500/70">
+                                ${optNormalItems.length} Opcional
+                            </span>
+                            <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-slate-800 text-orange-300 border border-orange-500/70">
+                                ⌨️ ${optGymItems.length} Gimnàs
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-0.5">
+                            Passa el ratolí per qualsevol casella (oficial, opcional o gimnàs) per a veure'n el detall. Clica un bloc de Mecanografia per entrenar.
+                        </p>
                     </div>
                 </div>
 
-                <!-- Barra de caselles opcionals -->
-                <div class="flex items-center gap-3 bg-slate-950/80 p-3 rounded-2xl border border-violet-900/40 shadow-inner overflow-x-auto scrollbar-thin">
-                    <div class="flex items-center gap-1.5 flex-1 min-w-[540px]">
-                        ${optProg.items.map((opt, idx) => {
+                <div class="flex items-center gap-2.5 flex-wrap">
+                    <span class="text-xs text-slate-300 font-bold">
+                        <strong class="text-emerald-400 font-black">${completedTasksCount}</strong>/${totalTasksCount} oficials
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-black ${pctTasks >= 80 ? 'text-emerald-400' : (pctTasks >= 50 ? 'text-amber-400' : 'text-blue-400')}">
+                        ${pctTasks}%
+                    </span>
+                </div>
+            </div>
+
+            <!-- Contenidor Únic de Barres (Oficials dalt + Opcionals i Gimnàs just baix) -->
+            <div class="bg-slate-950/80 p-3.5 rounded-2xl border border-slate-800/80 shadow-inner overflow-x-auto scrollbar-thin space-y-2.5">
+                <!-- Fila 1: 28 Tasques Curriculars -->
+                <div class="flex items-center gap-3 min-w-[580px]">
+                    <div class="flex items-center gap-1 sm:gap-1.5 flex-1">
+                        ${tasksProgress.map((t, idx) => {
                             let cellClass = '';
-                            let cellLabel = '';
+                            let cellIcon = '';
+                            let titleStatus = '';
+                            if (t.status === 'done') {
+                                cellClass = 'bg-[#5cb85c] hover:bg-[#4cae4c] text-white border border-emerald-400/80 shadow-sm';
+                                cellIcon = '✓';
+                                titleStatus = '✓ Superada';
+                            } else if (t.status === 'failed') {
+                                cellClass = 'bg-[#c9302c] hover:bg-[#d9534f] text-white border border-rose-500/80 shadow-sm';
+                                cellIcon = '✗';
+                                titleStatus = '✗ No superada (Tasca passada a Aules)';
+                            } else {
+                                cellClass = 'bg-[#004b87] hover:bg-[#003b6b] text-blue-200/70 border border-blue-900/60';
+                                cellIcon = '<span class="text-[9px] sm:text-[10px] leading-none opacity-80">⏳</span>';
+                                titleStatus = '⏳ Pendent (Tasca futura encara no oberta)';
+                            }
+                            return `
+                                <div 
+                                    data-task-idx="${idx}"
+                                    data-task-id="${t.id}"
+                                    data-task-nom="${t.nom}"
+                                    data-task-bloc="${t.bloc}"
+                                    data-task-xp="${t.xp}"
+                                    data-task-done="${t.isDone ? '1' : '0'}"
+                                    data-task-status="${t.status}"
+                                    title="${t.nom} (${t.bloc} • ${t.xp} XP) - ${titleStatus}"
+                                    class="task-cell flex-1 h-8 sm:h-9 rounded-md flex items-center justify-center text-xs font-black cursor-pointer transition-all duration-200 hover:scale-110 hover:z-10 ${cellClass}"
+                                >
+                                    ${cellIcon}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                    <div class="w-24 text-right shrink-0 pl-2 border-l border-slate-800">
+                        <span class="text-sm sm:text-base font-black text-white font-mono leading-none block">${pctTasks}%</span>
+                        <span class="text-[10px] font-bold text-slate-400">${completedTasksCount}/${totalTasksCount} of.</span>
+                    </div>
+                </div>
+
+                <!-- Fila 2: Opcionals + Gimnàs de Mecanografia (mateix estil i colors que el Panell Docent) -->
+                <div class="flex items-center gap-3 min-w-[580px] pt-2 border-t border-slate-800/75">
+                    <div class="flex items-center gap-1.5 flex-1">
+                        ${optProg.items.map((opt, idx) => {
+                            const separator = idx === optNormalItems.length ? '<span class="w-px h-6 bg-slate-700/80 mx-0.5 shrink-0"></span>' : '';
+
+                            if (opt.tipus === 'mecanografia') {
+                                const pctMeca = opt.totalLessons > 0 ? Math.round((opt.doneLessons / opt.totalLessons) * 100) : 0;
+                                if (opt.status === 'done') {
+                                    const statusLabel = '✓ Completat (5/5 lliçons)';
+                                    return `${separator}
+                                        <div
+                                            data-opt-id="${opt.id}"
+                                            data-opt-tipus="${opt.tipus}"
+                                            data-opt-nom="${opt.nom}"
+                                            data-opt-bloc="${opt.bloc}"
+                                            data-opt-xp="${opt.xp}"
+                                            data-opt-status="${opt.status}"
+                                            data-opt-status-label="${statusLabel}"
+                                            title="${opt.nom} (${opt.bloc} • +${opt.xp} XP) — ${statusLabel}"
+                                            class="opt-task-cell flex-1 h-7 sm:h-8 px-2 rounded-md flex items-center justify-center text-[11px] font-black whitespace-nowrap cursor-pointer transition-all duration-200 hover:scale-[1.03] hover:z-10 bg-[#5cb85c] hover:bg-[#4cae4c] text-white border border-emerald-400/80 shadow-sm"
+                                        >
+                                            ✓ ${opt.short}
+                                        </div>
+                                    `;
+                                }
+                                const isLocked = opt.status === 'locked';
+                                const baseCls = isLocked
+                                    ? 'bg-slate-900/90 hover:bg-slate-800/90 text-slate-400 border border-slate-700/80'
+                                    : 'bg-slate-800/95 hover:bg-slate-700/95 text-orange-100 border border-orange-500/80 shadow-sm';
+                                const statusLabel = isLocked
+                                    ? `⏳ Bloc pendent d'obrir pel professorat (${opt.doneLessons}/${opt.totalLessons} lliçons)`
+                                    : (opt.doneLessons > 0 ? `⌨️ En progrés (${opt.doneLessons}/${opt.totalLessons} lliçons • ${pctMeca}%)` : `⌨️ Disponible al Gimnàs (0/${opt.totalLessons} lliçons)`);
+                                const labelTxt = isLocked ? `⏳ ${opt.short}` : opt.short;
+                                return `${separator}
+                                    <div
+                                        data-opt-id="${opt.id}"
+                                        data-opt-tipus="${opt.tipus}"
+                                        data-opt-nom="${opt.nom}"
+                                        data-opt-bloc="${opt.bloc}"
+                                        data-opt-xp="${opt.xp}"
+                                        data-opt-status="${opt.status}"
+                                        data-opt-status-label="${statusLabel}"
+                                        title="${opt.nom} (${opt.bloc} • +${opt.xp} XP) — ${statusLabel}"
+                                        class="opt-task-cell relative overflow-hidden flex-1 h-7 sm:h-8 px-2 rounded-md flex items-center justify-center text-[11px] font-black whitespace-nowrap cursor-pointer transition-all duration-200 hover:scale-[1.03] hover:z-10 ${baseCls}"
+                                    >
+                                        ${pctMeca > 0 ? `<div class="absolute inset-y-0 left-0 bg-[#f97316] transition-all" style="width:${pctMeca}%"></div>` : ''}
+                                        <span class="relative z-10 drop-shadow-[0_1px_1px_rgba(0,0,0,0.75)]">${labelTxt}</span>
+                                    </div>
+                                `;
+                            }
+
+                            // Activitat opcional (insígnia)
+                            let cellClass = '';
+                            let cellLabel = opt.short;
                             let statusLabel = '';
                             if (opt.status === 'done') {
                                 cellClass = 'bg-[#5cb85c] hover:bg-[#4cae4c] text-white border border-emerald-400/80 shadow-sm';
                                 cellLabel = `✓ ${opt.short}`;
-                                statusLabel = opt.tipus === 'mecanografia' ? '✓ Completat (5/5 lliçons)' : '✓ Superada (Insígnia Superador)';
-                            } else if (opt.status === 'in_progress') {
-                                cellClass = 'bg-amber-600/90 hover:bg-amber-500 text-slate-950 border border-amber-400 shadow-sm';
-                                cellLabel = `${opt.short} · ${opt.doneLessons}/${opt.totalLessons}`;
-                                statusLabel = `⏳ En progrés (${opt.doneLessons}/${opt.totalLessons} lliçons)`;
+                                statusLabel = '✓ Superada (Insígnia Superador)';
                             } else if (opt.status === 'closed') {
-                                cellClass = 'bg-slate-800/85 hover:bg-slate-800 text-slate-400 border border-dashed border-slate-600/80';
-                                cellLabel = `⊘ ${opt.short}`;
-                                statusLabel = '⊘ Opcional passada (ja no disponible — sense penalització)';
-                            } else if (opt.status === 'available') {
-                                cellClass = 'bg-violet-700/85 hover:bg-violet-600 text-violet-100 border border-violet-400/70 shadow-sm';
-                                cellLabel = `${opt.tipus === 'mecanografia' ? '⌨️ ' : '★ '}${opt.short}`;
-                                statusLabel = opt.tipus === 'mecanografia' ? '★ Disponible al Gimnàs (0/5 lliçons)' : '★ Opcional disponible';
-                            } else {
-                                cellClass = 'bg-violet-950/60 hover:bg-violet-950/90 text-violet-300/65 border border-violet-800/60';
+                                cellClass = 'bg-slate-600 hover:bg-slate-500 text-slate-100 border border-slate-400/70 shadow-sm';
                                 cellLabel = `🔒 ${opt.short}`;
-                                statusLabel = '🔒 Bloc opcional pendent d\'obrir pel professorat';
+                                statusLabel = '🔒 Opcional tancada / fora de termini (sense penalització)';
+                            } else {
+                                cellClass = 'bg-violet-700/80 hover:bg-violet-600 text-violet-100 border border-violet-400/60 shadow-sm';
+                                cellLabel = opt.short;
+                                statusLabel = '★ Opcional disponible';
                             }
-
-                            const separator = idx === 1 ? '<span class="w-px h-7 bg-slate-800 mx-0.5 shrink-0"></span>' : '';
                             return `${separator}
                                 <div
                                     data-opt-id="${opt.id}"
@@ -284,140 +379,50 @@ export function renderDashboard() {
                                     data-opt-xp="${opt.xp}"
                                     data-opt-status="${opt.status}"
                                     data-opt-status-label="${statusLabel}"
-                                    data-opt-desc="${(opt.descripcio || '').replace(/"/g, '&quot;')}"
                                     title="${opt.nom} (${opt.bloc} • +${opt.xp} XP) — ${statusLabel}"
-                                    class="opt-task-cell flex-1 h-9 px-2 rounded-lg flex items-center justify-center text-[11px] font-black whitespace-nowrap cursor-pointer transition-all duration-200 hover:scale-[1.04] hover:z-10 ${cellClass}"
+                                    class="opt-task-cell flex-1 h-7 sm:h-8 px-2 rounded-md flex items-center justify-center text-[11px] font-black whitespace-nowrap cursor-pointer transition-all duration-200 hover:scale-[1.03] hover:z-10 ${cellClass}"
                                 >
                                     ${cellLabel}
                                 </div>
                             `;
                         }).join('')}
                     </div>
-                </div>
-
-                <!-- Detall interactiu i llegenda d'opcionals -->
-                <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-2 min-w-0">
-                        <span class="text-violet-400 font-bold shrink-0">⭐ Opcional:</span>
-                        <span id="opt-task-detail-title" class="font-semibold text-slate-300 truncate">Passa el ratolí per una activitat opcional per veure detalls (clica Mecanografia per entrenar)</span>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-3 text-[11px] shrink-0">
-                        <span class="flex items-center gap-1 text-emerald-400 font-semibold">
-                            <span class="w-3 h-3 rounded bg-[#5cb85c] inline-block border border-emerald-400"></span> Feta (${optProg.doneCount})
-                        </span>
-                        ${optProg.inProgressCount > 0 ? `
-                            <span class="flex items-center gap-1 text-amber-300 font-semibold">
-                                <span class="w-3 h-3 rounded bg-amber-500 inline-block border border-amber-300"></span> En progrés (${optProg.inProgressCount})
-                            </span>
-                        ` : ''}
-                        <span class="flex items-center gap-1 text-violet-300 font-semibold" title="Activitat opcional disponible o pròxima">
-                            <span class="w-3 h-3 rounded bg-violet-700 inline-block border border-violet-400"></span> Opcional (${optProg.availableCount + optProg.lockedCount})
-                        </span>
-                        <span class="flex items-center gap-1 text-slate-400 font-semibold" title="Activitat opcional fora de termini: ja no es pot fer, però no penalitza">
-                            <span class="w-3 h-3 rounded bg-slate-800 inline-block border border-dashed border-slate-500"></span> Passada / Tancada (${optProg.closedCount})
-                        </span>
+                    <div class="w-24 text-right shrink-0 pl-2 border-l border-slate-800 text-[10px] font-black leading-tight">
+                        <span class="${optNormalDone === optNormalItems.length ? 'text-emerald-400' : 'text-slate-300'} block">${optNormalDone}/${optNormalItems.length} opt.</span>
+                        <span class="text-orange-300 block">${optGymDone}/${optGymItems.length} gym</span>
                     </div>
                 </div>
             </div>
-    `;
 
-    const tasksPanelHtml = `
-        <div class="mb-8 p-5 sm:p-6 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-xl relative overflow-hidden">
-            <!-- Capçalera del Panell -->
-            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-800">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-xl flex-shrink-0 shadow-inner">
-                        📋
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <h3 class="text-base sm:text-lg font-black text-white">
-                                Seguiment de Tasques Curriculars
-                            </h3>
-                            <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-blue-900/60 text-blue-300 border border-blue-600/50">
-                                28 Tasques Oficials
-                            </span>
-                        </div>
-                        <p class="text-xs text-slate-400 mt-0.5">
-                            Barra d'estat interactiva (estil Aules). Passa el ratolí per cada casella per a veure el nom i l'estat de cada tasca:
-                        </p>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-3">
-                    <span class="text-xs text-slate-300 font-bold">
-                        <strong class="text-emerald-400 font-black">${completedTasksCount}</strong> / ${totalTasksCount} superades
-                    </span>
-                    <span class="px-3 py-1 rounded-xl bg-slate-950 border border-slate-800 text-sm font-black ${pctTasks >= 80 ? 'text-emerald-400' : (pctTasks >= 50 ? 'text-amber-400' : 'text-blue-400')}">
-                        ${pctTasks}%
-                    </span>
-                </div>
-            </div>
-
-            <!-- La Barra de 28 caselles (estil Moodle / Aules) -->
-            <div class="flex items-center gap-3 bg-slate-950/80 p-3.5 rounded-2xl border border-slate-800/80 shadow-inner overflow-x-auto scrollbar-thin">
-                <div class="flex items-center gap-1 sm:gap-1.5 flex-1 min-w-[560px]">
-                    ${tasksProgress.map((t, idx) => {
-                        let cellClass = '';
-                        let cellIcon = '';
-                        let titleStatus = '';
-                        if (t.status === 'done') {
-                            cellClass = 'bg-[#5cb85c] hover:bg-[#4cae4c] text-white border border-emerald-400/80 shadow-sm';
-                            cellIcon = '✓';
-                            titleStatus = '✓ Superada';
-                        } else if (t.status === 'failed') {
-                            cellClass = 'bg-[#c9302c] hover:bg-[#d9534f] text-white border border-rose-500/80 shadow-sm';
-                            cellIcon = '✗';
-                            titleStatus = '✗ No superada (Tasca passada a Aules)';
-                        } else {
-                            cellClass = 'bg-[#004b87] hover:bg-[#003b6b] text-blue-300/40 border border-blue-900/60';
-                            cellIcon = '';
-                            titleStatus = '⏳ Pendent (Tasca futura)';
-                        }
-                        return `
-                            <div 
-                                data-task-idx="${idx}"
-                                data-task-id="${t.id}"
-                                data-task-nom="${t.nom}"
-                                data-task-bloc="${t.bloc}"
-                                data-task-xp="${t.xp}"
-                                data-task-done="${t.isDone ? '1' : '0'}"
-                                data-task-status="${t.status}"
-                                title="${t.nom} (${t.bloc} • ${t.xp} XP) - ${titleStatus}"
-                                class="task-cell flex-1 h-8 sm:h-9 rounded-md flex items-center justify-center text-xs font-black cursor-pointer transition-all duration-200 hover:scale-110 hover:z-10 ${cellClass}"
-                            >
-                                ${cellIcon}
-                            </div>
-                        `;
-                    }).join('')}
-                </div>
-                <div class="text-base sm:text-lg font-black text-white shrink-0 pl-2 border-l border-slate-800 font-mono">
-                    ${pctTasks}%
-                </div>
-            </div>
-
-            <!-- Fila interactiva de detall (mostra la tasca seleccionada o hovered) -->
+            <!-- Únic Quadre Interactiu de Detall + Llegenda Unificada (per a les 2 barres) -->
             <div id="task-detail-strip" class="mt-3 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
-                    <span class="text-slate-500 font-bold shrink-0">ℹ️ Tasca:</span>
-                    <span id="task-detail-title" class="font-bold text-slate-300 truncate">Passa el ratolí per una casella per a veure els seus detalls</span>
+                    <span class="text-slate-500 font-bold shrink-0">ℹ️ Detall:</span>
+                    <span id="task-detail-title" class="font-bold text-slate-300 truncate">Passa el ratolí per qualsevol casella per a veure els seus detalls</span>
                 </div>
-                <div class="flex items-center gap-3 text-[11px] shrink-0">
-                    <span class="flex items-center gap-1 text-emerald-400 font-semibold" title="Tasques aprovades amb qualificació >= 5">
+                <div class="flex flex-wrap items-center gap-3 text-[11px] shrink-0">
+                    <span class="flex items-center gap-1 text-emerald-400 font-semibold" title="Tasques o blocs completats">
                         <span class="w-3 h-3 rounded bg-[#5cb85c] inline-block border border-emerald-400"></span> Superada (${completedTasksCount})
                     </span>
-                    <span class="flex items-center gap-1 text-rose-400 font-semibold" title="Tasques vençudes a Aules no aconseguides">
+                    <span class="flex items-center gap-1 text-rose-400 font-semibold" title="Tasques oficials vençudes a Aules no aconseguides">
                         <span class="w-3 h-3 rounded bg-[#c9302c] inline-block border border-rose-500"></span> No superada (${failedTasksCount})
                     </span>
-                    <span class="flex items-center gap-1 text-blue-300 font-semibold" title="Tasques de pròximes sessions">
-                        <span class="w-3 h-3 rounded bg-[#004b87] inline-block border border-blue-900"></span> Pendent (${pendingTasksCount})
+                    <span class="flex items-center gap-1 text-blue-300 font-semibold" title="Tasques oficials de pròximes sessions (pendents d'obrir)">
+                        <span class="w-3 h-3 rounded bg-[#004b87] inline-block border border-blue-900"></span> Pendent ⏳ (${pendingTasksCount})
+                    </span>
+                    <span class="text-slate-700">|</span>
+                    <span class="flex items-center gap-1 text-slate-300 font-semibold" title="Activitat opcional fora de termini no feta (tancada, sense penalització)">
+                        <span class="w-3 h-3 rounded bg-slate-600 inline-block border border-slate-400"></span> Opt. tancada 🔒
+                    </span>
+                    <span class="flex items-center gap-1 text-orange-300 font-semibold" title="Blocs del Gimnàs de Mecanografia (barra de progrés)">
+                        <span class="inline-flex overflow-hidden w-4 h-3 rounded bg-slate-800 border border-orange-500"><span class="w-1/2 h-full bg-[#f97316]"></span></span> Gimnàs
                     </span>
                 </div>
             </div>
 
             <!-- Mini desglossament per blocs -->
             <div class="mt-3 pt-3 border-t border-slate-800/60 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
-                <span class="font-bold text-slate-300">Progrés per blocs curriculars:</span>
+                <span class="font-bold text-slate-300">Progrés per blocs:</span>
                 <div class="flex flex-wrap items-center gap-2">
                     <span class="px-2 py-0.5 rounded-lg bg-slate-950 border border-slate-800 ${b1Done === 14 ? 'text-emerald-400 border-emerald-800' : 'text-slate-300'}">
                         <strong>Bloc 1:</strong> ${b1Done}/14
@@ -434,10 +439,14 @@ export function renderDashboard() {
                     <span class="px-2 py-0.5 rounded-lg bg-slate-950 border border-slate-800 ${b5Done === 1 ? 'text-emerald-400 border-emerald-800' : 'text-slate-300'}">
                         <strong>Bloc 5:</strong> ${b5Done}/1
                     </span>
+                    <span class="px-2 py-0.5 rounded-lg bg-slate-950 border ${optNormalDone === optNormalItems.length ? 'text-emerald-400 border-emerald-800' : 'text-slate-300 border-slate-600/70'}">
+                        <strong>⭐ Opt:</strong> ${optNormalDone}/${optNormalItems.length}
+                    </span>
+                    <span class="px-2 py-0.5 rounded-lg bg-slate-950 border ${optGymDone === optGymItems.length ? 'text-emerald-400 border-emerald-800' : 'text-orange-300 border-orange-500/40'}">
+                        <strong>⌨️ Gym:</strong> ${optGymDone}/${optGymItems.length}
+                    </span>
                 </div>
             </div>
-
-            ${optionalBarHtml}
         </div>
     `;
 
@@ -661,20 +670,20 @@ export function renderDashboard() {
         cell.addEventListener('click', updateDetail);
     });
 
-    // Connectar esdeveniments de les caselles d'Activitats Opcionals
-    const optDetailTitle = document.getElementById('opt-task-detail-title');
+    // Connectar esdeveniments de les caselles d'Activitats Opcionals i Gimnàs (mateix quadre de detall)
     document.querySelectorAll('.opt-task-cell').forEach(cell => {
         const updateOptDetail = () => {
-            if (!optDetailTitle) return;
+            if (!taskDetailTitle) return;
             const nom = cell.getAttribute('data-opt-nom');
             const bloc = cell.getAttribute('data-opt-bloc');
             const xp = cell.getAttribute('data-opt-xp');
             const status = cell.getAttribute('data-opt-status');
+            const tipus = cell.getAttribute('data-opt-tipus');
             const statusLbl = cell.getAttribute('data-opt-status-label');
             const colorCls = status === 'done'
                 ? 'text-emerald-400'
-                : (status === 'in_progress' ? 'text-amber-300' : (status === 'closed' ? 'text-slate-400' : 'text-violet-300'));
-            optDetailTitle.innerHTML = `<span class="text-white font-bold">${nom}</span> <span class="text-slate-400 font-normal">(${bloc} • +${xp} XP)</span> — <span class="${colorCls} font-bold">${statusLbl}</span>`;
+                : (tipus === 'mecanografia' ? 'text-orange-300' : (status === 'closed' ? 'text-slate-300' : 'text-violet-300'));
+            taskDetailTitle.innerHTML = `<span class="text-white font-bold">${nom}</span> <span class="text-slate-400 font-normal">(${bloc} • +${xp} XP)</span> — <span class="${colorCls} font-bold">${statusLbl}</span>`;
         };
         cell.addEventListener('mouseenter', updateOptDetail);
         cell.addEventListener('click', () => {

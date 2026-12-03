@@ -14,7 +14,7 @@ export const BLOCS = [
                 id: 'B1_R0',
                 numero: 0,
                 titol: 'Tour Virtual: Benvinguts a la Plataforma TIC',
-                descripcio: 'Recorregut ràpid en 7 estacions visuals per dominar la web: perfil, 28 tasques, vitrina, rànquing, gimnàs, tenda i convivència.',
+                descripcio: 'Recorregut ràpid en 7 estacions visuals per dominar la web: perfil, panell de progrés (oficials, opcionals i gimnàs), vitrina, rànquing, gimnàs, tenda i convivència.',
                 punts: 25,
                 tipus: 'tour_virtual',
                 passosTour: [
@@ -35,13 +35,14 @@ export const BLOCS = [
                     {
                         pas: 2,
                         titolCurta: 'Tauler',
-                        titol: 'El Tauler de Reptes, les 28 Tasques i els 5 Blocs',
+                        titol: 'El Tauler de Reptes, el Panell de Progrés i els 5 Blocs',
                         icon: '🚀',
                         color: 'from-indigo-600 to-purple-600',
-                        resum: 'És la pantalla d\'inici («🗺️ Reptes» o logotip ⚡) per començar la faena de hui.',
+                        resum: 'És la pantalla d\'inici («🗺️ Reptes» o logotip ⚡) per començar la faena de hui i veure el teu progrés.',
                         punts: [
                             { icon: '🚀', clau: 'Botó d\'Acció Ràpida', text: 'Polsa «Començar el Repte de hui» per entrar directe a la tasca de la sessió.' },
-                            { icon: '📋', clau: 'Panell de 28 Tasques', text: '🟩 Verd (✓) superada • 🟥 Roig (✗) tasca passada no superada • 🟦 Blau pendent futura.' },
+                            { icon: '📋', clau: '28 Tasques Oficials', text: '🟩 Verd (✓) superada • 🟥 Roig (✗) tasca passada no superada • 🟦 Blau pendent futura.' },
+                            { icon: '⭐', clau: 'Opcionals i ⌨️ Gimnàs', text: 'Just davall tens les opcionals (verd ✓ si la fas o gris neutre sense creu si ha passat) i les 5 barres de progrés taronges del Gimnàs.' },
                             { icon: '📂', clau: '5 Blocs del Curs', text: 'Identitat, Dispositius, Buscadors, Presentacions i Programació (el Bloc Actiu destaca en color).' }
                         ]
                     },
@@ -80,9 +81,9 @@ export const BLOCS = [
                         resum: 'Entrena l\'escriptura al tacte des de «⌨️ Gimnàs» i puja al rànquing de velocitat.',
                         punts: [
                             { icon: '⛔', clau: 'Norma d\'or', text: 'NOMÉS es pot usar quan ja has acabat i entregat totes les tasques del dia!' },
-                            { icon: '🔒', clau: 'Tancat de moment', text: 'Ja està preparat, però el professor obri els 5 blocs (de 5 en 5) al llarg del curs.' },
+                            { icon: '🔓', clau: 'Obertura progressiva', text: 'El professorat va obrint els 5 blocs (de 5 en 5 lliçons) al llarg del curs des del panell docent.' },
                             { icon: '⌨️', clau: '25 Lliçons progressives', text: '3 fases per lliçó amb precisió mínima, ordre seqüencial i 🏆 Classificació pròpia.' },
-                            { icon: '🏅', clau: '5 Insígnies automàtiques', text: 'Bronze, Plata, Mestre del Teclat (+1 🪙), Precisió Quirúrgica (100%) i Dit de Llamp (≥40 PPM).' }
+                            { icon: '🏅', clau: '5 Insígnies + 🥇 1r de classe', text: 'Bronze (B1–3), Plata (B4), Mestre (+1 🪙) i als Blocs 4–5 (lliçons 16–25): Precisió Quirúrgica (0 errades, ≥25 PPM) i Dit de Llamp (≥40 PPM, ≥95%) amb +1 🪙 al 1r de classe!' }
                         ]
                     },
                     {
@@ -94,8 +95,8 @@ export const BLOCS = [
                         resum: 'Ja en marxa! Entra des de «🪙 Tenda» o clicant el teu comptador de monedes.',
                         punts: [
                             { icon: '⚖️', clau: 'Principi inviolable', text: 'Gastar CiberCoins MAI resta punts XP ni baixa de rang: van en un saldo paral·lel!' },
-                            { icon: '🪙', clau: 'Com se\'n guanyen', text: 'Blocs PRO (≥ 9), 1r lloc Kahoot, nivells N10–N12, 25 lliçons del Gimnàs, reptes especials i Platí.' },
-                            { icon: '🛍️', clau: '17 Privilegis (1 a 3 🪙)', text: 'Triar lloc o parella, +1 punt en una pràctica, tema de Kahoot, Pack 6 Avatars o Títol VIP.' },
+                            { icon: '🪙', clau: 'Com se\'n guanyen', text: 'Blocs PRO (≥ 9), 1r Kahoot, nivells N10–N12, 25 lliçons del Gimnàs, 1r de classe en Precisió/Dit de Llamp, especials i Platí.' },
+                            { icon: '🛍️', clau: '19 Privilegis (1 a 5 🪙)', text: 'Triar lloc o parella, revisió prèvia, +1 punt en una pràctica, 15 min de joc lliure, Pack 6 Avatars, Títol VIP o insígnies!' },
                             { icon: '⚡', clau: 'Activació directa', text: 'En canviar un privilegi el professor rep l\'avís; els Avatars i Títol VIP s\'activen a l\'instant!' }
                         ]
                     },
@@ -147,11 +148,11 @@ export const BLOCS = [
                     },
                     {
                         estacio: 2,
-                        etiqueta: 'Estació 2 • Panell de 28 Tasques',
-                        pregunta: 'Què indica cada color al Panell de Seguiment de les 28 tasques curriculars del Tauler?',
+                        etiqueta: 'Estació 2 • Panell de Progrés',
+                        pregunta: 'Què indica cada color al Panell de Seguiment del Tauler (oficials, opcionals i gimnàs)?',
                         opcions: [
-                            { text: 'Verd (✓) = superada, Roig (✗) = tasca passada no superada, Blau = pendent futura.', correcta: true, explicacio: 'Exacte! A més, passant el ratolí per cada casella veus el nom i estat de la tasca.' },
-                            { text: 'Tots els colors signifiquen el mateix, són només decoratius.', correcta: false, explicacio: 'No! Cada color indica en temps real si la tasca està superada, pendent o no entregada.' },
+                            { text: 'Verd (✓) = superada, Roig (✗) = oficial passada no superada, Blau = pendent; i davall, gris neutre (sense creu) per a opcionals no fetes i taronja per al progrés del Gimnàs.', correcta: true, explicacio: 'Exacte! En un sol panell veus el teu progrés oficial, les opcionals i les 5 barres de progrés del Gimnàs.' },
+                            { text: 'Tots els colors signifiquen el mateix, són només decoratius.', correcta: false, explicacio: 'No! Cada color indica en temps real si la tasca està superada, pendent, no entregada o en progrés.' },
                             { text: 'Roig significa excel·lent (10) i verd significa suspesa.', correcta: false, explicacio: 'Al contrari! Verd amb ✓ és superada i roig amb ✗ és no superada.' }
                         ]
                     },
@@ -208,9 +209,9 @@ export const BLOCS = [
                     {
                         estacio: 5,
                         etiqueta: 'Estació 5 • Funcionament del Gimnàs',
-                        pregunta: 'Com funciona el Gimnàs de Mecanografia quan el professor desbloqueja els blocs?',
+                        pregunta: 'Com funciona el Gimnàs de Mecanografia i les seues insígnies automàtiques?',
                         opcions: [
-                            { text: '25 lliçons en 5 blocs de 5 (3 fases per lliçó, precisió mínima), classificació pròpia i 5 insígnies automàtiques.', correcta: true, explicacio: 'Exacte! A més, completar les 25 lliçons et dona la insígnia Mestre del Teclat i 1 CiberCoin!' },
+                            { text: '25 lliçons en 5 blocs de 5 (3 fases, precisió mínima), 5 insígnies automàtiques i +1 🪙 extra al 1r de classe en Precisió Quirúrgica o Dit de Llamp (Blocs 4–5).', correcta: true, explicacio: 'Exacte! Completar les 25 lliçons dona Mestre del Teclat (+1 🪙) i als Blocs 4–5 pots guanyar també Precisió Quirúrgica i Dit de Llamp (+1 🪙 al 1r de cada classe)!' },
                             { text: 'És un únic text sense precisió mínima, sense XP i sense insígnies.', correcta: false, explicacio: 'Fals: té 25 lliçons progressives, precisió mínima, XP i 5 insígnies automàtiques.' },
                             { text: 'Pots saltar directament a la lliçó 25 sense fer les anteriors.', correcta: false, explicacio: 'No! Les lliçons segueixen un ordre seqüencial per aprendre bé cada fila del teclat.' }
                         ]
@@ -221,7 +222,7 @@ export const BLOCS = [
                         pregunta: 'Com entres a la Tenda de Recompenses i què passa quan bescanvies CiberCoins per un privilegi?',
                         opcions: [
                             { text: 'S\'ha de pagar amb diners reals en una botiga del carrer.', correcta: false, explicacio: 'Totalment fals: la plataforma és 100% gratuïta i usa només CiberCoins guanyades a classe.' },
-                            { text: 'Des de «🪙 Tenda» o el comptador del perfil; el professor rep l\'avís al moment (i Avatars/Títol VIP s\'activen a l\'instant).', correcta: true, explicacio: 'Molt bé! La Tenda ja està operativa amb 17 privilegis d\'1 a 3 CiberCoins.' },
+                            { text: 'Des de «🪙 Tenda» o el comptador del perfil; el professor rep l\'avís al moment (i Avatars/Títol VIP s\'activen a l\'instant).', correcta: true, explicacio: 'Molt bé! La Tenda ja està operativa amb 19 privilegis d\'1 a 5 CiberCoins.' },
                             { text: 'La Tenda no existeix ni es pot obrir des de la web.', correcta: false, explicacio: 'Fals: ja està en marxa al menú superior!' }
                         ]
                     },

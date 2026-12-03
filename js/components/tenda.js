@@ -248,7 +248,7 @@ export function renderTenda() {
                         </p>
                     </div>
                     <span class="text-xs font-bold px-3 py-1 rounded-xl bg-slate-900 border border-slate-800 text-slate-400">
-                        Preus ajustats: 1 a 3 monedes • ${RECOMPENSES.length} privilegis
+                        Preus: 1 a ${Math.max(3, ...RECOMPENSES.map(r => r.cost || 1))} monedes • ${RECOMPENSES.length} privilegis
                     </span>
                 </div>
 
@@ -257,7 +257,8 @@ export function renderTenda() {
                         const isPreviewSim = state.isPreviewSimulation();
                         const isOwnedPack = student && rec.id === 'BEN_PACK_AVATARS_1' && state.hasStudentUnlockedBenefici(student.id, rec.id);
                         const isOwnedVipTitle = student && rec.id === 'BEN_AVATAR_VIP' && state.hasStudentUnlockedBenefici(student.id, rec.id);
-                        const isOwnedInstant = isOwnedPack || isOwnedVipTitle;
+                        const isOwnedKahootGold = student && rec.id === 'BEN_INSIGNIA_KAHOOT_OR' && (student.insignies || []).includes('KHT_01');
+                        const isOwnedInstant = isOwnedPack || isOwnedVipTitle || isOwnedKahootGold;
                         const canAfford = student && !isOwnedInstant && monedesDisponibles >= rec.cost;
                         const missingCoins = Math.max(0, rec.cost - monedesDisponibles);
                         let actionFooterHtml = '';
@@ -273,6 +274,13 @@ export function renderTenda() {
                                 <span class="text-[10px] font-black text-emerald-400 flex items-center gap-1">✅ Ja desbloquejat!</span>
                                 <button type="button" class="btn-open-avatars-from-tenda px-3.5 py-1.5 rounded-xl text-xs font-black bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 shadow transition cursor-pointer">
                                     👑 Configurar Títol ➔
+                                </button>
+                            `;
+                        } else if (isOwnedKahootGold) {
+                            actionFooterHtml = `
+                                <span class="text-[10px] font-black text-emerald-400 flex items-center gap-1">✅ Ja la tens!</span>
+                                <button disabled class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-950/60 text-emerald-300 border border-emerald-700/60 cursor-not-allowed">
+                                    🥇 A la Vitrina
                                 </button>
                             `;
                         } else if (activeSanction) {
@@ -533,12 +541,16 @@ function openConfirmPurchaseModal(student, rec) {
                         ${res.isPreview
                             ? (rec.id === 'BEN_AVATAR_VIP'
                                 ? '🧪 Mode Previsualització: el Títol VIP s\'ha desbloquejat en memòria! Pots provar a configurar-lo ara mateix sense gastar monedes reals ni tocar Supabase.'
-                                : '🧪 Estàs en mode Previsualització: s\'ha simulat el flux de compra, però NO s\'ha guardat a Supabase ni s\'han gastat monedes reals.')
+                                : (res.grantedBadge
+                                    ? `🧪 Mode Previsualització: compra simulada i insígnia «${res.grantedBadge.nom}» (+${res.grantedBadge.punts} XP) afegida només en memòria!`
+                                    : '🧪 Estàs en mode Previsualització: s\'ha simulat el flux de compra, però NO s\'ha guardat a Supabase ni s\'han gastat monedes reals.'))
                             : (rec.id === 'BEN_PACK_AVATARS_1'
                                 ? 'Els 6 nous avatars exclusius ja estan desbloquejats al teu perfil! Polsa el botó d\'ací baix per estrenar-ne un ara mateix.'
                                 : (rec.id === 'BEN_AVATAR_VIP'
                                     ? 'El teu Títol Personalitzat VIP ja està desbloquejat! Polsa el botó d\'ací baix per escriure la teua etiqueta i triar color i icona.'
-                                    : 'La teua sol·licitud ja apareix al panell del professor. Pots consultar l\'estat en qualsevol moment a «Les meues compres» ací mateix!'))}
+                                    : (res.grantedBadge
+                                        ? `🏅 Enhorabona! S'ha atorgat automàticament la insígnia «${res.grantedBadge.nom}» (+${res.grantedBadge.punts} XP) a la teua Vitrina i la sol·licitud ja apareix al panell del professor!`
+                                        : 'La teua sol·licitud ja apareix al panell del professor. Pots consultar l\'estat en qualsevol moment a «Les meues compres» ací mateix!')))}
                     </p>
                     <div class="flex flex-col gap-2">
                         ${rec.id === 'BEN_PACK_AVATARS_1' ? `

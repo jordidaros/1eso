@@ -67,6 +67,19 @@ export function renderVitrina() {
     const unlockedCount = unlockedCollectibleIds.length;
     const pctUnlocked = totalBadgesCount > 0 ? Math.round((unlockedCount / totalBadgesCount) * 100) : 0;
 
+    // Càlcul exacte del progrés cap al Trofeu Platí (alineat 100% amb state.checkAndAwardPlatinumBadge)
+    // Inclou: 12 Nivells + Blocs/PRO actius + Curriculars actives + Especials actives + Mecanografia actives + Or Kahoot (KHT_01)
+    // Exclou: Plata/Bronze Kahoot (KHT_02, KHT_03) i el propi TROFEU_PLATI
+    const platinumRequiredBadges = collectibleBadges.filter(b => {
+        if (b.id === 'TROFEU_PLATI') return false;
+        if (b.id === 'KHT_02' || b.id === 'KHT_03') return false;
+        return true;
+    });
+    const platinumTotalCount = platinumRequiredBadges.length;
+    const platinumUnlockedCount = platinumRequiredBadges.filter(b => unlockedIds.includes(b.id)).length;
+    const pctPlatinum = platinumTotalCount > 0 ? Math.round((platinumUnlockedCount / platinumTotalCount) * 100) : 0;
+    const hasPlatinum = unlockedIds.includes('TROFEU_PLATI');
+
     // Recompte dinàmic per categoria d'insígnies actives
     const countNivells = collectibleBadges.filter(b => b.categoria === 'NIVELL').length;
     const countPro = collectibleBadges.filter(b => b.categoria === 'PRO' || b.categoria === 'SUPERAT').length;
@@ -726,21 +739,39 @@ export function renderVitrina() {
                         </p>
                     </div>
 
-                    <!-- Estadístiques de col·lecció (Només mèrits positius) -->
-                    <div class="flex items-center gap-4 bg-slate-900/90 border border-slate-800 p-4 rounded-2xl shadow-inner w-full md:w-auto min-w-[260px]">
-                        <div class="relative flex-shrink-0">
-                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center text-2xl shadow-lg">
-                                🎖️
+                    <!-- Estadístiques: Barra principal Trofeu Platí + barra discreta Total Col·lecció -->
+                    <div class="flex flex-col gap-3 bg-slate-900/90 border border-cyan-500/35 p-4 rounded-2xl shadow-inner w-full md:w-auto min-w-[290px]">
+                        <!-- Principal: Progrés Trofeu Platí -->
+                        <div class="flex items-center gap-3.5">
+                            <div class="relative flex-shrink-0">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500 via-sky-400 to-indigo-400 flex items-center justify-center text-2xl shadow-lg shadow-cyan-500/25">
+                                    💎
+                                </div>
+                            </div>
+                            <div class="flex flex-col flex-1 text-left min-w-0">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[11px] font-black uppercase tracking-wider text-cyan-300">Progrés Trofeu Platí</span>
+                                    <span class="text-xs font-black text-cyan-300">${platinumUnlockedCount} / ${platinumTotalCount}</span>
+                                </div>
+                                <span class="text-sm font-black text-white">
+                                    ${hasPlatinum ? '👑 Platí Aconseguit!' : `${pctPlatinum}% cap al Platí`}
+                                </span>
+                                <div class="w-full bg-slate-950 rounded-full h-2.5 mt-1.5 border border-cyan-900/70 overflow-hidden">
+                                    <div class="bg-gradient-to-r from-cyan-400 via-sky-400 to-emerald-400 h-2.5 rounded-full transition-all duration-500" style="width: ${pctPlatinum}%"></div>
+                                </div>
                             </div>
                         </div>
-                        <div class="flex flex-col flex-1 text-left min-w-0">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="text-xs font-black uppercase tracking-wider text-slate-400">Col·lecció d'Èxits</span>
-                                <span class="text-xs font-black text-amber-400">${unlockedCount} / ${totalBadgesCount}</span>
+
+                        <!-- Secundària més discreta: Total Col·lecció (inclou Plata/Bronze Kahoot i Platí) -->
+                        <div class="pt-2.5 border-t border-slate-800/80" title="Inclou totes les medalles positives actives (també Plata i Bronze de Kahoot i el propi Trofeu Platí)">
+                            <div class="flex items-center justify-between gap-2 text-[11px]">
+                                <span class="font-bold text-slate-400 flex items-center gap-1">
+                                    <span>🎖️</span> Total col·lecció
+                                </span>
+                                <span class="font-bold text-slate-300">${unlockedCount} / ${totalBadgesCount} <span class="text-slate-500">(${pctUnlocked}%)</span></span>
                             </div>
-                            <span class="text-sm font-black text-white">${pctUnlocked}% Completat</span>
-                            <div class="w-full bg-slate-950 rounded-full h-2 mt-1.5 border border-slate-800 overflow-hidden">
-                                <div class="bg-gradient-to-r from-amber-500 to-emerald-400 h-2 rounded-full transition-all duration-500" style="width: ${pctUnlocked}%"></div>
+                            <div class="w-full bg-slate-950 rounded-full h-1.5 mt-1 border border-slate-800 overflow-hidden">
+                                <div class="bg-gradient-to-r from-amber-500/80 to-yellow-400/80 h-1.5 rounded-full transition-all duration-500" style="width: ${pctUnlocked}%"></div>
                             </div>
                         </div>
                     </div>

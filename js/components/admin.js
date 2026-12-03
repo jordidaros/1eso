@@ -18,6 +18,8 @@ let selectedClasseForMatriu = null;
 let selectedGrupForMatriu = 'TOTS';
 let selectedClasseForCompres = 'TOTES_MEUES';
 let selectedEstatForCompres = 'TOTS';
+let showCatalegBeneficisPanel = false;
+let beneficisFilterState = 'ALL'; // 'ALL' | 'ACTIUS' | 'AMAGATS'
 let selectedClasseForInsignies = null;
 let selectedGrupForInsignies = 'TOTS';
 let matriuSearchQuery = '';
@@ -559,10 +561,10 @@ function renderMatriuTab() {
                 }).join('')}
             </div>
 
-            <!-- Activitats opcionals amb termini tancat (es marquen en gris ⊘, mai en roig) -->
+            <!-- Activitats opcionals amb termini tancat (es marquen en gris neutre sense creu) -->
             <div class="pt-3 border-t border-amber-800/50">
-                <div class="text-[11px] font-black text-violet-300 mb-2">
-                    ⭐ Activitats Opcionals fora de termini (en gris ⊘ per a qui no l'ha feta, sense penalitzar en roig):
+                <div class="text-[11px] font-black text-slate-300 mb-2">
+                    ⭐ Activitats Opcionals fora de termini (gris neutre sense creu per a qui no l'ha feta):
                 </div>
                 <div class="flex flex-wrap gap-2">
                     ${OPTIONAL_TASKS.filter(o => o.tipus === 'insignia').map(o => {
@@ -571,12 +573,12 @@ function renderMatriuTab() {
                             <button
                                 type="button"
                                 data-toggle-opt-id="${o.id}"
-                                class="btn-toggle-opt-passada px-3 py-2 rounded-xl border text-left transition flex items-center gap-2 text-xs cursor-pointer ${isPast ? 'bg-slate-800 border-slate-500 text-slate-200 shadow-sm' : 'bg-violet-950/70 border-violet-500/70 text-violet-200'}"
+                                class="btn-toggle-opt-passada px-3 py-2 rounded-xl border text-left transition flex items-center gap-2 text-xs cursor-pointer ${isPast ? 'bg-slate-600 border-slate-400 text-white shadow-sm' : 'bg-violet-950/70 border-violet-500/70 text-violet-200'}"
                                 title="${o.nom} (${o.descripcio}) — Clica per obrir o tancar termini"
                             >
                                 <span class="font-bold">${o.nom}</span>
-                                <span class="font-mono text-[9px] px-1.5 py-0.5 rounded ${isPast ? 'bg-slate-700 text-slate-300 font-black' : 'bg-violet-800 text-violet-100 font-black'}">
-                                    ${isPast ? '⊘ Passada / Tancada' : '★ Oberta'}
+                                <span class="font-mono text-[9px] px-1.5 py-0.5 rounded ${isPast ? 'bg-black/25 text-slate-100 font-black' : 'bg-violet-800 text-violet-100 font-black'}">
+                                    ${isPast ? 'Passada / Tancada' : '★ Oberta'}
                                 </span>
                             </button>
                         `;
@@ -683,24 +685,21 @@ function renderMatriuTab() {
                             <span class="w-3 h-3 rounded bg-[#5cb85c] inline-block border border-emerald-400"></span> Superada (✓)
                         </span>
                         <span class="flex items-center gap-1.5 text-rose-400 font-semibold">
-                            <span class="w-3 h-3 rounded bg-[#c9302c] inline-block border border-rose-500"></span> Curricular passada (✗)
+                            <span class="w-3 h-3 rounded bg-[#c9302c] inline-block border border-rose-500"></span> Curricular no superada (✗)
                         </span>
                         <span class="flex items-center gap-1.5 text-blue-300 font-semibold">
-                            <span class="w-3 h-3 rounded bg-[#004b87] inline-block border border-blue-900"></span> Curricular pendent
+                            <span class="w-3 h-3 rounded bg-[#004b87] inline-block border border-blue-900"></span> Curricular pendent (⏳)
                         </span>
                         <span class="text-slate-700">|</span>
-                        <span class="flex items-center gap-1.5 text-violet-300 font-semibold">
-                            <span class="w-3 h-3 rounded bg-violet-700 inline-block border border-violet-400"></span> Opcional
+                        <span class="flex items-center gap-1.5 text-slate-300 font-semibold">
+                            <span class="w-3 h-3 rounded bg-slate-600 inline-block border border-slate-400"></span> Opcional tancada (🔒)
                         </span>
-                        <span class="flex items-center gap-1.5 text-amber-300 font-semibold">
-                            <span class="w-3 h-3 rounded bg-amber-500 inline-block border border-amber-300"></span> Meca en progrés
-                        </span>
-                        <span class="flex items-center gap-1.5 text-slate-400 font-semibold">
-                            <span class="w-3 h-3 rounded bg-slate-800 inline-block border border-dashed border-slate-500"></span> Opcional passada (⊘)
+                        <span class="flex items-center gap-1.5 text-orange-300 font-semibold">
+                            <span class="inline-flex overflow-hidden w-4 h-3 rounded bg-slate-800 border border-orange-500"><span class="w-1/2 h-full bg-[#f97316]"></span></span> Gimnàs Mecanografia (progrés)
                         </span>
                     </div>
                     <div class="text-[10px] text-slate-500">
-                        <strong>28 oficials</strong> + <strong>${OPTIONAL_TASKS.length} opcionals</strong>
+                        <strong>28 oficials</strong> + <strong>${OPTIONAL_TASKS.filter(o => o.tipus === 'insignia').length} opt.</strong> + <strong>${OPTIONAL_TASKS.filter(o => o.tipus === 'mecanografia').length} gym</strong>
                     </div>
                 </div>
 
@@ -709,32 +708,46 @@ function renderMatriuTab() {
                     ${studentRows.map(r => {
                         const avatarObj = AVATARS.find(a => a.id === r.student.avatar) || AVATARS[0];
                         const studentSortedName = getSortableSurname(r.student);
+                        const optNormalItems = r.optProg.items.filter(o => o.tipus === 'insignia');
+                        const optGymItems = r.optProg.items.filter(o => o.tipus === 'mecanografia');
+                        const optNormalDone = optNormalItems.filter(o => o.status === 'done').length;
+                        const optGymDone = optGymItems.filter(o => o.status === 'done').length;
+
                         const optCellsHtml = r.optProg.items.map((opt, oIdx) => {
+                            const sep = oIdx === optNormalItems.length ? '<span class="w-px h-4 bg-slate-700/80 mx-1 shrink-0"></span>' : '';
+                            if (opt.tipus === 'mecanografia') {
+                                const pctMeca = opt.totalLessons > 0 ? Math.round((opt.doneLessons / opt.totalLessons) * 100) : 0;
+                                if (opt.status === 'done') {
+                                    return `${sep}<div class="flex-1 h-5 px-1.5 rounded flex items-center justify-center text-[9px] font-black whitespace-nowrap bg-[#5cb85c] text-white border border-emerald-400/80 shadow-sm" title="${studentSortedName} • ${opt.nom} (+${opt.xp} XP)\nEstat: ✓ Completat (5/5 lliçons)">✓ ${opt.short}</div>`;
+                                }
+                                const isLocked = opt.status === 'locked';
+                                const baseCls = isLocked
+                                    ? 'bg-slate-900/90 text-slate-400 border border-slate-700/80'
+                                    : 'bg-slate-800/95 text-orange-100 border border-orange-500/80';
+                                const tipTxt = isLocked
+                                    ? `⏳ Bloc pendent d'obrir (${opt.doneLessons}/${opt.totalLessons} lliçons)`
+                                    : (opt.doneLessons > 0 ? `En progrés (${opt.doneLessons}/${opt.totalLessons} lliçons • ${pctMeca}%)` : `Disponible al Gimnàs (0/${opt.totalLessons} lliçons)`);
+                                const labelTxt = isLocked ? `⏳ ${opt.short}` : opt.short;
+                                return `${sep}<div class="relative overflow-hidden flex-1 h-5 px-1.5 rounded flex items-center justify-center text-[9px] font-black whitespace-nowrap ${baseCls}" title="${studentSortedName} • ${opt.nom} (+${opt.xp} XP)\nEstat: ${tipTxt}">${pctMeca > 0 ? `<div class="absolute inset-y-0 left-0 bg-[#f97316] transition-all" style="width:${pctMeca}%"></div>` : ''}<span class="relative z-10 drop-shadow-[0_1px_1px_rgba(0,0,0,0.75)]">${labelTxt}</span></div>`;
+                            }
+
+                            // Activitat opcional (insígnia)
                             let oCls = '';
                             let oTxt = '';
                             let oTip = '';
                             if (opt.status === 'done') {
-                                oCls = 'bg-[#5cb85c] text-white border border-emerald-400/80';
+                                oCls = 'bg-[#5cb85c] text-white border border-emerald-400/80 shadow-sm';
                                 oTxt = `✓ ${opt.short}`;
-                                oTip = opt.tipus === 'mecanografia' ? '✓ Completat (5/5)' : '✓ Superada (ESP_07)';
-                            } else if (opt.status === 'in_progress') {
-                                oCls = 'bg-amber-600/90 text-slate-950 border border-amber-400';
-                                oTxt = `${opt.short} ${opt.doneLessons}/5`;
-                                oTip = `En progrés (${opt.doneLessons}/5 lliçons)`;
+                                oTip = '✓ Superada (Insígnia Superador)';
                             } else if (opt.status === 'closed') {
-                                oCls = 'bg-slate-800/85 text-slate-400 border border-dashed border-slate-600/80';
-                                oTxt = `⊘ ${opt.short}`;
-                                oTip = 'Opcional passada / tancada (sense penalització)';
-                            } else if (opt.status === 'available') {
+                                oCls = 'bg-slate-600 text-slate-100 border border-slate-400/70 shadow-sm';
+                                oTxt = `🔒 ${opt.short}`;
+                                oTip = '🔒 Opcional tancada / fora de termini (sense penalització)';
+                            } else {
                                 oCls = 'bg-violet-700/80 text-violet-100 border border-violet-400/60';
                                 oTxt = opt.short;
                                 oTip = 'Opcional disponible';
-                            } else {
-                                oCls = 'bg-violet-950/60 text-violet-300/60 border border-violet-800/60';
-                                oTxt = `🔒 ${opt.short}`;
-                                oTip = 'Bloc de mecanografia encara tancat';
                             }
-                            const sep = oIdx === 1 ? '<span class="w-px h-4 bg-slate-800 mx-0.5 shrink-0"></span>' : '';
                             return `${sep}<div class="flex-1 h-5 px-1.5 rounded flex items-center justify-center text-[9px] font-black whitespace-nowrap ${oCls}" title="${studentSortedName} • ${opt.nom} (+${opt.xp} XP)\nEstat: ${oTip}">${oTxt}</div>`;
                         }).join('');
 
@@ -774,9 +787,9 @@ function renderMatriuTab() {
                                                 cellIcon = '✗';
                                                 titleText = '✗ No superada (Tasca passada a Aules)';
                                             } else {
-                                                cellClass = 'bg-[#004b87] text-blue-400/20 border border-blue-900/60';
-                                                cellIcon = '';
-                                                titleText = '⏳ Pendent (Futura)';
+                                                cellClass = 'bg-[#004b87] text-blue-200/70 border border-blue-900/60';
+                                                cellIcon = '<span class="text-[8px] leading-none opacity-80">⏳</span>';
+                                                titleText = '⏳ Pendent (Futura / pendent d\'obrir)';
                                             }
                                             return `
                                                 <div 
@@ -800,16 +813,17 @@ function renderMatriuTab() {
                                     </div>
                                 </div>
 
-                                <!-- Segona barra compacta: Activitats Opcionals (Joc B1 + 5 Blocs Mecanografia) -->
+                                <!-- Segona barra compacta: Activitats Opcionals + Gimnàs Mecanografia -->
                                 <div class="flex items-center justify-between pt-1 border-t border-slate-800/60">
-                                    <div class="w-64 shrink-0 pl-8 text-[10px] font-bold text-violet-300/90 flex items-center gap-1">
-                                        <span>⭐</span> <span>Opcionals (B1 + Meca):</span>
+                                    <div class="w-64 shrink-0 pl-8 text-[10px] font-bold text-slate-300 flex items-center gap-1">
+                                        <span>⭐</span> <span>Opcionals</span> <span class="text-slate-600">+</span> <span class="text-orange-300">⌨️ Gimnàs:</span>
                                     </div>
                                     <div class="flex-1 flex items-center gap-1 px-2">
                                         ${optCellsHtml}
                                     </div>
-                                    <div class="w-24 text-right shrink-0 text-[10px] font-bold text-violet-300">
-                                        ${r.optProg.doneCount}/${r.optProg.totalCount} opt.
+                                    <div class="w-24 text-right shrink-0 text-[10px] font-bold leading-tight">
+                                        <span class="${optNormalDone === optNormalItems.length ? 'text-emerald-400' : 'text-slate-300'}">${optNormalDone}/${optNormalItems.length} opt.</span>
+                                        <span class="block text-orange-300">${optGymDone}/${optGymItems.length} gym</span>
                                     </div>
                                 </div>
                             </div>
@@ -1468,6 +1482,86 @@ function renderCompresTab() {
         `;
     }).join('');
 
+    const totalBeneficisList = (state.beneficisCataleg || [])
+        .slice()
+        .sort((a, b) => ((a.ordre || 99) - (b.ordre || 99)) || ((a.cost_monedes || 1) - (b.cost_monedes || 1)));
+    const totalBeneficisCount = totalBeneficisList.length;
+    const actiusBeneficisCount = totalBeneficisList.filter(b => b.actiu !== false).length;
+    const amagatsBeneficisCount = totalBeneficisCount - actiusBeneficisCount;
+
+    const filteredBeneficis = totalBeneficisList.filter(b => {
+        const isActiu = b.actiu !== false;
+        if (beneficisFilterState === 'ACTIUS') return isActiu;
+        if (beneficisFilterState === 'AMAGATS') return !isActiu;
+        return true;
+    });
+
+    const catalegBeneficisPanelHtml = showCatalegBeneficisPanel ? `
+        <div class="mb-6 p-4 sm:p-5 rounded-2xl bg-slate-950/90 border border-amber-500/40 shadow-inner space-y-4 animate-fade-in">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
+                <div>
+                    <h4 class="text-sm sm:text-base font-black text-amber-300 flex items-center gap-2">
+                        <span>⚙️</span> Gestió de Privilegis de la Tenda (${actiusBeneficisCount}/${totalBeneficisCount} actius)
+                    </h4>
+                    <p class="text-[11px] text-slate-400 mt-0.5">
+                        Amaga temporalment qualsevol benefici que no aplique ara (p. ex. si ja no hi ha més tests) sense esborrar-lo ni perdre l'historial de compres.
+                    </p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" data-ben-filter="ALL" class="btn-filter-beneficis h-7 px-2.5 rounded-lg text-[11px] font-black transition cursor-pointer ${beneficisFilterState === 'ALL' ? 'bg-amber-500 text-slate-950 shadow' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                        Tots (${totalBeneficisCount})
+                    </button>
+                    <button type="button" data-ben-filter="ACTIUS" class="btn-filter-beneficis h-7 px-2.5 rounded-lg text-[11px] font-black transition cursor-pointer ${beneficisFilterState === 'ACTIUS' ? 'bg-emerald-600 text-white shadow' : 'bg-slate-800 text-emerald-300 hover:bg-slate-700'}">
+                        👁️ Actius (${actiusBeneficisCount})
+                    </button>
+                    <button type="button" data-ben-filter="AMAGATS" class="btn-filter-beneficis h-7 px-2.5 rounded-lg text-[11px] font-black transition cursor-pointer ${beneficisFilterState === 'AMAGATS' ? 'bg-slate-600 text-white shadow' : 'bg-slate-800 text-amber-300 hover:bg-slate-700'}">
+                        🙈 Amagats (${amagatsBeneficisCount})
+                    </button>
+                </div>
+            </div>
+
+            ${filteredBeneficis.length === 0 ? `
+                <div class="text-center py-6 text-xs text-slate-400">
+                    No hi ha cap privilegi en este filtre.
+                </div>
+            ` : `
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                    ${filteredBeneficis.map(b => {
+                        const isActiu = b.actiu !== false;
+                        return `
+                            <div class="p-3 rounded-xl border transition flex flex-col justify-between gap-2 ${isActiu ? 'bg-slate-900/90 border-slate-800 hover:border-amber-500/40' : 'bg-slate-950/60 border-dashed border-slate-700/80 opacity-65'}">
+                                <div class="flex items-start justify-between gap-2">
+                                    <div class="flex items-start gap-2 min-w-0">
+                                        <span class="text-xl leading-none shrink-0 mt-0.5">${b.icona || '🎁'}</span>
+                                        <div class="min-w-0">
+                                            <div class="text-xs font-black ${isActiu ? 'text-white' : 'text-slate-400 line-through'} leading-snug">
+                                                ${b.nom}
+                                            </div>
+                                            <p class="text-[10px] text-slate-400 mt-0.5 line-clamp-2">
+                                                ${b.descripcio || ''}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <span class="px-1.5 py-0.5 rounded-md bg-amber-950/80 border border-amber-600/50 text-amber-300 text-[10px] font-black whitespace-nowrap shrink-0">
+                                        🪙 ${b.cost_monedes || 1}
+                                    </span>
+                                </div>
+                                <div class="flex items-center justify-between pt-2 border-t border-slate-800/80">
+                                    <span class="text-[10px] font-bold ${isActiu ? 'text-emerald-400' : 'text-amber-400'}">
+                                        ${isActiu ? 'Visible a la Tenda' : 'Amagat a l\'alumnat'}
+                                    </span>
+                                    <button type="button" data-toggle-benefici-id="${b.id}" class="btn-toggle-benefici-actiu px-2.5 py-1 rounded-lg text-[10px] font-black transition cursor-pointer ${isActiu ? 'bg-emerald-950/80 hover:bg-rose-950 text-emerald-300 hover:text-rose-200 border border-emerald-600/60 hover:border-rose-500/60' : 'bg-amber-950/80 hover:bg-emerald-900 text-amber-300 hover:text-emerald-200 border border-amber-500/60 hover:border-emerald-500/60'}" title="${isActiu ? 'Amagar este benefici temporalment de la Tenda' : 'Tornar a mostrar este benefici a la Tenda'}">
+                                        ${isActiu ? '👁️ Actiu' : '🙈 Amagat'}
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `}
+        </div>
+    ` : '';
+
     return `
         <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-800">
@@ -1476,13 +1570,20 @@ function renderCompresTab() {
                         <span>🛍️</span> Registre Global de Compres a la Tenda
                     </h3>
                     <p class="text-xs text-slate-400 mt-0.5">
-                        Llistat en directe de totes les millores adquirides per l'alumnat amb les seues CiberCoins.
+                        Llistat en directe de totes les millores adquirides per l'alumnat i gestió dels privilegis disponibles.
                     </p>
                 </div>
-                <button type="button" id="btn-refresh-admin-compres" class="px-3.5 py-2 bg-cyan-950/70 hover:bg-cyan-900/70 text-cyan-300 border border-cyan-700/60 font-extrabold text-xs rounded-xl shadow-md transition hover:scale-105 flex items-center gap-1.5 cursor-pointer self-start sm:self-auto">
-                    <span>🔄</span> Actualitzar Compres
-                </button>
+                <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                    <button type="button" id="btn-toggle-cataleg-beneficis" class="px-3.5 py-2 font-extrabold text-xs rounded-xl shadow-md transition hover:scale-105 flex items-center gap-1.5 cursor-pointer ${showCatalegBeneficisPanel ? 'bg-amber-500 text-slate-950 border border-amber-300' : 'bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/50'}" title="Activar o amagar temporalment privilegis de la Tenda">
+                        <span>⚙️</span> Catàleg Tenda (${actiusBeneficisCount}/${totalBeneficisCount}${amagatsBeneficisCount > 0 ? ` • ${amagatsBeneficisCount} 🙈` : ''})
+                    </button>
+                    <button type="button" id="btn-refresh-admin-compres" class="px-3.5 py-2 bg-cyan-950/70 hover:bg-cyan-900/70 text-cyan-300 border border-cyan-700/60 font-extrabold text-xs rounded-xl shadow-md transition hover:scale-105 flex items-center gap-1.5 cursor-pointer">
+                        <span>🔄</span> Actualitzar Compres
+                    </button>
+                </div>
             </div>
+
+            ${catalegBeneficisPanelHtml}
 
             <!-- KPIs -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
@@ -2190,6 +2291,35 @@ function setupTabEvents() {
     });
 
     // Filtres i accions de la pestanya Compres Tenda
+    // Toggle del panell de gestió del Catàleg de Privilegis dins de Compres
+    document.getElementById('btn-toggle-cataleg-beneficis')?.addEventListener('click', () => {
+        showCatalegBeneficisPanel = !showCatalegBeneficisPanel;
+        sound.playClick();
+        renderAdmin();
+    });
+
+    document.querySelectorAll('.btn-filter-beneficis').forEach(btn => {
+        btn.addEventListener('click', () => {
+            beneficisFilterState = btn.getAttribute('data-ben-filter') || 'ALL';
+            sound.playClick();
+            renderAdmin();
+        });
+    });
+
+    document.querySelectorAll('.btn-toggle-benefici-actiu').forEach(btn => {
+        btn.addEventListener('click', async () => {
+            const bId = btn.getAttribute('data-toggle-benefici-id');
+            if (!bId) return;
+            btn.disabled = true;
+            sound.playClick();
+            const res = await state.toggleBeneficiActiu(bId);
+            if (supabaseManager.isCloudActive && !res.cloudOk) {
+                alert('⚠️ Canvi aplicat en local, però falta executar la funció SQL «rpc_admin_update_benefici_actiu» a Supabase per guardar-ho al núvol per a tot l\'alumnat.');
+            }
+            renderAdmin();
+        });
+    });
+
     document.querySelectorAll('.btn-sel-compres-classe').forEach(btn => {
         btn.addEventListener('click', () => {
             selectedClasseForCompres = btn.getAttribute('data-compres-classe');

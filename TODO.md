@@ -1,11 +1,11 @@
 # 📋 Llistat de Tasques Pendents (TODO)
 **Plataforma Interactiva: Taller de Relacions Digitals Responsables (1r d'ESO)**  
 **Centre:** IES Benigasló • **Professors:** Jordi Daròs i Alfonso  
-*Darrera actualització: 3 de desembre de 2026 (18:08)*
+*Darrera actualització: 3 de desembre de 2026 (23:05)*
 
 ---
 
-## 🎯 Resum Ràpid de Pendents (35 completades • 6 pendents)
+## 🎯 Resum Ràpid de Pendents (35 completades • 7 pendents)
 
 ### 🔥 Prioritari per a deixar la web al 100%
 - [ ] **`6.2` Homogeneïtzació completa al 100% de les 80 insígnies en estil 3D fosc-neó (`54/80` en 3D • `26` en SVG fosc-neó provisional • `0` escuts retro pixelats! • `33` imatges 3D pendents incloent simplificació d'`ESP_01`–`06` i `MEC_04`):**
@@ -23,6 +23,7 @@
 - [ ] **`6.1` Continguts del Bloc 2 (`B2_R2` a `B2_R7`) i Blocs 3, 4 i 5** *(es desenvoluparan a mesura que avance el curs)*.
 - [ ] **`6.4` Continguts interactius del Bloc 1 (incloent l'opcional *Joc de Programació*)** *(de cara al curs que ve)*.
 - [ ] **`6.6` Buscar i afegir noves activitats opcionals per als pròxims blocs (B2–B5)** *(per anar ampliant la barra d'Activitats Opcionals)*.
+- [ ] **`6.7` Ampliació del Gimnàs Digital (6 propostes d'entrenament autocorregible per a valorar):** Dreceres de teclat, Detector de Phishing (*CiberEscut*), Precisió de ratolí/extensions, Laboratori de Bits/Bytes/Binari, Vocabulari TIC Exprés i **Sopes de Lletres / Mots Encreuats progressius només amb definicions** (estil Fase 1 de l'Escape Room).
 
 ---
 
@@ -66,8 +67,8 @@
   - Subtext amb barra de progrés: `[████████░░░░░░] 450 / 600 XP • Falten 150 punts per a ser Explorador de carpetes`.
 - [x] **3.4. Panell de Seguiment de les 28 Tasques Curriculars de l'Alumnat (Estil Moodle / Aules):**
   - Barra interactiva de 28 caselles directament al tauler principal amb tres estats visuals: verd (superada amb insígnia), roig (tasca ja finalitzada a Aules sense superació) i blau/gris (pendent/futura).
-- [x] **3.5. Segona Barra de Progrés per a Activitats Opcionals (Alumnat i Panell Docent):**
-  - Afegida tant al Tauler de l'alumne (`dashboard.js`) com a la Matriu docent (`📋 Tasques` a `admin.js`) amb 6 caselles inicials: **`B1 - Joc de Programació`** (vinculada automàticament a `ESP_07` *Superador*, marcada com a **passada/tancada per defecte** en gris `⊘` sense penalització en roig i configurable a `⚙️ Tasques Passades`) + els **5 Blocs del Gimnàs de Mecanografia** (`Meca B1`–`Meca B5`, en verd `✓` en completar 5/5, àmbar `X/5` en progrés i morat distingit del blau curricular quan estan disponibles).
+- [x] **3.5. Segona Barra de Progrés per a Activitats Opcionals i Gimnàs (Alumnat i Panell Docent):**
+  - Integrada tant al Tauler unificat de l'alumne (`dashboard.js`, una barra just baix de l'altra amb un únic quadre de detall i capçalera unificada) com a la Matriu docent (`📋 Tasques` a `admin.js`): **`B1 - Joc de Programació`** (vinculada a `ESP_07`, verd `✓` si superada o **gris neutre sòlid `slate-600` sense creu** si passada, configurable a `⚙️ Tasques Passades`) + els **5 Blocs del Gimnàs** (`Meca B1`–`Meca B5`) com a **barres de progrés taronges** (`slate-800` amb vora taronja + farciment `#f97316`, verd `✓` en completar `5/5`), amb comptadors separats (`opt.` / `gym`) i Tour Virtual (`B1_R0`) actualitzat.
 
 ---
 
@@ -152,7 +153,16 @@
 - [x] **6.5. Blindatge del teclat del Gimnàs de Mecanografia (LliureX/Windows, Bloq Mayús i feedback visual):**
   - Captura global `keydown` + suport IME/`isComposing` per a accents i LliureX (sense perdre mai el focus en clicar el teclat visual o fora), bàner d'alerta de `⚠️ Bloq Mayús` i flaix roig amb indicació de la tecla polsada vs esperada en cometre errades.
 - [ ] **6.4. Omplir els Continguts Interactius del Bloc 1 (Identitat Digital) *(No prioritari — curs que ve)*:**
-  - Desenvolupar les 12 activitats interactives a la web corresponents a les tasques d'Aules del Bloc 1 de cara al curs que ve, per tal que tinguen el mateix format que el Bloc 2.
+  - Desenvolupar les 12 activitats interactives a la web corresponents a les tasques d'Aules del Bloc 1 de cara al curs que ve, per tal que tinguen el mateix format que el Bloc 2 (incloent l'opcional *Joc de Programació*).
+- [ ] **6.6. Noves activitats opcionals per als Blocs 2–5 *(No prioritari de moment)*:**
+  - Dissenyar i incorporar noves activitats opcionals per als pròxims blocs (B2–B5) per anar ampliant la barra d'Activitats Opcionals.
+- [ ] **6.7. Ampliació del Gimnàs Digital (propostes a valorar — 100% autocorregibles) *(No prioritari de moment)*:**
+  - **1. ⚡ Dreceres de Teclat (*Shortcuts*):** rondes ràpides amb captura real (`Ctrl+C`, `Ctrl+V`, `Ctrl+Z`, `Ctrl+A`, `Ctrl+F`, `Ctrl+B`...) i ratxa cronometrada.
+  - **2. 🕵️ Detector de Phishing i Estafes (*CiberEscut*):** partides breus «✅ Segur vs 🚨 Estafa» sobre correus, SMS, perfils i URLs amb explicació de les pistes.
+  - **3. 🖱️ Precisió de Ratolí, Trackpad i Extensions (*Aim & Drag*):** clic precís, doble clic, clic dret i arrossegar fitxers a la carpeta correcta segons extensió (`.docx`, `.jpg`, `.mp3`, `.pdf`).
+  - **4. 🔢 Laboratori de Bits, Bytes i Binari (Bloc 2):** bombetes/interruptors binaris (`16-8-4-2-1`) i duels ràpids de mides d'arxiu (`KB`, `MB`, `GB`, `TB`).
+  - **5. 🧩 Vocabulari TIC Exprés (Repàs pre-Kahoot):** mini-joc de 60 s per bloc (*Hardware vs Software*, *Perifèrics E/S/Mixt*, definicions ràpides).
+  - **6. 🔤 Sopes de Lletres i Mots Encreuats (*Crucigrames*) Progressius (només amb definicions):** nivells de dificultat creixent per blocs on només s'ofereixen les definicions (sense donar la paraula, com a la Fase 1 de l'Escape Room) i l'alumnat ha d'encertar i localitzar/completar els conceptes digitals.
 
 ---
 

@@ -366,18 +366,20 @@ class AppState {
             { id: 'BEN_AURICULARS', nom: 'Auriculars individuals (1 sessió)', descripcio: 'Permís per a treballar amb auriculars propis i música suau durant una sessió de treball autònom.', icona: '🎵', cost_monedes: 1, tipus: 'individual', actiu: true, ordre: 5 },
             { id: 'BEN_TEST_RETRY', nom: 'Segona oportunitat en un test web', descripcio: 'El professor reinicia un qüestionari de la plataforma perquè pugues repetir-lo i millorar la nota.', icona: '🔄', cost_monedes: 1, tipus: 'individual', actiu: true, ordre: 6 },
             { id: 'BEN_PISTA', nom: 'Comodí de pista / 50-50', descripcio: 'En un test o fase d\'Escape Room, el professor descarta 2 opcions incorrectes o et dona una pista clau.', icona: '💡', cost_monedes: 1, tipus: 'individual', actiu: true, ordre: 7 },
-            { id: 'BEN_EXPOSICIO', nom: 'Triar l\'ordre d\'exposició (Bloc 4)', descripcio: 'Decideix si vols presentar el teu treball de presentacions dels primers o dels últims davant la classe.', icona: '🎤', cost_monedes: 1, tipus: 'individual', actiu: true, ordre: 8 },
-            { id: 'BEN_TECNIC', nom: 'Tècnic / Ajudant oficial de l\'aula', descripcio: 'Rol especial durant una sessió per ajudar companys o gestionar el projector i la pissarra digital.', icona: '🛠️', cost_monedes: 1, tipus: 'individual', actiu: true, ordre: 9 },
-            { id: 'BEN_KAHOOT', nom: 'Proposar una partida de Kahoot', descripcio: 'Sol·licita una partida especial de Kahoot per a repassar el tema amb tota la classe.', icona: '🏆', cost_monedes: 2, tipus: 'classe', actiu: true, ordre: 10 },
-            { id: 'BEN_TEMA_KAHOOT', nom: 'Escollir la temàtica del Kahoot', descripcio: 'Decideix de quin tema divertit (videojocs, cinema, esports, curiositats...) serà la pròxima partida de Kahoot.', icona: '🎯', cost_monedes: 2, tipus: 'classe', actiu: true, ordre: 11 },
-            { id: 'BEN_JOCS', nom: 'Temps extra de jocs educatius', descripcio: 'Gaudeix de 10 minuts de jocs digitals educatius al final de la sessió en acabar la faena.', icona: '🎮', cost_monedes: 2, tipus: 'individual', actiu: true, ordre: 12 },
-            { id: 'BEN_COMODI', nom: 'Comodí de revisió prèvia', descripcio: 'Revisió prèvia ràpida del professor abans d\'entregar una tasca d\'Aules per a polir detalls i pujar nota.', icona: '✨', cost_monedes: 2, tipus: 'individual', actiu: true, ordre: 13 },
+            { id: 'BEN_EXPOSICIO', nom: 'Triar l\'ordre d\'exposició', descripcio: 'Decideix si vols presentar el teu treball dels primers o dels últims davant la classe.', icona: '🎤', cost_monedes: 1, tipus: 'individual', actiu: true, ordre: 8 },
+            { id: 'BEN_TECNIC', nom: 'Tècnic / Ajudant oficial de l\'aula', descripcio: 'Rol especial durant una sessió per ajudar companys o gestionar el projector i la pissarra digital. Atorga automàticament la insígnia «ESP - Mentor Digital» (+50 XP)!', icona: '🛠️', cost_monedes: 1, tipus: 'individual', actiu: true, ordre: 9 },
+            { id: 'BEN_COMODI', nom: 'Comodí de revisió prèvia', descripcio: 'Revisió prèvia ràpida del professor abans d\'entregar una tasca d\'Aules per a polir detalls i pujar nota.', icona: '✨', cost_monedes: 1, tipus: 'individual', actiu: true, ordre: 10 },
+            { id: 'BEN_KAHOOT', nom: 'Proposar una partida de Kahoot', descripcio: 'Sol·licita una partida especial de Kahoot per a tota la classe (el professor tria el tema).', icona: '🏆', cost_monedes: 2, tipus: 'classe', actiu: true, ordre: 11 },
+            { id: 'BEN_TEMA_KAHOOT', nom: 'Escollir la temàtica del Kahoot', descripcio: 'Decideix de quin tema divertit (videojocs, cinema, esports, curiositats...) serà la pròxima partida de Kahoot.', icona: '🎯', cost_monedes: 2, tipus: 'classe', actiu: true, ordre: 12 },
+            { id: 'BEN_JOCS', nom: 'Temps extra de joc lliure (15 min)', descripcio: 'Gaudeix de 15 minuts de joc lliure al final de la sessió una vegada acabada la faena.', icona: '🎮', cost_monedes: 2, tipus: 'individual', actiu: true, ordre: 13 },
             { id: 'BEN_AVATAR_VIP', nom: 'Títol personalitzat al Rànquing', descripcio: 'Afegeix una etiqueta o títol personalitzat exclusiu al costat del teu àlies al Rànquing de la classe.', icona: '👑', cost_monedes: 2, tipus: 'individual', actiu: true, ordre: 14 },
             { id: 'BEN_REDEMPCIO', nom: 'Redempció d\'incidència lleu', descripcio: 'Retira una insígnia negativa lleu del registre de convivència després d\'una setmana de bona actitud.', icona: '🕊️', cost_monedes: 2, tipus: 'individual', actiu: true, ordre: 15 },
-            { id: 'BEN_PUNT_EXTRA', nom: '+1 punt en una pràctica concreta', descripcio: 'Suma +1 punt extra a la nota d\'una pràctica d\'Aules (màxim 10, màxim 1 vegada per tasca).', icona: '📈', cost_monedes: 3, tipus: 'individual', actiu: true, ordre: 16 },
-            { id: 'BEN_JOCS_CLASSE', nom: '10 minuts de jocs per a TOTA la classe', descripcio: 'Premi cooperatiu: desbloqueja 10 minuts finals de jocs digitals educatius per a tot el grup en acabar la faena.', icona: '🕹️', cost_monedes: 3, tipus: 'classe', actiu: true, ordre: 17 }
+            { id: 'BEN_PUNT_EXTRA', nom: '+1 punt en una pràctica concreta', descripcio: 'Suma +1 punt extra a la nota d\'una pràctica d\'Aules (màxim 10, màxim 1 vegada per tasca).', icona: '📈', cost_monedes: 2, tipus: 'individual', actiu: true, ordre: 16 },
+            { id: 'BEN_JOCS_CLASSE', nom: '15 minuts de joc lliure per a TOTA la classe', descripcio: 'Premi cooperatiu: desbloqueja 15 minuts finals de joc lliure per a tot el grup en acabar la faena.', icona: '🕹️', cost_monedes: 3, tipus: 'classe', actiu: true, ordre: 17 },
+            { id: 'BEN_INSIGNIA_ESPECIAL', nom: 'Comprar una insígnia especial', descripcio: 'Tria i aconsegueix una insígnia especial activa del curs que encara et falte (indica-la en les notes al professor).', icona: '🟣', cost_monedes: 3, tipus: 'individual', actiu: true, ordre: 18 },
+            { id: 'BEN_INSIGNIA_KAHOOT_OR', nom: 'Comprar insígnia Or al Kahoot', descripcio: 'Aconsegueix directament la medalla d\'Or al Kahoot («KHT - Guanyador de Kahoot», +100 XP) per completar la teua Vitrina i apropar-te al Trofeu Platí!', icona: '🥇', cost_monedes: 5, tipus: 'individual', actiu: true, ordre: 19 }
         ];
-        if (localStorage.getItem('rdr_beneficis_v3')) {
+        if (localStorage.getItem('rdr_beneficis_v4')) {
             const saved = localStorage.getItem('rdr_beneficis_cataleg');
             if (saved) {
                 try {
@@ -386,7 +388,7 @@ class AppState {
                 } catch(e) {}
             }
         }
-        localStorage.setItem('rdr_beneficis_v3', 'true');
+        localStorage.setItem('rdr_beneficis_v4', 'true');
         localStorage.setItem('rdr_beneficis_cataleg', JSON.stringify(defaultBeneficis));
         return defaultBeneficis;
     }
@@ -1357,6 +1359,26 @@ class AppState {
         
         this.notify();
         return newActiveState;
+    }
+
+    // Activar o amagar temporalment un benefici/privilegi de la Tenda (només professorat)
+    async toggleBeneficiActiu(beneficiId) {
+        if (!beneficiId || !Array.isArray(this.beneficisCataleg)) return { ok: false, cloudOk: false };
+        const idx = this.beneficisCataleg.findIndex(b => b.id === beneficiId);
+        if (idx === -1) return { ok: false, cloudOk: false };
+
+        const current = this.beneficisCataleg[idx];
+        const newActiveState = current.actiu === false ? true : false;
+        this.beneficisCataleg[idx] = { ...current, actiu: newActiveState };
+        localStorage.setItem('rdr_beneficis_cataleg', JSON.stringify(this.beneficisCataleg));
+
+        let cloudOk = true;
+        if (supabaseManager.isCloudActive) {
+            cloudOk = await supabaseManager.updateBeneficiActiu(beneficiId, newActiveState);
+        }
+
+        this.notify();
+        return { ok: true, active: newActiveState, cloudOk };
     }
 
     // Comprovació automàtica del Trofeu Platí (100% de mèrits actius del curs)
@@ -2909,6 +2931,9 @@ class AppState {
         if (beneficiId === 'BEN_AVATAR_VIP' && this.hasStudentUnlockedBenefici(student.id, beneficiId)) {
             return { ok: false, error: 'Ja tens el Títol Personalitzat desbloquejat! Pots configurar-lo des del teu perfil a la barra superior.' };
         }
+        if (beneficiId === 'BEN_INSIGNIA_KAHOOT_OR' && (student.insignies || []).includes('KHT_01')) {
+            return { ok: false, error: 'Ja tens la medalla d\'Or al Kahoot («KHT - Guanyador de Kahoot») a la teua Vitrina!' };
+        }
         const benefici = this.beneficisCataleg.find(b => b.id === beneficiId && b.actiu !== false);
         if (!benefici) return { ok: false, error: 'Benefici no disponible al catàleg' };
 
@@ -2917,9 +2942,37 @@ class AppState {
             return { ok: false, error: `No tens prou monedes (necessites ${cost} 🪙 i en tens ${student.monedes || 0}).` };
         }
 
+        // Helper intern per atorgar automàticament una insígnia vinculada a la compra (sense sumar monedes extra de la insígnia)
+        const autoBadgeId = beneficiId === 'BEN_TECNIC' ? 'ESP_02' : (beneficiId === 'BEN_INSIGNIA_KAHOOT_OR' ? 'KHT_01' : null);
+        const grantPurchasedBadge = (targetStudent, persistToCloud) => {
+            if (!autoBadgeId) return null;
+            targetStudent.insignies = targetStudent.insignies || [];
+            if (targetStudent.insignies.includes(autoBadgeId)) return null;
+            const bObj = INSIGNIES.find(b => b.id === autoBadgeId);
+            if (!bObj) return null;
+            targetStudent.insignies.push(autoBadgeId);
+            const xpBonus = bObj.punts || 0;
+            if (xpBonus > 0) {
+                targetStudent.puntsAules = (targetStudent.puntsAules || 0) + xpBonus;
+                targetStudent.punts = (targetStudent.puntsAules || 0) + (targetStudent.puntsWeb || 0);
+            }
+            const lvl = getLevelForXP(targetStudent.punts || 0);
+            targetStudent.nivell = lvl.nivell;
+            if (persistToCloud) {
+                this.checkAndAwardPlatinumBadge(targetStudent);
+                supabaseManager.saveAlumneInsignia(targetStudent.id, autoBadgeId, {
+                    origen: 'tenda',
+                    puntsXp: xpBonus,
+                    motiu: `Atorgada automàticament en comprar «${benefici.nom}» a la Tenda`
+                });
+            }
+            return bObj;
+        };
+
         // En mode previsualització / simulació: simular la compra NOMÉS en memòria (mai toca Supabase ni l'alumne real)
         if (isSim) {
             student.monedes -= cost;
+            const grantedBadge = grantPurchasedBadge(student, false);
             const previewRecord = {
                 id: 'preview-ben-' + Date.now(),
                 alumne_id: student.id,
@@ -2933,13 +2986,20 @@ class AppState {
             this.beneficisAdquirits.unshift(previewRecord);
             sound.playBadge();
             this.notify();
-            return { ok: true, isPreview: true, adquisicio: previewRecord, benefici };
+            return { ok: true, isPreview: true, adquisicio: previewRecord, benefici, grantedBadge };
         }
 
         student.monedes -= cost;
+        const grantedBadge = grantPurchasedBadge(student, true);
         this._lastLocalStudentSaveAt = Date.now();
         if (this.currentStudent && this.currentStudent.id === student.id) {
             this.currentStudent.monedes = student.monedes;
+            if (grantedBadge) {
+                this.currentStudent.insignies = [...student.insignies];
+                this.currentStudent.puntsAules = student.puntsAules;
+                this.currentStudent.punts = student.punts;
+                this.currentStudent.nivell = student.nivell;
+            }
             localStorage.setItem('rdr_session_student', JSON.stringify(this.currentStudent));
         }
         this.saveStudents();
@@ -2962,7 +3022,7 @@ class AppState {
         supabaseManager.registrarMovimentMonedes(student.id, -cost, 'bescanvi', `Benefici: ${benefici.nom}`, beneficiId);
         sound.playBadge();
         this.notify();
-        return { ok: true, isPreview: false, adquisicio: cloudRecord || localRecord, benefici };
+        return { ok: true, isPreview: false, adquisicio: cloudRecord || localRecord, benefici, grantedBadge };
     }
 
     // Aprovar, marcar com a consumit o rebutjar (amb devolució de monedes) un benefici

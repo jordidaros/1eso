@@ -302,16 +302,18 @@ INSERT INTO beneficis_cataleg (id, nom, descripcio, icona, cost_monedes, tipus, 
 ('BEN_AURICULARS', 'Auriculars individuals (1 sessió)', 'Permís per a treballar amb auriculars propis i música suau durant una sessió de treball autònom.', '🎵', 1, 'individual', TRUE, 5),
 ('BEN_TEST_RETRY', 'Segona oportunitat en un test web', 'El professor reinicia un qüestionari de la plataforma perquè pugues repetir-lo i millorar la nota.', '🔄', 1, 'individual', TRUE, 6),
 ('BEN_PISTA', 'Comodí de pista / 50-50', 'En un test o fase d''Escape Room, el professor descarta 2 opcions incorrectes o et dona una pista clau.', '💡', 1, 'individual', TRUE, 7),
-('BEN_EXPOSICIO', 'Triar l''ordre d''exposició (Bloc 4)', 'Decideix si vols presentar el teu treball de presentacions dels primers o dels últims davant la classe.', '🎤', 1, 'individual', TRUE, 8),
-('BEN_TECNIC', 'Tècnic / Ajudant oficial de l''aula', 'Rol especial durant una sessió per ajudar companys o gestionar el projector i la pissarra digital.', '🛠️', 1, 'individual', TRUE, 9),
-('BEN_KAHOOT', 'Proposar una partida de Kahoot', 'Sol·licita una partida especial de Kahoot per a repassar el tema amb tota la classe.', '🏆', 2, 'classe', TRUE, 10),
-('BEN_TEMA_KAHOOT', 'Escollir la temàtica del Kahoot', 'Decideix de quin tema divertit (videojocs, cinema, esports, curiositats...) serà la pròxima partida de Kahoot.', '🎯', 2, 'classe', TRUE, 11),
-('BEN_JOCS', 'Temps extra de jocs educatius', 'Gaudeix de 10 minuts de jocs digitals educatius al final de la sessió en acabar la faena.', '🎮', 2, 'individual', TRUE, 12),
-('BEN_COMODI', 'Comodí de revisió prèvia', 'Revisió prèvia ràpida del professor abans d''entregar una tasca d''Aules per a polir detalls i pujar nota.', '✨', 2, 'individual', TRUE, 13),
+('BEN_EXPOSICIO', 'Triar l''ordre d''exposició', 'Decideix si vols presentar el teu treball dels primers o dels últims davant la classe.', '🎤', 1, 'individual', TRUE, 8),
+('BEN_TECNIC', 'Tècnic / Ajudant oficial de l''aula', 'Rol especial durant una sessió per ajudar companys o gestionar el projector i la pissarra digital. Atorga automàticament la insígnia «ESP - Mentor Digital» (+50 XP)!', '🛠️', 1, 'individual', TRUE, 9),
+('BEN_COMODI', 'Comodí de revisió prèvia', 'Revisió prèvia ràpida del professor abans d''entregar una tasca d''Aules per a polir detalls i pujar nota.', '✨', 1, 'individual', TRUE, 10),
+('BEN_KAHOOT', 'Proposar una partida de Kahoot', 'Sol·licita una partida especial de Kahoot per a tota la classe (el professor tria el tema).', '🏆', 2, 'classe', TRUE, 11),
+('BEN_TEMA_KAHOOT', 'Escollir la temàtica del Kahoot', 'Decideix de quin tema divertit (videojocs, cinema, esports, curiositats...) serà la pròxima partida de Kahoot.', '🎯', 2, 'classe', TRUE, 12),
+('BEN_JOCS', 'Temps extra de joc lliure (15 min)', 'Gaudeix de 15 minuts de joc lliure al final de la sessió una vegada acabada la faena.', '🎮', 2, 'individual', TRUE, 13),
 ('BEN_AVATAR_VIP', 'Títol personalitzat al Rànquing', 'Afegeix una etiqueta o títol personalitzat exclusiu al costat del teu àlies al Rànquing de la classe.', '👑', 2, 'individual', TRUE, 14),
 ('BEN_REDEMPCIO', 'Redempció d''incidència lleu', 'Retira una insígnia negativa lleu del registre de convivència després d''una setmana de bona actitud.', '🕊️', 2, 'individual', TRUE, 15),
-('BEN_PUNT_EXTRA', '+1 punt en una pràctica concreta', 'Suma +1 punt extra a la nota d''una pràctica d''Aules (màxim 10, màxim 1 vegada per tasca).', '📈', 3, 'individual', TRUE, 16),
-('BEN_JOCS_CLASSE', '10 minuts de jocs per a TOTA la classe', 'Premi cooperatiu: desbloqueja 10 minuts finals de jocs digitals educatius per a tot el grup en acabar la faena.', '🕹️', 3, 'classe', TRUE, 17)
+('BEN_PUNT_EXTRA', '+1 punt en una pràctica concreta', 'Suma +1 punt extra a la nota d''una pràctica d''Aules (màxim 10, màxim 1 vegada per tasca).', '📈', 2, 'individual', TRUE, 16),
+('BEN_JOCS_CLASSE', '15 minuts de joc lliure per a TOTA la classe', 'Premi cooperatiu: desbloqueja 15 minuts finals de joc lliure per a tot el grup en acabar la faena.', '🕹️', 3, 'classe', TRUE, 17),
+('BEN_INSIGNIA_ESPECIAL', 'Comprar una insígnia especial', 'Tria i aconsegueix una insígnia especial activa del curs que encara et falte (indica-la en les notes al professor).', '🟣', 3, 'individual', TRUE, 18),
+('BEN_INSIGNIA_KAHOOT_OR', 'Comprar insígnia Or al Kahoot', 'Aconsegueix directament la medalla d''Or al Kahoot («KHT - Guanyador de Kahoot», +100 XP) per completar la teua Vitrina i apropar-te al Trofeu Platí!', '🥇', 5, 'individual', TRUE, 19)
 ON CONFLICT (id) DO NOTHING;
 
 -- --------------------------------------------------------------------------
