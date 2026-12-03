@@ -642,6 +642,22 @@ export class SupabaseManager {
         }
     }
 
+    async getAlumneIdsWithInsignia(insigniaId) {
+        if (!this.isCloudActive || !this.client || !insigniaId) return null;
+        try {
+            const { data, error } = await this.client
+                .from('alumne_insignies')
+                .select('alumne_id')
+                .eq('insignia_id', insigniaId);
+            if (!error && Array.isArray(data)) {
+                return data.map(r => r.alumne_id);
+            }
+        } catch (e) {
+            console.warn('Error consultant titulars d\'insígnia a Supabase', e);
+        }
+        return null;
+    }
+
     // ----------------------------------------------------------------------
     // 6. MOVIMENTS D'XP I MONEDES (Auditoria i Saldo paral·lel CiberCoins)
     // ----------------------------------------------------------------------

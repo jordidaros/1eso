@@ -18,6 +18,89 @@ let currentInput = '';
 let startTime = null;
 let errorCount = 0;
 let isFinished = false;
+let isCapsLockOn = false;
+let isMecaComposing = false;
+let mecaErrorFlashTimer = null;
+let mecaWrongKeyFlash = false;
+
+function hasOpenModalInApp() {
+    const mc = document.getElementById('modal-container');
+    return !!(mc && mc.children && mc.children.length > 0);
+}
+
+function updateCapsLockBanner(capsActive) {
+    isCapsLockOn = !!capsActive;
+    const banner = document.getElementById('meca-capslock-banner');
+    if (banner) {
+        if (isCapsLockOn) {
+            banner.classList.remove('hidden');
+        } else {
+            banner.classList.add('hidden');
+        }
+    }
+}
+
+function ensureGlobalMecaKeyboardListener() {
+    if (typeof window === 'undefined' || window._mecaGlobalKeydownAttached) return;
+    window._mecaGlobalKeydownAttached = true;
+
+    window.addEventListener('keydown', (e) => {
+        if (state.currentView !== 'mecanografia' || activeMecaTab !== 'entrenament') return;
+        if (isFinished || hasOpenModalInApp()) return;
+        const maxUnlocked = state.getMecaMaxUnlockedLevel();
+        if (maxUnlocked <= 0 || !targetText) return;
+
+        // No interceptar si l'usuari està escrivint en un altre input/textarea/select visible
+        const activeEl = document.activeElement;
+        if (activeEl && activeEl.id !== 'hidden-typing-input' && ['INPUT', 'TEXTAREA', 'SELECT'].includes(activeEl.tagName)) {
+            return;
+        }
+
+        // Detectar Bloq Mayús (Caps Lock) en temps real
+        if (typeof e.getModifierState === 'function') {
+            updateCapsLockBanner(e.getModifierState('CapsLock'));
+        }
+
+        // Ignorar dreceres del navegador (Ctrl+C, Ctrl+R, Alt+Tab, etc.), però permetre AltGr (Ctrl+Alt en Windows) per a @, #, €, etc.
+        const isAltGr = (typeof e.getModifierState === 'function' && e.getModifierState('AltGraph')) || (e.ctrlKey && e.altKey);
+        if ((e.ctrlKey && !isAltGr) || e.metaKey || (e.altKey && !isAltGr)) return;
+
+        // Si és tecla morta (accents à, è, é, í, ò, ó, ú...) o composició IME (LliureX/IBus), enfocar l'input auxiliar perquè el navegador complete l'accent
+        if (e.isComposing || e.key === 'Dead' || e.key === 'Process') {
+            const hiddenIn = document.getElementById('hidden-typing-input');
+            if (hiddenIn && document.activeElement !== hiddenIn) {
+                hiddenIn.focus({ preventScroll: true });
+            }
+            return;
+        }
+
+        // Evitar que la barra espaiadora o tecles de navegació moguen la pàgina mentre escriu
+        if (e.key === ' ') {
+            e.preventDefault();
+            handleTypingChar(' ');
+            return;
+        }
+
+        if (e.key === 'Backspace' || e.key === 'Tab') {
+            e.preventDefault();
+            return;
+        }
+
+        // Qualsevol caràcter imprimible d'1 sola posició (lletres, majúscules, ñ, ç, signes, números, vocals accentuades ja compostes)
+        if (e.key && e.key.length === 1) {
+            e.preventDefault();
+            handleTypingChar(e.key);
+        }
+    });
+
+    // Actualitzar avís de Bloq Mayús també en soltar la tecla CapsLock
+    window.addEventListener('keyup', (e) => {
+        if (state.currentView !== 'mecanografia' || activeMecaTab !== 'entrenament') return;
+        if (typeof e.getModifierState === 'function') {
+            updateCapsLockBanner(e.getModifierState('CapsLock'));
+        }
+    });
+}
 
 function isLessonCompletedByStudent(student, lessonId) {
     return !!(student && student.mecaStats && student.mecaStats.records && student.mecaStats.records[lessonId] && student.mecaStats.records[lessonId].completions > 0);
@@ -239,18 +322,27 @@ function renderMecaExerciseView(main, navTabsHtml, student) {
                 </div>
             </div>
 
+            <!-- Alerta de Bloq Mayús (Caps Lock) -->
+            <div id="meca-capslock-banner" class="${isCapsLockOn ? '' : 'hidden'} mb-4 px-3.5 py-2.5 rounded-xl bg-rose-950/85 border border-rose-500/80 text-rose-200 text-xs font-extrabold flex items-center justify-between gap-2 animate-pulse shadow-md">
+                <span>⚠️ <strong>Tens el «Bloq Mayús» (Caps Lock) activat!</strong> Desactiva'l si el text demana minúscules.</span>
+                <span class="px-2 py-0.5 rounded bg-rose-900/90 border border-rose-500/60 text-[10px] font-mono">CAPS ON</span>
+            </div>
+
             <!-- Caixa de visualització de text amb suport complet de salt de línia i sense desbordament -->
-            <div id="typing-display" class="font-mono text-base sm:text-lg md:text-xl p-6 rounded-2xl bg-slate-950/90 border border-slate-800/80 leading-relaxed sm:leading-loose tracking-wide min-h-[140px] max-h-[260px] overflow-y-auto whitespace-pre-wrap break-words select-none transition-all cursor-text shadow-inner">
+            <div id="typing-display" class="font-mono text-base sm:text-lg md:text-xl p-6 rounded-2xl bg-slate-950/90 border-2 border-slate-800/80 leading-relaxed sm:leading-loose tracking-wide min-h-[140px] max-h-[260px] overflow-y-auto whitespace-pre-wrap break-words select-none transition-all duration-150 cursor-text shadow-inner">
                 <div class="w-full">${renderedTextHtml}</div>
             </div>
 
-            <!-- Input amagat però enfocat per a capturar tecles -->
-            <input id="hidden-typing-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="opacity-0 absolute inset-0 cursor-text h-full w-full" />
+            <!-- Input auxiliar fora de flux per a accents/IME (LliureX/mòbil) sense tapar ni bloquejar l'scroll -->
+            <input id="hidden-typing-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Entrada de mecanografia" class="opacity-0 fixed top-0 left-0 w-px h-px pointer-events-none" />
 
-            <div class="mt-4 text-center">
-                <span class="text-xs text-slate-400 flex items-center justify-center gap-2">
-                    <span>💡</span> Fes clic sobre la caixa de text i escriu amb calma buscant precisió. Completa les ${lesson.textos.length} fases per superar la lliçó!
+            <!-- Feedback en temps real d'estat i darrera errada -->
+            <div class="mt-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 min-h-[24px]">
+                <span class="text-xs text-slate-400 flex items-center gap-1.5">
+                    <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>Teclat llest — escriu directament buscant precisió (${lesson.textos.length} fases per lliçó).</span>
                 </span>
+                <span id="meca-last-error" class="hidden text-xs font-extrabold text-rose-300 bg-rose-950/80 border border-rose-600/60 px-2.5 py-1 rounded-lg"></span>
             </div>
         </div>
 
@@ -316,10 +408,12 @@ function renderMecaExerciseView(main, navTabsHtml, student) {
                 </p>
 
                 <!-- Barra d'insígnies automàtiques del Gimnàs -->
-                <div class="mt-4 flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                <div class="mt-4 flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
                     <span class="px-2.5 py-1 rounded-lg border ${totalDoneAll >= 15 ? 'bg-amber-950/70 border-amber-500/60 text-amber-300' : 'bg-slate-950/60 border-slate-800 text-slate-400'}">🥉 Blocs 1–3 (15/25): Mecanògraf Bronze</span>
                     <span class="px-2.5 py-1 rounded-lg border ${totalDoneAll >= 20 ? 'bg-slate-800 border-slate-400/70 text-slate-100' : 'bg-slate-950/60 border-slate-800 text-slate-400'}">🥈 Bloc 4 (20/25): Mecanògraf Plata</span>
                     <span class="px-2.5 py-1 rounded-lg border ${totalDoneAll >= 25 ? 'bg-yellow-950/80 border-yellow-400 text-yellow-300' : 'bg-slate-950/60 border-slate-800 text-slate-400'}">🏆 Bloc 5 (25/25): Mestre del Teclat (+1 🪙)</span>
+                    <span class="px-2.5 py-1 rounded-lg border ${(student?.insignies || []).includes('MEC_04') ? 'bg-orange-950/80 border-orange-400 text-orange-200' : 'bg-slate-950/60 border-slate-800 text-slate-400'}" title="En les 3 fases d'una lliçó dels Blocs 4 o 5 (tot el teclat): 0 errades reals i mínim 25 PPM. El 1r de cada classe guanya 1 CiberCoin extra!">🎯 Precisió Quirúrgica (0 errades · ≥25 PPM · Blocs 4–5 · +50 XP · 1r classe +1 🪙)</span>
+                    <span class="px-2.5 py-1 rounded-lg border ${(student?.insignies || []).includes('MEC_05') ? 'bg-orange-950/80 border-orange-400 text-orange-200' : 'bg-slate-950/60 border-slate-800 text-slate-400'}" title="En les 3 fases d'una lliçó dels Blocs 4 o 5 (tot el teclat): ≥40 PPM i ≥95% de precisió. El 1r de cada classe guanya 1 CiberCoin extra!">⚡ Dit de Llamp (≥40 PPM · ≥95% · Blocs 4–5 · +50 XP · 1r classe +1 🪙)</span>
                 </div>
 
                 <!-- Selectors de bloc i lliçó -->
@@ -422,19 +516,38 @@ function renderMecaExerciseView(main, navTabsHtml, student) {
     });
 
     if (!isGymClosed) {
+        ensureGlobalMecaKeyboardListener();
         const inputEl = document.getElementById('hidden-typing-input');
         const displayEl = document.getElementById('typing-display');
+        const kbEl = document.getElementById('virtual-keyboard-container');
 
         if (inputEl) {
-            inputEl.focus();
-            inputEl.addEventListener('input', (e) => {
-                handleTyping(e.target.value);
-                e.target.value = '';
+            isMecaComposing = false;
+            try { inputEl.focus({ preventScroll: true }); } catch (e) { inputEl.focus(); }
+
+            inputEl.addEventListener('compositionstart', () => {
+                isMecaComposing = true;
             });
 
-            displayEl?.addEventListener('click', () => {
-                inputEl.focus();
+            inputEl.addEventListener('compositionend', (e) => {
+                isMecaComposing = false;
+                const val = e.target.value || e.data || '';
+                e.target.value = '';
+                if (val) handleTyping(val);
             });
+
+            inputEl.addEventListener('input', (e) => {
+                if (e.isComposing || isMecaComposing) return;
+                const val = e.target.value;
+                e.target.value = '';
+                if (val) handleTyping(val);
+            });
+
+            const focusHidden = () => {
+                try { inputEl.focus({ preventScroll: true }); } catch (e) { inputEl.focus(); }
+            };
+            displayEl?.addEventListener('click', focusHidden);
+            kbEl?.addEventListener('click', focusHidden);
         }
     }
 }
@@ -585,7 +698,7 @@ function renderMecaRanquingView(main, navTabsHtml, student) {
                 </td>
                 <td class="px-3 sm:px-4 py-3.5 text-xs text-center font-bold">
                     <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full ${s.summary.maxLevel > 0 ? 'bg-blue-950 text-blue-300 border border-blue-600/40' : 'bg-slate-800 text-slate-400'}">
-                        Nivell ${s.summary.maxLevel || 1} / 15
+                        Lliçó ${s.summary.maxLevel || 0} / ${MECANOGRAFIA_LESSONS.length}
                     </span>
                 </td>
                 <td class="px-3 sm:px-4 py-3.5 text-right font-black text-amber-400 text-xs sm:text-sm">
@@ -767,10 +880,13 @@ function buildRenderedTextHtml(target, input) {
                 html += `<span class="bg-rose-950/80 text-rose-300 underline font-bold">${escapeChar(char)}</span>`;
             }
         } else if (i === input.length) {
+            const cursorColors = mecaWrongKeyFlash
+                ? 'bg-rose-500 text-white ring-2 ring-rose-300'
+                : 'bg-amber-400 text-slate-950 animate-pulse';
             if (char === ' ') {
-                html += `<span class="active-cursor bg-amber-400 text-slate-950 font-black px-1 rounded animate-pulse underline select-none">&nbsp;</span>`;
+                html += `<span class="active-cursor ${cursorColors} font-black px-1 rounded underline select-none">&nbsp;</span>`;
             } else {
-                html += `<span class="active-cursor bg-amber-400 text-slate-950 font-black px-0.5 rounded animate-pulse">${escapeChar(char)}</span>`;
+                html += `<span class="active-cursor ${cursorColors} font-black px-0.5 rounded">${escapeChar(char)}</span>`;
             }
         } else {
             html += `<span class="text-slate-500">${escapeChar(char)}</span>`;
@@ -780,24 +896,68 @@ function buildRenderedTextHtml(target, input) {
 }
 
 function handleTyping(val) {
+    if (!val || typeof val !== 'string') return;
+    for (const ch of val) {
+        if (isFinished) break;
+        handleTypingChar(ch);
+    }
+}
+
+function showMecaErrorFeedback(typedChar, expectedChar) {
+    const errEl = document.getElementById('meca-last-error');
+    const displayEl = document.getElementById('typing-display');
+    const formatVis = (c) => c === ' ' ? 'Espai' : c;
+    const isCaseMismatch = typedChar.toLowerCase() === expectedChar.toLowerCase() && typedChar !== expectedChar;
+
+    mecaWrongKeyFlash = true;
+    if (displayEl) {
+        displayEl.classList.remove('border-slate-800/80');
+        displayEl.classList.add('border-rose-500');
+    }
+    if (errEl) {
+        errEl.textContent = isCaseMismatch
+            ? `❌ Has polsat «${formatVis(typedChar)}» i toca «${formatVis(expectedChar)}» (Revisa Bloq Mayús / Shift!)`
+            : `❌ Has polsat «${formatVis(typedChar)}» però toca «${formatVis(expectedChar)}»`;
+        errEl.classList.remove('hidden');
+    }
+    if (mecaErrorFlashTimer) clearTimeout(mecaErrorFlashTimer);
+    mecaErrorFlashTimer = setTimeout(() => {
+        mecaWrongKeyFlash = false;
+        const dEl = document.getElementById('typing-display');
+        if (dEl) {
+            dEl.classList.remove('border-rose-500');
+            dEl.classList.add('border-slate-800/80');
+        }
+        updateTypingDisplay();
+    }, 320);
+}
+
+function handleTypingChar(lastCharTyped) {
     const maxUnlocked = state.getMecaMaxUnlockedLevel();
     if (isFinished || !targetText || maxUnlocked <= 0 || activeLessonIndex + 1 > maxUnlocked) return;
+    if (!lastCharTyped) return;
 
     if (!startTime) {
         startTime = Date.now();
     }
 
-    const lastCharTyped = val.slice(-1);
-    if (!lastCharTyped) return;
-
     const expectedChar = targetText[currentInput.length];
     
     if (lastCharTyped === expectedChar) {
         currentInput += lastCharTyped;
+        mecaWrongKeyFlash = false;
+        const errEl = document.getElementById('meca-last-error');
+        if (errEl) errEl.classList.add('hidden');
+        const displayEl = document.getElementById('typing-display');
+        if (displayEl) {
+            displayEl.classList.remove('border-rose-500');
+            displayEl.classList.add('border-slate-800/80');
+        }
         sound.playKeypress();
     } else {
         errorCount++;
         sound.playError();
+        showMecaErrorFeedback(lastCharTyped, expectedChar);
     }
 
     // Càlcul de mètriques
@@ -854,17 +1014,17 @@ function handleTyping(val) {
         const lessonPrecisio = (sumChars + sumErrors) > 0 ? Math.round((sumChars / (sumChars + sumErrors)) * 100) : 100;
 
         const punts = lesson.puntsPerSuperacio;
-        const res = state.recordMecanografia(lesson.id, avgPpm, lessonPrecisio, punts);
-        if (res && res.blocked) return;
-
-        // Mostrar celebració completa amb XP reals i noves insígnies automàtiques desbloquejades
-        showMecanografiaCompletionModal(
-            avgPpm,
-            lessonPrecisio,
-            res ? res.awardedPoints : punts,
-            res ? res.alreadyCompleted : false,
-            res ? (res.newBadges || []) : []
-        );
+        state.recordMecanografia(lesson.id, avgPpm, lessonPrecisio, punts, { totalErrors: sumErrors }).then(res => {
+            if (res && res.blocked) return;
+            // Mostrar celebració completa amb XP reals i noves insígnies automàtiques desbloquejades
+            showMecanografiaCompletionModal(
+                avgPpm,
+                lessonPrecisio,
+                res ? res.awardedPoints : punts,
+                res ? res.alreadyCompleted : false,
+                res ? (res.newBadges || []) : []
+            );
+        });
         return;
     }
 
@@ -1018,14 +1178,24 @@ function showMecanografiaCompletionModal(ppm, precisio, punts, alreadyCompleted 
         : `<p class="text-xs text-cyan-300 font-semibold mb-3">Rècord actualitzat! (Els punts XP d'esta lliçó ja els havies guanyat — segueix entrenant velocitat i precisió!)</p>`;
 
     const newBadgesHtml = (Array.isArray(newBadges) && newBadges.length > 0) ? `
-        <div class="p-3 rounded-2xl bg-amber-950/40 border border-amber-400/60 mb-4 text-left space-y-1.5">
+        <div class="p-3 rounded-2xl bg-amber-950/40 border border-amber-400/60 mb-4 text-left space-y-2">
             <span class="text-[10px] font-black uppercase tracking-wider text-amber-300 block">🏅 Noves Insígnies Desbloquejades!</span>
-            ${newBadges.map(b => `
-                <div class="flex items-center justify-between gap-2 text-xs font-extrabold text-white">
-                    <span>✨ ${b.nom}</span>
-                    <span class="text-amber-300">${b.punts > 0 ? `+${b.punts} XP` : ''}${b.monedes > 0 ? ` 🪙+${b.monedes}` : ''}</span>
-                </div>
-            `).join('')}
+            ${newBadges.map(b => {
+                const coins = typeof b.monedesAtorgades === 'number' ? b.monedesAtorgades : (b.monedes || 0);
+                return `
+                    <div class="space-y-0.5">
+                        <div class="flex items-center justify-between gap-2 text-xs font-extrabold text-white">
+                            <span>✨ ${b.nom}</span>
+                            <span class="text-amber-300 whitespace-nowrap">${b.punts > 0 ? `+${b.punts} XP` : ''}${coins > 0 ? ` 🪙+${coins}` : ''}</span>
+                        </div>
+                        ${b.firstInClassCoin ? `
+                            <div class="text-[10px] font-black text-yellow-300 bg-yellow-950/70 border border-yellow-500/50 px-2 py-0.5 rounded-lg inline-block">
+                                🥇 1r de la teua classe! +1 🪙 CiberCoin extra!
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('')}
         </div>
     ` : '';
 

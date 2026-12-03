@@ -3,13 +3,27 @@
 **Projecte:** Plataforma Web Educativa - *Taller de Relacions Digitals Responsables (1r ESO)*  
 **Centre:** IES Benigasló (Curs 2026-2027)  
 **Professors:** Jordi Daròs i Alfonso  
-**Data d'actualització:** 2 de desembre de 2026 (13:54)
+**Data d'actualització:** 3 de desembre de 2026 (18:08)
 
 ---
 
 ## 📌 Estat Actual de la Plataforma
 
-0. **Actualitzacions recents (2 de desembre de 2026 — Sessió de matí/migdia):**
+0. **Actualitzacions recents (3 de desembre de 2026 — Sessió de vesprada):**
+   - **Segona Barra de Progrés d'Activitats Opcionals (`3.5` — `gamificacio.js`, `state.js`, `dashboard.js`, `admin.js`):**
+     - Afegida tant al Tauler de l'alumne com a la Matriu docent (`📋 Tasques`) amb **`B1 - Joc de Programació`** (vinculada automàticament a la insígnia `ESP_07` *Superador* i marcada per defecte com a **passada/tancada en gris `⊘`**, sense penalitzar mai en roig, configurable a `⚙️ Tasques Passades`) + els **5 Blocs del Gimnàs de Mecanografia** (`Meca B1`–`Meca B5`: verd `✓` en 5/5, àmbar `X/5` en progrés, morat disponible — color diferenciat del blau curricular — i accés directe al Gimnàs en clicar).
+   - **Correcció definitiva del teclat del Gimnàs de Mecanografia (`mecanografia.js`):**
+     - Implementada captura híbrida robusta amb escolta global `keydown` (ja no es perd el focus en clicar el teclat visual o fora de la caixa) + input auxiliar fora de flux amb protecció `isComposing` / `compositionend` per a accents i equips LliureX/IBus.
+     - Afegida detecció en temps real de **`⚠️ Bloq Mayús` (Caps Lock)**, flaix roig visual al cursor i missatge instantani de la tecla polsada vs esperada quan s'equivoca (incloent avís específic de majúscules/minúscules), i corregit l'indicador del rànquing (`Lliçó X / 25`).
+   - **Regles refinades de `MEC_04` (*Precisió Quirúrgica*) i `MEC_05` (*Dit de Llamp*) + `+1 🪙` al 1r de cada classe (`state.js`, `supabaseClient.js`, `gamificacio.js`, `mecanografia.js`):**
+     - Només s'atorguen automàticament en lliçons dels **Blocs 4 i 5 (lliçons 16 a 25, on s'utilitza tot el teclat)**: **`MEC_04`** exigix estrictament **`0 errades reals` en les 3 fases + mínim `25 PPM`** (sense arrodoniments), i **`MEC_05`** exigix **`≥ 40 PPM` i `≥ 95%` en les 3 fases**.
+     - **Premi `🥇 1r de la classe! +1 🪙`:** En desbloquejar `MEC_04` o `MEC_05`, el sistema comprova (en memòria i a `alumne_insignies` de Supabase) si és el primer alumne de la seua classe (`BCE`, `FG`, `AD`) i li atorga automàticament **1 CiberCoin extra** amb avís daurat al modal de celebració. Indicat tant a les insígnies com a la barra del Gimnàs.
+   - **Nou Panell Docent reorganitzat: separació de `📊 Punts` (Auditoria XP) i `👥 Alumnes` (`admin.js`, `state.js`):**
+     - **`📊 Punts`:** Vista **`🧱 Per Blocs (B1–B5)` per defecte** + alternança a **`📊 Per Origen`** (*Obligatòries Aules*, *Reptes Web*, *Mecanografia*, *Especials*, *Kahoot* separades i *Convivència*), semàfor automàtic d'auditoria (`✅ OK` / `⚠️ ±X XP`, mostrant el botó `🔧 Quadrar` només quan hi ha algun desquadre), alerta `⚠️ MEC` per a `MEC_04/05` prèvies al Bloc 4, modal detallat línia a línia (`🔍`) i CSV desglossat.
+     - **`👥 Alumnes`:** Nova pestanya operativa del dia a dia (alumnat, àlies, Títol VIP, NIA, nivell, CiberCoins, resum d'insígnies/convivència, `🏅 Mèrits` amb Especials/Kahoot/Meca separades, `✏️ Editar`, `👁️ Simular`, afegir/importar alumnes i `🏅 Insígnia en Bloc`).
+     - Compilat `js/bundle.js` i actualitzat `index.html?v=20261203_1808`.
+
+0.00. **Actualitzacions prèvies (2 de desembre de 2026 — Sessió de matí/migdia):**
    - **Substitució provisional dels 19 escuts retro pixelats per SVG vectorials fosc-neó (`0` escuts retro a tota la web!):**
      - Generats **19 SVG vectorials `512×512`** en estil fosc-neó (`#060d19`, escut cibernètic metàl·lic amb doble neó, sense text ni emojis) per a **`B2_R3`–`B2_R7`** i **`B3_P1`–`B3_P4`** (9 escuts blau/cian), **`B1_OK`–`B5_OK`** (5 escuts verd esmeralda) i **`B1_PRO`–`B5_PRO`** (5 escuts or reial amb estrella superior). Retirats els 19 fitxers retro antics, actualitzat `gamificacio.js`, compilat `js/bundle.js` i actualitzat `index.html?v=20261202_1354` (`80/80` verificats, `missing=0`).
    - **Tanda 3A parcial d'Imatges 3D Completada (8/12 abans d'esgotar quota setmanal → `54/80` en 3D definitiu, Bloc 1 al 100% (14/14)!):**
@@ -245,7 +259,7 @@
 
 ---
 
-## 🚀 Tasques Pendents (Alineades amb `TODO.md` — 32 completades • 6 pendents)
+## 🚀 Tasques Pendents (Alineades amb `TODO.md` — 35 completades • 6 pendents)
 
 ### 1. Prioritari per a deixar la web al 100%
 - **`6.2` Homogeneïtzació completa de les 80 insígnies en estil 3D fosc-neó (`54/80` en 3D • `26` en SVG fosc-neó provisional • `0` escuts retro • `33` imatges 3D pendents incloent regeneració simplificada d'`ESP_01`–`06` i `MEC_04`):**
@@ -255,10 +269,10 @@
     - **Tanda 4 (`dim. 08/12 · ~19:15 h`, 10 imatges):** `B1_OK`–`B5_OK` (5 medallons rodons verd esmeralda) + `B1_PRO`–`B5_PRO` (5 medallons rodons or reial sense llorer) → 100% Blocs (`73/80`).
     - **Tanda 5A (`dimec. 09/12 · matí`, 7 imatges):** `ESP_07`–`ESP_13` en morat net sense ales → **80/80 en 3D**.
     - **Tanda 5B (`dimec. 09/12 · vesprada`, 7 imatges):** Regeneració simplificada d'`ESP_01`–`ESP_06` sense ales ni jerarquia + `MEC_04` (*Precisió Quirúrgica*) en hexàgon net ambre/taronja com `MEC_05` → **80/80 100% homogènies**.
-- **`3.5` Segona barra de progrés d'Activitats Opcionals (Alumnat i Panell Docent):** Afegir una barra inferior per als 5 blocs del Gimnàs de Mecanografia i altres activitats opcionals del curs, amb un color propi per a les no-fetes distint del blau de les curriculars.
 - **`1.5` Reinici net de l'historial de GitHub (1 únic commit `v1.0`):** En acabar les 80/80 insígnies 3D, reiniciar `main` en un sol commit net.
 
 ### 2. No Prioritari de Moment (Pròximes Fases / Futur)
 - **`5.7` Grup AD (Alfonso) i contrasenya:** Importar alumnat i qualificacions del grup AD quan el docent les facilite, i canviar la contrasenya inicial del compte `alfonso`.
 - **`6.1` Continguts del Bloc 2 (`B2_R2` a `B2_R7`) i Blocs 3, 4 i 5:** Desenvolupar els reptes a mesura que avance el curs (començant per `B2_R2` — Maquinari / Hardware).
-- **`6.4` Continguts interactius del Bloc 1 (Identitat Digital):** Desenvolupar les 12 activitats interactives de cara al curs que ve.
+- **`6.4` Continguts interactius del Bloc 1 (Identitat Digital):** Desenvolupar les 12 activitats interactives i el *Joc de Programació* (`ESP_07`) de cara al curs que ve.
+- **`6.6` Buscar i afegir noves activitats opcionals:** Anar incorporant noves activitats opcionals per als Blocs 2–5 a la barra d'Activitats Opcionals.

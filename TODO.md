@@ -1,11 +1,11 @@
 # 📋 Llistat de Tasques Pendents (TODO)
 **Plataforma Interactiva: Taller de Relacions Digitals Responsables (1r d'ESO)**  
 **Centre:** IES Benigasló • **Professors:** Jordi Daròs i Alfonso  
-*Darrera actualització: 2 de desembre de 2026 (13:54)*
+*Darrera actualització: 3 de desembre de 2026 (18:08)*
 
 ---
 
-## 🎯 Resum Ràpid de Pendents (32 completades • 6 pendents)
+## 🎯 Resum Ràpid de Pendents (35 completades • 6 pendents)
 
 ### 🔥 Prioritari per a deixar la web al 100%
 - [ ] **`6.2` Homogeneïtzació completa al 100% de les 80 insígnies en estil 3D fosc-neó (`54/80` en 3D • `26` en SVG fosc-neó provisional • `0` escuts retro pixelats! • `33` imatges 3D pendents incloent simplificació d'`ESP_01`–`06` i `MEC_04`):**
@@ -16,13 +16,13 @@
     - [ ] **Tanda 4 — Dimarts 8 des. · `~19:15 h` (10 imatges):** `B1_OK`–`B5_OK` (5 **medallons rodons** verd esmeralda) + `B1_PRO`–`B5_PRO` (5 **medallons rodons** or reial sense llorer) → tanca el **100% de Blocs i PRO en 3D** (`73/80`).
     - [ ] **Tanda 5A — Dimecres 9 des. · matí *(o dim. 8 `~00:20 h`)* (7 imatges):** `ESP_07`–`ESP_13` en nou estil morat net (sense ales ni escalada) → **80/80 en 3D**!
     - [ ] **Tanda 5B — Dimecres 9 des. · vesprada *(+5 h)* (7 imatges):** Regeneració simplificada d'`ESP_01`–`ESP_06` (6, mateix estil morat net sense ales ni jerarquia) + **`MEC_04` (*Precisió Quirúrgica*)** simplificada en hexàgon net ambre/taronja (mateix marc que `MEC_05`, diana neta sobre tecla, sense punxes ni sobrecàrrega) → **80/80 100% homogeneïtzades**!
-- [ ] **`3.5` Segona barra de progrés d'Activitats Opcionals (Alumnat i Panell Docent):** Afegir una barra inferior específica per a reflectir activitats opcionals (els 5 blocs del Gimnàs de Mecanografia + altres tasques opcionals del curs), diferenciant les no-fetes amb un color propi distint del blau de les curriculars (i sense penalitzar en roig).
 - [ ] **`1.5` Reinici net de l'historial de GitHub (1 únic commit `v1.0`):** Una vegada completades les 80/80 insígnies 3D, reiniciar la branca `main` amb 1 sol commit net (sense fitxers interns ni commits antics amb dades d'alumnat) per començar des de la web 100% acabada.
 
 ### 📦 No Prioritari de Moment (Pròximes Fases / Futur)
 - [ ] **`5.7` Grup AD (Alfonso) i canvi de contrasenya d'`alfonso`** *(quan el docent facilite el llistat i notes)*.
 - [ ] **`6.1` Continguts del Bloc 2 (`B2_R2` a `B2_R7`) i Blocs 3, 4 i 5** *(es desenvoluparan a mesura que avance el curs)*.
-- [ ] **`6.4` Continguts interactius del Bloc 1** *(de cara al curs que ve)*.
+- [ ] **`6.4` Continguts interactius del Bloc 1 (incloent l'opcional *Joc de Programació*)** *(de cara al curs que ve)*.
+- [ ] **`6.6` Buscar i afegir noves activitats opcionals per als pròxims blocs (B2–B5)** *(per anar ampliant la barra d'Activitats Opcionals)*.
 
 ---
 
@@ -66,9 +66,8 @@
   - Subtext amb barra de progrés: `[████████░░░░░░] 450 / 600 XP • Falten 150 punts per a ser Explorador de carpetes`.
 - [x] **3.4. Panell de Seguiment de les 28 Tasques Curriculars de l'Alumnat (Estil Moodle / Aules):**
   - Barra interactiva de 28 caselles directament al tauler principal amb tres estats visuals: verd (superada amb insígnia), roig (tasca ja finalitzada a Aules sense superació) i blau/gris (pendent/futura).
-- [ ] **3.5. Segona Barra de Progrés per a Activitats Opcionals (Alumnat i Panell Docent):**
-  - Ampliar el seguiment visual tant al Dashboard de l'alumne com a la Matriu del Panell Docent amb una segona barra inferior dedicada a activitats opcionals (els 5 blocs del Gimnàs de Mecanografia + altres activitats opcionals del curs, com Sopa de Lletres, Superador, etc.).
-  - Utilitzar un color distint del blau curricular (p. ex. morat/àmbar suau) per a les caselles opcionals pendents/no-fetes (i verd o taronja brillant en completar-les), deixant clar que no són obligatòries.
+- [x] **3.5. Segona Barra de Progrés per a Activitats Opcionals (Alumnat i Panell Docent):**
+  - Afegida tant al Tauler de l'alumne (`dashboard.js`) com a la Matriu docent (`📋 Tasques` a `admin.js`) amb 6 caselles inicials: **`B1 - Joc de Programació`** (vinculada automàticament a `ESP_07` *Superador*, marcada com a **passada/tancada per defecte** en gris `⊘` sense penalització en roig i configurable a `⚙️ Tasques Passades`) + els **5 Blocs del Gimnàs de Mecanografia** (`Meca B1`–`Meca B5`, en verd `✓` en completar 5/5, àmbar `X/5` en progrés i morat distingit del blau curricular quan estan disponibles).
 
 ---
 
@@ -124,6 +123,9 @@
   - Concessió en bloc amb checklist i nova vista clicable al `🏅 Catàleg d'Insígnies` (filtrada per classe i grup, recompte `✓ 16/16` en verd al 100%, i modal amb tots els alumnes que la tenen o estan pendents).
 - [x] **5.6. Control d'Aula, Filtres per Classe per Defecte i Refresc en Directe:**
   - Interruptors per classe o `👥 Totes les meues classes` (reptes, mecanografia i Tenda), filtres per defecte per classe a Rànquings/Matriu/Qualificacions/Insígnies, taula de qualificacions compactada (àlies sota el nom sense NIA) i botons `🔄 Actualitzar` en directe.
+- [x] **5.8. Separació del Panell Docent en `📊 Punts` (Auditoria XP) i `👥 Alumnes` (`v2.2`):**
+  - Pestanya `📊 Punts` dedicada exclusivament a l'auditoria d'XP amb vista **Per Origen** (*Obligatòries Aules*, *Reptes Web*, *Mecanografia*, *Especials*, *Kahoot* separades i *Convivència*) i vista **Per Blocs (B1–B5)**, semàfor de desquadre (`✅ OK` / `⚠️ ±X XP`), alerta `⚠️ MEC` per a insígnies `MEC_04/05` prèvies al Bloc 4, modal detallat línia a línia, botó `🔧 Quadrar` (individual/massiu) i CSV desglossat.
+  - Nova pestanya `👥 Alumnes` per a la gestió operativa diària (mèrits, convivència, CiberCoins, edició, simulació, altes/importacions i insígnia en bloc).
 - [ ] **5.7. Migració del grup AD (Alfonso) i canvi de contrasenya d'Alfonso *(No prioritari de moment)*:**
   - Bolcar l'alumnat i les notes del grup AD quan el docent les facilite, i canviar la contrasenya inicial del compte `alfonso`.
 
@@ -146,7 +148,9 @@
   - **Tanda 5B — Dimecres 9 des. · vesprada (7 imatges 3D):** Regeneració simplificada d'`ESP_01`–`ESP_06` sense ales ni jerarquia de nivells + `MEC_04` (*Precisió Quirúrgica*) en hexàgon net ambre/taronja com `MEC_05` → **80/80 100% homogènies!**
 - [x] **6.3. Nou Gimnàs de Mecanografia (estil AgileFingers — 25 Lliçons en 5 Blocs de 5):**
   - 25 lliçons progressives × 3 fases obligatòries (75 exercicis de 120–260 caràcters), 500 XP exactes (15/25/30 XP), control de precisió/PPM mínims (88%→92%, 15→22 PPM), ordre seqüencial obligatori, teclat visual en directe i control docent de 5 blocs (`0 / 5 / 10 / 15 / 20 / 25`).
-  - Afegides 6 noves insígnies i categoria pròpia **`⌨️ MECANOGRAFIA`** a Vitrina, filtres, Catàleg Docent i Supabase: `MEC_01` (Bronze Blocs 1–3), `MEC_02` (Plata Bloc 4), `MEC_03` (Mestre del Teclat Bloc 5 + `1 🪙`), `MEC_04` (Precisió Quirúrgica 100%, +50 XP), `MEC_05` (Dit de Llamp ≥40 PPM i ≥95%, +50 XP) i `ESP_13` (Ciberciutadà Exemplar, desactivada per defecte a Supabase).
+  - Afegides 6 noves insígnies i categoria pròpia **`⌨️ MECANOGRAFIA`** a Vitrina, filtres, Catàleg Docent i Supabase: `MEC_01` (Bronze Blocs 1–3), `MEC_02` (Plata Bloc 4), `MEC_03` (Mestre del Teclat Bloc 5 + `1 🪙`), `MEC_04` (Precisió Quirúrgica: **0 errades reals en les 3 fases + ≥25 PPM, només Blocs 4–5**, +50 XP i **`+1 🪙` al 1r de cada classe**), `MEC_05` (Dit de Llamp: **≥40 PPM i ≥95% en les 3 fases, només Blocs 4–5**, +50 XP i **`+1 🪙` al 1r de cada classe**) i `ESP_13` (Ciberciutadà Exemplar, desactivada per defecte a Supabase).
+- [x] **6.5. Blindatge del teclat del Gimnàs de Mecanografia (LliureX/Windows, Bloq Mayús i feedback visual):**
+  - Captura global `keydown` + suport IME/`isComposing` per a accents i LliureX (sense perdre mai el focus en clicar el teclat visual o fora), bàner d'alerta de `⚠️ Bloq Mayús` i flaix roig amb indicació de la tecla polsada vs esperada en cometre errades.
 - [ ] **6.4. Omplir els Continguts Interactius del Bloc 1 (Identitat Digital) *(No prioritari — curs que ve)*:**
   - Desenvolupar les 12 activitats interactives a la web corresponents a les tasques d'Aules del Bloc 1 de cara al curs que ve, per tal que tinguen el mateix format que el Bloc 2.
 

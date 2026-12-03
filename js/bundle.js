@@ -2442,6 +2442,22 @@ class SupabaseManager {
         }
     }
 
+    async getAlumneIdsWithInsignia(insigniaId) {
+        if (!this.isCloudActive || !this.client || !insigniaId) return null;
+        try {
+            const { data, error } = await this.client
+                .from('alumne_insignies')
+                .select('alumne_id')
+                .eq('insignia_id', insigniaId);
+            if (!error && Array.isArray(data)) {
+                return data.map(r => r.alumne_id);
+            }
+        } catch (e) {
+            console.warn('Error consultant titulars d\'insígnia a Supabase', e);
+        }
+        return null;
+    }
+
     // ----------------------------------------------------------------------
     // 6. MOVIMENTS D'XP I MONEDES (Auditoria i Saldo paral·lel CiberCoins)
     // ----------------------------------------------------------------------
@@ -2965,8 +2981,8 @@ const INSIGNIES = [
     { id: 'MEC_01', nom: 'MECA - Mecanògraf Bronze', categoria: 'MECANOGRAFIA', punts: 0, monedes: 0, imatge: 'assets/insignies/Ins_Mec_01_Bronze.jpg', descripcio: 'Insígnia atorgada automàticament en completar els Blocs 1, 2 i 3 (lliçons 1 a 15) del Gimnàs de Mecanografia, dominant totes les lletres del teclat.' },
     { id: 'MEC_02', nom: 'MECA - Mecanògraf Plata', categoria: 'MECANOGRAFIA', punts: 0, monedes: 0, imatge: 'assets/insignies/Ins_Mec_02_Plata.jpg', descripcio: 'Insígnia atorgada automàticament en completar el Bloc 4 (lliçons 1 a 20) del Gimnàs de Mecanografia, dominant majúscules, accents valencians, puntuació i nombres.' },
     { id: 'MEC_03', nom: 'MECA - Mestre del Teclat', categoria: 'MECANOGRAFIA', punts: 0, monedes: 1, imatge: 'assets/insignies/Ins_Mec_03_Or.jpg', descripcio: 'Insígnia d\'excel·lència atorgada automàticament en completar les 25 lliçons del Gimnàs de Mecanografia (Bloc 5 inclòs). Recompensa: 1 CiberCoin!' },
-    { id: 'MEC_04', nom: 'MECA - Precisió Quirúrgica', categoria: 'MECANOGRAFIA', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Mec_04_PrecisioQuirurgica.jpg', descripcio: 'Insígnia de mecanografia atorgada automàticament en completar una lliçó sencera del Gimnàs (totes les fases) amb un 100% de precisió (0 errades). Aporta 50 punts d\'experiència (XP).' },
-    { id: 'MEC_05', nom: 'MECA - Dit de Llamp', categoria: 'MECANOGRAFIA', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Mec_05_DitDeLlamp.jpg', descripcio: 'Insígnia de mecanografia atorgada automàticament en superar una lliçó del Gimnàs amb una velocitat igual o superior a 40 PPM i una precisió mínima del 95%. Aporta 50 punts d\'experiència (XP).' },
+    { id: 'MEC_04', nom: 'MECA - Precisió Quirúrgica', categoria: 'MECANOGRAFIA', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Mec_04_PrecisioQuirurgica.jpg', descripcio: 'Insígnia de mecanografia atorgada automàticament en completar les 3 fases d\'una lliçó dels Blocs 4 o 5 (lliçons 16 a 25, amb tot el teclat) amb 0 errades reals i una velocitat mitjana mínima de 25 PPM. Aporta 50 XP i, a més, el primer alumne de cada classe a aconseguir-la guanya 1 CiberCoin extra!' },
+    { id: 'MEC_05', nom: 'MECA - Dit de Llamp', categoria: 'MECANOGRAFIA', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Mec_05_DitDeLlamp.jpg', descripcio: 'Insígnia de mecanografia atorgada automàticament en superar les 3 fases d\'una lliçó dels Blocs 4 o 5 (lliçons 16 a 25, amb tot el teclat) amb una velocitat mitjana igual o superior a 40 PPM i una precisió mínima del 95%. Aporta 50 XP i, a més, el primer alumne de cada classe a aconseguir-la guanya 1 CiberCoin extra!' },
 
     // Kahoots (Podi d'Aula)
     { id: 'KHT_01', nom: 'KHT - Guanyador de Kahoot', categoria: 'KAHOOT_1', punts: 100, monedes: 1, imatge: 'assets/insignies/ins_kahoot_1.jpg', descripcio: 'Primer lloc (Medalla d\'Or) a la partida o torneig competitiu de Kahoot a l\'aula. Atorga 100 XP i 1 CiberCoin.' },
@@ -3086,6 +3102,90 @@ const CURRICULAR_TASKS = INSIGNIES.filter(b => b.categoria === 'ACTIVITAT').map(
 });
 
 /**
+ * Llista oficial d'Activitats Opcionals del Curs (sense penalització en roig)
+ * De moment inclou: Joc de Programació (Bloc 1 -> ESP_07 Superador) i els 5 Blocs del Gimnàs de Mecanografia
+ */
+const OPTIONAL_TASKS = [
+    {
+        id: 'OPT_B1_JOC',
+        tipus: 'insignia',
+        badgeId: 'ESP_07',
+        nom: 'B1 - Joc de Programació',
+        short: 'Joc B1',
+        bloc: 'Bloc 1: Opcional',
+        blocCurt: 'B1',
+        xp: 50,
+        passadaPerDefecte: true,
+        descripcio: 'Activitat opcional del Bloc 1 (Joc de Programació) que atorga la insígnia especial «ESP - Superador» (+50 XP).'
+    },
+    {
+        id: 'OPT_MEC_B1',
+        tipus: 'mecanografia',
+        mecaBloc: 1,
+        mecaRang: [1, 5],
+        nom: 'Meca Bloc 1: Fila Guia',
+        short: 'Meca B1',
+        bloc: 'Gimnàs Mecanografia',
+        blocCurt: 'M1',
+        xp: 75,
+        passadaPerDefecte: false,
+        descripcio: 'Lliçons 1 a 5 del Gimnàs de Mecanografia (Fila Guia · 5×15 = 75 XP).'
+    },
+    {
+        id: 'OPT_MEC_B2',
+        tipus: 'mecanografia',
+        mecaBloc: 2,
+        mecaRang: [6, 10],
+        nom: 'Meca Bloc 2: Fila Superior',
+        short: 'Meca B2',
+        bloc: 'Gimnàs Mecanografia',
+        blocCurt: 'M2',
+        xp: 75,
+        passadaPerDefecte: false,
+        descripcio: 'Lliçons 6 a 10 del Gimnàs de Mecanografia (Fila Superior · 5×15 = 75 XP).'
+    },
+    {
+        id: 'OPT_MEC_B3',
+        tipus: 'mecanografia',
+        mecaBloc: 3,
+        mecaRang: [11, 15],
+        nom: 'Meca Bloc 3: Fila Inferior',
+        short: 'Meca B3',
+        bloc: 'Gimnàs Mecanografia',
+        blocCurt: 'M3',
+        xp: 75,
+        passadaPerDefecte: false,
+        descripcio: 'Lliçons 11 a 15 del Gimnàs de Mecanografia (Fila Inferior · 75 XP + 🥉 Mecanògraf Bronze).'
+    },
+    {
+        id: 'OPT_MEC_B4',
+        tipus: 'mecanografia',
+        mecaBloc: 4,
+        mecaRang: [16, 20],
+        nom: 'Meca Bloc 4: Domini Tècnic',
+        short: 'Meca B4',
+        bloc: 'Gimnàs Mecanografia',
+        blocCurt: 'M4',
+        xp: 125,
+        passadaPerDefecte: false,
+        descripcio: 'Lliçons 16 a 20 del Gimnàs de Mecanografia (Tot el teclat · 125 XP + 🥈 Mecanògraf Plata).'
+    },
+    {
+        id: 'OPT_MEC_B5',
+        tipus: 'mecanografia',
+        mecaBloc: 5,
+        mecaRang: [21, 25],
+        nom: 'Meca Bloc 5: Textos Reals',
+        short: 'Meca B5',
+        bloc: 'Gimnàs Mecanografia',
+        blocCurt: 'M5',
+        xp: 150,
+        passadaPerDefecte: false,
+        descripcio: 'Lliçons 21 a 25 del Gimnàs de Mecanografia (Textos Reals · 150 XP + 🏆 Mestre del Teclat + 1 🪙).'
+    }
+];
+
+/**
  * Utilitat d'ordenació per cognom (estàndard acadèmic Ítaca / Aules)
  * Converteix "Nom Cognom1 Cognom2" en "Cognom1 Cognom2, Nom"
  */
@@ -3198,6 +3298,9 @@ class AppState {
 
         // Tasques curriculars que ja han passat (data límit d'entrega vençuda a Aules)
         this.tasquesPassades = this.loadTasquesPassades();
+
+        // Activitats opcionals que ja han passat / tancat termini (sense penalització en roig)
+        this.optionalPassades = this.loadOptionalPassades();
 
         // So
         this.soundEnabled = localStorage.getItem('rdr_sound') !== 'false';
@@ -3638,6 +3741,125 @@ class AppState {
             this.saveTasquesPassades();
         }
         this.notify();
+    }
+
+    // Gestió d'activitats opcionals passades / fora de termini (p. ex. OPT_B1_JOC del Bloc 1)
+    loadOptionalPassades() {
+        if (localStorage.getItem('rdr_optional_passades_v1')) {
+            const saved = localStorage.getItem('rdr_optional_passades');
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed)) return parsed;
+                } catch (e) {}
+            }
+        }
+        const defaults = OPTIONAL_TASKS.filter(t => t.passadaPerDefecte).map(t => t.id);
+        localStorage.setItem('rdr_optional_passades_v1', 'true');
+        localStorage.setItem('rdr_optional_passades', JSON.stringify(defaults));
+        return defaults;
+    }
+
+    saveOptionalPassades() {
+        localStorage.setItem('rdr_optional_passades', JSON.stringify(this.optionalPassades || []));
+    }
+
+    isOptionalTaskPassada(optId, classeId = null) {
+        if (classeId && this.classConfig[classeId] && Array.isArray(this.classConfig[classeId].optionalPassades)) {
+            return this.classConfig[classeId].optionalPassades.includes(optId);
+        }
+        return (this.optionalPassades || []).includes(optId);
+    }
+
+    toggleOptionalTaskPassada(optId, classeId = null) {
+        if (classeId && this.classConfig[classeId]) {
+            if (!Array.isArray(this.classConfig[classeId].optionalPassades)) {
+                this.classConfig[classeId].optionalPassades = [...(this.optionalPassades || [])];
+            }
+            const list = this.classConfig[classeId].optionalPassades;
+            const idx = list.indexOf(optId);
+            if (idx >= 0) list.splice(idx, 1);
+            else list.push(optId);
+            this.saveClassConfig();
+        } else {
+            this.optionalPassades = this.optionalPassades || [];
+            const idx = this.optionalPassades.indexOf(optId);
+            if (idx >= 0) this.optionalPassades.splice(idx, 1);
+            else this.optionalPassades.push(optId);
+            this.saveOptionalPassades();
+        }
+        this.notify();
+    }
+
+    // Calcula l'estat de totes les activitats opcionals d'un alumne (Joc de Programació B1 + 5 Blocs de Mecanografia)
+    getStudentOptionalTasksProgress(student) {
+        const badges = student ? this.getStudentBadges(student.id) : [];
+        const recs = (student && student.mecaStats && student.mecaStats.records) ? student.mecaStats.records : {};
+        const classeId = student ? student.classeId : null;
+        const maxMecaLvl = classeId ? this.getClassMecaMaxLevel(classeId) : this.getMecaMaxUnlockedLevel();
+
+        const items = OPTIONAL_TASKS.map(opt => {
+            if (opt.tipus === 'insignia') {
+                const isDone = badges.includes(opt.badgeId);
+                const isPast = this.isOptionalTaskPassada(opt.id, classeId);
+                let status = 'available'; // 'done' | 'closed' | 'available'
+                if (isDone) status = 'done';
+                else if (isPast) status = 'closed';
+                return {
+                    ...opt,
+                    isDone,
+                    isPast,
+                    doneLessons: isDone ? 1 : 0,
+                    totalLessons: 1,
+                    status
+                };
+            }
+
+            // Bloc del Gimnàs de Mecanografia (5 lliçons)
+            const [from, to] = opt.mecaRang || [1, 5];
+            const totalLessons = (to - from) + 1;
+            let doneLessons = 0;
+            for (let n = from; n <= to; n++) {
+                const r = recs[`mec-${n}`];
+                if (r && (r.completions || 0) > 0) doneLessons++;
+            }
+            const isDone = doneLessons >= totalLessons;
+            const isBlocOpen = maxMecaLvl >= from;
+            let status = 'locked'; // 'done' | 'in_progress' | 'available' | 'locked'
+            if (isDone) status = 'done';
+            else if (doneLessons > 0) status = 'in_progress';
+            else if (isBlocOpen) status = 'available';
+            else status = 'locked';
+
+            return {
+                ...opt,
+                isDone,
+                isPast: false,
+                isBlocOpen,
+                doneLessons,
+                totalLessons,
+                status
+            };
+        });
+
+        const doneCount = items.filter(i => i.status === 'done').length;
+        const inProgressCount = items.filter(i => i.status === 'in_progress').length;
+        const closedCount = items.filter(i => i.status === 'closed').length;
+        const availableCount = items.filter(i => i.status === 'available').length;
+        const lockedCount = items.filter(i => i.status === 'locked').length;
+        const totalCount = items.length;
+        const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+
+        return {
+            items,
+            doneCount,
+            inProgressCount,
+            closedCount,
+            availableCount,
+            lockedCount,
+            totalCount,
+            pct
+        };
     }
 
     restoreSession() {
@@ -4725,6 +4947,271 @@ class AppState {
         return this.classes.map(c => c.id);
     }
 
+    // Retorna el desglossament complet i auditable d'XP d'un alumne (Obligatòries, Web, Mecanografia, Especials, Kahoot, Convivència i per Blocs)
+    getStudentPointsBreakdown(student) {
+        const emptyBlocs = {
+            B1: { aules: 0, web: 0, total: 0 },
+            B2: { aules: 0, web: 0, total: 0 },
+            B3: { aules: 0, web: 0, total: 0 },
+            B4: { aules: 0, web: 0, total: 0 },
+            B5: { aules: 0, web: 0, total: 0 }
+        };
+        if (!student) {
+            return {
+                obligatories: 0, web: 0, mecanografia: 0, mecaLlicons: 0, mecaInsignies: 0, mecaLliconsCount: 0,
+                especials: 0, kahoot: 0, convivencia: 0,
+                calculat: 0, guardat: 0, desquadre: 0,
+                blocs: emptyBlocs, detalls: [], avisosAuditoria: []
+            };
+        }
+
+        const uniqueBadges = Array.from(new Set(Array.isArray(student.insignies) ? student.insignies : []));
+        const WEB_ONLY_IDS = new Set(['B1_R0', 'B1_FINAL']);
+        const blocs = {
+            B1: { aules: 0, web: 0, total: 0 },
+            B2: { aules: 0, web: 0, total: 0 },
+            B3: { aules: 0, web: 0, total: 0 },
+            B4: { aules: 0, web: 0, total: 0 },
+            B5: { aules: 0, web: 0, total: 0 }
+        };
+        const getBlocKey = (id, fallbackBlocId = null) => {
+            if (typeof id === 'string') {
+                if (id.startsWith('B1_')) return 'B1';
+                if (id.startsWith('B2_')) return 'B2';
+                if (id.startsWith('B3_')) return 'B3';
+                if (id.startsWith('B4_')) return 'B4';
+                if (id.startsWith('B5_')) return 'B5';
+            }
+            if (fallbackBlocId && blocs[fallbackBlocId]) return fallbackBlocId;
+            return 'B1';
+        };
+
+        let obligatories = 0;
+        let web = 0;
+        let mecaLlicons = 0;
+        let mecaInsignies = 0;
+        let mecaLliconsCount = 0;
+        let especials = 0;
+        let kahoot = 0;
+        let convivencia = 0;
+        const detalls = [];
+        const avisosAuditoria = [];
+
+        // 1. Tasques obligatòries (Aules / Curriculars), Especials, Kahoot, Meca insígnies i Penalitzacions directes
+        const badgeById = new Map(INSIGNIES.map(b => [b.id, b]));
+        uniqueBadges.forEach(bId => {
+            const badge = badgeById.get(bId);
+            if (!badge) return;
+            const xp = badge.punts || 0;
+
+            if (badge.categoria === 'ACTIVITAT') {
+                if (WEB_ONLY_IDS.has(bId)) return; // Es computen dins de Reptes Web sense duplicar
+                obligatories += xp;
+                const bKey = getBlocKey(bId);
+                blocs[bKey].aules += xp;
+                detalls.push({ grup: 'obligatories', bloc: bKey, id: bId, nom: badge.nom, xp });
+            } else if (badge.categoria === 'ESPECIAL' || badge.categoria === 'PRO' || badge.categoria === 'SUPERAT' || badge.categoria === 'PLATINUM') {
+                if (xp !== 0) {
+                    especials += xp;
+                    detalls.push({ grup: 'especials', id: bId, nom: badge.nom, xp });
+                }
+            } else if (badge.categoria && badge.categoria.startsWith('KAHOOT')) {
+                kahoot += xp;
+                detalls.push({ grup: 'kahoot', id: bId, nom: badge.nom, xp });
+            } else if (badge.categoria === 'MECANOGRAFIA') {
+                if (xp !== 0) {
+                    mecaInsignies += xp;
+                    detalls.push({ grup: 'meca_insignies', id: bId, nom: badge.nom, xp });
+                }
+                if ((bId === 'MEC_04' || bId === 'MEC_05') && (student.mecaStats?.maxLevel || 0) < 16) {
+                    avisosAuditoria.push(`Insígnia «${badge.nom}» (+${xp} XP) assignada abans dels Blocs 4–5 (lliçó màx. actual: ${student.mecaStats?.maxLevel || 0}).`);
+                }
+            } else if (badge.categoria === 'PENALITZACIO' && badge.tipusPenalitzacio !== 'progressiva') {
+                convivencia += xp;
+                detalls.push({ grup: 'convivencia', id: bId, nom: `${badge.nom} (Directa)`, xp });
+            }
+        });
+
+        // 2. Avisos progressius de convivència
+        const conv = this.getStudentConvivencia(student);
+        INSIGNIES.filter(b => b.categoria === 'PENALITZACIO' && b.tipusPenalitzacio === 'progressiva').forEach(b => {
+            const maxA = b.maxAvisos || 5;
+            const avisos = Math.max(0, Math.min(maxA, parseInt(conv.avisos[b.id] || 0, 10) || 0));
+            if (avisos > 0) {
+                const xpPen = avisos * (b.puntsPerAvis || -10);
+                convivencia += xpPen;
+                detalls.push({ grup: 'convivencia', id: b.id, nom: `${b.nom} (${avisos}/${maxA} avisos)`, xp: xpPen });
+            }
+        });
+
+        // 3. Reptes Web (progress completat + B1_R0 / B1_FINAL sense duplicar mai)
+        const sProg = (this.progress && this.progress[student.id]) ? this.progress[student.id] : {};
+        const seenWebIds = new Set();
+        Object.keys(sProg).forEach(rId => {
+            const entry = sProg[rId];
+            if (!entry || !entry.completat) return;
+            const badge = badgeById.get(rId);
+            const xp = typeof entry.punts === 'number' && entry.punts > 0 ? entry.punts : (badge ? (badge.punts || 0) : 25);
+            const bKey = getBlocKey(rId, entry.blocId);
+            web += xp;
+            blocs[bKey].web += xp;
+            seenWebIds.add(rId);
+            detalls.push({ grup: 'web', bloc: bKey, id: rId, nom: badge ? badge.nom : `Repte Web (${rId})`, xp });
+        });
+
+        WEB_ONLY_IDS.forEach(wId => {
+            if (uniqueBadges.includes(wId)) {
+                const badge = badgeById.get(wId);
+                if (!seenWebIds.has(wId)) {
+                    const xp = badge ? (badge.punts || 0) : 0;
+                    web += xp;
+                    blocs.B1.web += xp;
+                    seenWebIds.add(wId);
+                    detalls.push({ grup: 'web', bloc: 'B1', id: wId, nom: `${badge ? badge.nom : wId} (assignat manualment)`, xp });
+                } else {
+                    avisosAuditoria.push(`«${badge ? badge.nom : wId}» consta tant a progrés web com a insígnies manuals (comptat només 1 vegada).`);
+                }
+            }
+        });
+
+        // 4. Lliçons superades del Gimnàs de Mecanografia (15/25/30 XP 1 sola vegada per lliçó)
+        const recs = (student.mecaStats && student.mecaStats.records) ? student.mecaStats.records : {};
+        MECANOGRAFIA_LESSONS.forEach(lesson => {
+            const r = recs[lesson.id];
+            if (r && (r.completions || 0) > 0) {
+                const xp = lesson.puntsPerSuperacio || 0;
+                mecaLlicons += xp;
+                mecaLliconsCount++;
+                detalls.push({
+                    grup: 'meca_llicons',
+                    id: lesson.id,
+                    nom: `Lliçó ${lesson.id.replace('mec-', '')} (Bloc ${lesson.bloc}) · ${r.maxPpm || 0} PPM / ${r.bestPrecisio || 0}%`,
+                    xp
+                });
+            }
+        });
+
+        const mecanografia = mecaLlicons + mecaInsignies;
+        Object.keys(blocs).forEach(k => {
+            blocs[k].total = blocs[k].aules + blocs[k].web;
+        });
+
+        const calculat = Math.max(0, obligatories + web + mecanografia + especials + kahoot + convivencia);
+        const guardat = student.punts || 0;
+        const desquadre = guardat - calculat;
+        if (desquadre !== 0) {
+            avisosAuditoria.unshift(
+                desquadre > 0
+                    ? `Hi ha +${desquadre} XP guardats que NO corresponen a cap tasca, repte, lliçó ni insígnia.`
+                    : `Falten ${Math.abs(desquadre)} XP respecte a la suma real de mèrits assolits.`
+            );
+        }
+
+        return {
+            obligatories,
+            web,
+            mecanografia,
+            mecaLlicons,
+            mecaInsignies,
+            mecaLliconsCount,
+            especials,
+            kahoot,
+            convivencia,
+            calculat,
+            guardat,
+            desquadre,
+            blocs,
+            detalls,
+            avisosAuditoria
+        };
+    }
+
+    // Sincronitza exactament les insígnies de nivell (N1..N12) amb l'XP actual (afegint o retirant si baixa)
+    syncLevelBadgesExact(student) {
+        if (!student) return false;
+        student.insignies = Array.isArray(student.insignies) ? student.insignies : [];
+        const curLevel = getLevelForXP(student.punts || 0).nivell;
+        const before = student.insignies.join(',');
+        // Retirar nivells superiors al rang actual
+        student.insignies = student.insignies.filter(id => {
+            const m = /^N(\d+)$/.exec(id);
+            if (!m) return true;
+            return parseInt(m[1], 10) <= curLevel;
+        });
+        // Assegurar tots els nivells fins al rang actual
+        for (let i = 1; i <= curLevel; i++) {
+            const bId = `N${i}`;
+            if (!student.insignies.includes(bId)) student.insignies.push(bId);
+        }
+        return student.insignies.join(',') !== before;
+    }
+
+    // Recalcula i quadra l'XP guardat d'un alumne amb la suma matemàtica exacta dels seus mèrits
+    reconcileStudentPoints(studentId) {
+        const student = this.students.find(s => s.id === studentId);
+        if (!student) return { ok: false, error: 'Alumne no trobat.' };
+        const bd = this.getStudentPointsBreakdown(student);
+        const diff = bd.calculat - bd.guardat;
+        if (diff === 0) return { ok: true, changed: false, student, diff: 0, newTotal: bd.calculat };
+
+        student.punts = bd.calculat;
+        student.punts_aules = this.getStudentBadgePoints(student);
+        student.puntsAules = student.punts_aules;
+        student.puntsWeb = Math.max(0, student.punts - student.punts_aules);
+        this.syncLevelBadgesExact(student);
+
+        this.saveStudents();
+        if (this.currentStudent && this.currentStudent.id === student.id) {
+            this.currentStudent = { ...student };
+            localStorage.setItem('rdr_session_student', JSON.stringify(this.currentStudent));
+        }
+        const teacherId = this.currentTeacher ? this.currentTeacher.id : null;
+        supabaseManager.saveAlumne(student);
+        supabaseManager.registrarMovimentPunts(
+            student.id,
+            'ajust_docent',
+            diff,
+            `Auditoria i quadrat automàtic d'XP (${bd.guardat} -> ${bd.calculat} XP)`,
+            'AUDIT_RECONCILE',
+            teacherId
+        );
+        this.notify();
+        return { ok: true, changed: true, student, diff, newTotal: bd.calculat };
+    }
+
+    // Recalcula i quadra en bloc tots els alumnes d'una llista d'IDs que tinguen desquadre
+    reconcileStudentsPoints(studentIds = []) {
+        let updated = 0;
+        const teacherId = this.currentTeacher ? this.currentTeacher.id : null;
+        (studentIds || []).forEach(sId => {
+            const student = this.students.find(s => s.id === sId);
+            if (!student) return;
+            const bd = this.getStudentPointsBreakdown(student);
+            const diff = bd.calculat - bd.guardat;
+            if (diff === 0) return;
+            student.punts = bd.calculat;
+            student.punts_aules = this.getStudentBadgePoints(student);
+            student.puntsAules = student.punts_aules;
+            student.puntsWeb = Math.max(0, student.punts - student.punts_aules);
+            this.syncLevelBadgesExact(student);
+            supabaseManager.saveAlumne(student);
+            supabaseManager.registrarMovimentPunts(
+                student.id,
+                'ajust_docent',
+                diff,
+                `Auditoria i quadrat massiu d'XP (${bd.guardat} -> ${bd.calculat} XP)`,
+                'AUDIT_RECONCILE',
+                teacherId
+            );
+            updated++;
+        });
+        if (updated > 0) {
+            this.saveStudents();
+            this.notify();
+        }
+        return { ok: true, updated };
+    }
+
     // Retorna el desglossament de punts (Insígnies, Web, Total) per a un alumne
     getStudentPoints(student) {
         if (!student) return { insignies: 0, aules: 0, web: 0, total: 0 };
@@ -4876,7 +5363,9 @@ class AppState {
         }
 
         student.insignies.push(badgeId);
-        const puntsChange = badge.punts || 0;
+        const alreadyCompletedOnWeb = (badgeId === 'B1_R0' || badgeId === 'B1_FINAL') &&
+            !!(this.progress && this.progress[student.id] && this.progress[student.id][badgeId] && this.progress[student.id][badgeId].completat);
+        const puntsChange = alreadyCompletedOnWeb ? 0 : (badge.punts || 0);
         student.punts = Math.max(0, (student.punts || 0) + puntsChange);
 
         // Si és una penalització directa, bloquejar-la com a insígnia destacada (7 dies o tot el curs per El Troll)
@@ -5048,7 +5537,10 @@ class AppState {
 
             if (!isRevoke && !hasBadge) {
                 student.insignies.push(badgeId);
-                student.punts = Math.max(0, (student.punts || 0) + puntsChange);
+                const alreadyCompletedOnWeb = (badgeId === 'B1_R0' || badgeId === 'B1_FINAL') &&
+                    !!(this.progress && this.progress[student.id] && this.progress[student.id][badgeId] && this.progress[student.id][badgeId].completat);
+                const effectivePunts = alreadyCompletedOnWeb ? 0 : puntsChange;
+                student.punts = Math.max(0, (student.punts || 0) + effectivePunts);
                 if (monedesChange > 0) {
                     student.monedes = (student.monedes || 0) + monedesChange;
                     student.monedesAcumulades = (student.monedesAcumulades || 0) + monedesChange;
@@ -5059,12 +5551,12 @@ class AppState {
                 supabaseManager.saveAlumne(student);
                 supabaseManager.saveAlumneInsignia(student.id, badgeId, {
                     origen: badge.categoria === 'PENALITZACIO' ? 'convivencia' : (badge.categoria.startsWith('KAHOOT') ? 'kahoot' : 'manual'),
-                    puntsXp: puntsChange,
+                    puntsXp: effectivePunts,
                     atorgadaPer: teacherId,
                     motiu: badge.nom
                 });
-                if (puntsChange !== 0) {
-                    supabaseManager.registrarMovimentPunts(student.id, badge.categoria === 'PENALITZACIO' ? 'convivencia' : 'insignia', puntsChange, `Insígnia en bloc: ${badge.nom}`, badgeId, teacherId);
+                if (effectivePunts !== 0) {
+                    supabaseManager.registrarMovimentPunts(student.id, badge.categoria === 'PENALITZACIO' ? 'convivencia' : 'insignia', effectivePunts, `Insígnia en bloc: ${badge.nom}`, badgeId, teacherId);
                 }
                 if (monedesChange > 0) {
                     supabaseManager.registrarMovimentMonedes(student.id, monedesChange, 'insignia', `Recompensa insígnia en bloc: ${badge.nom}`, badgeId, teacherId);
@@ -5333,8 +5825,8 @@ class AppState {
         this.notify();
     }
 
-    // Rècord de mecanografia (atorga XP 1 SOLA vegada per nivell superat i bloqueja nivells tancats)
-    recordMecanografia(llicoId, ppm, precisio, puntsGuanyats) {
+    // Rècord de mecanografia (atorga XP 1 SOLA vegada per nivell superat, bloqueja nivells tancats i gestiona 1r de classe +1 🪙 en MEC_04/MEC_05)
+    async recordMecanografia(llicoId, ppm, precisio, puntsGuanyats, meta = {}) {
         if (!this.currentStudent) return { awardedPoints: 0, alreadyCompleted: false, blocked: true };
 
         const levelNum = parseInt((llicoId || '').replace('mec-', ''), 10);
@@ -5396,42 +5888,88 @@ class AppState {
         if (hasRangeDone(1, 15)) autoCandidates.push('MEC_01');
         if (hasRangeDone(1, 20)) autoCandidates.push('MEC_02');
         if (hasRangeDone(1, 25)) autoCandidates.push('MEC_03');
-        if (precisio === 100) autoCandidates.push('MEC_04');
-        if (ppm >= 40 && precisio >= 95) autoCandidates.push('MEC_05');
+        // MEC_04 (Precisió Quirúrgica: 0 errades reals en les 3 fases + ≥25 PPM) i MEC_05 (Dit de Llamp: ≥40 PPM i ≥95%) només als Blocs 4 i 5 (lliçons 16..25)
+        const isFullKeyboardLesson = !isNaN(levelNum) && levelNum >= 16;
+        const hasZeroRealErrors = typeof meta.totalErrors === 'number' ? (meta.totalErrors === 0) : (precisio === 100);
+        if (isFullKeyboardLesson && hasZeroRealErrors && ppm >= 25) autoCandidates.push('MEC_04');
+        if (isFullKeyboardLesson && ppm >= 40 && precisio >= 95) autoCandidates.push('MEC_05');
+
+        const FIRST_IN_CLASS_COIN_BADGES = new Set(['MEC_04', 'MEC_05']);
+        const myClasseId = this.currentStudent.classeId;
+        const myStudentId = this.currentStudent.id;
+        const classmatesIds = new Set(
+            (this.students || [])
+                .filter(s => s.classeId === myClasseId && s.id !== myStudentId)
+                .map(s => s.id)
+        );
 
         const newBadges = [];
-        autoCandidates.forEach(bId => {
-            if (!this.isBadgeActive(bId)) return;
-            if (this.currentStudent.insignies.includes(bId)) return;
+        for (const bId of autoCandidates) {
+            if (!this.isBadgeActive(bId)) continue;
+            if (this.currentStudent.insignies.includes(bId)) continue;
             const bObj = INSIGNIES.find(b => b.id === bId);
-            if (!bObj) return;
+            if (!bObj) continue;
+
+            // Comprovar si és el 1r alumne de la seua classe en guanyar MEC_04 o MEC_05 (+1 🪙 extra)
+            let firstInClassCoin = false;
+            if (FIRST_IN_CLASS_COIN_BADGES.has(bId) && myClasseId) {
+                let someoneInClassHasIt = (this.students || []).some(s =>
+                    s.classeId === myClasseId &&
+                    s.id !== myStudentId &&
+                    Array.isArray(s.insignies) &&
+                    s.insignies.includes(bId)
+                );
+                if (!someoneInClassHasIt && !isSim && supabaseManager.isCloudActive) {
+                    const cloudHolderIds = await supabaseManager.getAlumneIdsWithInsignia(bId);
+                    if (Array.isArray(cloudHolderIds)) {
+                        someoneInClassHasIt = cloudHolderIds.some(hId => classmatesIds.has(hId));
+                    }
+                }
+                firstInClassCoin = !someoneInClassHasIt;
+            }
+
             this.currentStudent.insignies.push(bId);
             if (!Array.isArray(this.currentStudent.insigniesNotificades)) this.currentStudent.insigniesNotificades = [];
             if (!this.currentStudent.insigniesNotificades.includes(bId)) this.currentStudent.insigniesNotificades.push(bId);
             if (bObj.punts > 0) {
                 this.currentStudent.punts = (this.currentStudent.punts || 0) + bObj.punts;
             }
-            if (bObj.monedes > 0) {
-                this.currentStudent.monedes = (this.currentStudent.monedes || 0) + bObj.monedes;
-                this.currentStudent.monedesAcumulades = (this.currentStudent.monedesAcumulades || 0) + bObj.monedes;
+            const totalCoinsForBadge = (bObj.monedes || 0) + (firstInClassCoin ? 1 : 0);
+            if (totalCoinsForBadge > 0) {
+                this.currentStudent.monedes = (this.currentStudent.monedes || 0) + totalCoinsForBadge;
+                this.currentStudent.monedesAcumulades = (this.currentStudent.monedesAcumulades || 0) + totalCoinsForBadge;
             }
-            newBadges.push(bObj);
+            newBadges.push({
+                ...bObj,
+                monedesAtorgades: totalCoinsForBadge,
+                firstInClassCoin
+            });
             if (!isSim) {
-                supabaseManager.saveAlumneInsignia(this.currentStudent.id, bId, { motiu: `Automàtica Mecanografia (${llicoId})` });
+                supabaseManager.saveAlumneInsignia(this.currentStudent.id, bId, {
+                    motiu: `Automàtica Mecanografia (${llicoId})${firstInClassCoin ? ` · 1r de la classe ${myClasseId}` : ''}`
+                });
                 if (bObj.punts > 0) {
                     supabaseManager.registrarMovimentPunts(this.currentStudent.id, 'insignia', bObj.punts, `Insígnia automàtica: ${bObj.nom}`, bId);
                 }
                 if (bObj.monedes > 0) {
                     supabaseManager.registrarMovimentMonedes(this.currentStudent.id, bObj.monedes, 'insignia', `Insígnia automàtica: ${bObj.nom}`, bId);
                 }
+                if (firstInClassCoin) {
+                    supabaseManager.registrarMovimentMonedes(this.currentStudent.id, 1, 'insignia', `1r de la classe ${myClasseId} en aconseguir ${bObj.nom}`, bId);
+                }
             }
-        });
+        }
 
         if (isSim) {
             sound.playSuccess();
             this.notify();
             return { awardedPoints, alreadyCompleted, blocked: false, newBadges };
         }
+
+        // Sincronitzar punts_aules i emblemes de nivell abans de pujar a Supabase
+        this.currentStudent.punts_aules = this.getStudentBadgePoints(this.currentStudent);
+        this.currentStudent.puntsAules = this.currentStudent.punts_aules;
+        this.ensureLevelBadges(this.currentStudent);
 
         const idx = this.students.findIndex(s => s.id === this.currentStudent.id);
         if (idx >= 0) {
@@ -6429,6 +6967,117 @@ function renderDashboard() {
     const b4Done = b4Tasks.filter(t => t.isDone).length;
     const b5Done = b5Tasks.filter(t => t.isDone).length;
 
+    // Càlcul del seguiment de les Activitats Opcionals (Joc de Programació B1 + 5 Blocs de Mecanografia)
+    const optProg = state.getStudentOptionalTasksProgress(student);
+
+    const optionalBarHtml = `
+            <!-- Segona barra: Activitats Opcionals (sense penalització en roig) -->
+            <div class="mt-5 pt-5 border-t border-slate-800/90">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-xl bg-violet-500/20 border border-violet-500/40 flex items-center justify-center text-base flex-shrink-0">
+                            ⭐
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h4 class="text-sm sm:text-base font-black text-white">
+                                    Activitats Opcionals
+                                </h4>
+                                <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-violet-950/80 text-violet-300 border border-violet-500/50">
+                                    XP Extra • Sense penalització
+                                </span>
+                            </div>
+                            <p class="text-[11px] text-slate-400">
+                                Activitats voluntàries per guanyar punts i insígnies extra. No resten ni apareixen en roig si no es fan.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-xs text-slate-300 font-bold">
+                            <strong class="text-emerald-400 font-black">${optProg.doneCount}</strong> / ${optProg.totalCount} completades
+                        </span>
+                        <span class="px-2.5 py-0.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-black ${optProg.pct >= 80 ? 'text-emerald-400' : (optProg.pct > 0 ? 'text-violet-300' : 'text-slate-400')}">
+                            ${optProg.pct}%
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Barra de caselles opcionals -->
+                <div class="flex items-center gap-3 bg-slate-950/80 p-3 rounded-2xl border border-violet-900/40 shadow-inner overflow-x-auto scrollbar-thin">
+                    <div class="flex items-center gap-1.5 flex-1 min-w-[540px]">
+                        ${optProg.items.map((opt, idx) => {
+                            let cellClass = '';
+                            let cellLabel = '';
+                            let statusLabel = '';
+                            if (opt.status === 'done') {
+                                cellClass = 'bg-[#5cb85c] hover:bg-[#4cae4c] text-white border border-emerald-400/80 shadow-sm';
+                                cellLabel = `✓ ${opt.short}`;
+                                statusLabel = opt.tipus === 'mecanografia' ? '✓ Completat (5/5 lliçons)' : '✓ Superada (Insígnia Superador)';
+                            } else if (opt.status === 'in_progress') {
+                                cellClass = 'bg-amber-600/90 hover:bg-amber-500 text-slate-950 border border-amber-400 shadow-sm';
+                                cellLabel = `${opt.short} · ${opt.doneLessons}/${opt.totalLessons}`;
+                                statusLabel = `⏳ En progrés (${opt.doneLessons}/${opt.totalLessons} lliçons)`;
+                            } else if (opt.status === 'closed') {
+                                cellClass = 'bg-slate-800/85 hover:bg-slate-800 text-slate-400 border border-dashed border-slate-600/80';
+                                cellLabel = `⊘ ${opt.short}`;
+                                statusLabel = '⊘ Opcional passada (ja no disponible — sense penalització)';
+                            } else if (opt.status === 'available') {
+                                cellClass = 'bg-violet-700/85 hover:bg-violet-600 text-violet-100 border border-violet-400/70 shadow-sm';
+                                cellLabel = `${opt.tipus === 'mecanografia' ? '⌨️ ' : '★ '}${opt.short}`;
+                                statusLabel = opt.tipus === 'mecanografia' ? '★ Disponible al Gimnàs (0/5 lliçons)' : '★ Opcional disponible';
+                            } else {
+                                cellClass = 'bg-violet-950/60 hover:bg-violet-950/90 text-violet-300/65 border border-violet-800/60';
+                                cellLabel = `🔒 ${opt.short}`;
+                                statusLabel = '🔒 Bloc opcional pendent d\'obrir pel professorat';
+                            }
+
+                            const separator = idx === 1 ? '<span class="w-px h-7 bg-slate-800 mx-0.5 shrink-0"></span>' : '';
+                            return `${separator}
+                                <div
+                                    data-opt-id="${opt.id}"
+                                    data-opt-tipus="${opt.tipus}"
+                                    data-opt-nom="${opt.nom}"
+                                    data-opt-bloc="${opt.bloc}"
+                                    data-opt-xp="${opt.xp}"
+                                    data-opt-status="${opt.status}"
+                                    data-opt-status-label="${statusLabel}"
+                                    data-opt-desc="${(opt.descripcio || '').replace(/"/g, '&quot;')}"
+                                    title="${opt.nom} (${opt.bloc} • +${opt.xp} XP) — ${statusLabel}"
+                                    class="opt-task-cell flex-1 h-9 px-2 rounded-lg flex items-center justify-center text-[11px] font-black whitespace-nowrap cursor-pointer transition-all duration-200 hover:scale-[1.04] hover:z-10 ${cellClass}"
+                                >
+                                    ${cellLabel}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+
+                <!-- Detall interactiu i llegenda d'opcionals -->
+                <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="text-violet-400 font-bold shrink-0">⭐ Opcional:</span>
+                        <span id="opt-task-detail-title" class="font-semibold text-slate-300 truncate">Passa el ratolí per una activitat opcional per veure detalls (clica Mecanografia per entrenar)</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 text-[11px] shrink-0">
+                        <span class="flex items-center gap-1 text-emerald-400 font-semibold">
+                            <span class="w-3 h-3 rounded bg-[#5cb85c] inline-block border border-emerald-400"></span> Feta (${optProg.doneCount})
+                        </span>
+                        ${optProg.inProgressCount > 0 ? `
+                            <span class="flex items-center gap-1 text-amber-300 font-semibold">
+                                <span class="w-3 h-3 rounded bg-amber-500 inline-block border border-amber-300"></span> En progrés (${optProg.inProgressCount})
+                            </span>
+                        ` : ''}
+                        <span class="flex items-center gap-1 text-violet-300 font-semibold" title="Activitat opcional disponible o pròxima">
+                            <span class="w-3 h-3 rounded bg-violet-700 inline-block border border-violet-400"></span> Opcional (${optProg.availableCount + optProg.lockedCount})
+                        </span>
+                        <span class="flex items-center gap-1 text-slate-400 font-semibold" title="Activitat opcional fora de termini: ja no es pot fer, però no penalitza">
+                            <span class="w-3 h-3 rounded bg-slate-800 inline-block border border-dashed border-slate-500"></span> Passada / Tancada (${optProg.closedCount})
+                        </span>
+                    </div>
+                </div>
+            </div>
+    `;
+
     const tasksPanelHtml = `
         <div class="mb-8 p-5 sm:p-6 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-xl relative overflow-hidden">
             <!-- Capçalera del Panell -->
@@ -6544,6 +7193,8 @@ function renderDashboard() {
                     </span>
                 </div>
             </div>
+
+            ${optionalBarHtml}
         </div>
     `;
 
@@ -6765,6 +7416,33 @@ function renderDashboard() {
         };
         cell.addEventListener('mouseenter', updateDetail);
         cell.addEventListener('click', updateDetail);
+    });
+
+    // Connectar esdeveniments de les caselles d'Activitats Opcionals
+    const optDetailTitle = document.getElementById('opt-task-detail-title');
+    document.querySelectorAll('.opt-task-cell').forEach(cell => {
+        const updateOptDetail = () => {
+            if (!optDetailTitle) return;
+            const nom = cell.getAttribute('data-opt-nom');
+            const bloc = cell.getAttribute('data-opt-bloc');
+            const xp = cell.getAttribute('data-opt-xp');
+            const status = cell.getAttribute('data-opt-status');
+            const statusLbl = cell.getAttribute('data-opt-status-label');
+            const colorCls = status === 'done'
+                ? 'text-emerald-400'
+                : (status === 'in_progress' ? 'text-amber-300' : (status === 'closed' ? 'text-slate-400' : 'text-violet-300'));
+            optDetailTitle.innerHTML = `<span class="text-white font-bold">${nom}</span> <span class="text-slate-400 font-normal">(${bloc} • +${xp} XP)</span> — <span class="${colorCls} font-bold">${statusLbl}</span>`;
+        };
+        cell.addEventListener('mouseenter', updateOptDetail);
+        cell.addEventListener('click', () => {
+            updateOptDetail();
+            const tipus = cell.getAttribute('data-opt-tipus');
+            const status = cell.getAttribute('data-opt-status');
+            if (tipus === 'mecanografia' && status !== 'locked') {
+                sound.playClick();
+                state.setView('mecanografia');
+            }
+        });
     });
 
     document.getElementById('btn-hero-mecanografia')?.addEventListener('click', () => {
@@ -11313,6 +11991,89 @@ let currentInput = '';
 let startTime = null;
 let errorCount = 0;
 let isFinished = false;
+let isCapsLockOn = false;
+let isMecaComposing = false;
+let mecaErrorFlashTimer = null;
+let mecaWrongKeyFlash = false;
+
+function hasOpenModalInApp() {
+    const mc = document.getElementById('modal-container');
+    return !!(mc && mc.children && mc.children.length > 0);
+}
+
+function updateCapsLockBanner(capsActive) {
+    isCapsLockOn = !!capsActive;
+    const banner = document.getElementById('meca-capslock-banner');
+    if (banner) {
+        if (isCapsLockOn) {
+            banner.classList.remove('hidden');
+        } else {
+            banner.classList.add('hidden');
+        }
+    }
+}
+
+function ensureGlobalMecaKeyboardListener() {
+    if (typeof window === 'undefined' || window._mecaGlobalKeydownAttached) return;
+    window._mecaGlobalKeydownAttached = true;
+
+    window.addEventListener('keydown', (e) => {
+        if (state.currentView !== 'mecanografia' || activeMecaTab !== 'entrenament') return;
+        if (isFinished || hasOpenModalInApp()) return;
+        const maxUnlocked = state.getMecaMaxUnlockedLevel();
+        if (maxUnlocked <= 0 || !targetText) return;
+
+        // No interceptar si l'usuari està escrivint en un altre input/textarea/select visible
+        const activeEl = document.activeElement;
+        if (activeEl && activeEl.id !== 'hidden-typing-input' && ['INPUT', 'TEXTAREA', 'SELECT'].includes(activeEl.tagName)) {
+            return;
+        }
+
+        // Detectar Bloq Mayús (Caps Lock) en temps real
+        if (typeof e.getModifierState === 'function') {
+            updateCapsLockBanner(e.getModifierState('CapsLock'));
+        }
+
+        // Ignorar dreceres del navegador (Ctrl+C, Ctrl+R, Alt+Tab, etc.), però permetre AltGr (Ctrl+Alt en Windows) per a @, #, €, etc.
+        const isAltGr = (typeof e.getModifierState === 'function' && e.getModifierState('AltGraph')) || (e.ctrlKey && e.altKey);
+        if ((e.ctrlKey && !isAltGr) || e.metaKey || (e.altKey && !isAltGr)) return;
+
+        // Si és tecla morta (accents à, è, é, í, ò, ó, ú...) o composició IME (LliureX/IBus), enfocar l'input auxiliar perquè el navegador complete l'accent
+        if (e.isComposing || e.key === 'Dead' || e.key === 'Process') {
+            const hiddenIn = document.getElementById('hidden-typing-input');
+            if (hiddenIn && document.activeElement !== hiddenIn) {
+                hiddenIn.focus({ preventScroll: true });
+            }
+            return;
+        }
+
+        // Evitar que la barra espaiadora o tecles de navegació moguen la pàgina mentre escriu
+        if (e.key === ' ') {
+            e.preventDefault();
+            handleTypingChar(' ');
+            return;
+        }
+
+        if (e.key === 'Backspace' || e.key === 'Tab') {
+            e.preventDefault();
+            return;
+        }
+
+        // Qualsevol caràcter imprimible d'1 sola posició (lletres, majúscules, ñ, ç, signes, números, vocals accentuades ja compostes)
+        if (e.key && e.key.length === 1) {
+            e.preventDefault();
+            handleTypingChar(e.key);
+        }
+    });
+
+    // Actualitzar avís de Bloq Mayús també en soltar la tecla CapsLock
+    window.addEventListener('keyup', (e) => {
+        if (state.currentView !== 'mecanografia' || activeMecaTab !== 'entrenament') return;
+        if (typeof e.getModifierState === 'function') {
+            updateCapsLockBanner(e.getModifierState('CapsLock'));
+        }
+    });
+}
 
 function isLessonCompletedByStudent(student, lessonId) {
     return !!(student && student.mecaStats && student.mecaStats.records && student.mecaStats.records[lessonId] && student.mecaStats.records[lessonId].completions > 0);
@@ -11534,18 +12295,27 @@ function renderMecaExerciseView(main, navTabsHtml, student) {
                 </div>
             </div>
 
+            <!-- Alerta de Bloq Mayús (Caps Lock) -->
+            <div id="meca-capslock-banner" class="${isCapsLockOn ? '' : 'hidden'} mb-4 px-3.5 py-2.5 rounded-xl bg-rose-950/85 border border-rose-500/80 text-rose-200 text-xs font-extrabold flex items-center justify-between gap-2 animate-pulse shadow-md">
+                <span>⚠️ <strong>Tens el «Bloq Mayús» (Caps Lock) activat!</strong> Desactiva'l si el text demana minúscules.</span>
+                <span class="px-2 py-0.5 rounded bg-rose-900/90 border border-rose-500/60 text-[10px] font-mono">CAPS ON</span>
+            </div>
+
             <!-- Caixa de visualització de text amb suport complet de salt de línia i sense desbordament -->
-            <div id="typing-display" class="font-mono text-base sm:text-lg md:text-xl p-6 rounded-2xl bg-slate-950/90 border border-slate-800/80 leading-relaxed sm:leading-loose tracking-wide min-h-[140px] max-h-[260px] overflow-y-auto whitespace-pre-wrap break-words select-none transition-all cursor-text shadow-inner">
+            <div id="typing-display" class="font-mono text-base sm:text-lg md:text-xl p-6 rounded-2xl bg-slate-950/90 border-2 border-slate-800/80 leading-relaxed sm:leading-loose tracking-wide min-h-[140px] max-h-[260px] overflow-y-auto whitespace-pre-wrap break-words select-none transition-all duration-150 cursor-text shadow-inner">
                 <div class="w-full">${renderedTextHtml}</div>
             </div>
 
-            <!-- Input amagat però enfocat per a capturar tecles -->
-            <input id="hidden-typing-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="opacity-0 absolute inset-0 cursor-text h-full w-full" />
+            <!-- Input auxiliar fora de flux per a accents/IME (LliureX/mòbil) sense tapar ni bloquejar l'scroll -->
+            <input id="hidden-typing-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Entrada de mecanografia" class="opacity-0 fixed top-0 left-0 w-px h-px pointer-events-none" />
 
-            <div class="mt-4 text-center">
-                <span class="text-xs text-slate-400 flex items-center justify-center gap-2">
-                    <span>💡</span> Fes clic sobre la caixa de text i escriu amb calma buscant precisió. Completa les ${lesson.textos.length} fases per superar la lliçó!
+            <!-- Feedback en temps real d'estat i darrera errada -->
+            <div class="mt-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 min-h-[24px]">
+                <span class="text-xs text-slate-400 flex items-center gap-1.5">
+                    <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>Teclat llest — escriu directament buscant precisió (${lesson.textos.length} fases per lliçó).</span>
                 </span>
+                <span id="meca-last-error" class="hidden text-xs font-extrabold text-rose-300 bg-rose-950/80 border border-rose-600/60 px-2.5 py-1 rounded-lg"></span>
             </div>
         </div>
 
@@ -11611,10 +12381,12 @@ function renderMecaExerciseView(main, navTabsHtml, student) {
                 </p>
 
                 <!-- Barra d'insígnies automàtiques del Gimnàs -->
-                <div class="mt-4 flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                <div class="mt-4 flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
                     <span class="px-2.5 py-1 rounded-lg border ${totalDoneAll >= 15 ? 'bg-amber-950/70 border-amber-500/60 text-amber-300' : 'bg-slate-950/60 border-slate-800 text-slate-400'}">🥉 Blocs 1–3 (15/25): Mecanògraf Bronze</span>
                     <span class="px-2.5 py-1 rounded-lg border ${totalDoneAll >= 20 ? 'bg-slate-800 border-slate-400/70 text-slate-100' : 'bg-slate-950/60 border-slate-800 text-slate-400'}">🥈 Bloc 4 (20/25): Mecanògraf Plata</span>
                     <span class="px-2.5 py-1 rounded-lg border ${totalDoneAll >= 25 ? 'bg-yellow-950/80 border-yellow-400 text-yellow-300' : 'bg-slate-950/60 border-slate-800 text-slate-400'}">🏆 Bloc 5 (25/25): Mestre del Teclat (+1 🪙)</span>
+                    <span class="px-2.5 py-1 rounded-lg border ${(student?.insignies || []).includes('MEC_04') ? 'bg-orange-950/80 border-orange-400 text-orange-200' : 'bg-slate-950/60 border-slate-800 text-slate-400'}" title="En les 3 fases d'una lliçó dels Blocs 4 o 5 (tot el teclat): 0 errades reals i mínim 25 PPM. El 1r de cada classe guanya 1 CiberCoin extra!">🎯 Precisió Quirúrgica (0 errades · ≥25 PPM · Blocs 4–5 · +50 XP · 1r classe +1 🪙)</span>
+                    <span class="px-2.5 py-1 rounded-lg border ${(student?.insignies || []).includes('MEC_05') ? 'bg-orange-950/80 border-orange-400 text-orange-200' : 'bg-slate-950/60 border-slate-800 text-slate-400'}" title="En les 3 fases d'una lliçó dels Blocs 4 o 5 (tot el teclat): ≥40 PPM i ≥95% de precisió. El 1r de cada classe guanya 1 CiberCoin extra!">⚡ Dit de Llamp (≥40 PPM · ≥95% · Blocs 4–5 · +50 XP · 1r classe +1 🪙)</span>
                 </div>
 
                 <!-- Selectors de bloc i lliçó -->
@@ -11717,19 +12489,38 @@ function renderMecaExerciseView(main, navTabsHtml, student) {
     });
 
     if (!isGymClosed) {
+        ensureGlobalMecaKeyboardListener();
         const inputEl = document.getElementById('hidden-typing-input');
         const displayEl = document.getElementById('typing-display');
+        const kbEl = document.getElementById('virtual-keyboard-container');
 
         if (inputEl) {
-            inputEl.focus();
-            inputEl.addEventListener('input', (e) => {
-                handleTyping(e.target.value);
-                e.target.value = '';
+            isMecaComposing = false;
+            try { inputEl.focus({ preventScroll: true }); } catch (e) { inputEl.focus(); }
+
+            inputEl.addEventListener('compositionstart', () => {
+                isMecaComposing = true;
             });
 
-            displayEl?.addEventListener('click', () => {
-                inputEl.focus();
+            inputEl.addEventListener('compositionend', (e) => {
+                isMecaComposing = false;
+                const val = e.target.value || e.data || '';
+                e.target.value = '';
+                if (val) handleTyping(val);
             });
+
+            inputEl.addEventListener('input', (e) => {
+                if (e.isComposing || isMecaComposing) return;
+                const val = e.target.value;
+                e.target.value = '';
+                if (val) handleTyping(val);
+            });
+
+            const focusHidden = () => {
+                try { inputEl.focus({ preventScroll: true }); } catch (e) { inputEl.focus(); }
+            };
+            displayEl?.addEventListener('click', focusHidden);
+            kbEl?.addEventListener('click', focusHidden);
         }
     }
 }
@@ -11880,7 +12671,7 @@ function renderMecaRanquingView(main, navTabsHtml, student) {
                 </td>
                 <td class="px-3 sm:px-4 py-3.5 text-xs text-center font-bold">
                     <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full ${s.summary.maxLevel > 0 ? 'bg-blue-950 text-blue-300 border border-blue-600/40' : 'bg-slate-800 text-slate-400'}">
-                        Nivell ${s.summary.maxLevel || 1} / 15
+                        Lliçó ${s.summary.maxLevel || 0} / ${MECANOGRAFIA_LESSONS.length}
                     </span>
                 </td>
                 <td class="px-3 sm:px-4 py-3.5 text-right font-black text-amber-400 text-xs sm:text-sm">
@@ -12062,10 +12853,13 @@ function buildRenderedTextHtml(target, input) {
                 html += `<span class="bg-rose-950/80 text-rose-300 underline font-bold">${escapeChar(char)}</span>`;
             }
         } else if (i === input.length) {
+            const cursorColors = mecaWrongKeyFlash
+                ? 'bg-rose-500 text-white ring-2 ring-rose-300'
+                : 'bg-amber-400 text-slate-950 animate-pulse';
             if (char === ' ') {
-                html += `<span class="active-cursor bg-amber-400 text-slate-950 font-black px-1 rounded animate-pulse underline select-none">&nbsp;</span>`;
+                html += `<span class="active-cursor ${cursorColors} font-black px-1 rounded underline select-none">&nbsp;</span>`;
             } else {
-                html += `<span class="active-cursor bg-amber-400 text-slate-950 font-black px-0.5 rounded animate-pulse">${escapeChar(char)}</span>`;
+                html += `<span class="active-cursor ${cursorColors} font-black px-0.5 rounded">${escapeChar(char)}</span>`;
             }
         } else {
             html += `<span class="text-slate-500">${escapeChar(char)}</span>`;
@@ -12075,24 +12869,68 @@ function buildRenderedTextHtml(target, input) {
 }
 
 function handleTyping(val) {
+    if (!val || typeof val !== 'string') return;
+    for (const ch of val) {
+        if (isFinished) break;
+        handleTypingChar(ch);
+    }
+}
+
+function showMecaErrorFeedback(typedChar, expectedChar) {
+    const errEl = document.getElementById('meca-last-error');
+    const displayEl = document.getElementById('typing-display');
+    const formatVis = (c) => c === ' ' ? 'Espai' : c;
+    const isCaseMismatch = typedChar.toLowerCase() === expectedChar.toLowerCase() && typedChar !== expectedChar;
+
+    mecaWrongKeyFlash = true;
+    if (displayEl) {
+        displayEl.classList.remove('border-slate-800/80');
+        displayEl.classList.add('border-rose-500');
+    }
+    if (errEl) {
+        errEl.textContent = isCaseMismatch
+            ? `❌ Has polsat «${formatVis(typedChar)}» i toca «${formatVis(expectedChar)}» (Revisa Bloq Mayús / Shift!)`
+            : `❌ Has polsat «${formatVis(typedChar)}» però toca «${formatVis(expectedChar)}»`;
+        errEl.classList.remove('hidden');
+    }
+    if (mecaErrorFlashTimer) clearTimeout(mecaErrorFlashTimer);
+    mecaErrorFlashTimer = setTimeout(() => {
+        mecaWrongKeyFlash = false;
+        const dEl = document.getElementById('typing-display');
+        if (dEl) {
+            dEl.classList.remove('border-rose-500');
+            dEl.classList.add('border-slate-800/80');
+        }
+        updateTypingDisplay();
+    }, 320);
+}
+
+function handleTypingChar(lastCharTyped) {
     const maxUnlocked = state.getMecaMaxUnlockedLevel();
     if (isFinished || !targetText || maxUnlocked <= 0 || activeLessonIndex + 1 > maxUnlocked) return;
+    if (!lastCharTyped) return;
 
     if (!startTime) {
         startTime = Date.now();
     }
 
-    const lastCharTyped = val.slice(-1);
-    if (!lastCharTyped) return;
-
     const expectedChar = targetText[currentInput.length];
     
     if (lastCharTyped === expectedChar) {
         currentInput += lastCharTyped;
+        mecaWrongKeyFlash = false;
+        const errEl = document.getElementById('meca-last-error');
+        if (errEl) errEl.classList.add('hidden');
+        const displayEl = document.getElementById('typing-display');
+        if (displayEl) {
+            displayEl.classList.remove('border-rose-500');
+            displayEl.classList.add('border-slate-800/80');
+        }
         sound.playKeypress();
     } else {
         errorCount++;
         sound.playError();
+        showMecaErrorFeedback(lastCharTyped, expectedChar);
     }
 
     // Càlcul de mètriques
@@ -12149,17 +12987,17 @@ function handleTyping(val) {
         const lessonPrecisio = (sumChars + sumErrors) > 0 ? Math.round((sumChars / (sumChars + sumErrors)) * 100) : 100;
 
         const punts = lesson.puntsPerSuperacio;
-        const res = state.recordMecanografia(lesson.id, avgPpm, lessonPrecisio, punts);
-        if (res && res.blocked) return;
-
-        // Mostrar celebració completa amb XP reals i noves insígnies automàtiques desbloquejades
-        showMecanografiaCompletionModal(
-            avgPpm,
-            lessonPrecisio,
-            res ? res.awardedPoints : punts,
-            res ? res.alreadyCompleted : false,
-            res ? (res.newBadges || []) : []
-        );
+        state.recordMecanografia(lesson.id, avgPpm, lessonPrecisio, punts, { totalErrors: sumErrors }).then(res => {
+            if (res && res.blocked) return;
+            // Mostrar celebració completa amb XP reals i noves insígnies automàtiques desbloquejades
+            showMecanografiaCompletionModal(
+                avgPpm,
+                lessonPrecisio,
+                res ? res.awardedPoints : punts,
+                res ? res.alreadyCompleted : false,
+                res ? (res.newBadges || []) : []
+            );
+        });
         return;
     }
 
@@ -12313,14 +13151,24 @@ function showMecanografiaCompletionModal(ppm, precisio, punts, alreadyCompleted 
         : `<p class="text-xs text-cyan-300 font-semibold mb-3">Rècord actualitzat! (Els punts XP d'esta lliçó ja els havies guanyat — segueix entrenant velocitat i precisió!)</p>`;
 
     const newBadgesHtml = (Array.isArray(newBadges) && newBadges.length > 0) ? `
-        <div class="p-3 rounded-2xl bg-amber-950/40 border border-amber-400/60 mb-4 text-left space-y-1.5">
+        <div class="p-3 rounded-2xl bg-amber-950/40 border border-amber-400/60 mb-4 text-left space-y-2">
             <span class="text-[10px] font-black uppercase tracking-wider text-amber-300 block">🏅 Noves Insígnies Desbloquejades!</span>
-            ${newBadges.map(b => `
-                <div class="flex items-center justify-between gap-2 text-xs font-extrabold text-white">
-                    <span>✨ ${b.nom}</span>
-                    <span class="text-amber-300">${b.punts > 0 ? `+${b.punts} XP` : ''}${b.monedes > 0 ? ` 🪙+${b.monedes}` : ''}</span>
-                </div>
-            `).join('')}
+            ${newBadges.map(b => {
+                const coins = typeof b.monedesAtorgades === 'number' ? b.monedesAtorgades : (b.monedes || 0);
+                return `
+                    <div class="space-y-0.5">
+                        <div class="flex items-center justify-between gap-2 text-xs font-extrabold text-white">
+                            <span>✨ ${b.nom}</span>
+                            <span class="text-amber-300 whitespace-nowrap">${b.punts > 0 ? `+${b.punts} XP` : ''}${coins > 0 ? ` 🪙+${coins}` : ''}</span>
+                        </div>
+                        ${b.firstInClassCoin ? `
+                            <div class="text-[10px] font-black text-yellow-300 bg-yellow-950/70 border border-yellow-500/50 px-2 py-0.5 rounded-lg inline-block">
+                                🥇 1r de la teua classe! +1 🪙 CiberCoin extra!
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('')}
         </div>
     ` : '';
 
@@ -12695,10 +13543,14 @@ function renderPodiumCard(st, pos, medal, classes, isTeacher = false) {
     // -------------------------------------------------------------
 // Panell de Control del Professorat (Avaluació, Obertura de Reptes i Exportació)
 
-let activeAdminTab = 'control'; // 'control', 'matriu', 'notes', 'compres', 'supabase', 'usuaris', 'insignies'
+let activeAdminTab = 'control'; // 'control', 'matriu', 'notes', 'alumnes', 'compres', 'supabase', 'usuaris', 'insignies'
 let selectedClasseForControl = null;
 let selectedClasseForNotes = null;
 let selectedGrupForNotes = 'TOTS';
+let notesViewMode = 'blocs'; // 'blocs' (per defecte) | 'origen'
+let selectedClasseForAlumnes = null;
+let selectedGrupForAlumnes = 'TOTS';
+let searchQueryAlumnes = '';
 let selectedClasseForMatriu = null;
 let selectedGrupForMatriu = 'TOTS';
 let selectedClasseForCompres = 'TOTES_MEUES';
@@ -12754,6 +13606,9 @@ function renderAdmin() {
     if (!selectedClasseForNotes || (!teacherClassIds.includes(selectedClasseForNotes) && selectedClasseForNotes !== 'TOTES_MEUES')) {
         selectedClasseForNotes = teacherClassIds[0] || 'BCE';
     }
+    if (!selectedClasseForAlumnes || (!teacherClassIds.includes(selectedClasseForAlumnes) && selectedClasseForAlumnes !== 'TOTES_MEUES')) {
+        selectedClasseForAlumnes = teacherClassIds[0] || 'BCE';
+    }
     if (!selectedClasseForMatriu || (!teacherClassIds.includes(selectedClasseForMatriu) && selectedClasseForMatriu !== 'TOTES_MEUES')) {
         selectedClasseForMatriu = teacherClassIds[0] || 'BCE';
     }
@@ -12775,18 +13630,21 @@ function renderAdmin() {
             <button data-tab="matriu" title="Seguiment i matriu de les 28 tasques curriculars" class="btn-admin-tab px-3 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap ${activeAdminTab === 'matriu' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
                 📋 Tasques
             </button>
-            <button data-tab="notes" title="Punts XP, Monedes, Insígnies, qualificacions i exportació CSV" class="btn-admin-tab px-3 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap ${activeAdminTab === 'notes' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+            <button data-tab="notes" title="Auditoria i desglossament de punts XP per origen i per blocs + CSV" class="btn-admin-tab px-3 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap ${activeAdminTab === 'notes' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
                 📊 Punts
+            </button>
+            <button data-tab="alumnes" title="Gestió d'alumnat: insígnies, convivència, monedes, edició i simulació" class="btn-admin-tab px-3 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap ${activeAdminTab === 'alumnes' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                👥 Alumnes
             </button>
             <button data-tab="compres" title="Compres de la Tenda de CiberCoins" class="btn-admin-tab px-3 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap flex items-center gap-1.5 ${activeAdminTab === 'compres' ? 'bg-amber-500 text-slate-950 shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
                 <span>🛍️ Compres</span>
                 ${pendingPurchasesCount > 0 ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-black ${activeAdminTab === 'compres' ? 'bg-slate-950 text-amber-300' : 'bg-amber-400 text-slate-950 animate-pulse'}">${pendingPurchasesCount}</span>` : ''}
             </button>
-            <button data-tab="usuaris" title="Usuaris, Alumnat i Comptes Docents" class="btn-admin-tab px-3 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap ${activeAdminTab === 'usuaris' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
-                🔐 Usuaris
-            </button>
             <button data-tab="insignies" title="Catàleg d'Insígnies i estat per alumne" class="btn-admin-tab px-3 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap ${activeAdminTab === 'insignies' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
                 🏅 Insígnies
+            </button>
+            <button data-tab="usuaris" title="Contrasenyes i comptes docents" class="btn-admin-tab px-3 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap ${activeAdminTab === 'usuaris' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                🔐 Usuaris
             </button>
             ${isAdmin ? `
             <button data-tab="supabase" title="Configuració del Núvol (Supabase)" class="btn-admin-tab px-3 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap ${activeAdminTab === 'supabase' ? 'bg-purple-600 text-white shadow-lg' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
@@ -12803,6 +13661,8 @@ function renderAdmin() {
         contentHtml = renderMatriuTab();
     } else if (activeAdminTab === 'notes') {
         contentHtml = renderNotesTab();
+    } else if (activeAdminTab === 'alumnes') {
+        contentHtml = renderAlumnesTab();
     } else if (activeAdminTab === 'compres') {
         contentHtml = renderCompresTab();
     } else if (activeAdminTab === 'usuaris') {
@@ -13119,9 +13979,11 @@ function renderMatriuTab() {
         const pendingCount = tasks.filter(t => t.status === 'pending').length;
         const totalCount = CURRICULAR_TASKS.length; // 28
         const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+        const optProg = state.getStudentOptionalTasksProgress(student);
         return {
             student,
             tasks,
+            optProg,
             doneCount,
             failedCount,
             pendingCount,
@@ -13233,6 +14095,31 @@ function renderMatriuTab() {
                     `;
                 }).join('')}
             </div>
+
+            <!-- Activitats opcionals amb termini tancat (es marquen en gris ⊘, mai en roig) -->
+            <div class="pt-3 border-t border-amber-800/50">
+                <div class="text-[11px] font-black text-violet-300 mb-2">
+                    ⭐ Activitats Opcionals fora de termini (en gris ⊘ per a qui no l'ha feta, sense penalitzar en roig):
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    ${OPTIONAL_TASKS.filter(o => o.tipus === 'insignia').map(o => {
+                        const isPast = state.isOptionalTaskPassada(o.id, activeClasseTarget);
+                        return `
+                            <button
+                                type="button"
+                                data-toggle-opt-id="${o.id}"
+                                class="btn-toggle-opt-passada px-3 py-2 rounded-xl border text-left transition flex items-center gap-2 text-xs cursor-pointer ${isPast ? 'bg-slate-800 border-slate-500 text-slate-200 shadow-sm' : 'bg-violet-950/70 border-violet-500/70 text-violet-200'}"
+                                title="${o.nom} (${o.descripcio}) — Clica per obrir o tancar termini"
+                            >
+                                <span class="font-bold">${o.nom}</span>
+                                <span class="font-mono text-[9px] px-1.5 py-0.5 rounded ${isPast ? 'bg-slate-700 text-slate-300 font-black' : 'bg-violet-800 text-violet-100 font-black'}">
+                                    ${isPast ? '⊘ Passada / Tancada' : '★ Oberta'}
+                                </span>
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            </div>
         </div>
     ` : '';
 
@@ -13327,20 +14214,30 @@ function renderMatriuTab() {
                 </div>
 
                 <!-- Llegenda de colors de casella -->
-                <div class="min-w-[850px] flex items-center justify-between text-[11px] text-slate-400 mb-3 pb-2 border-b border-slate-800/80">
-                    <div class="flex items-center gap-4">
+                <div class="min-w-[850px] flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 mb-3 pb-2 border-b border-slate-800/80">
+                    <div class="flex flex-wrap items-center gap-3.5">
                         <span class="flex items-center gap-1.5 text-emerald-400 font-semibold">
-                            <span class="w-3 h-3 rounded bg-[#5cb85c] inline-block border border-emerald-400"></span> Verd (✓): Superada (≥ 5)
+                            <span class="w-3 h-3 rounded bg-[#5cb85c] inline-block border border-emerald-400"></span> Superada (✓)
                         </span>
                         <span class="flex items-center gap-1.5 text-rose-400 font-semibold">
-                            <span class="w-3 h-3 rounded bg-[#c9302c] inline-block border border-rose-500"></span> Roig (✗): Tasca passada no aconseguida
+                            <span class="w-3 h-3 rounded bg-[#c9302c] inline-block border border-rose-500"></span> Curricular passada (✗)
                         </span>
                         <span class="flex items-center gap-1.5 text-blue-300 font-semibold">
-                            <span class="w-3 h-3 rounded bg-[#004b87] inline-block border border-blue-900"></span> Blau: Tasca pendent (futura)
+                            <span class="w-3 h-3 rounded bg-[#004b87] inline-block border border-blue-900"></span> Curricular pendent
+                        </span>
+                        <span class="text-slate-700">|</span>
+                        <span class="flex items-center gap-1.5 text-violet-300 font-semibold">
+                            <span class="w-3 h-3 rounded bg-violet-700 inline-block border border-violet-400"></span> Opcional
+                        </span>
+                        <span class="flex items-center gap-1.5 text-amber-300 font-semibold">
+                            <span class="w-3 h-3 rounded bg-amber-500 inline-block border border-amber-300"></span> Meca en progrés
+                        </span>
+                        <span class="flex items-center gap-1.5 text-slate-400 font-semibold">
+                            <span class="w-3 h-3 rounded bg-slate-800 inline-block border border-dashed border-slate-500"></span> Opcional passada (⊘)
                         </span>
                     </div>
                     <div class="text-[10px] text-slate-500">
-                        Total: <strong>28 activitats oficials</strong>
+                        <strong>28 oficials</strong> + <strong>${OPTIONAL_TASKS.length} opcionals</strong>
                     </div>
                 </div>
 
@@ -13349,64 +14246,108 @@ function renderMatriuTab() {
                     ${studentRows.map(r => {
                         const avatarObj = AVATARS.find(a => a.id === r.student.avatar) || AVATARS[0];
                         const studentSortedName = getSortableSurname(r.student);
+                        const optCellsHtml = r.optProg.items.map((opt, oIdx) => {
+                            let oCls = '';
+                            let oTxt = '';
+                            let oTip = '';
+                            if (opt.status === 'done') {
+                                oCls = 'bg-[#5cb85c] text-white border border-emerald-400/80';
+                                oTxt = `✓ ${opt.short}`;
+                                oTip = opt.tipus === 'mecanografia' ? '✓ Completat (5/5)' : '✓ Superada (ESP_07)';
+                            } else if (opt.status === 'in_progress') {
+                                oCls = 'bg-amber-600/90 text-slate-950 border border-amber-400';
+                                oTxt = `${opt.short} ${opt.doneLessons}/5`;
+                                oTip = `En progrés (${opt.doneLessons}/5 lliçons)`;
+                            } else if (opt.status === 'closed') {
+                                oCls = 'bg-slate-800/85 text-slate-400 border border-dashed border-slate-600/80';
+                                oTxt = `⊘ ${opt.short}`;
+                                oTip = 'Opcional passada / tancada (sense penalització)';
+                            } else if (opt.status === 'available') {
+                                oCls = 'bg-violet-700/80 text-violet-100 border border-violet-400/60';
+                                oTxt = opt.short;
+                                oTip = 'Opcional disponible';
+                            } else {
+                                oCls = 'bg-violet-950/60 text-violet-300/60 border border-violet-800/60';
+                                oTxt = `🔒 ${opt.short}`;
+                                oTip = 'Bloc de mecanografia encara tancat';
+                            }
+                            const sep = oIdx === 1 ? '<span class="w-px h-4 bg-slate-800 mx-0.5 shrink-0"></span>' : '';
+                            return `${sep}<div class="flex-1 h-5 px-1.5 rounded flex items-center justify-center text-[9px] font-black whitespace-nowrap ${oCls}" title="${studentSortedName} • ${opt.nom} (+${opt.xp} XP)\nEstat: ${oTip}">${oTxt}</div>`;
+                        }).join('');
+
                         return `
-                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition">
-                                <!-- Columna Alumne (Cognom primer) -->
-                                <div class="w-64 shrink-0 flex items-center gap-2.5">
-                                    <span class="text-xl">${avatarObj.icon}</span>
-                                    <div class="min-w-0">
-                                        <div class="flex items-center gap-1.5">
-                                            <span class="text-xs font-black text-white truncate max-w-[140px]" title="${studentSortedName}">
-                                                ${studentSortedName}
-                                            </span>
-                                            <span class="text-[9px] font-black px-1.5 py-0.2 rounded-full bg-blue-900/60 text-blue-300 border border-blue-700/50">
-                                                ${r.student.grupId || r.student.classeId}
+                            <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition space-y-1.5">
+                                <div class="flex items-center justify-between">
+                                    <!-- Columna Alumne (Cognom primer) -->
+                                    <div class="w-64 shrink-0 flex items-center gap-2.5">
+                                        <span class="text-xl">${avatarObj.icon}</span>
+                                        <div class="min-w-0">
+                                            <div class="flex items-center gap-1.5">
+                                                <span class="text-xs font-black text-white truncate max-w-[140px]" title="${studentSortedName}">
+                                                    ${studentSortedName}
+                                                </span>
+                                                <span class="text-[9px] font-black px-1.5 py-0.2 rounded-full bg-blue-900/60 text-blue-300 border border-blue-700/50">
+                                                    ${r.student.grupId || r.student.classeId}
+                                                </span>
+                                            </div>
+                                            <span class="text-[10px] text-slate-400 block truncate">
+                                                Àlies: <strong class="text-slate-300">${r.student.alies}</strong> • NIA: <code>${r.student.nia}</code>
                                             </span>
                                         </div>
-                                        <span class="text-[10px] text-slate-400 block truncate">
-                                            Àlies: <strong class="text-slate-300">${r.student.alies}</strong> • NIA: <code>${r.student.nia}</code>
+                                    </div>
+
+                                    <!-- Columna de les 28 Caselles Curriculars -->
+                                    <div class="flex-1 flex items-center gap-1 px-2">
+                                        ${r.tasks.map((t, idx) => {
+                                            let cellClass = '';
+                                            let cellIcon = '';
+                                            let titleText = '';
+                                            if (t.status === 'done') {
+                                                cellClass = 'bg-[#5cb85c] text-white border border-emerald-400/80 shadow-sm';
+                                                cellIcon = '✓';
+                                                titleText = '✓ Superada';
+                                            } else if (t.status === 'failed') {
+                                                cellClass = 'bg-[#c9302c] text-white border border-rose-500/80 shadow-sm';
+                                                cellIcon = '✗';
+                                                titleText = '✗ No superada (Tasca passada a Aules)';
+                                            } else {
+                                                cellClass = 'bg-[#004b87] text-blue-400/20 border border-blue-900/60';
+                                                cellIcon = '';
+                                                titleText = '⏳ Pendent (Futura)';
+                                            }
+                                            return `
+                                                <div 
+                                                    class="flex-1 h-7 rounded-sm flex items-center justify-center text-[10px] font-black transition cursor-pointer hover:scale-125 hover:z-20 ${cellClass}"
+                                                    title="${studentSortedName} • ${t.nom} (${t.bloc} • ${t.xp} XP)\nEstat: ${titleText}"
+                                                >
+                                                    ${cellIcon}
+                                                </div>
+                                            `;
+                                        }).join('')}
+                                    </div>
+
+                                    <!-- Columna Progrés Curricular -->
+                                    <div class="w-24 text-right shrink-0">
+                                        <span class="text-xs font-black ${r.pct >= 80 ? 'text-emerald-400' : (r.pct >= 50 ? 'text-amber-400' : 'text-blue-400')}">
+                                            ${r.pct}%
+                                        </span>
+                                        <span class="text-[10px] text-slate-400 block">
+                                            ${r.doneCount}/${r.totalCount}
                                         </span>
                                     </div>
                                 </div>
 
-                                <!-- Columna de les 28 Caselles -->
-                                <div class="flex-1 flex items-center gap-1 px-2">
-                                    ${r.tasks.map((t, idx) => {
-                                        let cellClass = '';
-                                        let cellIcon = '';
-                                        let titleText = '';
-                                        if (t.status === 'done') {
-                                            cellClass = 'bg-[#5cb85c] text-white border border-emerald-400/80 shadow-sm';
-                                            cellIcon = '✓';
-                                            titleText = '✓ Superada';
-                                        } else if (t.status === 'failed') {
-                                            cellClass = 'bg-[#c9302c] text-white border border-rose-500/80 shadow-sm';
-                                            cellIcon = '✗';
-                                            titleText = '✗ No superada (Tasca passada a Aules)';
-                                        } else {
-                                            cellClass = 'bg-[#004b87] text-blue-400/20 border border-blue-900/60';
-                                            cellIcon = '';
-                                            titleText = '⏳ Pendent (Futura)';
-                                        }
-                                        return `
-                                            <div 
-                                                class="flex-1 h-7 rounded-sm flex items-center justify-center text-[10px] font-black transition cursor-pointer hover:scale-125 hover:z-20 ${cellClass}"
-                                                title="${studentSortedName} • ${t.nom} (${t.bloc} • ${t.xp} XP)\nEstat: ${titleText}"
-                                            >
-                                                ${cellIcon}
-                                            </div>
-                                        `;
-                                    }).join('')}
-                                </div>
-
-                                <!-- Columna Progrés -->
-                                <div class="w-24 text-right shrink-0">
-                                    <span class="text-xs font-black ${r.pct >= 80 ? 'text-emerald-400' : (r.pct >= 50 ? 'text-amber-400' : 'text-blue-400')}">
-                                        ${r.pct}%
-                                    </span>
-                                    <span class="text-[10px] text-slate-400 block">
-                                        ${r.doneCount}/${r.totalCount}
-                                    </span>
+                                <!-- Segona barra compacta: Activitats Opcionals (Joc B1 + 5 Blocs Mecanografia) -->
+                                <div class="flex items-center justify-between pt-1 border-t border-slate-800/60">
+                                    <div class="w-64 shrink-0 pl-8 text-[10px] font-bold text-violet-300/90 flex items-center gap-1">
+                                        <span>⭐</span> <span>Opcionals (B1 + Meca):</span>
+                                    </div>
+                                    <div class="flex-1 flex items-center gap-1 px-2">
+                                        ${optCellsHtml}
+                                    </div>
+                                    <div class="w-24 text-right shrink-0 text-[10px] font-bold text-violet-300">
+                                        ${r.optProg.doneCount}/${r.optProg.totalCount} opt.
+                                    </div>
                                 </div>
                             </div>
                         `;
@@ -13427,118 +14368,199 @@ function renderNotesTab() {
     const teacherClasses = state.getTeacherClasses();
     const teacherClassIds = state.getTeacherClassIds();
 
-    // 1. Filtrar estrictament pels grups/classes del professor actiu
     let list = state.students.filter(s => teacherClassIds.includes(s.classeId));
-
-    // 2. Filtre de classe seleccionada
     if (selectedClasseForNotes !== 'TOTES_MEUES') {
         list = list.filter(s => s.classeId === selectedClasseForNotes);
     }
-
-    // 3. Filtre de grup seleccionat
     if (selectedGrupForNotes !== 'TOTS') {
         list = list.filter(s => s.grupId === selectedGrupForNotes);
     }
-
-    // 4. Cerca per text (Nom, NIA o Àlies)
     if (searchQueryNotes.trim()) {
         const q = searchQueryNotes.trim().toLowerCase();
-        list = list.filter(s => 
+        list = list.filter(s =>
             (s.nomReal && s.nomReal.toLowerCase().includes(q)) ||
             (s.alies && s.alies.toLowerCase().includes(q)) ||
             (s.nia && s.nia.toString().toLowerCase().includes(q))
         );
     }
 
-    // Ordenar per cognom per defecte (estàndard acadèmic Ítaca)
     list.sort((a, b) => getSortableSurname(a).localeCompare(getSortableSurname(b), 'ca', { sensitivity: 'base' }));
 
-    const totalPossiblesXP = 1100; // Puntuació base del curs
+    // Calcular el desglossament auditable per a cada alumne
+    const enriched = list.map(s => ({
+        student: s,
+        bd: state.getStudentPointsBreakdown(s),
+        lvl: getLevelForXP(s.punts || 0)
+    }));
 
-    // Càlcul d'estadístiques per al resum superior
-    const totalAlumnes = list.length;
-    const totalXPGeneral = list.reduce((sum, s) => sum + (s.punts || 0), 0);
-    const mitjanaXP = totalAlumnes > 0 ? Math.round(totalXPGeneral / totalAlumnes) : 0;
-    const totalPuntsInsignies = list.reduce((sum, s) => sum + (state.getStudentPoints(s).insignies), 0);
-    const totalPuntsWeb = list.reduce((sum, s) => sum + (state.getStudentPoints(s).web), 0);
+    const totalAlumnes = enriched.length;
+    const sumOblig = enriched.reduce((acc, e) => acc + e.bd.obligatories, 0);
+    const sumWeb = enriched.reduce((acc, e) => acc + e.bd.web, 0);
+    const sumMeca = enriched.reduce((acc, e) => acc + e.bd.mecanografia, 0);
+    const sumEsp = enriched.reduce((acc, e) => acc + e.bd.especials, 0);
+    const sumKht = enriched.reduce((acc, e) => acc + e.bd.kahoot, 0);
+    const sumTotal = enriched.reduce((acc, e) => acc + e.bd.guardat, 0);
+    const mitjanaXP = totalAlumnes > 0 ? Math.round(sumTotal / totalAlumnes) : 0;
+    const mismatchList = enriched.filter(e => e.bd.desquadre !== 0);
+    const warningBadgesCount = enriched.filter(e => e.bd.avisosAuditoria.some(a => a.includes('Blocs 4–5'))).length;
 
-    const rowsHtml = list.length === 0 ? `
+    const fmtVal = (n, colorCls = 'text-slate-200') =>
+        n === 0 ? '<span class="text-slate-600">0</span>' : `<span class="font-black ${colorCls}">${n}</span>`;
+
+    const buildAuditCell = (s, bd) => {
+        const hasEarlyMec = bd.avisosAuditoria.some(a => a.includes('Blocs 4–5'));
+        const okBadge = bd.desquadre === 0
+            ? `<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-lg bg-emerald-950/70 border border-emerald-600/50 text-emerald-300 text-[10px] font-black" title="El total guardat coincidix exactament amb la suma real de mèrits">✅ OK</span>`
+            : `<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-lg bg-rose-950/80 border border-rose-500/70 text-rose-200 text-[10px] font-black" title="Guardat: ${bd.guardat} XP vs Suma real: ${bd.calculat} XP">⚠️ ${bd.desquadre > 0 ? `+${bd.desquadre}` : bd.desquadre}</span>`;
+        const earlyTag = hasEarlyMec
+            ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-amber-950/80 border border-amber-500/70 text-amber-300 text-[9px] font-black" title="Té MEC_04 o MEC_05 guanyada abans dels Blocs 4–5">⚠️ MEC</span>`
+            : '';
+        return `
+            <div class="flex items-center justify-center gap-1">
+                ${okBadge}
+                ${earlyTag}
+                ${bd.desquadre !== 0 ? `
+                    <button type="button" data-reconcile-id="${s.id}" title="Quadrar automàticament a ${bd.calculat} XP" class="btn-reconcile-one px-1.5 py-0.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-slate-950 font-black text-[10px] transition cursor-pointer">
+                        🔧
+                    </button>
+                ` : ''}
+                <button type="button" data-audit-id="${s.id}" title="Veure el desglossament detallat d'XP línia a línia" class="btn-open-xp-audit px-1.5 py-0.5 rounded-lg bg-slate-800 hover:bg-purple-700 text-slate-300 hover:text-white border border-slate-700 text-[10px] font-bold transition cursor-pointer">
+                    🔍
+                </button>
+            </div>
+        `;
+    };
+
+    const isBlocsMode = notesViewMode === 'blocs';
+    const colSpanEmpty = isBlocsMode ? 14 : 11;
+
+    const tableHeadHtml = isBlocsMode ? `
+        <tr class="bg-slate-950/90 border-b border-slate-800 text-[10px] font-black uppercase tracking-wider text-slate-400">
+            <th class="px-2 py-3 w-7">#</th>
+            <th class="px-2.5 py-3">Alumne</th>
+            <th class="px-1.5 py-3 text-center">Grup</th>
+            <th class="px-2 py-3 text-center bg-blue-950/25 text-blue-300 border-l border-slate-800" title="Bloc 1: Aules (600) + Web (75)">B1</th>
+            <th class="px-2 py-3 text-center bg-blue-950/25 text-blue-300" title="Bloc 2: Aules (350) + Web (175)">B2</th>
+            <th class="px-2 py-3 text-center bg-blue-950/25 text-blue-300" title="Bloc 3: Aules (400) + Web (100)">B3</th>
+            <th class="px-2 py-3 text-center bg-blue-950/25 text-blue-300" title="Bloc 4: Aules (400) + Web (50)">B4</th>
+            <th class="px-2 py-3 text-center bg-blue-950/25 text-blue-300 border-r border-slate-800" title="Bloc 5: Aules (300) + Web (25)">B5</th>
+            <th class="px-2 py-3 text-center text-orange-300" title="Mecanografia (Lliçons + Insígnies MEC)">⌨️ Meca</th>
+            <th class="px-2 py-3 text-center text-purple-300" title="Insígnies Especials">✨ Esp.</th>
+            <th class="px-2 py-3 text-center text-yellow-300" title="Podi Kahoot">🏆 Kht.</th>
+            <th class="px-2 py-3 text-center text-rose-300" title="Penalitzacions i avisos de convivència">⚠️ Conv.</th>
+            <th class="px-2.5 py-3 text-center bg-purple-950/30 text-amber-400 border-x border-purple-900/40">⚡ Total</th>
+            <th class="px-2 py-3 text-center">Auditoria</th>
+        </tr>
+    ` : `
+        <tr class="bg-slate-950/90 border-b border-slate-800 text-[10px] font-black uppercase tracking-wider text-slate-400">
+            <th class="px-2 py-3 w-7">#</th>
+            <th class="px-2.5 py-3">Alumne</th>
+            <th class="px-2 py-3 text-center">Grup</th>
+            <th class="px-2.5 py-3 text-center bg-blue-950/30 text-blue-300 border-l border-blue-900/40" title="26 tasques obligatòries d'Aules (Blocs 1 a 5)">📚 Obligatòries</th>
+            <th class="px-2.5 py-3 text-center bg-cyan-950/25 text-cyan-300" title="Reptes Web completats (Tour, Escape Room i tests web)">🌐 Web</th>
+            <th class="px-2.5 py-3 text-center bg-orange-950/25 text-orange-300" title="Gimnàs de Mecanografia (Lliçons superades + Insígnies MEC_04/05)">⌨️ Meca</th>
+            <th class="px-2.5 py-3 text-center bg-purple-950/25 text-purple-300" title="Insígnies Especials (ESP_01..13)">✨ Especials</th>
+            <th class="px-2.5 py-3 text-center bg-yellow-950/20 text-yellow-300 border-r border-slate-800" title="Podi Kahoot (KHT_01..03)">🏆 Kahoot</th>
+            <th class="px-2 py-3 text-center text-rose-300" title="Penalitzacions i avisos de convivència">⚠️ Conv.</th>
+            <th class="px-2.5 py-3 text-center bg-purple-950/30 text-amber-400 border-x border-purple-900/40">⚡ Total XP</th>
+            <th class="px-2.5 py-3 text-center">Auditoria</th>
+        </tr>
+    `;
+
+    const rowsHtml = enriched.length === 0 ? `
         <tr>
-            <td colspan="9" class="text-center py-10 text-slate-400 text-xs">
-                No hi ha cap alumne registrat amb els filtres seleccionats. Utilitza els botons superiors per a afegir o importar alumnes.
+            <td colspan="${colSpanEmpty}" class="text-center py-10 text-slate-400 text-xs">
+                No hi ha cap alumne registrat amb els filtres seleccionats.
             </td>
         </tr>
-    ` : list.map((s, idx) => {
-        const pts = state.getStudentPoints(s);
-        const lvl = getLevelForXP(pts.total);
-        const avatar = AVATARS.find(a => a.id === s.avatar) || AVATARS[0];
-        const numBadges = (s.insignies || []).length;
+    ` : enriched.map(({ student: s, bd, lvl }, idx) => {
+        const rowHighlight = bd.desquadre !== 0 ? 'bg-rose-950/15' : '';
+        const obligTip = `B1: ${bd.blocs.B1.aules} · B2: ${bd.blocs.B2.aules} · B3: ${bd.blocs.B3.aules} · B4: ${bd.blocs.B4.aules} · B5: ${bd.blocs.B5.aules} XP`;
+        const mecaTip = `Lliçons (${bd.mecaLliconsCount}): ${bd.mecaLlicons} XP · Insígnies MEC: ${bd.mecaInsignies} XP`;
+        const mecaCellHtml = bd.mecanografia === 0
+            ? '<span class="text-slate-600">0</span>'
+            : `<span class="font-black text-orange-300">${bd.mecanografia}</span>${bd.mecaInsignies > 0 ? `<span class="block text-[9px] text-amber-400 font-bold leading-none mt-0.5">(${bd.mecaLlicons}+${bd.mecaInsignies})</span>` : (bd.mecaLliconsCount > 0 ? `<span class="block text-[9px] text-slate-500 font-semibold leading-none mt-0.5">${bd.mecaLliconsCount} lliç.</span>` : '')}`;
+
+        if (isBlocsMode) {
+            const renderBlocCell = (bKey) => {
+                const b = bd.blocs[bKey];
+                const tip = `${bKey} — Aules: ${b.aules} XP · Web: ${b.web} XP`;
+                if (b.total === 0) return `<td class="px-2 py-2.5 text-center text-slate-600" title="${tip}">0</td>`;
+                return `<td class="px-2 py-2.5 text-center" title="${tip}">
+                    <span class="font-black text-blue-200">${b.total}</span>
+                    ${b.web > 0 ? `<span class="block text-[9px] text-cyan-400 leading-none mt-0.5">+${b.web}w</span>` : ''}
+                </td>`;
+            };
+            return `
+                <tr class="border-b border-slate-800/80 hover:bg-slate-800/40 text-slate-300 text-xs transition ${rowHighlight}">
+                    <td class="px-2 py-2.5 font-mono text-slate-500 text-[11px]">${idx + 1}</td>
+                    <td class="px-2.5 py-2.5 font-bold text-white whitespace-nowrap">
+                        <button type="button" data-audit-id="${s.id}" class="btn-open-xp-audit text-left hover:text-purple-300 transition cursor-pointer">
+                            ${s.nomReal || '<span class="text-slate-500 font-normal italic">Sense nom real</span>'}
+                        </button>
+                    </td>
+                    <td class="px-1.5 py-2.5 text-center whitespace-nowrap">
+                        <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px] font-bold">1r ${s.grupId ? s.grupId.replace('1', '') : ''}</span>
+                    </td>
+                    ${renderBlocCell('B1')}
+                    ${renderBlocCell('B2')}
+                    ${renderBlocCell('B3')}
+                    ${renderBlocCell('B4')}
+                    ${renderBlocCell('B5')}
+                    <td class="px-2 py-2.5 text-center whitespace-nowrap" title="${mecaTip}">${mecaCellHtml}</td>
+                    <td class="px-2 py-2.5 text-center whitespace-nowrap">${fmtVal(bd.especials, 'text-purple-300')}</td>
+                    <td class="px-2 py-2.5 text-center whitespace-nowrap">${fmtVal(bd.kahoot, 'text-yellow-300')}</td>
+                    <td class="px-2 py-2.5 text-center whitespace-nowrap">${bd.convivencia < 0 ? `<span class="font-black text-rose-400">${bd.convivencia}</span>` : '<span class="text-slate-600">0</span>'}</td>
+                    <td class="px-2.5 py-2.5 bg-purple-950/20 border-x border-purple-900/30 text-center whitespace-nowrap">
+                        <span class="font-black text-amber-400 text-sm">${bd.guardat}</span>
+                        <span class="ml-1 text-[9px] font-black px-1 py-0.2 rounded bg-slate-800 text-slate-300">${lvl.codi}</span>
+                    </td>
+                    <td class="px-2 py-2.5 text-center whitespace-nowrap">${buildAuditCell(s, bd)}</td>
+                </tr>
+            `;
+        }
 
         return `
-            <tr class="border-b border-slate-800/80 hover:bg-slate-800/40 text-slate-300 text-xs transition">
+            <tr class="border-b border-slate-800/80 hover:bg-slate-800/40 text-slate-300 text-xs transition ${rowHighlight}">
                 <td class="px-2 py-2.5 font-mono text-slate-500 text-[11px]">${idx + 1}</td>
                 <td class="px-2.5 py-2.5 font-bold text-white whitespace-nowrap">
-                    ${s.nomReal || '<span class="text-slate-500 font-normal italic">Sense nom real</span>'}
-                    <span class="text-[10px] font-medium flex items-center gap-1 mt-0.5 leading-tight ${s.alies ? 'text-blue-300' : 'text-slate-500 italic'}">
-                        <span>${avatar.icon}</span>
-                        <span>${s.alies || 'Pendent d\'àlies'}</span>
-                    </span>
+                    <button type="button" data-audit-id="${s.id}" class="btn-open-xp-audit text-left hover:text-purple-300 transition cursor-pointer" title="Clica per veure el desglossament complet d'XP">
+                        ${s.nomReal || '<span class="text-slate-500 font-normal italic">Sense nom real</span>'}
+                    </button>
                 </td>
-                <td class="px-2 py-2.5 whitespace-nowrap font-medium text-slate-400">
+                <td class="px-2 py-2.5 text-center whitespace-nowrap">
                     <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px] font-bold">1r ${s.grupId ? s.grupId.replace('1', '') : ''}</span>
                     <span class="text-[10px] text-slate-500">(${s.classeId})</span>
                 </td>
-                
-                <!-- 1. Punts Insígnies (Automàtic per mèrits i tasques atorgades) -->
-                <td class="px-2.5 py-2 bg-amber-950/20 border-x border-amber-900/30 text-center whitespace-nowrap">
-                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-amber-950/60 border border-amber-700/50 text-amber-300 font-black text-xs shadow-inner" title="${numBadges} insígnies atorgades">
-                        <span>🏅</span> ${pts.insignies} <span class="text-[10px] text-amber-500 font-bold">XP</span>
-                    </span>
+                <td class="px-2.5 py-2.5 bg-blue-950/15 border-l border-blue-900/30 text-center whitespace-nowrap" title="${obligTip}">
+                    ${fmtVal(bd.obligatories, 'text-blue-300')}
                 </td>
-
-                <!-- 2. Punts Plataforma (Web) -->
-                <td class="px-2.5 py-2.5 bg-blue-950/20 border-r border-blue-900/30 text-center whitespace-nowrap font-black text-cyan-300">
-                    ${pts.web} <span class="text-[10px] font-normal text-slate-500">XP</span>
+                <td class="px-2.5 py-2.5 bg-cyan-950/15 text-center whitespace-nowrap">
+                    ${fmtVal(bd.web, 'text-cyan-300')}
                 </td>
-
-                <!-- 3. Total Acumulat (XP) -->
-                <td class="px-2.5 py-2.5 bg-purple-950/20 border-r border-purple-900/30 text-center whitespace-nowrap">
-                    <span class="font-black text-amber-400 text-sm">⚡ ${pts.total}</span> <span class="text-[10px] text-slate-500 font-bold">XP</span>
+                <td class="px-2.5 py-2.5 bg-orange-950/15 text-center whitespace-nowrap" title="${mecaTip}">
+                    ${mecaCellHtml}
                 </td>
-
-                <!-- 4. Monedes Digitals (CiberCoins) -->
-                <td class="px-2.5 py-2.5 text-center font-black text-yellow-300 whitespace-nowrap border-r border-slate-800">
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-yellow-950/50 border border-yellow-700/40 text-yellow-300 font-black text-xs" title="${s.monedesAcumulades || s.monedes || 0} monedes acumulades en total">
-                        <span>🪙</span> ${s.monedes || 0}
-                    </span>
+                <td class="px-2.5 py-2.5 bg-purple-950/15 text-center whitespace-nowrap">
+                    ${fmtVal(bd.especials, 'text-purple-300')}
                 </td>
-
-                <!-- Nivell automàtic -->
-                <td class="px-2.5 py-2.5 whitespace-nowrap">
-                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-black ${lvl.colorBadge || 'bg-slate-800 text-slate-200 border border-slate-700'}" title="${lvl.descripcio || ''}">
-                        <span>${lvl.emblema || '👑'}</span> ${lvl.nom}
-                    </span>
+                <td class="px-2.5 py-2.5 bg-yellow-950/10 border-r border-slate-800 text-center whitespace-nowrap">
+                    ${fmtVal(bd.kahoot, 'text-yellow-300')}
                 </td>
-
-                <!-- Accions: Insígnies manuals, Editar i Simular -->
+                <td class="px-2 py-2.5 text-center whitespace-nowrap">
+                    ${bd.convivencia < 0 ? `<span class="font-black text-rose-400">${bd.convivencia}</span>` : '<span class="text-slate-600">0</span>'}
+                </td>
+                <td class="px-2.5 py-2.5 bg-purple-950/20 border-x border-purple-900/30 text-center whitespace-nowrap">
+                    <span class="font-black text-amber-400 text-sm">⚡ ${bd.guardat}</span>
+                    <span class="ml-1 text-[9px] font-black px-1.5 py-0.2 rounded bg-slate-800 text-slate-300" title="${lvl.nom}">${lvl.codi}</span>
+                </td>
                 <td class="px-2.5 py-2.5 text-center whitespace-nowrap">
-                    <div class="flex items-center justify-center gap-1.5">
-                        <button data-student-id="${s.id}" title="Assignar o retirar insígnies i mèrits" class="btn-manage-badges px-2.5 py-1 rounded-lg bg-purple-900/70 hover:bg-purple-800 text-purple-200 border border-purple-700/60 font-bold text-[11px] transition hover:scale-105 flex items-center gap-1">
-                            <span>🏅</span> <span>${numBadges > 0 ? `${numBadges}` : 'Mèrits'}</span>
-                        </button>
-                        <button data-student-id="${s.id}" title="Editar dades, contrasenya, àlies, monedes o eliminar alumne" class="btn-edit-student-row px-2 py-1 rounded-lg bg-blue-950/70 hover:bg-blue-800 text-blue-200 border border-blue-700/60 font-bold text-[11px] transition hover:scale-105">
-                            ✏️
-                        </button>
-                        <button data-student-id="${s.id}" title="Previsualitzar la plataforma com a este alumne" class="btn-preview-student-row px-2 py-1 rounded-lg bg-slate-800 hover:bg-amber-900/60 text-slate-300 hover:text-amber-200 border border-slate-700 font-bold text-[11px] transition hover:scale-105">
-                            👁️
-                        </button>
-                    </div>
+                    ${buildAuditCell(s, bd)}
                 </td>
             </tr>
         `;
     }).join('');
 
-    // Opcions de classe només del professor (classes individuals primer, Totes al final)
     const classOptionsHtml = `
         ${teacherClasses.map(c => `
             <option value="${c.id}" ${selectedClasseForNotes === c.id ? 'selected' : ''}>${c.nom}</option>
@@ -13548,7 +14570,6 @@ function renderNotesTab() {
         ` : ''}
     `;
 
-    // Opcions de grup segons la classe seleccionada
     const relevantClassesForGroups = selectedClasseForNotes === 'TOTES_MEUES'
         ? teacherClasses
         : teacherClasses.filter(c => c.id === selectedClasseForNotes);
@@ -13562,84 +14583,304 @@ function renderNotesTab() {
 
     return `
         <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
-            <!-- Targetes de resum estadístic -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+            <!-- Targetes KPI d'Auditoria d'XP -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-6">
                 <div class="bg-slate-950/70 border border-slate-800 p-3.5 rounded-2xl">
-                    <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 block">Alumnes en llista</span>
-                    <span class="text-xl font-black text-white">${totalAlumnes}</span>
-                </div>
-                <div class="bg-amber-950/30 border border-amber-900/40 p-3.5 rounded-2xl">
-                    <span class="text-[10px] font-black uppercase tracking-wider text-amber-400 block">🏅 Punts Insígnies</span>
-                    <span class="text-xl font-black text-amber-300">${totalPuntsInsignies} <span class="text-xs font-semibold text-amber-500">XP</span></span>
+                    <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 block">Alumnes · Mitjana</span>
+                    <span class="text-lg font-black text-white">${totalAlumnes} <span class="text-xs font-bold text-amber-400">· ${mitjanaXP} XP</span></span>
                 </div>
                 <div class="bg-blue-950/30 border border-blue-900/40 p-3.5 rounded-2xl">
-                    <span class="text-[10px] font-black uppercase tracking-wider text-cyan-400 block">Punts Plataforma (Web)</span>
-                    <span class="text-xl font-black text-cyan-300">${totalPuntsWeb} <span class="text-xs font-semibold text-cyan-500">XP</span></span>
+                    <span class="text-[10px] font-black uppercase tracking-wider text-blue-300 block">📚 Obligatòries</span>
+                    <span class="text-lg font-black text-blue-200">${sumOblig} <span class="text-xs font-semibold text-blue-400">XP</span></span>
                 </div>
-                <div class="bg-purple-950/30 border border-purple-900/40 p-3.5 rounded-2xl">
-                    <span class="text-[10px] font-black uppercase tracking-wider text-purple-400 block">Mitjana Total per Alumne</span>
-                    <span class="text-xl font-black text-purple-200">${mitjanaXP} <span class="text-xs font-semibold text-purple-400">XP</span></span>
+                <div class="bg-cyan-950/25 border border-cyan-900/40 p-3.5 rounded-2xl">
+                    <span class="text-[10px] font-black uppercase tracking-wider text-cyan-300 block">🌐 Web / ⌨️ Meca</span>
+                    <span class="text-lg font-black text-cyan-200">${sumWeb} <span class="text-slate-500">/</span> <span class="text-orange-300">${sumMeca}</span></span>
+                </div>
+                <div class="bg-purple-950/25 border border-purple-900/40 p-3.5 rounded-2xl">
+                    <span class="text-[10px] font-black uppercase tracking-wider text-purple-300 block">✨ Esp. / 🏆 Kahoot</span>
+                    <span class="text-lg font-black text-purple-200">${sumEsp} <span class="text-slate-500">/</span> <span class="text-yellow-300">${sumKht}</span></span>
+                </div>
+                <div class="${mismatchList.length === 0 ? 'bg-emerald-950/30 border-emerald-700/50' : 'bg-rose-950/40 border-rose-600/60'} border p-3.5 rounded-2xl">
+                    <span class="text-[10px] font-black uppercase tracking-wider ${mismatchList.length === 0 ? 'text-emerald-400' : 'text-rose-300'} block">🔍 Auditoria XP</span>
+                    <span class="text-lg font-black ${mismatchList.length === 0 ? 'text-emerald-300' : 'text-rose-200'}">
+                        ${mismatchList.length === 0 ? '✅ 0 desquadres' : `⚠️ ${mismatchList.length} desquadre${mismatchList.length === 1 ? '' : 's'}`}
+                    </span>
                 </div>
             </div>
 
-            <!-- Barra d'accions i filtres -->
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-800">
-                <div class="flex flex-wrap items-center gap-3">
+            ${warningBadgesCount > 0 ? `
+                <div class="mb-5 p-3.5 rounded-2xl bg-amber-950/50 border border-amber-500/60 text-amber-200 text-xs flex flex-wrap items-center justify-between gap-2">
+                    <span>⚠️ <strong>Avís de Mecanografia:</strong> Hi ha <strong>${warningBadgesCount}</strong> alumne${warningBadgesCount === 1 ? '' : 's'} amb la insígnia <code>MEC_04</code> o <code>MEC_05</code> obtinguda abans dels Blocs 4–5 (marcades amb <strong>⚠️ MEC</strong>). Clica 🔍 en la fila per revisar-les o retirar-les.</span>
+                </div>
+            ` : ''}
+
+            <!-- Barra de filtres, vista i accions -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 mb-5 border-b border-slate-800">
+                <div class="flex flex-wrap items-end gap-3">
                     <div>
-                        <label class="block text-[11px] font-black text-slate-400 uppercase mb-1">Filtrar per Classe</label>
+                        <label class="block text-[10px] font-black text-slate-400 uppercase mb-1">Classe</label>
                         <select id="sel-notes-classe" class="bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 rounded-xl px-3 py-2">
                             ${classOptionsHtml}
                         </select>
                     </div>
-
                     <div>
-                        <label class="block text-[11px] font-black text-slate-400 uppercase mb-1">Filtrar per Grup</label>
+                        <label class="block text-[10px] font-black text-slate-400 uppercase mb-1">Grup</label>
                         <select id="sel-notes-grup" class="bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 rounded-xl px-3 py-2">
                             ${grupOptionsHtml}
                         </select>
                     </div>
-
                     <div>
-                        <label class="block text-[11px] font-black text-slate-400 uppercase mb-1">Busca ràpida</label>
-                        <input id="input-search-notes" type="text" placeholder="🔍 Nom, NIA o Àlies..." value="${searchQueryNotes}" class="bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 rounded-xl px-3 py-2 w-48 sm:w-56 focus:border-purple-500 focus:outline-none placeholder-slate-500" />
+                        <label class="block text-[10px] font-black text-slate-400 uppercase mb-1">Busca ràpida</label>
+                        <input id="input-search-notes" type="text" placeholder="🔍 Nom, NIA o Àlies..." value="${searchQueryNotes}" class="bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 rounded-xl px-3 py-2 w-44 sm:w-52 focus:border-purple-500 focus:outline-none placeholder-slate-500" />
                     </div>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" id="btn-refresh-admin-notes" class="px-3.5 py-2 bg-cyan-950/70 hover:bg-cyan-900/70 text-cyan-300 border border-cyan-700/60 font-extrabold text-xs rounded-xl shadow-md transition hover:scale-105 flex items-center gap-1.5 cursor-pointer" title="Refrescar dades d'alumnes, àlies (onboarding) i punts des del servidor">
+                    <!-- Selector Vista Per Blocs vs Per Origen -->
+                    <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800">
+                        <button type="button" data-notes-view="blocs" class="btn-notes-view-mode px-3 py-1.5 rounded-lg text-[11px] font-black transition cursor-pointer ${isBlocsMode ? 'bg-purple-600 text-white shadow' : 'text-slate-400 hover:text-white'}">
+                            🧱 Per Blocs (B1–B5)
+                        </button>
+                        <button type="button" data-notes-view="origen" class="btn-notes-view-mode px-3 py-1.5 rounded-lg text-[11px] font-black transition cursor-pointer ${!isBlocsMode ? 'bg-purple-600 text-white shadow' : 'text-slate-400 hover:text-white'}">
+                            📊 Per Origen
+                        </button>
+                    </div>
+
+                    <button type="button" id="btn-refresh-admin-notes" class="px-3 py-2 bg-cyan-950/70 hover:bg-cyan-900/70 text-cyan-300 border border-cyan-700/60 font-extrabold text-xs rounded-xl shadow transition flex items-center gap-1.5 cursor-pointer" title="Refrescar punts i dades des de Supabase">
                         <span>🔄</span> Actualitzar
                     </button>
-                    <button id="btn-admin-add-student" class="px-3.5 py-2 bg-purple-700 hover:bg-purple-600 text-white font-extrabold text-xs rounded-xl shadow-md transition hover:scale-105 flex items-center gap-1.5">
-                        <span>👤</span> Afegir Alumne
-                    </button>
-                    <button id="btn-admin-bulk-import" class="px-3.5 py-2 bg-indigo-700 hover:bg-indigo-600 text-white font-extrabold text-xs rounded-xl shadow-md transition hover:scale-105 flex items-center gap-1.5">
-                        <span>📋</span> Importar Alumnes
-                    </button>
-                    <button id="btn-admin-bulk-badge" class="px-3.5 py-2 bg-gradient-to-r from-purple-700 to-pink-700 hover:from-purple-600 hover:to-pink-600 text-white font-extrabold text-xs rounded-xl shadow-md transition hover:scale-105 flex items-center gap-1.5" title="Atorgar una insígnia a tota la classe o a un grup">
-                        <span>🏅</span> Insígnia en Bloc
-                    </button>
-                    <button id="btn-admin-import-aules" class="px-3.5 py-2 bg-amber-600 hover:bg-amber-500 text-white font-extrabold text-xs rounded-xl shadow-md transition hover:scale-105 flex items-center gap-1.5" title="Actualitzar o importar punts de les tasques d'Aules">
-                        <span>📁</span> Punts Aules
-                    </button>
-                    <button id="btn-export-csv" class="px-3.5 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs rounded-xl shadow-lg transition hover:scale-105 flex items-center gap-1.5">
+                    ${mismatchList.length > 0 ? `
+                        <button type="button" id="btn-reconcile-all-notes" class="px-3 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs rounded-xl shadow transition flex items-center gap-1.5 cursor-pointer" title="Recalcular i quadrar a Supabase tots els alumnes amb desquadre en esta llista">
+                            <span>🔧</span> Quadrar ${mismatchList.length}
+                        </button>
+                    ` : ''}
+                    <button type="button" id="btn-export-csv" class="px-3 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs rounded-xl shadow transition flex items-center gap-1.5 cursor-pointer">
                         <span>📥</span> CSV
                     </button>
                 </div>
             </div>
 
-            <!-- Taula -->
+            <!-- Taula d'Auditoria de Punts -->
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="bg-slate-950/80 border-b border-slate-800 text-[11px] font-black uppercase tracking-wider text-slate-400">
-                            <th class="px-2 py-3 w-8">#</th>
-                            <th class="px-2.5 py-3">Alumne / Àlies</th>
-                            <th class="px-2 py-3">Grup</th>
-                            <th class="px-2.5 py-3 bg-amber-950/30 text-amber-300 border-x border-amber-900/40 text-center">🏅 Punts Insígnies</th>
-                            <th class="px-2.5 py-3 bg-blue-950/30 text-cyan-300 border-r border-blue-900/40 text-center">💻 Punts Web</th>
-                            <th class="px-2.5 py-3 bg-purple-950/30 text-amber-400 border-r border-purple-900/40 text-center">⚡ Total XP</th>
-                            <th class="px-2.5 py-3 text-center text-yellow-300 border-r border-slate-800">🪙 Monedes</th>
-                            <th class="px-2.5 py-3">👑 Nivell</th>
+                        ${tableHeadHtml}
+                    </thead>
+                    <tbody>
+                        ${rowsHtml}
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="text-[11px] text-slate-500 mt-4 text-center">
+                💡 <strong>Auditoria automàtica:</strong> Clica sobre el nom de qualsevol alumne o sobre <strong class="text-slate-300">🔍</strong> per veure línia a línia d'on ix cada punt XP.${mismatchList.length > 0 ? ' Tens desquadres detectats: usa <strong class="text-amber-400">🔧 Quadrar</strong> per ajustar el saldo a la suma exacta.' : ' Tots els saldos d\'esta llista quadren al 100% (el botó 🔧 només apareix si mai es detecta algun desquadre).'}
+            </p>
+        </div>
+    `;
+}
+
+function renderAlumnesTab() {
+    const teacherClasses = state.getTeacherClasses();
+    const teacherClassIds = state.getTeacherClassIds();
+
+    let list = state.students.filter(s => teacherClassIds.includes(s.classeId));
+    if (selectedClasseForAlumnes !== 'TOTES_MEUES') {
+        list = list.filter(s => s.classeId === selectedClasseForAlumnes);
+    }
+    if (selectedGrupForAlumnes !== 'TOTS') {
+        list = list.filter(s => s.grupId === selectedGrupForAlumnes);
+    }
+    if (searchQueryAlumnes.trim()) {
+        const q = searchQueryAlumnes.trim().toLowerCase();
+        list = list.filter(s =>
+            (s.nomReal && s.nomReal.toLowerCase().includes(q)) ||
+            (s.alies && s.alies.toLowerCase().includes(q)) ||
+            (s.nia && s.nia.toString().toLowerCase().includes(q))
+        );
+    }
+
+    list.sort((a, b) => getSortableSurname(a).localeCompare(getSortableSurname(b), 'ca', { sensitivity: 'base' }));
+
+    const totalAlumnes = list.length;
+    const onboardingCount = list.filter(s => s.onboardingCompletat && s.alies).length;
+    const totalMonedes = list.reduce((acc, s) => acc + (s.monedes || 0), 0);
+    const withConvCount = list.filter(s => {
+        const conv = state.getStudentConvivencia(s);
+        const hasWarn = Object.values(conv.avisos || {}).some(v => (parseInt(v, 10) || 0) > 0);
+        const hasPen = (s.insignies || []).some(id => id.startsWith('EN_'));
+        return hasWarn || hasPen;
+    }).length;
+
+    const rowsHtml = list.length === 0 ? `
+        <tr>
+            <td colspan="7" class="text-center py-10 text-slate-400 text-xs">
+                No hi ha cap alumne registrat amb els filtres seleccionats. Utilitza els botons superiors per afegir o importar alumnat.
+            </td>
+        </tr>
+    ` : list.map((s, idx) => {
+        const lvl = getLevelForXP(s.punts || 0);
+        const avatar = AVATARS.find(a => a.id === s.avatar) || AVATARS[0];
+        const vipHtml = state.renderVipTitlePillHtml(s, true);
+        const allBadges = Array.isArray(s.insignies) ? s.insignies : [];
+        const penCount = allBadges.filter(id => id.startsWith('EN_')).length;
+        const conv = state.getStudentConvivencia(s);
+        const totalAvisos = Object.values(conv.avisos || {}).reduce((acc, v) => acc + (parseInt(v, 10) || 0), 0);
+        const activeSanction = state.getActiveForcedPenaltyBadge(s);
+        const posBadgesCount = allBadges.filter(id => !id.startsWith('EN_') && !/^N\d+$/.test(id)).length;
+
+        return `
+            <tr class="border-b border-slate-800/80 hover:bg-slate-800/40 text-slate-300 text-xs transition ${activeSanction ? 'bg-rose-950/15' : ''}">
+                <td class="px-2 py-2.5 font-mono text-slate-500 text-[11px]">${idx + 1}</td>
+                <td class="px-2.5 py-2.5 font-bold text-white whitespace-nowrap">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xl flex-shrink-0">${avatar.icon}</span>
+                        <div>
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span>${s.nomReal || '<span class="text-slate-500 font-normal italic">Sense nom real</span>'}</span>
+                                ${vipHtml}
+                            </div>
+                            <div class="text-[10px] font-medium flex items-center gap-1.5 mt-0.5 leading-tight">
+                                <span class="${s.alies ? 'text-blue-300' : 'text-slate-500 italic'}">${s.alies ? `«${s.alies}»` : 'Pendent d\'àlies'}</span>
+                                ${s.nia ? `<span class="text-slate-500 font-mono">· NIA ${s.nia}</span>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                </td>
+                <td class="px-2 py-2.5 text-center whitespace-nowrap">
+                    <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px] font-bold">1r ${s.grupId ? s.grupId.replace('1', '') : ''}</span>
+                    <span class="text-[10px] text-slate-500">(${s.classeId})</span>
+                </td>
+                <td class="px-2.5 py-2.5 whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-black ${lvl.colorBadge || 'bg-slate-800 text-slate-200 border border-slate-700'}" title="${lvl.descripcio || ''}">
+                        <span>${lvl.emblema || '👑'}</span> ${lvl.nom}
+                    </span>
+                    <span class="block text-[10px] text-amber-400 font-bold mt-0.5 pl-1">⚡ ${s.punts || 0} XP</span>
+                </td>
+                <td class="px-2.5 py-2.5 text-center whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-yellow-950/50 border border-yellow-700/50 text-yellow-300 font-black text-xs" title="${s.monedesAcumulades || s.monedes || 0} CiberCoins acumulades en total">
+                        <span>🪙</span> ${s.monedes || 0}
+                    </span>
+                </td>
+                <td class="px-2.5 py-2.5 text-center whitespace-nowrap">
+                    <div class="flex items-center justify-center gap-1.5 flex-wrap">
+                        <span class="px-2 py-0.5 rounded-lg bg-purple-950/60 border border-purple-700/50 text-purple-200 text-[11px] font-bold" title="Insígnies positives assignades">
+                            🏅 ${posBadgesCount}
+                        </span>
+                        ${(penCount > 0 || totalAvisos > 0) ? `
+                            <span class="px-2 py-0.5 rounded-lg bg-rose-950/80 border border-rose-600/70 text-rose-200 text-[10px] font-black" title="${activeSanction ? `Sanció activa: ${activeSanction.badge.nom} (${activeSanction.textDurada})` : 'Avisos o incidències de convivència'}">
+                                ⚠️ ${penCount > 0 ? `${penCount} sanc.` : ''}${penCount > 0 && totalAvisos > 0 ? ' · ' : ''}${totalAvisos > 0 ? `${totalAvisos} av.` : ''}
+                            </span>
+                        ` : '<span class="text-[10px] text-emerald-400/80 font-bold" title="Expedient net">🛡️</span>'}
+                    </div>
+                </td>
+                <td class="px-2.5 py-2.5 text-center whitespace-nowrap">
+                    <div class="flex items-center justify-center gap-1.5">
+                        <button type="button" data-student-id="${s.id}" title="Assignar o retirar insígnies, mèrits i avisos de convivència" class="btn-manage-badges px-2.5 py-1.5 rounded-lg bg-purple-900/70 hover:bg-purple-800 text-purple-200 border border-purple-700/60 font-bold text-[11px] transition hover:scale-105 flex items-center gap-1 cursor-pointer">
+                            <span>🏅</span> <span>Mèrits</span>
+                        </button>
+                        <button type="button" data-student-id="${s.id}" title="Editar dades, contrasenya, àlies, títol VIP, monedes o eliminar alumne" class="btn-edit-student-row px-2.5 py-1.5 rounded-lg bg-blue-950/70 hover:bg-blue-800 text-blue-200 border border-blue-700/60 font-bold text-[11px] transition hover:scale-105 cursor-pointer">
+                            ✏️
+                        </button>
+                        <button type="button" data-student-id="${s.id}" title="Previsualitzar la plataforma com a este alumne (simulació aïllada)" class="btn-preview-student-row px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-amber-900/60 text-slate-300 hover:text-amber-200 border border-slate-700 font-bold text-[11px] transition hover:scale-105 cursor-pointer">
+                            👁️
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        `;
+    }).join('');
+
+    const classOptionsHtml = `
+        ${teacherClasses.map(c => `
+            <option value="${c.id}" ${selectedClasseForAlumnes === c.id ? 'selected' : ''}>${c.nom}</option>
+        `).join('')}
+        ${teacherClasses.length > 1 ? `
+            <option value="TOTES_MEUES" ${selectedClasseForAlumnes === 'TOTES_MEUES' ? 'selected' : ''}>Les meues classes (${teacherClassIds.join(', ')})</option>
+        ` : ''}
+    `;
+
+    const relevantClassesForGroups = selectedClasseForAlumnes === 'TOTES_MEUES'
+        ? teacherClasses
+        : teacherClasses.filter(c => c.id === selectedClasseForAlumnes);
+    const availableGroups = Array.from(new Set(relevantClassesForGroups.flatMap(c => c.grups || [])));
+    const grupOptionsHtml = `
+        <option value="TOTS" ${selectedGrupForAlumnes === 'TOTS' ? 'selected' : ''}>Tots els grups</option>
+        ${availableGroups.map(g => `
+            <option value="${g}" ${selectedGrupForAlumnes === g ? 'selected' : ''}>1r ESO ${g.replace('1', '')}</option>
+        `).join('')}
+    `;
+
+    return `
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+            <!-- KPIs d'Alumnat -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                <div class="bg-slate-950/70 border border-slate-800 p-3.5 rounded-2xl">
+                    <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 block">Alumnes en llista</span>
+                    <span class="text-xl font-black text-white">${totalAlumnes}</span>
+                </div>
+                <div class="bg-blue-950/30 border border-blue-900/40 p-3.5 rounded-2xl">
+                    <span class="text-[10px] font-black uppercase tracking-wider text-blue-300 block">👤 Amb Àlies Actiu</span>
+                    <span class="text-xl font-black text-blue-200">${onboardingCount} <span class="text-xs font-semibold text-slate-400">/ ${totalAlumnes}</span></span>
+                </div>
+                <div class="bg-yellow-950/30 border border-yellow-800/40 p-3.5 rounded-2xl">
+                    <span class="text-[10px] font-black uppercase tracking-wider text-yellow-400 block">🪙 CiberCoins en Saldo</span>
+                    <span class="text-xl font-black text-yellow-300">${totalMonedes}</span>
+                </div>
+                <div class="${withConvCount > 0 ? 'bg-rose-950/30 border-rose-800/50' : 'bg-emerald-950/25 border-emerald-800/40'} border p-3.5 rounded-2xl">
+                    <span class="text-[10px] font-black uppercase tracking-wider ${withConvCount > 0 ? 'text-rose-300' : 'text-emerald-400'} block">🛡️ Convivència</span>
+                    <span class="text-xl font-black ${withConvCount > 0 ? 'text-rose-200' : 'text-emerald-300'}">${withConvCount > 0 ? `${withConvCount} amb avisos` : 'Expedient net'}</span>
+                </div>
+            </div>
+
+            <!-- Barra de filtres i gestió d'alumnat -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 mb-5 border-b border-slate-800">
+                <div class="flex flex-wrap items-end gap-3">
+                    <div>
+                        <label class="block text-[10px] font-black text-slate-400 uppercase mb-1">Classe</label>
+                        <select id="sel-alumnes-classe" class="bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 rounded-xl px-3 py-2">
+                            ${classOptionsHtml}
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black text-slate-400 uppercase mb-1">Grup</label>
+                        <select id="sel-alumnes-grup" class="bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 rounded-xl px-3 py-2">
+                            ${grupOptionsHtml}
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-black text-slate-400 uppercase mb-1">Busca ràpida</label>
+                        <input id="input-search-alumnes" type="text" placeholder="🔍 Nom, NIA o Àlies..." value="${searchQueryAlumnes}" class="bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 rounded-xl px-3 py-2 w-44 sm:w-52 focus:border-purple-500 focus:outline-none placeholder-slate-500" />
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="btn-refresh-admin-alumnes" class="px-3 py-2 bg-cyan-950/70 hover:bg-cyan-900/70 text-cyan-300 border border-cyan-700/60 font-extrabold text-xs rounded-xl shadow transition flex items-center gap-1.5 cursor-pointer" title="Refrescar llistat d'alumnat, àlies i monedes des de Supabase">
+                        <span>🔄</span> Actualitzar
+                    </button>
+                    <button type="button" id="btn-admin-add-student" class="px-3 py-2 bg-purple-700 hover:bg-purple-600 text-white font-extrabold text-xs rounded-xl shadow transition flex items-center gap-1.5 cursor-pointer">
+                        <span>👤</span> Afegir Alumne
+                    </button>
+                    <button type="button" id="btn-admin-bulk-import" class="px-3 py-2 bg-indigo-700 hover:bg-indigo-600 text-white font-extrabold text-xs rounded-xl shadow transition flex items-center gap-1.5 cursor-pointer">
+                        <span>📋</span> Importar Alumnes
+                    </button>
+                    <button type="button" id="btn-admin-bulk-badge" class="px-3 py-2 bg-gradient-to-r from-purple-700 to-pink-700 hover:from-purple-600 hover:to-pink-600 text-white font-extrabold text-xs rounded-xl shadow transition flex items-center gap-1.5 cursor-pointer" title="Atorgar o retirar una insígnia a tota la classe o grup">
+                        <span>🏅</span> Insígnia en Bloc
+                    </button>
+                </div>
+            </div>
+
+            <!-- Taula operativa d'Alumnat -->
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-950/90 border-b border-slate-800 text-[10px] font-black uppercase tracking-wider text-slate-400">
+                            <th class="px-2 py-3 w-7">#</th>
+                            <th class="px-2.5 py-3">Alumne / Àlies / NIA</th>
+                            <th class="px-2 py-3 text-center">Grup</th>
+                            <th class="px-2.5 py-3">👑 Nivell / XP</th>
+                            <th class="px-2.5 py-3 text-center text-yellow-300">🪙 Monedes</th>
+                            <th class="px-2.5 py-3 text-center">🏅 Insígnies / Conv.</th>
                             <th class="px-2.5 py-3 text-center">Accions</th>
                         </tr>
                     </thead>
@@ -13648,9 +14889,6 @@ function renderNotesTab() {
                     </tbody>
                 </table>
             </div>
-            <p class="text-[11px] text-slate-500 mt-4 text-center">
-                💡 <strong>Punts d'Insígnies Automàtics:</strong> En atorgar qualsevol insígnia a un alumne (botó 🏅 Mèrits o 🏅 Insígnia en Bloc), se sumen automàticament els punts XP i les monedes sense necessitat d'introduir cap número manualment!
-            </p>
         </div>
     `;
 }
@@ -14473,8 +15711,8 @@ function setupTabEvents() {
         renderAdmin();
     });
 
-    // Botons d'actualització en directe (Matriu de Tasques, Qualificacions i Compres Tenda)
-    ['btn-refresh-admin-matriu', 'btn-refresh-admin-notes', 'btn-refresh-admin-compres'].forEach(btnId => {
+    // Botons d'actualització en directe (Matriu de Tasques, Punts, Alumnes i Compres Tenda)
+    ['btn-refresh-admin-matriu', 'btn-refresh-admin-notes', 'btn-refresh-admin-alumnes', 'btn-refresh-admin-compres'].forEach(btnId => {
         const refreshBtn = document.getElementById(btnId);
         if (refreshBtn) {
             refreshBtn.addEventListener('click', async () => {
@@ -14521,7 +15759,7 @@ function setupTabEvents() {
         });
     });
 
-    // Filtres de notes
+    // Filtres i vista de Punts (Auditoria d'XP)
     document.getElementById('sel-notes-classe')?.addEventListener('change', (e) => {
         selectedClasseForNotes = e.target.value;
         selectedGrupForNotes = 'TOTS';
@@ -14532,6 +15770,83 @@ function setupTabEvents() {
         selectedGrupForNotes = e.target.value;
         renderAdmin();
     });
+
+    document.querySelectorAll('.btn-notes-view-mode').forEach(btn => {
+        btn.addEventListener('click', () => {
+            notesViewMode = btn.getAttribute('data-notes-view') || 'origen';
+            sound.playClick();
+            renderAdmin();
+        });
+    });
+
+    document.querySelectorAll('.btn-open-xp-audit').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const sId = btn.getAttribute('data-audit-id');
+            if (sId) {
+                sound.playClick();
+                showStudentPointsAuditModal(sId);
+            }
+        });
+    });
+
+    document.querySelectorAll('.btn-reconcile-one').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const sId = btn.getAttribute('data-reconcile-id');
+            const st = state.students.find(s => s.id === sId);
+            if (!st) return;
+            const bd = state.getStudentPointsBreakdown(st);
+            if (confirm(`Vols quadrar l'XP de ${st.nomReal || st.alies}?\n\nGuardat actualment: ${bd.guardat} XP\nSuma real dels mèrits: ${bd.calculat} XP\nAjust: ${bd.calculat - bd.guardat > 0 ? '+' : ''}${bd.calculat - bd.guardat} XP`)) {
+                state.reconcileStudentPoints(sId);
+                sound.playSuccess();
+                renderAdmin();
+            }
+        });
+    });
+
+    document.getElementById('btn-reconcile-all-notes')?.addEventListener('click', () => {
+        const teacherClassIds = state.getTeacherClassIds();
+        let list = state.students.filter(s => teacherClassIds.includes(s.classeId));
+        if (selectedClasseForNotes !== 'TOTES_MEUES') list = list.filter(s => s.classeId === selectedClasseForNotes);
+        if (selectedGrupForNotes !== 'TOTS') list = list.filter(s => s.grupId === selectedGrupForNotes);
+        const toFix = list.filter(s => state.getStudentPointsBreakdown(s).desquadre !== 0);
+        if (toFix.length === 0) return;
+        const previewLines = toFix.slice(0, 8).map(s => {
+            const bd = state.getStudentPointsBreakdown(s);
+            return `• ${s.nomReal || s.alies}: ${bd.guardat} → ${bd.calculat} XP`;
+        }).join('\n');
+        const extra = toFix.length > 8 ? `\n... i ${toFix.length - 8} més.` : '';
+        if (confirm(`Vols quadrar automàticament l'XP de ${toFix.length} alumne${toFix.length === 1 ? '' : 's'} a la suma exacta dels seus mèrits?\n\n${previewLines}${extra}`)) {
+            const res = state.reconcileStudentsPoints(toFix.map(s => s.id));
+            sound.playSuccess();
+            alert(`✅ S'han quadrat correctament ${res.updated} alumnes i sincronitzat a Supabase.`);
+            renderAdmin();
+        }
+    });
+
+    // Filtres i cerca de la pestanya Alumnes
+    document.getElementById('sel-alumnes-classe')?.addEventListener('change', (e) => {
+        selectedClasseForAlumnes = e.target.value;
+        selectedGrupForAlumnes = 'TOTS';
+        renderAdmin();
+    });
+
+    document.getElementById('sel-alumnes-grup')?.addEventListener('change', (e) => {
+        selectedGrupForAlumnes = e.target.value;
+        renderAdmin();
+    });
+
+    const alumnesSearchInput = document.getElementById('input-search-alumnes');
+    if (alumnesSearchInput) {
+        alumnesSearchInput.addEventListener('input', (e) => {
+            searchQueryAlumnes = e.target.value;
+            renderAdmin();
+            const reInput = document.getElementById('input-search-alumnes');
+            if (reInput) {
+                reInput.focus();
+                reInput.setSelectionRange(reInput.value.length, reInput.value.length);
+            }
+        });
+    }
 
     // Esdeveniments de la Matriu de Tasques (Seguiment Curricular)
     document.querySelectorAll('.btn-sel-matriu-classe').forEach(btn => {
@@ -14620,6 +15935,18 @@ function setupTabEvents() {
             if (tId) {
                 sound.playClick();
                 state.toggleTascaPassada(tId, targetClass);
+                renderAdmin();
+            }
+        });
+    });
+
+    document.querySelectorAll('.btn-toggle-opt-passada').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const optId = btn.getAttribute('data-toggle-opt-id');
+            const targetClass = selectedClasseForMatriu !== 'TOTES_MEUES' ? selectedClasseForMatriu : null;
+            if (optId) {
+                sound.playClick();
+                state.toggleOptionalTaskPassada(optId, targetClass);
                 renderAdmin();
             }
         });
@@ -15018,27 +16345,192 @@ function exportToCSV() {
     if (selectedClasseForNotes !== 'TOTES_MEUES') list = list.filter(s => s.classeId === selectedClasseForNotes);
     if (selectedGrupForNotes !== 'TOTS') list = list.filter(s => s.grupId === selectedGrupForNotes);
 
-    list.sort((a, b) => (a.nomReal || a.alies || '').localeCompare(b.nomReal || b.alies || ''));
+    list.sort((a, b) => getSortableSurname(a).localeCompare(getSortableSurname(b), 'ca', { sensitivity: 'base' }));
 
     let csvContent = 'data:text/csv;charset=utf-8,';
-    csvContent += 'Nom_Real,NIA,Alies,Classe,Grup,Contrasenya,Punts_Insignies,Punts_Plataforma_Web,Total_XP,Monedes,Nivell,Nota_Sobre_10\n';
+    csvContent += 'Nom_Real,NIA,Alies,Classe,Grup,Obligatories_Aules,B1_Aules,B2_Aules,B3_Aules,B4_Aules,B5_Aules,Reptes_Web,Meca_Llicons,Meca_Insignies,Especials,Kahoot,Convivencia,Total_Calculat,Total_Guardat,Desquadre,Monedes,Nivell\n';
 
     list.forEach(s => {
-        const pts = state.getStudentPoints(s);
-        const lvl = getLevelForXP(pts.total);
-        const nota = Math.min(10, (pts.total / 1100) * 10).toFixed(1);
-        csvContent += `"${s.nomReal || ''}","${s.nia || ''}","${s.alies || ''}","${s.classeId}","${s.grupId || ''}","${s.password || s.pin || ''}","${pts.insignies}","${pts.web}","${pts.total}","${s.monedes || 0}","${lvl.nom}","${nota}"\n`;
+        const bd = state.getStudentPointsBreakdown(s);
+        const lvl = getLevelForXP(bd.guardat);
+        const esc = (v) => `"${(v ?? '').toString().replace(/"/g, '""')}"`;
+        csvContent += [
+            esc(s.nomReal || ''),
+            esc(s.nia || ''),
+            esc(s.alies || ''),
+            esc(s.classeId || ''),
+            esc(s.grupId || ''),
+            bd.obligatories,
+            bd.blocs.B1.aules,
+            bd.blocs.B2.aules,
+            bd.blocs.B3.aules,
+            bd.blocs.B4.aules,
+            bd.blocs.B5.aules,
+            bd.web,
+            bd.mecaLlicons,
+            bd.mecaInsignies,
+            bd.especials,
+            bd.kahoot,
+            bd.convivencia,
+            bd.calculat,
+            bd.guardat,
+            bd.desquadre,
+            s.monedes || 0,
+            esc(lvl.nom)
+        ].join(',') + '\n';
     });
 
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement('a');
     link.setAttribute('href', encodedUri);
     const fileLabel = selectedClasseForNotes === 'TOTES_MEUES' ? teacher.id : selectedClasseForNotes;
-    link.setAttribute('download', `Qualificacions_${fileLabel}_${Date.now()}.csv`);
+    link.setAttribute('download', `Auditoria_Punts_${fileLabel}_${Date.now()}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
     sound.playSuccess();
+}
+
+/**
+ * Modal de detall d'auditoria d'XP línia a línia per a un alumne
+ */
+function showStudentPointsAuditModal(studentId) {
+    const container = document.getElementById('modal-container');
+    const student = state.students.find(s => s.id === studentId);
+    if (!container || !student) return;
+
+    const bd = state.getStudentPointsBreakdown(student);
+    const lvl = getLevelForXP(bd.guardat);
+
+    const groups = [
+        { key: 'obligatories', label: '📚 Tasques Obligatòries (Aules)', total: bd.obligatories, badgeCls: 'text-blue-300 bg-blue-950/50 border-blue-800/60' },
+        { key: 'web', label: '🌐 Reptes Web', total: bd.web, badgeCls: 'text-cyan-300 bg-cyan-950/50 border-cyan-800/60' },
+        { key: 'meca_llicons', label: '⌨️ Gimnàs de Mecanografia (Lliçons)', total: bd.mecaLlicons, badgeCls: 'text-orange-300 bg-orange-950/50 border-orange-800/60' },
+        { key: 'meca_insignies', label: '🏅 Insígnies de Mecanografia (MEC)', total: bd.mecaInsignies, badgeCls: 'text-amber-300 bg-amber-950/50 border-amber-800/60' },
+        { key: 'especials', label: '✨ Insígnies Especials', total: bd.especials, badgeCls: 'text-purple-300 bg-purple-950/50 border-purple-800/60' },
+        { key: 'kahoot', label: '🏆 Podi Kahoot', total: bd.kahoot, badgeCls: 'text-yellow-300 bg-yellow-950/50 border-yellow-800/60' },
+        { key: 'convivencia', label: '⚠️ Convivència (Penalitzacions i Avisos)', total: bd.convivencia, badgeCls: 'text-rose-300 bg-rose-950/50 border-rose-800/60' }
+    ];
+
+    const sectionsHtml = groups.map(g => {
+        const items = bd.detalls.filter(d => d.grup === g.key);
+        if (items.length === 0) return '';
+        return `
+            <div class="rounded-2xl bg-slate-950/75 border border-slate-800 p-3.5">
+                <div class="flex items-center justify-between gap-2 mb-2 pb-1.5 border-b border-slate-800/80">
+                    <span class="text-xs font-black text-white">${g.label}</span>
+                    <span class="px-2 py-0.5 rounded-lg border text-[11px] font-black ${g.badgeCls}">
+                        ${g.total > 0 ? `+${g.total}` : g.total} XP
+                    </span>
+                </div>
+                <div class="space-y-1">
+                    ${items.map(it => `
+                        <div class="flex items-center justify-between gap-2 text-[11px] text-slate-300 py-0.5">
+                            <span class="truncate">
+                                ${it.bloc ? `<span class="text-[9px] font-black px-1 py-0.2 rounded bg-slate-800 text-slate-400 mr-1">${it.bloc}</span>` : ''}
+                                ${it.nom}
+                            </span>
+                            <span class="font-mono font-bold whitespace-nowrap ${it.xp < 0 ? 'text-rose-400' : 'text-emerald-400'}">
+                                ${it.xp > 0 ? `+${it.xp}` : it.xp} XP
+                            </span>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+    }).filter(Boolean).join('');
+
+    const warningsHtml = bd.avisosAuditoria.length > 0 ? `
+        <div class="p-3.5 rounded-2xl bg-amber-950/50 border border-amber-500/70 text-amber-200 text-xs space-y-1 mb-4">
+            <div class="font-black text-amber-300">⚠️ Avisos d'Auditoria detectats:</div>
+            ${bd.avisosAuditoria.map(w => `<div>• ${w}</div>`).join('')}
+        </div>
+    ` : `
+        <div class="p-3 rounded-2xl bg-emerald-950/40 border border-emerald-700/50 text-emerald-300 text-xs font-bold mb-4">
+            ✅ Tots els punts estan 100% justificats i quadren al cèntim!
+        </div>
+    `;
+
+    container.innerHTML = `
+        <div id="modal-xp-audit-backdrop" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm animate-fade-in">
+            <div class="bg-slate-900 border border-purple-500/60 rounded-3xl max-w-2xl w-full p-6 shadow-2xl text-slate-100 max-h-[90vh] flex flex-col">
+                <div class="flex items-start justify-between gap-3 pb-4 mb-4 border-b border-slate-800">
+                    <div>
+                        <span class="text-[10px] font-black uppercase tracking-wider text-purple-400">🔍 Auditoria detallada d'XP</span>
+                        <h3 class="text-lg font-black text-white mt-0.5">${student.nomReal || student.alies}</h3>
+                        <p class="text-xs text-slate-400">
+                            ${student.alies ? `Àlies: <strong class="text-blue-300">«${student.alies}»</strong> · ` : ''}
+                            1r ${student.grupId ? student.grupId.replace('1', '') : ''} (${student.classeId}) · ${lvl.nom}
+                        </p>
+                    </div>
+                    <button type="button" id="btn-close-xp-audit" class="text-slate-400 hover:text-white text-xl px-2 py-1 rounded-lg hover:bg-slate-800 transition cursor-pointer">✕</button>
+                </div>
+
+                ${warningsHtml}
+
+                <!-- Resum per blocs -->
+                <div class="grid grid-cols-5 gap-1.5 mb-4 text-center">
+                    ${['B1', 'B2', 'B3', 'B4', 'B5'].map(bKey => `
+                        <div class="p-2 rounded-xl bg-slate-950/80 border border-slate-800">
+                            <span class="block text-[10px] font-black text-slate-400">${bKey}</span>
+                            <span class="text-xs font-black text-blue-300">${bd.blocs[bKey].total} XP</span>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <!-- Llista detallada -->
+                <div class="space-y-3 overflow-y-auto flex-1 pr-1 custom-scrollbar mb-4">
+                    ${sectionsHtml || '<p class="text-center py-8 text-xs text-slate-500">Este alumne encara no té cap mèrit ni puntuació registrada.</p>'}
+                </div>
+
+                <!-- Peu de quadrat i accions -->
+                <div class="pt-4 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div class="flex items-center gap-4 text-xs">
+                        <div>
+                            <span class="text-slate-400 block text-[10px] uppercase font-bold">Suma real</span>
+                            <span class="font-black text-emerald-300 text-sm">${bd.calculat} XP</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-400 block text-[10px] uppercase font-bold">Guardat</span>
+                            <span class="font-black ${bd.desquadre === 0 ? 'text-amber-400' : 'text-rose-400'} text-sm">${bd.guardat} XP</span>
+                        </div>
+                        ${bd.desquadre !== 0 ? `
+                            <div>
+                                <span class="text-slate-400 block text-[10px] uppercase font-bold">Desquadre</span>
+                                <span class="font-black text-rose-300 text-sm">${bd.desquadre > 0 ? `+${bd.desquadre}` : bd.desquadre} XP</span>
+                            </div>
+                        ` : ''}
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="btn-audit-open-badges" class="px-3.5 py-2 rounded-xl bg-purple-900/70 hover:bg-purple-800 text-purple-200 border border-purple-700/60 font-bold text-xs transition cursor-pointer">
+                            🏅 Gestionar Mèrits
+                        </button>
+                        ${bd.desquadre !== 0 ? `
+                            <button type="button" id="btn-audit-reconcile" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs shadow transition cursor-pointer">
+                                🔧 Quadrar a ${bd.calculat} XP
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+
+    const close = () => { container.innerHTML = ''; };
+    document.getElementById('btn-close-xp-audit')?.addEventListener('click', close);
+    document.getElementById('modal-xp-audit-backdrop')?.addEventListener('click', (e) => {
+        if (e.target.id === 'modal-xp-audit-backdrop') close();
+    });
+    document.getElementById('btn-audit-open-badges')?.addEventListener('click', () => {
+        close();
+        showManageBadgesModal(studentId);
+    });
+    document.getElementById('btn-audit-reconcile')?.addEventListener('click', () => {
+        state.reconcileStudentPoints(studentId);
+        sound.playSuccess();
+        renderAdmin();
+        showStudentPointsAuditModal(studentId);
+    });
 }
 
 /**
@@ -15055,9 +16547,10 @@ function showManageBadgesModal(studentId) {
     const lvl = getLevelForXP(pts.total);
     const assignedBadges = student.insignies || [];
 
-    // Llistat d'insígnies manuals (Especials, Kahoot i Convivència)
-    // Llistat complet d'insígnies per categories
-    const specialBadges = INSIGNIES.filter(b => b.categoria === 'ESPECIAL' || b.categoria.startsWith('KAHOOT'));
+    // Llistat complet d'insígnies per categories separades
+    const specialBadges = INSIGNIES.filter(b => b.categoria === 'ESPECIAL');
+    const kahootBadges = INSIGNIES.filter(b => b.categoria && b.categoria.startsWith('KAHOOT'));
+    const mecaBadges = INSIGNIES.filter(b => b.categoria === 'MECANOGRAFIA');
     const blocBadges = INSIGNIES.filter(b => b.categoria === 'SUPERAT' || b.categoria === 'PRO');
     const activitatBadges = INSIGNIES.filter(b => b.categoria === 'ACTIVITAT');
     const penaltyBadges = INSIGNIES.filter(b => b.categoria === 'PENALITZACIO');
@@ -15164,13 +16657,33 @@ function showManageBadgesModal(studentId) {
 
                 <!-- Llistat amb scroll -->
                 <div class="overflow-y-auto pr-1 space-y-6 flex-1">
-                    <!-- Insígnies Especials i Mèrits -->
+                    <!-- Insígnies Especials -->
                     <div>
                         <h4 class="text-xs font-black uppercase tracking-wider text-purple-300 mb-2.5 flex items-center gap-1.5">
-                            <span>⭐</span> Mèrits Especials i Podi Kahoot (+XP)
+                            <span>✨</span> Insígnies Especials (+XP)
                         </h4>
                         <div class="space-y-2">
                             ${specialBadges.map(renderBadgeItem).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Podi Kahoot -->
+                    <div>
+                        <h4 class="text-xs font-black uppercase tracking-wider text-yellow-300 mb-2.5 flex items-center gap-1.5">
+                            <span>🏆</span> Podi Kahoot (+XP / 🪙)
+                        </h4>
+                        <div class="space-y-2">
+                            ${kahootBadges.map(renderBadgeItem).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Gimnàs de Mecanografia -->
+                    <div>
+                        <h4 class="text-xs font-black uppercase tracking-wider text-orange-300 mb-2.5 flex items-center gap-1.5">
+                            <span>⌨️</span> Gimnàs de Mecanografia (Automàtiques / Revisió)
+                        </h4>
+                        <div class="space-y-2">
+                            ${mecaBadges.map(renderBadgeItem).join('')}
                         </div>
                     </div>
 

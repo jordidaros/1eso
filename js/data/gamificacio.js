@@ -315,8 +315,8 @@ export const INSIGNIES = [
     { id: 'MEC_01', nom: 'MECA - Mecanògraf Bronze', categoria: 'MECANOGRAFIA', punts: 0, monedes: 0, imatge: 'assets/insignies/Ins_Mec_01_Bronze.jpg', descripcio: 'Insígnia atorgada automàticament en completar els Blocs 1, 2 i 3 (lliçons 1 a 15) del Gimnàs de Mecanografia, dominant totes les lletres del teclat.' },
     { id: 'MEC_02', nom: 'MECA - Mecanògraf Plata', categoria: 'MECANOGRAFIA', punts: 0, monedes: 0, imatge: 'assets/insignies/Ins_Mec_02_Plata.jpg', descripcio: 'Insígnia atorgada automàticament en completar el Bloc 4 (lliçons 1 a 20) del Gimnàs de Mecanografia, dominant majúscules, accents valencians, puntuació i nombres.' },
     { id: 'MEC_03', nom: 'MECA - Mestre del Teclat', categoria: 'MECANOGRAFIA', punts: 0, monedes: 1, imatge: 'assets/insignies/Ins_Mec_03_Or.jpg', descripcio: 'Insígnia d\'excel·lència atorgada automàticament en completar les 25 lliçons del Gimnàs de Mecanografia (Bloc 5 inclòs). Recompensa: 1 CiberCoin!' },
-    { id: 'MEC_04', nom: 'MECA - Precisió Quirúrgica', categoria: 'MECANOGRAFIA', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Mec_04_PrecisioQuirurgica.jpg', descripcio: 'Insígnia de mecanografia atorgada automàticament en completar una lliçó sencera del Gimnàs (totes les fases) amb un 100% de precisió (0 errades). Aporta 50 punts d\'experiència (XP).' },
-    { id: 'MEC_05', nom: 'MECA - Dit de Llamp', categoria: 'MECANOGRAFIA', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Mec_05_DitDeLlamp.jpg', descripcio: 'Insígnia de mecanografia atorgada automàticament en superar una lliçó del Gimnàs amb una velocitat igual o superior a 40 PPM i una precisió mínima del 95%. Aporta 50 punts d\'experiència (XP).' },
+    { id: 'MEC_04', nom: 'MECA - Precisió Quirúrgica', categoria: 'MECANOGRAFIA', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Mec_04_PrecisioQuirurgica.jpg', descripcio: 'Insígnia de mecanografia atorgada automàticament en completar les 3 fases d\'una lliçó dels Blocs 4 o 5 (lliçons 16 a 25, amb tot el teclat) amb 0 errades reals i una velocitat mitjana mínima de 25 PPM. Aporta 50 XP i, a més, el primer alumne de cada classe a aconseguir-la guanya 1 CiberCoin extra!' },
+    { id: 'MEC_05', nom: 'MECA - Dit de Llamp', categoria: 'MECANOGRAFIA', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Mec_05_DitDeLlamp.jpg', descripcio: 'Insígnia de mecanografia atorgada automàticament en superar les 3 fases d\'una lliçó dels Blocs 4 o 5 (lliçons 16 a 25, amb tot el teclat) amb una velocitat mitjana igual o superior a 40 PPM i una precisió mínima del 95%. Aporta 50 XP i, a més, el primer alumne de cada classe a aconseguir-la guanya 1 CiberCoin extra!' },
 
     // Kahoots (Podi d'Aula)
     { id: 'KHT_01', nom: 'KHT - Guanyador de Kahoot', categoria: 'KAHOOT_1', punts: 100, monedes: 1, imatge: 'assets/insignies/ins_kahoot_1.jpg', descripcio: 'Primer lloc (Medalla d\'Or) a la partida o torneig competitiu de Kahoot a l\'aula. Atorga 100 XP i 1 CiberCoin.' },
@@ -434,6 +434,90 @@ export const CURRICULAR_TASKS = INSIGNIES.filter(b => b.categoria === 'ACTIVITAT
         descripcio: b.descripcio
     };
 });
+
+/**
+ * Llista oficial d'Activitats Opcionals del Curs (sense penalització en roig)
+ * De moment inclou: Joc de Programació (Bloc 1 -> ESP_07 Superador) i els 5 Blocs del Gimnàs de Mecanografia
+ */
+export const OPTIONAL_TASKS = [
+    {
+        id: 'OPT_B1_JOC',
+        tipus: 'insignia',
+        badgeId: 'ESP_07',
+        nom: 'B1 - Joc de Programació',
+        short: 'Joc B1',
+        bloc: 'Bloc 1: Opcional',
+        blocCurt: 'B1',
+        xp: 50,
+        passadaPerDefecte: true,
+        descripcio: 'Activitat opcional del Bloc 1 (Joc de Programació) que atorga la insígnia especial «ESP - Superador» (+50 XP).'
+    },
+    {
+        id: 'OPT_MEC_B1',
+        tipus: 'mecanografia',
+        mecaBloc: 1,
+        mecaRang: [1, 5],
+        nom: 'Meca Bloc 1: Fila Guia',
+        short: 'Meca B1',
+        bloc: 'Gimnàs Mecanografia',
+        blocCurt: 'M1',
+        xp: 75,
+        passadaPerDefecte: false,
+        descripcio: 'Lliçons 1 a 5 del Gimnàs de Mecanografia (Fila Guia · 5×15 = 75 XP).'
+    },
+    {
+        id: 'OPT_MEC_B2',
+        tipus: 'mecanografia',
+        mecaBloc: 2,
+        mecaRang: [6, 10],
+        nom: 'Meca Bloc 2: Fila Superior',
+        short: 'Meca B2',
+        bloc: 'Gimnàs Mecanografia',
+        blocCurt: 'M2',
+        xp: 75,
+        passadaPerDefecte: false,
+        descripcio: 'Lliçons 6 a 10 del Gimnàs de Mecanografia (Fila Superior · 5×15 = 75 XP).'
+    },
+    {
+        id: 'OPT_MEC_B3',
+        tipus: 'mecanografia',
+        mecaBloc: 3,
+        mecaRang: [11, 15],
+        nom: 'Meca Bloc 3: Fila Inferior',
+        short: 'Meca B3',
+        bloc: 'Gimnàs Mecanografia',
+        blocCurt: 'M3',
+        xp: 75,
+        passadaPerDefecte: false,
+        descripcio: 'Lliçons 11 a 15 del Gimnàs de Mecanografia (Fila Inferior · 75 XP + 🥉 Mecanògraf Bronze).'
+    },
+    {
+        id: 'OPT_MEC_B4',
+        tipus: 'mecanografia',
+        mecaBloc: 4,
+        mecaRang: [16, 20],
+        nom: 'Meca Bloc 4: Domini Tècnic',
+        short: 'Meca B4',
+        bloc: 'Gimnàs Mecanografia',
+        blocCurt: 'M4',
+        xp: 125,
+        passadaPerDefecte: false,
+        descripcio: 'Lliçons 16 a 20 del Gimnàs de Mecanografia (Tot el teclat · 125 XP + 🥈 Mecanògraf Plata).'
+    },
+    {
+        id: 'OPT_MEC_B5',
+        tipus: 'mecanografia',
+        mecaBloc: 5,
+        mecaRang: [21, 25],
+        nom: 'Meca Bloc 5: Textos Reals',
+        short: 'Meca B5',
+        bloc: 'Gimnàs Mecanografia',
+        blocCurt: 'M5',
+        xp: 150,
+        passadaPerDefecte: false,
+        descripcio: 'Lliçons 21 a 25 del Gimnàs de Mecanografia (Textos Reals · 150 XP + 🏆 Mestre del Teclat + 1 🪙).'
+    }
+];
 
 /**
  * Utilitat d'ordenació per cognom (estàndard acadèmic Ítaca / Aules)

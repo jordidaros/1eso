@@ -210,6 +210,117 @@ export function renderDashboard() {
     const b4Done = b4Tasks.filter(t => t.isDone).length;
     const b5Done = b5Tasks.filter(t => t.isDone).length;
 
+    // Càlcul del seguiment de les Activitats Opcionals (Joc de Programació B1 + 5 Blocs de Mecanografia)
+    const optProg = state.getStudentOptionalTasksProgress(student);
+
+    const optionalBarHtml = `
+            <!-- Segona barra: Activitats Opcionals (sense penalització en roig) -->
+            <div class="mt-5 pt-5 border-t border-slate-800/90">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-xl bg-violet-500/20 border border-violet-500/40 flex items-center justify-center text-base flex-shrink-0">
+                            ⭐
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h4 class="text-sm sm:text-base font-black text-white">
+                                    Activitats Opcionals
+                                </h4>
+                                <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-violet-950/80 text-violet-300 border border-violet-500/50">
+                                    XP Extra • Sense penalització
+                                </span>
+                            </div>
+                            <p class="text-[11px] text-slate-400">
+                                Activitats voluntàries per guanyar punts i insígnies extra. No resten ni apareixen en roig si no es fan.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-xs text-slate-300 font-bold">
+                            <strong class="text-emerald-400 font-black">${optProg.doneCount}</strong> / ${optProg.totalCount} completades
+                        </span>
+                        <span class="px-2.5 py-0.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-black ${optProg.pct >= 80 ? 'text-emerald-400' : (optProg.pct > 0 ? 'text-violet-300' : 'text-slate-400')}">
+                            ${optProg.pct}%
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Barra de caselles opcionals -->
+                <div class="flex items-center gap-3 bg-slate-950/80 p-3 rounded-2xl border border-violet-900/40 shadow-inner overflow-x-auto scrollbar-thin">
+                    <div class="flex items-center gap-1.5 flex-1 min-w-[540px]">
+                        ${optProg.items.map((opt, idx) => {
+                            let cellClass = '';
+                            let cellLabel = '';
+                            let statusLabel = '';
+                            if (opt.status === 'done') {
+                                cellClass = 'bg-[#5cb85c] hover:bg-[#4cae4c] text-white border border-emerald-400/80 shadow-sm';
+                                cellLabel = `✓ ${opt.short}`;
+                                statusLabel = opt.tipus === 'mecanografia' ? '✓ Completat (5/5 lliçons)' : '✓ Superada (Insígnia Superador)';
+                            } else if (opt.status === 'in_progress') {
+                                cellClass = 'bg-amber-600/90 hover:bg-amber-500 text-slate-950 border border-amber-400 shadow-sm';
+                                cellLabel = `${opt.short} · ${opt.doneLessons}/${opt.totalLessons}`;
+                                statusLabel = `⏳ En progrés (${opt.doneLessons}/${opt.totalLessons} lliçons)`;
+                            } else if (opt.status === 'closed') {
+                                cellClass = 'bg-slate-800/85 hover:bg-slate-800 text-slate-400 border border-dashed border-slate-600/80';
+                                cellLabel = `⊘ ${opt.short}`;
+                                statusLabel = '⊘ Opcional passada (ja no disponible — sense penalització)';
+                            } else if (opt.status === 'available') {
+                                cellClass = 'bg-violet-700/85 hover:bg-violet-600 text-violet-100 border border-violet-400/70 shadow-sm';
+                                cellLabel = `${opt.tipus === 'mecanografia' ? '⌨️ ' : '★ '}${opt.short}`;
+                                statusLabel = opt.tipus === 'mecanografia' ? '★ Disponible al Gimnàs (0/5 lliçons)' : '★ Opcional disponible';
+                            } else {
+                                cellClass = 'bg-violet-950/60 hover:bg-violet-950/90 text-violet-300/65 border border-violet-800/60';
+                                cellLabel = `🔒 ${opt.short}`;
+                                statusLabel = '🔒 Bloc opcional pendent d\'obrir pel professorat';
+                            }
+
+                            const separator = idx === 1 ? '<span class="w-px h-7 bg-slate-800 mx-0.5 shrink-0"></span>' : '';
+                            return `${separator}
+                                <div
+                                    data-opt-id="${opt.id}"
+                                    data-opt-tipus="${opt.tipus}"
+                                    data-opt-nom="${opt.nom}"
+                                    data-opt-bloc="${opt.bloc}"
+                                    data-opt-xp="${opt.xp}"
+                                    data-opt-status="${opt.status}"
+                                    data-opt-status-label="${statusLabel}"
+                                    data-opt-desc="${(opt.descripcio || '').replace(/"/g, '&quot;')}"
+                                    title="${opt.nom} (${opt.bloc} • +${opt.xp} XP) — ${statusLabel}"
+                                    class="opt-task-cell flex-1 h-9 px-2 rounded-lg flex items-center justify-center text-[11px] font-black whitespace-nowrap cursor-pointer transition-all duration-200 hover:scale-[1.04] hover:z-10 ${cellClass}"
+                                >
+                                    ${cellLabel}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+
+                <!-- Detall interactiu i llegenda d'opcionals -->
+                <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="text-violet-400 font-bold shrink-0">⭐ Opcional:</span>
+                        <span id="opt-task-detail-title" class="font-semibold text-slate-300 truncate">Passa el ratolí per una activitat opcional per veure detalls (clica Mecanografia per entrenar)</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3 text-[11px] shrink-0">
+                        <span class="flex items-center gap-1 text-emerald-400 font-semibold">
+                            <span class="w-3 h-3 rounded bg-[#5cb85c] inline-block border border-emerald-400"></span> Feta (${optProg.doneCount})
+                        </span>
+                        ${optProg.inProgressCount > 0 ? `
+                            <span class="flex items-center gap-1 text-amber-300 font-semibold">
+                                <span class="w-3 h-3 rounded bg-amber-500 inline-block border border-amber-300"></span> En progrés (${optProg.inProgressCount})
+                            </span>
+                        ` : ''}
+                        <span class="flex items-center gap-1 text-violet-300 font-semibold" title="Activitat opcional disponible o pròxima">
+                            <span class="w-3 h-3 rounded bg-violet-700 inline-block border border-violet-400"></span> Opcional (${optProg.availableCount + optProg.lockedCount})
+                        </span>
+                        <span class="flex items-center gap-1 text-slate-400 font-semibold" title="Activitat opcional fora de termini: ja no es pot fer, però no penalitza">
+                            <span class="w-3 h-3 rounded bg-slate-800 inline-block border border-dashed border-slate-500"></span> Passada / Tancada (${optProg.closedCount})
+                        </span>
+                    </div>
+                </div>
+            </div>
+    `;
+
     const tasksPanelHtml = `
         <div class="mb-8 p-5 sm:p-6 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-xl relative overflow-hidden">
             <!-- Capçalera del Panell -->
@@ -325,6 +436,8 @@ export function renderDashboard() {
                     </span>
                 </div>
             </div>
+
+            ${optionalBarHtml}
         </div>
     `;
 
@@ -546,6 +659,33 @@ export function renderDashboard() {
         };
         cell.addEventListener('mouseenter', updateDetail);
         cell.addEventListener('click', updateDetail);
+    });
+
+    // Connectar esdeveniments de les caselles d'Activitats Opcionals
+    const optDetailTitle = document.getElementById('opt-task-detail-title');
+    document.querySelectorAll('.opt-task-cell').forEach(cell => {
+        const updateOptDetail = () => {
+            if (!optDetailTitle) return;
+            const nom = cell.getAttribute('data-opt-nom');
+            const bloc = cell.getAttribute('data-opt-bloc');
+            const xp = cell.getAttribute('data-opt-xp');
+            const status = cell.getAttribute('data-opt-status');
+            const statusLbl = cell.getAttribute('data-opt-status-label');
+            const colorCls = status === 'done'
+                ? 'text-emerald-400'
+                : (status === 'in_progress' ? 'text-amber-300' : (status === 'closed' ? 'text-slate-400' : 'text-violet-300'));
+            optDetailTitle.innerHTML = `<span class="text-white font-bold">${nom}</span> <span class="text-slate-400 font-normal">(${bloc} • +${xp} XP)</span> — <span class="${colorCls} font-bold">${statusLbl}</span>`;
+        };
+        cell.addEventListener('mouseenter', updateOptDetail);
+        cell.addEventListener('click', () => {
+            updateOptDetail();
+            const tipus = cell.getAttribute('data-opt-tipus');
+            const status = cell.getAttribute('data-opt-status');
+            if (tipus === 'mecanografia' && status !== 'locked') {
+                sound.playClick();
+                state.setView('mecanografia');
+            }
+        });
     });
 
     document.getElementById('btn-hero-mecanografia')?.addEventListener('click', () => {

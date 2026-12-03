@@ -2,7 +2,8 @@
 import { DEFAULT_TEACHERS, DEFAULT_CLASSES, DEFAULT_GRUPS, DEFAULT_STUDENTS, OFFICIAL_FG_BADGES, OFFICIAL_BCE_BADGES, AVATARS } from './data/defaultStudents.js';
 import { supabaseManager } from './supabaseClient.js';
 import { sound } from './audio.js';
-import { getLevelForXP, INSIGNIES, CURRICULAR_TASKS } from './data/gamificacio.js';
+import { getLevelForXP, INSIGNIES, CURRICULAR_TASKS, OPTIONAL_TASKS } from './data/gamificacio.js';
+import { MECANOGRAFIA_LESSONS } from './data/mecanografiaData.js';
 
 // Alumne virtual avançat per a simulació docent (MAI es guarda ni apareix als rànquings)
 export const VIRTUAL_DEMO_STUDENT = {
@@ -91,6 +92,9 @@ class AppState {
 
         // Tasques curriculars que ja han passat (data límit d'entrega vençuda a Aules)
         this.tasquesPassades = this.loadTasquesPassades();
+
+        // Activitats opcionals que ja han passat / tancat termini (sense penalització en roig)
+        this.optionalPassades = this.loadOptionalPassades();
 
         // So
         this.soundEnabled = localStorage.getItem('rdr_sound') !== 'false';
@@ -531,6 +535,125 @@ class AppState {
             this.saveTasquesPassades();
         }
         this.notify();
+    }
+
+    // Gestió d'activitats opcionals passades / fora de termini (p. ex. OPT_B1_JOC del Bloc 1)
+    loadOptionalPassades() {
+        if (localStorage.getItem('rdr_optional_passades_v1')) {
+            const saved = localStorage.getItem('rdr_optional_passades');
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed)) return parsed;
+                } catch (e) {}
+            }
+        }
+        const defaults = OPTIONAL_TASKS.filter(t => t.passadaPerDefecte).map(t => t.id);
+        localStorage.setItem('rdr_optional_passades_v1', 'true');
+        localStorage.setItem('rdr_optional_passades', JSON.stringify(defaults));
+        return defaults;
+    }
+
+    saveOptionalPassades() {
+        localStorage.setItem('rdr_optional_passades', JSON.stringify(this.optionalPassades || []));
+    }
+
+    isOptionalTaskPassada(optId, classeId = null) {
+        if (classeId && this.classConfig[classeId] && Array.isArray(this.classConfig[classeId].optionalPassades)) {
+            return this.classConfig[classeId].optionalPassades.includes(optId);
+        }
+        return (this.optionalPassades || []).includes(optId);
+    }
+
+    toggleOptionalTaskPassada(optId, classeId = null) {
+        if (classeId && this.classConfig[classeId]) {
+            if (!Array.isArray(this.classConfig[classeId].optionalPassades)) {
+                this.classConfig[classeId].optionalPassades = [...(this.optionalPassades || [])];
+            }
+            const list = this.classConfig[classeId].optionalPassades;
+            const idx = list.indexOf(optId);
+            if (idx >= 0) list.splice(idx, 1);
+            else list.push(optId);
+            this.saveClassConfig();
+        } else {
+            this.optionalPassades = this.optionalPassades || [];
+            const idx = this.optionalPassades.indexOf(optId);
+            if (idx >= 0) this.optionalPassades.splice(idx, 1);
+            else this.optionalPassades.push(optId);
+            this.saveOptionalPassades();
+        }
+        this.notify();
+    }
+
+    // Calcula l'estat de totes les activitats opcionals d'un alumne (Joc de Programació B1 + 5 Blocs de Mecanografia)
+    getStudentOptionalTasksProgress(student) {
+        const badges = student ? this.getStudentBadges(student.id) : [];
+        const recs = (student && student.mecaStats && student.mecaStats.records) ? student.mecaStats.records : {};
+        const classeId = student ? student.classeId : null;
+        const maxMecaLvl = classeId ? this.getClassMecaMaxLevel(classeId) : this.getMecaMaxUnlockedLevel();
+
+        const items = OPTIONAL_TASKS.map(opt => {
+            if (opt.tipus === 'insignia') {
+                const isDone = badges.includes(opt.badgeId);
+                const isPast = this.isOptionalTaskPassada(opt.id, classeId);
+                let status = 'available'; // 'done' | 'closed' | 'available'
+                if (isDone) status = 'done';
+                else if (isPast) status = 'closed';
+                return {
+                    ...opt,
+                    isDone,
+                    isPast,
+                    doneLessons: isDone ? 1 : 0,
+                    totalLessons: 1,
+                    status
+                };
+            }
+
+            // Bloc del Gimnàs de Mecanografia (5 lliçons)
+            const [from, to] = opt.mecaRang || [1, 5];
+            const totalLessons = (to - from) + 1;
+            let doneLessons = 0;
+            for (let n = from; n <= to; n++) {
+                const r = recs[`mec-${n}`];
+                if (r && (r.completions || 0) > 0) doneLessons++;
+            }
+            const isDone = doneLessons >= totalLessons;
+            const isBlocOpen = maxMecaLvl >= from;
+            let status = 'locked'; // 'done' | 'in_progress' | 'available' | 'locked'
+            if (isDone) status = 'done';
+            else if (doneLessons > 0) status = 'in_progress';
+            else if (isBlocOpen) status = 'available';
+            else status = 'locked';
+
+            return {
+                ...opt,
+                isDone,
+                isPast: false,
+                isBlocOpen,
+                doneLessons,
+                totalLessons,
+                status
+            };
+        });
+
+        const doneCount = items.filter(i => i.status === 'done').length;
+        const inProgressCount = items.filter(i => i.status === 'in_progress').length;
+        const closedCount = items.filter(i => i.status === 'closed').length;
+        const availableCount = items.filter(i => i.status === 'available').length;
+        const lockedCount = items.filter(i => i.status === 'locked').length;
+        const totalCount = items.length;
+        const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+
+        return {
+            items,
+            doneCount,
+            inProgressCount,
+            closedCount,
+            availableCount,
+            lockedCount,
+            totalCount,
+            pct
+        };
     }
 
     restoreSession() {
@@ -1618,6 +1741,271 @@ class AppState {
         return this.classes.map(c => c.id);
     }
 
+    // Retorna el desglossament complet i auditable d'XP d'un alumne (Obligatòries, Web, Mecanografia, Especials, Kahoot, Convivència i per Blocs)
+    getStudentPointsBreakdown(student) {
+        const emptyBlocs = {
+            B1: { aules: 0, web: 0, total: 0 },
+            B2: { aules: 0, web: 0, total: 0 },
+            B3: { aules: 0, web: 0, total: 0 },
+            B4: { aules: 0, web: 0, total: 0 },
+            B5: { aules: 0, web: 0, total: 0 }
+        };
+        if (!student) {
+            return {
+                obligatories: 0, web: 0, mecanografia: 0, mecaLlicons: 0, mecaInsignies: 0, mecaLliconsCount: 0,
+                especials: 0, kahoot: 0, convivencia: 0,
+                calculat: 0, guardat: 0, desquadre: 0,
+                blocs: emptyBlocs, detalls: [], avisosAuditoria: []
+            };
+        }
+
+        const uniqueBadges = Array.from(new Set(Array.isArray(student.insignies) ? student.insignies : []));
+        const WEB_ONLY_IDS = new Set(['B1_R0', 'B1_FINAL']);
+        const blocs = {
+            B1: { aules: 0, web: 0, total: 0 },
+            B2: { aules: 0, web: 0, total: 0 },
+            B3: { aules: 0, web: 0, total: 0 },
+            B4: { aules: 0, web: 0, total: 0 },
+            B5: { aules: 0, web: 0, total: 0 }
+        };
+        const getBlocKey = (id, fallbackBlocId = null) => {
+            if (typeof id === 'string') {
+                if (id.startsWith('B1_')) return 'B1';
+                if (id.startsWith('B2_')) return 'B2';
+                if (id.startsWith('B3_')) return 'B3';
+                if (id.startsWith('B4_')) return 'B4';
+                if (id.startsWith('B5_')) return 'B5';
+            }
+            if (fallbackBlocId && blocs[fallbackBlocId]) return fallbackBlocId;
+            return 'B1';
+        };
+
+        let obligatories = 0;
+        let web = 0;
+        let mecaLlicons = 0;
+        let mecaInsignies = 0;
+        let mecaLliconsCount = 0;
+        let especials = 0;
+        let kahoot = 0;
+        let convivencia = 0;
+        const detalls = [];
+        const avisosAuditoria = [];
+
+        // 1. Tasques obligatòries (Aules / Curriculars), Especials, Kahoot, Meca insígnies i Penalitzacions directes
+        const badgeById = new Map(INSIGNIES.map(b => [b.id, b]));
+        uniqueBadges.forEach(bId => {
+            const badge = badgeById.get(bId);
+            if (!badge) return;
+            const xp = badge.punts || 0;
+
+            if (badge.categoria === 'ACTIVITAT') {
+                if (WEB_ONLY_IDS.has(bId)) return; // Es computen dins de Reptes Web sense duplicar
+                obligatories += xp;
+                const bKey = getBlocKey(bId);
+                blocs[bKey].aules += xp;
+                detalls.push({ grup: 'obligatories', bloc: bKey, id: bId, nom: badge.nom, xp });
+            } else if (badge.categoria === 'ESPECIAL' || badge.categoria === 'PRO' || badge.categoria === 'SUPERAT' || badge.categoria === 'PLATINUM') {
+                if (xp !== 0) {
+                    especials += xp;
+                    detalls.push({ grup: 'especials', id: bId, nom: badge.nom, xp });
+                }
+            } else if (badge.categoria && badge.categoria.startsWith('KAHOOT')) {
+                kahoot += xp;
+                detalls.push({ grup: 'kahoot', id: bId, nom: badge.nom, xp });
+            } else if (badge.categoria === 'MECANOGRAFIA') {
+                if (xp !== 0) {
+                    mecaInsignies += xp;
+                    detalls.push({ grup: 'meca_insignies', id: bId, nom: badge.nom, xp });
+                }
+                if ((bId === 'MEC_04' || bId === 'MEC_05') && (student.mecaStats?.maxLevel || 0) < 16) {
+                    avisosAuditoria.push(`Insígnia «${badge.nom}» (+${xp} XP) assignada abans dels Blocs 4–5 (lliçó màx. actual: ${student.mecaStats?.maxLevel || 0}).`);
+                }
+            } else if (badge.categoria === 'PENALITZACIO' && badge.tipusPenalitzacio !== 'progressiva') {
+                convivencia += xp;
+                detalls.push({ grup: 'convivencia', id: bId, nom: `${badge.nom} (Directa)`, xp });
+            }
+        });
+
+        // 2. Avisos progressius de convivència
+        const conv = this.getStudentConvivencia(student);
+        INSIGNIES.filter(b => b.categoria === 'PENALITZACIO' && b.tipusPenalitzacio === 'progressiva').forEach(b => {
+            const maxA = b.maxAvisos || 5;
+            const avisos = Math.max(0, Math.min(maxA, parseInt(conv.avisos[b.id] || 0, 10) || 0));
+            if (avisos > 0) {
+                const xpPen = avisos * (b.puntsPerAvis || -10);
+                convivencia += xpPen;
+                detalls.push({ grup: 'convivencia', id: b.id, nom: `${b.nom} (${avisos}/${maxA} avisos)`, xp: xpPen });
+            }
+        });
+
+        // 3. Reptes Web (progress completat + B1_R0 / B1_FINAL sense duplicar mai)
+        const sProg = (this.progress && this.progress[student.id]) ? this.progress[student.id] : {};
+        const seenWebIds = new Set();
+        Object.keys(sProg).forEach(rId => {
+            const entry = sProg[rId];
+            if (!entry || !entry.completat) return;
+            const badge = badgeById.get(rId);
+            const xp = typeof entry.punts === 'number' && entry.punts > 0 ? entry.punts : (badge ? (badge.punts || 0) : 25);
+            const bKey = getBlocKey(rId, entry.blocId);
+            web += xp;
+            blocs[bKey].web += xp;
+            seenWebIds.add(rId);
+            detalls.push({ grup: 'web', bloc: bKey, id: rId, nom: badge ? badge.nom : `Repte Web (${rId})`, xp });
+        });
+
+        WEB_ONLY_IDS.forEach(wId => {
+            if (uniqueBadges.includes(wId)) {
+                const badge = badgeById.get(wId);
+                if (!seenWebIds.has(wId)) {
+                    const xp = badge ? (badge.punts || 0) : 0;
+                    web += xp;
+                    blocs.B1.web += xp;
+                    seenWebIds.add(wId);
+                    detalls.push({ grup: 'web', bloc: 'B1', id: wId, nom: `${badge ? badge.nom : wId} (assignat manualment)`, xp });
+                } else {
+                    avisosAuditoria.push(`«${badge ? badge.nom : wId}» consta tant a progrés web com a insígnies manuals (comptat només 1 vegada).`);
+                }
+            }
+        });
+
+        // 4. Lliçons superades del Gimnàs de Mecanografia (15/25/30 XP 1 sola vegada per lliçó)
+        const recs = (student.mecaStats && student.mecaStats.records) ? student.mecaStats.records : {};
+        MECANOGRAFIA_LESSONS.forEach(lesson => {
+            const r = recs[lesson.id];
+            if (r && (r.completions || 0) > 0) {
+                const xp = lesson.puntsPerSuperacio || 0;
+                mecaLlicons += xp;
+                mecaLliconsCount++;
+                detalls.push({
+                    grup: 'meca_llicons',
+                    id: lesson.id,
+                    nom: `Lliçó ${lesson.id.replace('mec-', '')} (Bloc ${lesson.bloc}) · ${r.maxPpm || 0} PPM / ${r.bestPrecisio || 0}%`,
+                    xp
+                });
+            }
+        });
+
+        const mecanografia = mecaLlicons + mecaInsignies;
+        Object.keys(blocs).forEach(k => {
+            blocs[k].total = blocs[k].aules + blocs[k].web;
+        });
+
+        const calculat = Math.max(0, obligatories + web + mecanografia + especials + kahoot + convivencia);
+        const guardat = student.punts || 0;
+        const desquadre = guardat - calculat;
+        if (desquadre !== 0) {
+            avisosAuditoria.unshift(
+                desquadre > 0
+                    ? `Hi ha +${desquadre} XP guardats que NO corresponen a cap tasca, repte, lliçó ni insígnia.`
+                    : `Falten ${Math.abs(desquadre)} XP respecte a la suma real de mèrits assolits.`
+            );
+        }
+
+        return {
+            obligatories,
+            web,
+            mecanografia,
+            mecaLlicons,
+            mecaInsignies,
+            mecaLliconsCount,
+            especials,
+            kahoot,
+            convivencia,
+            calculat,
+            guardat,
+            desquadre,
+            blocs,
+            detalls,
+            avisosAuditoria
+        };
+    }
+
+    // Sincronitza exactament les insígnies de nivell (N1..N12) amb l'XP actual (afegint o retirant si baixa)
+    syncLevelBadgesExact(student) {
+        if (!student) return false;
+        student.insignies = Array.isArray(student.insignies) ? student.insignies : [];
+        const curLevel = getLevelForXP(student.punts || 0).nivell;
+        const before = student.insignies.join(',');
+        // Retirar nivells superiors al rang actual
+        student.insignies = student.insignies.filter(id => {
+            const m = /^N(\d+)$/.exec(id);
+            if (!m) return true;
+            return parseInt(m[1], 10) <= curLevel;
+        });
+        // Assegurar tots els nivells fins al rang actual
+        for (let i = 1; i <= curLevel; i++) {
+            const bId = `N${i}`;
+            if (!student.insignies.includes(bId)) student.insignies.push(bId);
+        }
+        return student.insignies.join(',') !== before;
+    }
+
+    // Recalcula i quadra l'XP guardat d'un alumne amb la suma matemàtica exacta dels seus mèrits
+    reconcileStudentPoints(studentId) {
+        const student = this.students.find(s => s.id === studentId);
+        if (!student) return { ok: false, error: 'Alumne no trobat.' };
+        const bd = this.getStudentPointsBreakdown(student);
+        const diff = bd.calculat - bd.guardat;
+        if (diff === 0) return { ok: true, changed: false, student, diff: 0, newTotal: bd.calculat };
+
+        student.punts = bd.calculat;
+        student.punts_aules = this.getStudentBadgePoints(student);
+        student.puntsAules = student.punts_aules;
+        student.puntsWeb = Math.max(0, student.punts - student.punts_aules);
+        this.syncLevelBadgesExact(student);
+
+        this.saveStudents();
+        if (this.currentStudent && this.currentStudent.id === student.id) {
+            this.currentStudent = { ...student };
+            localStorage.setItem('rdr_session_student', JSON.stringify(this.currentStudent));
+        }
+        const teacherId = this.currentTeacher ? this.currentTeacher.id : null;
+        supabaseManager.saveAlumne(student);
+        supabaseManager.registrarMovimentPunts(
+            student.id,
+            'ajust_docent',
+            diff,
+            `Auditoria i quadrat automàtic d'XP (${bd.guardat} -> ${bd.calculat} XP)`,
+            'AUDIT_RECONCILE',
+            teacherId
+        );
+        this.notify();
+        return { ok: true, changed: true, student, diff, newTotal: bd.calculat };
+    }
+
+    // Recalcula i quadra en bloc tots els alumnes d'una llista d'IDs que tinguen desquadre
+    reconcileStudentsPoints(studentIds = []) {
+        let updated = 0;
+        const teacherId = this.currentTeacher ? this.currentTeacher.id : null;
+        (studentIds || []).forEach(sId => {
+            const student = this.students.find(s => s.id === sId);
+            if (!student) return;
+            const bd = this.getStudentPointsBreakdown(student);
+            const diff = bd.calculat - bd.guardat;
+            if (diff === 0) return;
+            student.punts = bd.calculat;
+            student.punts_aules = this.getStudentBadgePoints(student);
+            student.puntsAules = student.punts_aules;
+            student.puntsWeb = Math.max(0, student.punts - student.punts_aules);
+            this.syncLevelBadgesExact(student);
+            supabaseManager.saveAlumne(student);
+            supabaseManager.registrarMovimentPunts(
+                student.id,
+                'ajust_docent',
+                diff,
+                `Auditoria i quadrat massiu d'XP (${bd.guardat} -> ${bd.calculat} XP)`,
+                'AUDIT_RECONCILE',
+                teacherId
+            );
+            updated++;
+        });
+        if (updated > 0) {
+            this.saveStudents();
+            this.notify();
+        }
+        return { ok: true, updated };
+    }
+
     // Retorna el desglossament de punts (Insígnies, Web, Total) per a un alumne
     getStudentPoints(student) {
         if (!student) return { insignies: 0, aules: 0, web: 0, total: 0 };
@@ -1769,7 +2157,9 @@ class AppState {
         }
 
         student.insignies.push(badgeId);
-        const puntsChange = badge.punts || 0;
+        const alreadyCompletedOnWeb = (badgeId === 'B1_R0' || badgeId === 'B1_FINAL') &&
+            !!(this.progress && this.progress[student.id] && this.progress[student.id][badgeId] && this.progress[student.id][badgeId].completat);
+        const puntsChange = alreadyCompletedOnWeb ? 0 : (badge.punts || 0);
         student.punts = Math.max(0, (student.punts || 0) + puntsChange);
 
         // Si és una penalització directa, bloquejar-la com a insígnia destacada (7 dies o tot el curs per El Troll)
@@ -1941,7 +2331,10 @@ class AppState {
 
             if (!isRevoke && !hasBadge) {
                 student.insignies.push(badgeId);
-                student.punts = Math.max(0, (student.punts || 0) + puntsChange);
+                const alreadyCompletedOnWeb = (badgeId === 'B1_R0' || badgeId === 'B1_FINAL') &&
+                    !!(this.progress && this.progress[student.id] && this.progress[student.id][badgeId] && this.progress[student.id][badgeId].completat);
+                const effectivePunts = alreadyCompletedOnWeb ? 0 : puntsChange;
+                student.punts = Math.max(0, (student.punts || 0) + effectivePunts);
                 if (monedesChange > 0) {
                     student.monedes = (student.monedes || 0) + monedesChange;
                     student.monedesAcumulades = (student.monedesAcumulades || 0) + monedesChange;
@@ -1952,12 +2345,12 @@ class AppState {
                 supabaseManager.saveAlumne(student);
                 supabaseManager.saveAlumneInsignia(student.id, badgeId, {
                     origen: badge.categoria === 'PENALITZACIO' ? 'convivencia' : (badge.categoria.startsWith('KAHOOT') ? 'kahoot' : 'manual'),
-                    puntsXp: puntsChange,
+                    puntsXp: effectivePunts,
                     atorgadaPer: teacherId,
                     motiu: badge.nom
                 });
-                if (puntsChange !== 0) {
-                    supabaseManager.registrarMovimentPunts(student.id, badge.categoria === 'PENALITZACIO' ? 'convivencia' : 'insignia', puntsChange, `Insígnia en bloc: ${badge.nom}`, badgeId, teacherId);
+                if (effectivePunts !== 0) {
+                    supabaseManager.registrarMovimentPunts(student.id, badge.categoria === 'PENALITZACIO' ? 'convivencia' : 'insignia', effectivePunts, `Insígnia en bloc: ${badge.nom}`, badgeId, teacherId);
                 }
                 if (monedesChange > 0) {
                     supabaseManager.registrarMovimentMonedes(student.id, monedesChange, 'insignia', `Recompensa insígnia en bloc: ${badge.nom}`, badgeId, teacherId);
@@ -2226,8 +2619,8 @@ class AppState {
         this.notify();
     }
 
-    // Rècord de mecanografia (atorga XP 1 SOLA vegada per nivell superat i bloqueja nivells tancats)
-    recordMecanografia(llicoId, ppm, precisio, puntsGuanyats) {
+    // Rècord de mecanografia (atorga XP 1 SOLA vegada per nivell superat, bloqueja nivells tancats i gestiona 1r de classe +1 🪙 en MEC_04/MEC_05)
+    async recordMecanografia(llicoId, ppm, precisio, puntsGuanyats, meta = {}) {
         if (!this.currentStudent) return { awardedPoints: 0, alreadyCompleted: false, blocked: true };
 
         const levelNum = parseInt((llicoId || '').replace('mec-', ''), 10);
@@ -2289,42 +2682,88 @@ class AppState {
         if (hasRangeDone(1, 15)) autoCandidates.push('MEC_01');
         if (hasRangeDone(1, 20)) autoCandidates.push('MEC_02');
         if (hasRangeDone(1, 25)) autoCandidates.push('MEC_03');
-        if (precisio === 100) autoCandidates.push('MEC_04');
-        if (ppm >= 40 && precisio >= 95) autoCandidates.push('MEC_05');
+        // MEC_04 (Precisió Quirúrgica: 0 errades reals en les 3 fases + ≥25 PPM) i MEC_05 (Dit de Llamp: ≥40 PPM i ≥95%) només als Blocs 4 i 5 (lliçons 16..25)
+        const isFullKeyboardLesson = !isNaN(levelNum) && levelNum >= 16;
+        const hasZeroRealErrors = typeof meta.totalErrors === 'number' ? (meta.totalErrors === 0) : (precisio === 100);
+        if (isFullKeyboardLesson && hasZeroRealErrors && ppm >= 25) autoCandidates.push('MEC_04');
+        if (isFullKeyboardLesson && ppm >= 40 && precisio >= 95) autoCandidates.push('MEC_05');
+
+        const FIRST_IN_CLASS_COIN_BADGES = new Set(['MEC_04', 'MEC_05']);
+        const myClasseId = this.currentStudent.classeId;
+        const myStudentId = this.currentStudent.id;
+        const classmatesIds = new Set(
+            (this.students || [])
+                .filter(s => s.classeId === myClasseId && s.id !== myStudentId)
+                .map(s => s.id)
+        );
 
         const newBadges = [];
-        autoCandidates.forEach(bId => {
-            if (!this.isBadgeActive(bId)) return;
-            if (this.currentStudent.insignies.includes(bId)) return;
+        for (const bId of autoCandidates) {
+            if (!this.isBadgeActive(bId)) continue;
+            if (this.currentStudent.insignies.includes(bId)) continue;
             const bObj = INSIGNIES.find(b => b.id === bId);
-            if (!bObj) return;
+            if (!bObj) continue;
+
+            // Comprovar si és el 1r alumne de la seua classe en guanyar MEC_04 o MEC_05 (+1 🪙 extra)
+            let firstInClassCoin = false;
+            if (FIRST_IN_CLASS_COIN_BADGES.has(bId) && myClasseId) {
+                let someoneInClassHasIt = (this.students || []).some(s =>
+                    s.classeId === myClasseId &&
+                    s.id !== myStudentId &&
+                    Array.isArray(s.insignies) &&
+                    s.insignies.includes(bId)
+                );
+                if (!someoneInClassHasIt && !isSim && supabaseManager.isCloudActive) {
+                    const cloudHolderIds = await supabaseManager.getAlumneIdsWithInsignia(bId);
+                    if (Array.isArray(cloudHolderIds)) {
+                        someoneInClassHasIt = cloudHolderIds.some(hId => classmatesIds.has(hId));
+                    }
+                }
+                firstInClassCoin = !someoneInClassHasIt;
+            }
+
             this.currentStudent.insignies.push(bId);
             if (!Array.isArray(this.currentStudent.insigniesNotificades)) this.currentStudent.insigniesNotificades = [];
             if (!this.currentStudent.insigniesNotificades.includes(bId)) this.currentStudent.insigniesNotificades.push(bId);
             if (bObj.punts > 0) {
                 this.currentStudent.punts = (this.currentStudent.punts || 0) + bObj.punts;
             }
-            if (bObj.monedes > 0) {
-                this.currentStudent.monedes = (this.currentStudent.monedes || 0) + bObj.monedes;
-                this.currentStudent.monedesAcumulades = (this.currentStudent.monedesAcumulades || 0) + bObj.monedes;
+            const totalCoinsForBadge = (bObj.monedes || 0) + (firstInClassCoin ? 1 : 0);
+            if (totalCoinsForBadge > 0) {
+                this.currentStudent.monedes = (this.currentStudent.monedes || 0) + totalCoinsForBadge;
+                this.currentStudent.monedesAcumulades = (this.currentStudent.monedesAcumulades || 0) + totalCoinsForBadge;
             }
-            newBadges.push(bObj);
+            newBadges.push({
+                ...bObj,
+                monedesAtorgades: totalCoinsForBadge,
+                firstInClassCoin
+            });
             if (!isSim) {
-                supabaseManager.saveAlumneInsignia(this.currentStudent.id, bId, { motiu: `Automàtica Mecanografia (${llicoId})` });
+                supabaseManager.saveAlumneInsignia(this.currentStudent.id, bId, {
+                    motiu: `Automàtica Mecanografia (${llicoId})${firstInClassCoin ? ` · 1r de la classe ${myClasseId}` : ''}`
+                });
                 if (bObj.punts > 0) {
                     supabaseManager.registrarMovimentPunts(this.currentStudent.id, 'insignia', bObj.punts, `Insígnia automàtica: ${bObj.nom}`, bId);
                 }
                 if (bObj.monedes > 0) {
                     supabaseManager.registrarMovimentMonedes(this.currentStudent.id, bObj.monedes, 'insignia', `Insígnia automàtica: ${bObj.nom}`, bId);
                 }
+                if (firstInClassCoin) {
+                    supabaseManager.registrarMovimentMonedes(this.currentStudent.id, 1, 'insignia', `1r de la classe ${myClasseId} en aconseguir ${bObj.nom}`, bId);
+                }
             }
-        });
+        }
 
         if (isSim) {
             sound.playSuccess();
             this.notify();
             return { awardedPoints, alreadyCompleted, blocked: false, newBadges };
         }
+
+        // Sincronitzar punts_aules i emblemes de nivell abans de pujar a Supabase
+        this.currentStudent.punts_aules = this.getStudentBadgePoints(this.currentStudent);
+        this.currentStudent.puntsAules = this.currentStudent.punts_aules;
+        this.ensureLevelBadges(this.currentStudent);
 
         const idx = this.students.findIndex(s => s.id === this.currentStudent.id);
         if (idx >= 0) {
