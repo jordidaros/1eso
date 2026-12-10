@@ -823,12 +823,15 @@ export class SupabaseManager {
             if (!error && data) {
                 const configMap = {};
                 data.forEach(c => {
+                    const extra = (c.config_extra && typeof c.config_extra === 'object') ? c.config_extra : {};
                     configMap[c.classe_id] = {
                         reptesOberts: Array.isArray(c.reptes_oberts) ? c.reptes_oberts : ['B1_R0', 'B1_FINAL'],
                         mecanografiaOberta: !!c.mecanografia_oberta,
                         mecaMaxLevel: typeof c.meca_max_level === 'number' ? c.meca_max_level : 0,
                         botigaOberta: !!c.botiga_oberta,
-                        blocActiuManual: c.bloc_actiu_manual || null
+                        blocActiuManual: c.bloc_actiu_manual || null,
+                        tasquesPassades: Array.isArray(extra.tasquesPassades) ? extra.tasquesPassades : null,
+                        optionalPassades: Array.isArray(extra.optionalPassades) ? extra.optionalPassades : null
                     };
                 });
                 return configMap;
@@ -854,6 +857,25 @@ export class SupabaseManager {
             return !error && !!data;
         } catch(e) {
             console.warn('Error actualitzant configuració d\'aula a Supabase', e);
+            return false;
+        }
+    }
+
+    async saveConfigExtra(classeId, configExtra = {}) {
+        if (!this.isCloudActive || !this.client || this.authRole !== 'teacher' || !this.authToken) return false;
+        try {
+            const { data, error } = await this.client.rpc('rpc_admin_save_config_extra', {
+                p_token: this.authToken,
+                p_classe_id: classeId,
+                p_config_extra: configExtra
+            });
+            if (error) {
+                console.warn('Avís: rpc_admin_save_config_extra encara no disponible a Supabase (es manté localment)', error.message || error);
+                return false;
+            }
+            return !!data;
+        } catch(e) {
+            console.warn('Error actualitzant config_extra d\'aula a Supabase', e);
             return false;
         }
     }

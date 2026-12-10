@@ -2,7 +2,7 @@
 import { state } from '../state.js';
 import { BLOCS } from '../data/continguts.js';
 import { sound } from '../audio.js';
-import { getLevelForXP, CURRICULAR_TASKS } from '../data/gamificacio.js';
+import { getLevelForXP, CURRICULAR_TASKS, getBadgeById } from '../data/gamificacio.js';
 
 export function renderDashboard() {
     const main = document.getElementById('main-content');
@@ -100,6 +100,14 @@ export function renderDashboard() {
 
     const isRepteHuiCompleted = activeRepteHui && progress[activeRepteHui.id] && progress[activeRepteHui.id].completat;
 
+    // Dades d'insígnies i classe de l'alumne (per a targetes dels blocs i panell de seguiment)
+    const unlockedBadges = student ? state.getStudentBadges(student.id) : [];
+    const manualBadges = (student && Array.isArray(student.insignies)) ? student.insignies : [];
+    const studentClasseId = student ? student.classeId : null;
+
+    // Icona SVG nítida del check verd al costat de la puntuació aconseguida
+    const greenCheckSvg = `<svg class="w-4 h-4 text-emerald-400 shrink-0 drop-shadow-[0_0_6px_rgba(52,211,153,0.75)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Puntuació aconseguida" title="Puntuació aconseguida"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+
     // Obtenir el bloc seleccionat per la pestanya
     const activeBloc = BLOCS.find(b => b.id === currentBlocTab) || BLOCS[0]; // fallback a Bloc 1
 
@@ -108,40 +116,166 @@ export function renderDashboard() {
     const reptesHtml = activeBloc.reptes.map(repte => {
         const isUnlocked = state.isRepteUnlocked(repte.id);
         const userProg = progress[repte.id];
-        const isCompleted = userProg && userProg.completat;
-        const puntsGuanyats = userProg ? userProg.punts : 0;
+        const isCompletedWeb = !!(userProg && userProg.completat);
+        const puntsGuanyatsWeb = userProg ? (userProg.punts || 0) : 0;
+
+        const isWebOnly = repte.id === 'B1_R0' || repte.id === 'B1_FINAL';
+        const badgeDef = getBadgeById(repte.id);
+        const hasManualBadge = manualBadges.includes(repte.id);
+        const webMaxXP = typeof repte.punts === 'number' ? repte.punts : 0;
+        const fallbackTotalXP = repte.puntsTotals || (repte.id && repte.id.startsWith('B2_') ? 75 : (repte.id && repte.id.startsWith('B3_') ? 125 : (repte.id === 'B4_P2' ? 325 : (repte.id === 'B4_P1' ? 125 : (repte.id && repte.id.startsWith('B5_') ? 325 : (repte.punts || 50))))));
+        const aulesXP = isWebOnly ? 0 : (badgeDef ? badgeDef.punts : Math.max(0, fallbackTotalXP - webMaxXP));
+        const totalXP = isWebOnly ? (webMaxXP || (badgeDef ? badgeDef.punts : 25)) : (aulesXP + webMaxXP);
+        const isHybrid = !isWebOnly && webMaxXP > 0;
+        const isPast = student ? state.isTascaPassada(repte.id, studentClasseId) : false;
+
+        // Estat oficial de la tasca:
+        // - Web-only (Tour / Escape): completada a la web o insígnia atorgada
+        // - Aules / Mixtes: insígnia oficial (superada a Aules >= 5)
+        const isOfficialPassed = isWebOnly ? (isCompletedWeb || hasManualBadge) : hasManualBadge;
+        const isFailedPast = !isOfficialPassed && isPast;
 
         let badgeHtml = '';
         let cardClass = '';
+        let dividerClass = 'border-slate-800/80';
 
-        if (isCompleted) {
+        if (isOfficialPassed) {
+            // Tasca superada: ressaltat verd i sense píndola superior dreta
+            badgeHtml = '';
+            cardClass = 'border-2 border-emerald-500/80 bg-gradient-to-br from-emerald-950/75 via-emerald-950/40 to-slate-900/95 shadow-emerald-950/50 hover:border-emerald-400 hover:shadow-emerald-500/20';
+            dividerClass = 'border-emerald-800/60';
+        } else if (isFailedPast) {
+            // Tasca acabada / passada i NO superada: ressaltat roig
             badgeHtml = `
-                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-600/50 shadow-sm">
-                    ${puntsGuanyats > 0 ? `✓ Superat (+${puntsGuanyats} XP)` : '✓ Guia Completada'}
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-950/90 text-rose-300 border border-rose-500/60 shadow-sm">
+                    ✗ No superada
                 </span>
             `;
-            cardClass = 'border-emerald-600/40 bg-slate-900/90 hover:border-emerald-500/80 hover:shadow-emerald-950/30';
+            cardClass = 'border-2 border-rose-500/80 bg-gradient-to-br from-rose-950/75 via-rose-950/40 to-slate-900/95 shadow-rose-950/50 hover:border-rose-400 hover:shadow-rose-500/20';
+            dividerClass = 'border-rose-800/60';
+        } else if (isCompletedWeb) {
+            // Tasca oberta on ja ha completat la part web (pendent de nota oficial d'Aules)
+            badgeHtml = `
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-blue-950/80 text-cyan-300 border border-cyan-500/50 shadow-sm">
+                    ${webMaxXP > 0 ? `✓ Web (+${puntsGuanyatsWeb} XP)` : '📋 Guia Completada'}
+                </span>
+            `;
+            cardClass = 'border border-blue-500/60 bg-slate-900/90 hover:border-cyan-400 hover:shadow-blue-950/50';
         } else if (isUnlocked) {
+            // Tasca oberta no completada: deixar com estava
             badgeHtml = `
                 <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-blue-950/80 text-blue-300 border border-blue-600/50">
-                    ${repte.punts === 0 ? '📋 Guia Disponible' : `⚡ Disponible (+${repte.punts} XP)`}
+                    ${webMaxXP === 0 ? '📋 Guia Disponible' : `⚡ Disponible (+${webMaxXP} XP)`}
                 </span>
             `;
-            cardClass = 'border-blue-600/40 bg-slate-900/90 hover:border-blue-500 hover:shadow-blue-950/50';
+            cardClass = 'border border-blue-600/40 bg-slate-900/90 hover:border-blue-500 hover:shadow-blue-950/50';
         } else {
+            // Tasca futura bloquejada: deixar com estava
             badgeHtml = `
                 <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-400 border border-slate-700">
                     🔒 Pendent d'obrir pel professor
                 </span>
             `;
-            cardClass = 'border-slate-800 bg-slate-900/40 opacity-70 cursor-not-allowed';
+            cardClass = 'border border-slate-800 bg-slate-900/40 opacity-70 cursor-not-allowed';
+        }
+
+        // Construcció de la puntuació inferior esquerra + check verd quan s'ha aconseguit
+        let scoreHtml = '';
+        if (isWebOnly) {
+            const earnedWeb = isOfficialPassed;
+            scoreHtml = `
+                <span class="text-xs font-black ${earnedWeb ? 'text-emerald-300' : 'text-amber-400'} flex items-center gap-1.5">
+                    <span>🏆 +${totalXP} XP</span>
+                    ${earnedWeb ? greenCheckSvg : ''}
+                </span>
+            `;
+        } else if (!isHybrid) {
+            // Tasca 100% Aules (webMaxXP === 0)
+            scoreHtml = `
+                <span class="text-xs font-black ${isOfficialPassed ? 'text-emerald-300' : 'text-amber-400'} flex items-center gap-1.5">
+                    <span>🏆 +${aulesXP} XP (Aules)</span>
+                    ${isOfficialPassed ? greenCheckSvg : ''}
+                </span>
+            `;
+        } else {
+            // Tasca mixta (Aules + Web)
+            const showBreakdown = isUnlocked || isCompletedWeb;
+            if (!showBreakdown && (isOfficialPassed || isFailedPast)) {
+                // Part web tancada i tasca ja avaluada a Aules (p. ex. Bloc 1 enguany): mostrar la puntuació oficial d'Aules
+                scoreHtml = `
+                    <span class="text-xs font-black ${isOfficialPassed ? 'text-emerald-300' : 'text-amber-400'} flex items-center gap-1.5" title="Puntuació oficial a Aules (+${aulesXP} XP)">
+                        <span>🏆 +${aulesXP} XP (Aules)</span>
+                        ${isOfficialPassed ? greenCheckSvg : ''}
+                    </span>
+                `;
+            } else if (showBreakdown && (isOfficialPassed || isCompletedWeb)) {
+                // Desglossament clar quan Web i Aules conviuen i alguna part ja està aconseguida
+                const webGotFull = isCompletedWeb && puntsGuanyatsWeb >= webMaxXP;
+                const webText = isCompletedWeb
+                    ? (puntsGuanyatsWeb < webMaxXP ? `Web +${puntsGuanyatsWeb}/${webMaxXP}` : `Web +${puntsGuanyatsWeb}`)
+                    : `Web +${webMaxXP}`;
+                scoreHtml = `
+                    <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-black leading-tight" title="Aules: +${aulesXP} XP · Web: +${webMaxXP} XP">
+                        <span class="${isOfficialPassed ? 'text-emerald-300' : 'text-amber-400'} inline-flex items-center gap-1">
+                            <span>🏆 Aules +${aulesXP}</span>
+                            ${isOfficialPassed ? greenCheckSvg : ''}
+                        </span>
+                        <span class="text-slate-600">·</span>
+                        <span class="${isCompletedWeb ? (webGotFull ? 'text-emerald-300' : 'text-cyan-300') : 'text-slate-400'} inline-flex items-center gap-1">
+                            <span>${webText} XP</span>
+                            ${isCompletedWeb && puntsGuanyatsWeb > 0 ? greenCheckSvg : ''}
+                        </span>
+                    </div>
+                `;
+            } else {
+                // Oberta sense començar o futura bloquejada
+                scoreHtml = `
+                    <span class="text-xs font-black text-amber-400 flex items-center gap-1" title="Aules (+${aulesXP} XP) + Web (+${webMaxXP} XP)">
+                        🏆 +${totalXP} XP
+                    </span>
+                `;
+            }
+        }
+
+        // Botó d'acció inferior dret
+        let actionBtnHtml = '';
+        if (isUnlocked) {
+            const isReview = isCompletedWeb || (isWebOnly && isOfficialPassed);
+            const btnStyle = isReview
+                ? 'bg-slate-800/90 hover:bg-slate-700 text-emerald-300 border border-emerald-600/60'
+                : (isOfficialPassed
+                    ? 'bg-emerald-700/80 hover:bg-emerald-600 text-white border border-emerald-400/50 hover:scale-105'
+                    : 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-blue-500/20 hover:scale-105');
+            actionBtnHtml = `
+                <button data-repte-id="${repte.id}" class="btn-start-repte px-4 py-2 rounded-xl text-xs font-extrabold transition-all shadow-md shrink-0 ${btnStyle}">
+                    ${isReview ? 'Revisar / Repetir' : 'Començar Repte 🚀'}
+                </button>
+            `;
+        } else if (isOfficialPassed) {
+            actionBtnHtml = `
+                <span class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-950/90 text-emerald-300 border border-emerald-500/50 shrink-0">
+                    ✓ Superada
+                </span>
+            `;
+        } else if (isFailedPast) {
+            actionBtnHtml = `
+                <span class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-rose-950/90 text-rose-300 border border-rose-500/50 shrink-0">
+                    Tancada
+                </span>
+            `;
+        } else {
+            actionBtnHtml = `
+                <button disabled class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-500 cursor-not-allowed shrink-0">
+                    Bloquejat
+                </button>
+            `;
         }
 
         return `
-            <div class="repte-card relative p-5 rounded-2xl border transition-all duration-200 shadow-lg flex flex-col justify-between ${cardClass}">
+            <div class="repte-card relative p-5 rounded-2xl transition-all duration-200 shadow-lg flex flex-col justify-between ${cardClass}">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-3">
-                        <span class="text-xs font-black uppercase tracking-wider text-slate-400">
+                        <span class="text-xs font-black uppercase tracking-wider ${isOfficialPassed ? 'text-emerald-300/90' : (isFailedPast ? 'text-rose-300/90' : 'text-slate-400')}">
                             ${repte.etiqueta || `Repte ${repte.numero || ''}`}
                         </span>
                         ${badgeHtml}
@@ -154,27 +288,15 @@ export function renderDashboard() {
                     </p>
                 </div>
 
-                <div class="mt-auto pt-3 border-t border-slate-800/80 flex items-center justify-between">
-                    <span class="text-xs font-black text-amber-400 flex items-center gap-1">
-                        🏆 +${repte.puntsTotals || (repte.id && repte.id.startsWith('B2_') ? 75 : (repte.id && repte.id.startsWith('B3_') ? 125 : (repte.id === 'B4_P2' ? 325 : (repte.id === 'B4_P1' ? 125 : (repte.id && repte.id.startsWith('B5_') ? 325 : (repte.punts || 50))))))} XP${repte.punts === 0 ? ' (Aules)' : ''}
-                    </span>
-                    ${isUnlocked ? `
-                        <button data-repte-id="${repte.id}" class="btn-start-repte px-4 py-2 rounded-xl text-xs font-extrabold transition-all shadow-md ${isCompleted ? 'bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-700/50' : 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-blue-500/20 hover:scale-105'}">
-                            ${isCompleted ? 'Revisar / Repetir' : 'Començar Repte 🚀'}
-                        </button>
-                    ` : `
-                        <button disabled class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-500 cursor-not-allowed">
-                            Bloquejat
-                        </button>
-                    `}
+                <div class="mt-auto pt-3 border-t ${dividerClass} flex items-center justify-between gap-2">
+                    ${scoreHtml}
+                    ${actionBtnHtml}
                 </div>
             </div>
         `;
     }).join('');
 
     // Càlcul del seguiment de les 28 tasques curriculars de l'alumne
-    const unlockedBadges = student ? state.getStudentBadges(student.id) : [];
-    const studentClasseId = student ? student.classeId : null;
     const tasksProgress = CURRICULAR_TASKS.map(task => {
         const isDone = unlockedBadges.includes(task.id);
         const isPast = state.isTascaPassada(task.id, studentClasseId);

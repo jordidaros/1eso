@@ -3800,12 +3800,15 @@ class SupabaseManager {
             if (!error && data) {
                 const configMap = {};
                 data.forEach(c => {
+                    const extra = (c.config_extra && typeof c.config_extra === 'object') ? c.config_extra : {};
                     configMap[c.classe_id] = {
                         reptesOberts: Array.isArray(c.reptes_oberts) ? c.reptes_oberts : ['B1_R0', 'B1_FINAL'],
                         mecanografiaOberta: !!c.mecanografia_oberta,
                         mecaMaxLevel: typeof c.meca_max_level === 'number' ? c.meca_max_level : 0,
                         botigaOberta: !!c.botiga_oberta,
-                        blocActiuManual: c.bloc_actiu_manual || null
+                        blocActiuManual: c.bloc_actiu_manual || null,
+                        tasquesPassades: Array.isArray(extra.tasquesPassades) ? extra.tasquesPassades : null,
+                        optionalPassades: Array.isArray(extra.optionalPassades) ? extra.optionalPassades : null
                     };
                 });
                 return configMap;
@@ -3831,6 +3834,25 @@ class SupabaseManager {
             return !error && !!data;
         } catch(e) {
             console.warn('Error actualitzant configuració d\'aula a Supabase', e);
+            return false;
+        }
+    }
+
+    async saveConfigExtra(classeId, configExtra = {}) {
+        if (!this.isCloudActive || !this.client || this.authRole !== 'teacher' || !this.authToken) return false;
+        try {
+            const { data, error } = await this.client.rpc('rpc_admin_save_config_extra', {
+                p_token: this.authToken,
+                p_classe_id: classeId,
+                p_config_extra: configExtra
+            });
+            if (error) {
+                console.warn('Avís: rpc_admin_save_config_extra encara no disponible a Supabase (es manté localment)', error.message || error);
+                return false;
+            }
+            return !!data;
+        } catch(e) {
+            console.warn('Error actualitzant config_extra d\'aula a Supabase', e);
             return false;
         }
     }
@@ -4809,6 +4831,62 @@ class AppState {
         localStorage.setItem('rdr_beneficis_adquirits', JSON.stringify(this.beneficisAdquirits));
     }
 
+    getDefaultTasquesPassadesForClass(classeId) {
+        // 1r A i 1r D (Alfonso) no han seguit el mateix temari del Bloc 1 al 1r trimestre: cap tasca passada per defecte
+        if (classeId === 'AD') return [];
+        return [
+            'B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5',
+            'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11',
+            'B1_A12'
+        ];
+    }
+
+    getDefaultOptionalPassadesForClass(classeId) {
+        if (classeId === 'AD') return [];
+        return OPTIONAL_TASKS.filter(t => t.passadaPerDefecte).map(t => t.id);
+    }
+
+    mergeCloudClassConfig(cloudConfig) {
+        if (!cloudConfig || typeof cloudConfig !== 'object') return;
+        const merged = {};
+        const allClassIds = Array.from(new Set([
+            ...Object.keys(this.classConfig || {}),
+            ...Object.keys(cloudConfig)
+        ]));
+        allClassIds.forEach(cid => {
+            const prev = (this.classConfig && this.classConfig[cid]) || {};
+            const cloud = cloudConfig[cid] || {};
+            merged[cid] = {
+                ...prev,
+                ...cloud,
+                reptesOberts: Array.isArray(cloud.reptesOberts)
+                    ? cloud.reptesOberts
+                    : (Array.isArray(prev.reptesOberts) ? prev.reptesOberts : ['B1_R0', 'B1_FINAL']),
+                tasquesPassades: Array.isArray(cloud.tasquesPassades)
+                    ? cloud.tasquesPassades
+                    : (Array.isArray(prev.tasquesPassades) ? prev.tasquesPassades : this.getDefaultTasquesPassadesForClass(cid)),
+                optionalPassades: Array.isArray(cloud.optionalPassades)
+                    ? cloud.optionalPassades
+                    : (Array.isArray(prev.optionalPassades) ? prev.optionalPassades : this.getDefaultOptionalPassadesForClass(cid))
+            };
+        });
+        this.classConfig = merged;
+        this.saveClassConfig();
+    }
+
+    syncClassExtraToCloud(classeId) {
+        if (!classeId || !this.classConfig[classeId]) return;
+        const cfg = this.classConfig[classeId];
+        supabaseManager.saveConfigExtra(classeId, {
+            tasquesPassades: Array.isArray(cfg.tasquesPassades)
+                ? cfg.tasquesPassades
+                : this.getDefaultTasquesPassadesForClass(classeId),
+            optionalPassades: Array.isArray(cfg.optionalPassades)
+                ? cfg.optionalPassades
+                : this.getDefaultOptionalPassadesForClass(classeId)
+        });
+    }
+
     loadClassConfig() {
         const isV3 = localStorage.getItem('rdr_config_v3');
         if (isV3) {
@@ -4816,10 +4894,16 @@ class AppState {
             if (saved) {
                 try {
                     const parsed = JSON.parse(saved);
-                    // Assegurar que B2_R1 estiga tancat a tots els grups
+                    // Assegurar que B2_R1 estiga tancat a tots els grups i que cada classe tinga els seus valors de tasques passades
                     Object.keys(parsed).forEach(cid => {
                         if (parsed[cid] && parsed[cid].reptesOberts) {
                             parsed[cid].reptesOberts = parsed[cid].reptesOberts.filter(id => id !== 'B2_R1');
+                        }
+                        if (parsed[cid] && !Array.isArray(parsed[cid].tasquesPassades)) {
+                            parsed[cid].tasquesPassades = this.getDefaultTasquesPassadesForClass(cid);
+                        }
+                        if (parsed[cid] && !Array.isArray(parsed[cid].optionalPassades)) {
+                            parsed[cid].optionalPassades = this.getDefaultOptionalPassadesForClass(cid);
                         }
                     });
                     return parsed;
@@ -4830,9 +4914,30 @@ class AppState {
         localStorage.setItem('rdr_config_v3', 'true');
         const defaultReptes = ['B1_R0', 'B1_FINAL'];
         const initialConfig = {
-            'BCE': { reptesOberts: [...defaultReptes], mecanografiaOberta: false, mecaMaxLevel: 0, botigaOberta: true },
-            'FG': { reptesOberts: [...defaultReptes], mecanografiaOberta: false, mecaMaxLevel: 0, botigaOberta: true },
-            'AD': { reptesOberts: [...defaultReptes], mecanografiaOberta: false, mecaMaxLevel: 0, botigaOberta: true }
+            'BCE': {
+                reptesOberts: [...defaultReptes],
+                mecanografiaOberta: false,
+                mecaMaxLevel: 0,
+                botigaOberta: true,
+                tasquesPassades: this.getDefaultTasquesPassadesForClass('BCE'),
+                optionalPassades: this.getDefaultOptionalPassadesForClass('BCE')
+            },
+            'FG': {
+                reptesOberts: [...defaultReptes],
+                mecanografiaOberta: false,
+                mecaMaxLevel: 0,
+                botigaOberta: true,
+                tasquesPassades: this.getDefaultTasquesPassadesForClass('FG'),
+                optionalPassades: this.getDefaultOptionalPassadesForClass('FG')
+            },
+            'AD': {
+                reptesOberts: [...defaultReptes],
+                mecanografiaOberta: false,
+                mecaMaxLevel: 0,
+                botigaOberta: true,
+                tasquesPassades: this.getDefaultTasquesPassadesForClass('AD'),
+                optionalPassades: this.getDefaultOptionalPassadesForClass('AD')
+            }
         };
         localStorage.setItem('rdr_class_config', JSON.stringify(initialConfig));
         return initialConfig;
@@ -4871,28 +4976,61 @@ class AppState {
     }
 
     isTascaPassada(tascaId, classeId = null) {
-        if (classeId && this.classConfig[classeId] && Array.isArray(this.classConfig[classeId].tasquesPassades)) {
-            return this.classConfig[classeId].tasquesPassades.includes(tascaId);
+        if (classeId) {
+            if (this.classConfig[classeId] && Array.isArray(this.classConfig[classeId].tasquesPassades)) {
+                return this.classConfig[classeId].tasquesPassades.includes(tascaId);
+            }
+            return this.getDefaultTasquesPassadesForClass(classeId).includes(tascaId);
+        }
+        // Sense classe concreta (p. ex. vista global "Totes les meues classes"): consultar les classes del docent
+        const teacherCids = this.isTeacherMode ? this.getTeacherClassIds() : [];
+        if (teacherCids.length > 0) {
+            return teacherCids.every(cid => this.isTascaPassada(tascaId, cid));
         }
         return this.tasquesPassades.includes(tascaId);
     }
 
-    toggleTascaPassada(tascaId, classeId = null) {
-        if (classeId && this.classConfig[classeId]) {
-            if (!Array.isArray(this.classConfig[classeId].tasquesPassades)) {
-                this.classConfig[classeId].tasquesPassades = [...this.tasquesPassades];
-            }
-            const list = this.classConfig[classeId].tasquesPassades;
-            const idx = list.indexOf(tascaId);
-            if (idx >= 0) list.splice(idx, 1);
-            else list.push(tascaId);
-            this.saveClassConfig();
-        } else {
-            const idx = this.tasquesPassades.indexOf(tascaId);
-            if (idx >= 0) this.tasquesPassades.splice(idx, 1);
-            else this.tasquesPassades.push(tascaId);
-            this.saveTasquesPassades();
+    _resolveTargetClassesForPassades(classeId = null) {
+        if (classeId && classeId !== 'TOTES_MEUES') return [classeId];
+        const teacherCids = this.isTeacherMode ? this.getTeacherClassIds() : [];
+        return teacherCids.length > 0 ? teacherCids : ['BCE', 'FG', 'AD'];
+    }
+
+    _ensureClassPassadesConfig(cid) {
+        if (!this.classConfig[cid]) {
+            this.classConfig[cid] = {
+                reptesOberts: ['B1_R0', 'B1_FINAL'],
+                mecanografiaOberta: false,
+                mecaMaxLevel: 0,
+                botigaOberta: true,
+                tasquesPassades: this.getDefaultTasquesPassadesForClass(cid),
+                optionalPassades: this.getDefaultOptionalPassadesForClass(cid)
+            };
         }
+        if (!Array.isArray(this.classConfig[cid].tasquesPassades)) {
+            this.classConfig[cid].tasquesPassades = this.getDefaultTasquesPassadesForClass(cid);
+        }
+        if (!Array.isArray(this.classConfig[cid].optionalPassades)) {
+            this.classConfig[cid].optionalPassades = this.getDefaultOptionalPassadesForClass(cid);
+        }
+        return this.classConfig[cid];
+    }
+
+    toggleTascaPassada(tascaId, classeId = null) {
+        const targets = this._resolveTargetClassesForPassades(classeId);
+        const currentlyPassed = targets.every(cid => this.isTascaPassada(tascaId, cid));
+        targets.forEach(cid => {
+            const cfg = this._ensureClassPassadesConfig(cid);
+            const list = cfg.tasquesPassades;
+            const idx = list.indexOf(tascaId);
+            if (currentlyPassed) {
+                if (idx >= 0) list.splice(idx, 1);
+            } else {
+                if (idx === -1) list.push(tascaId);
+            }
+            this.syncClassExtraToCloud(cid);
+        });
+        this.saveClassConfig();
         this.notify();
     }
 
@@ -4902,25 +5040,45 @@ class AppState {
             // A B1, per defecte només les 12 tasques d'Aules (el Tour i l'Escape Room són propis de la web)
             blocTaskIds = blocTaskIds.filter(id => id !== 'B1_R0' && id !== 'B1_FINAL');
         }
-        let list = this.tasquesPassades;
-        if (classeId && this.classConfig[classeId]) {
-            if (!Array.isArray(this.classConfig[classeId].tasquesPassades)) {
-                this.classConfig[classeId].tasquesPassades = [...this.tasquesPassades];
-            }
-            list = this.classConfig[classeId].tasquesPassades;
-        }
-
-        blocTaskIds.forEach(id => {
-            const idx = list.indexOf(id);
-            if (passat && idx === -1) list.push(id);
-            else if (!passat && idx >= 0) list.splice(idx, 1);
+        const targets = this._resolveTargetClassesForPassades(classeId);
+        targets.forEach(cid => {
+            const cfg = this._ensureClassPassadesConfig(cid);
+            const list = cfg.tasquesPassades;
+            blocTaskIds.forEach(id => {
+                const idx = list.indexOf(id);
+                if (passat && idx === -1) list.push(id);
+                else if (!passat && idx >= 0) list.splice(idx, 1);
+            });
+            this.syncClassExtraToCloud(cid);
         });
+        this.saveClassConfig();
+        this.notify();
+    }
 
-        if (classeId && this.classConfig[classeId]) {
-            this.saveClassConfig();
-        } else {
-            this.saveTasquesPassades();
-        }
+    clearTasquesPassades(classeId = null) {
+        const targets = this._resolveTargetClassesForPassades(classeId);
+        targets.forEach(cid => {
+            const cfg = this._ensureClassPassadesConfig(cid);
+            cfg.tasquesPassades = [];
+            this.syncClassExtraToCloud(cid);
+        });
+        this.saveClassConfig();
+        this.notify();
+    }
+
+    resetTasquesPassadesB1Aules(classeId = null) {
+        const b1Aules = [
+            'B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5',
+            'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11',
+            'B1_A12'
+        ];
+        const targets = this._resolveTargetClassesForPassades(classeId);
+        targets.forEach(cid => {
+            const cfg = this._ensureClassPassadesConfig(cid);
+            cfg.tasquesPassades = [...b1Aules];
+            this.syncClassExtraToCloud(cid);
+        });
+        this.saveClassConfig();
         this.notify();
     }
 
@@ -4930,13 +5088,13 @@ class AppState {
         if (targetIdx === -1) return;
 
         const newPassed = allIds.slice(0, targetIdx + 1);
-        if (classeId && this.classConfig[classeId]) {
-            this.classConfig[classeId].tasquesPassades = newPassed;
-            this.saveClassConfig();
-        } else {
-            this.tasquesPassades = newPassed;
-            this.saveTasquesPassades();
-        }
+        const targets = this._resolveTargetClassesForPassades(classeId);
+        targets.forEach(cid => {
+            const cfg = this._ensureClassPassadesConfig(cid);
+            cfg.tasquesPassades = [...newPassed];
+            this.syncClassExtraToCloud(cid);
+        });
+        this.saveClassConfig();
         this.notify();
     }
 
@@ -4962,29 +5120,34 @@ class AppState {
     }
 
     isOptionalTaskPassada(optId, classeId = null) {
-        if (classeId && this.classConfig[classeId] && Array.isArray(this.classConfig[classeId].optionalPassades)) {
-            return this.classConfig[classeId].optionalPassades.includes(optId);
+        if (classeId) {
+            if (this.classConfig[classeId] && Array.isArray(this.classConfig[classeId].optionalPassades)) {
+                return this.classConfig[classeId].optionalPassades.includes(optId);
+            }
+            return this.getDefaultOptionalPassadesForClass(classeId).includes(optId);
+        }
+        const teacherCids = this.isTeacherMode ? this.getTeacherClassIds() : [];
+        if (teacherCids.length > 0) {
+            return teacherCids.every(cid => this.isOptionalTaskPassada(optId, cid));
         }
         return (this.optionalPassades || []).includes(optId);
     }
 
     toggleOptionalTaskPassada(optId, classeId = null) {
-        if (classeId && this.classConfig[classeId]) {
-            if (!Array.isArray(this.classConfig[classeId].optionalPassades)) {
-                this.classConfig[classeId].optionalPassades = [...(this.optionalPassades || [])];
-            }
-            const list = this.classConfig[classeId].optionalPassades;
+        const targets = this._resolveTargetClassesForPassades(classeId);
+        const currentlyPassed = targets.every(cid => this.isOptionalTaskPassada(optId, cid));
+        targets.forEach(cid => {
+            const cfg = this._ensureClassPassadesConfig(cid);
+            const list = cfg.optionalPassades;
             const idx = list.indexOf(optId);
-            if (idx >= 0) list.splice(idx, 1);
-            else list.push(optId);
-            this.saveClassConfig();
-        } else {
-            this.optionalPassades = this.optionalPassades || [];
-            const idx = this.optionalPassades.indexOf(optId);
-            if (idx >= 0) this.optionalPassades.splice(idx, 1);
-            else this.optionalPassades.push(optId);
-            this.saveOptionalPassades();
-        }
+            if (currentlyPassed) {
+                if (idx >= 0) list.splice(idx, 1);
+            } else {
+                if (idx === -1) list.push(optId);
+            }
+            this.syncClassExtraToCloud(cid);
+        });
+        this.saveClassConfig();
         this.notify();
     }
 
@@ -5173,11 +5336,10 @@ class AppState {
             // 3. Dades públiques de configuració i catàlegs
             const cloudConfig = await supabaseManager.getConfiguracioAula();
             if (cloudConfig) {
-                this.classConfig = cloudConfig;
-                this.saveClassConfig();
+                this.mergeCloudClassConfig(cloudConfig);
                 const refClasse = (this.currentStudent && this.currentStudent.classeId) || 'BCE';
-                if (cloudConfig[refClasse] && typeof cloudConfig[refClasse].mecaMaxLevel === 'number') {
-                    this.mecaMaxUnlockedLevel = cloudConfig[refClasse].mecaMaxLevel;
+                if (this.classConfig[refClasse] && typeof this.classConfig[refClasse].mecaMaxLevel === 'number') {
+                    this.mecaMaxUnlockedLevel = this.classConfig[refClasse].mecaMaxLevel;
                     localStorage.setItem('rdr_meca_max_level', this.mecaMaxUnlockedLevel.toString());
                 }
             }
@@ -5304,12 +5466,11 @@ class AppState {
                 changed = true;
             }
             if (cloudConfig) {
-                this.classConfig = cloudConfig;
-                this.saveClassConfig();
+                this.mergeCloudClassConfig(cloudConfig);
                 const refClasse = (this.previewStudent && this.previewStudent.classeId) ||
                     (this.currentStudent && this.currentStudent.classeId) || 'BCE';
-                if (cloudConfig[refClasse] && typeof cloudConfig[refClasse].mecaMaxLevel === 'number') {
-                    this.mecaMaxUnlockedLevel = cloudConfig[refClasse].mecaMaxLevel;
+                if (this.classConfig[refClasse] && typeof this.classConfig[refClasse].mecaMaxLevel === 'number') {
+                    this.mecaMaxUnlockedLevel = this.classConfig[refClasse].mecaMaxLevel;
                     localStorage.setItem('rdr_meca_max_level', this.mecaMaxUnlockedLevel.toString());
                 }
                 changed = true;
@@ -8112,6 +8273,14 @@ function renderDashboard() {
 
     const isRepteHuiCompleted = activeRepteHui && progress[activeRepteHui.id] && progress[activeRepteHui.id].completat;
 
+    // Dades d'insígnies i classe de l'alumne (per a targetes dels blocs i panell de seguiment)
+    const unlockedBadges = student ? state.getStudentBadges(student.id) : [];
+    const manualBadges = (student && Array.isArray(student.insignies)) ? student.insignies : [];
+    const studentClasseId = student ? student.classeId : null;
+
+    // Icona SVG nítida del check verd al costat de la puntuació aconseguida
+    const greenCheckSvg = `<svg class="w-4 h-4 text-emerald-400 shrink-0 drop-shadow-[0_0_6px_rgba(52,211,153,0.75)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Puntuació aconseguida" title="Puntuació aconseguida"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+
     // Obtenir el bloc seleccionat per la pestanya
     const activeBloc = BLOCS.find(b => b.id === currentBlocTab) || BLOCS[0]; // fallback a Bloc 1
 
@@ -8120,40 +8289,166 @@ function renderDashboard() {
     const reptesHtml = activeBloc.reptes.map(repte => {
         const isUnlocked = state.isRepteUnlocked(repte.id);
         const userProg = progress[repte.id];
-        const isCompleted = userProg && userProg.completat;
-        const puntsGuanyats = userProg ? userProg.punts : 0;
+        const isCompletedWeb = !!(userProg && userProg.completat);
+        const puntsGuanyatsWeb = userProg ? (userProg.punts || 0) : 0;
+
+        const isWebOnly = repte.id === 'B1_R0' || repte.id === 'B1_FINAL';
+        const badgeDef = getBadgeById(repte.id);
+        const hasManualBadge = manualBadges.includes(repte.id);
+        const webMaxXP = typeof repte.punts === 'number' ? repte.punts : 0;
+        const fallbackTotalXP = repte.puntsTotals || (repte.id && repte.id.startsWith('B2_') ? 75 : (repte.id && repte.id.startsWith('B3_') ? 125 : (repte.id === 'B4_P2' ? 325 : (repte.id === 'B4_P1' ? 125 : (repte.id && repte.id.startsWith('B5_') ? 325 : (repte.punts || 50))))));
+        const aulesXP = isWebOnly ? 0 : (badgeDef ? badgeDef.punts : Math.max(0, fallbackTotalXP - webMaxXP));
+        const totalXP = isWebOnly ? (webMaxXP || (badgeDef ? badgeDef.punts : 25)) : (aulesXP + webMaxXP);
+        const isHybrid = !isWebOnly && webMaxXP > 0;
+        const isPast = student ? state.isTascaPassada(repte.id, studentClasseId) : false;
+
+        // Estat oficial de la tasca:
+        // - Web-only (Tour / Escape): completada a la web o insígnia atorgada
+        // - Aules / Mixtes: insígnia oficial (superada a Aules >= 5)
+        const isOfficialPassed = isWebOnly ? (isCompletedWeb || hasManualBadge) : hasManualBadge;
+        const isFailedPast = !isOfficialPassed && isPast;
 
         let badgeHtml = '';
         let cardClass = '';
+        let dividerClass = 'border-slate-800/80';
 
-        if (isCompleted) {
+        if (isOfficialPassed) {
+            // Tasca superada: ressaltat verd i sense píndola superior dreta
+            badgeHtml = '';
+            cardClass = 'border-2 border-emerald-500/80 bg-gradient-to-br from-emerald-950/75 via-emerald-950/40 to-slate-900/95 shadow-emerald-950/50 hover:border-emerald-400 hover:shadow-emerald-500/20';
+            dividerClass = 'border-emerald-800/60';
+        } else if (isFailedPast) {
+            // Tasca acabada / passada i NO superada: ressaltat roig
             badgeHtml = `
-                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-600/50 shadow-sm">
-                    ${puntsGuanyats > 0 ? `✓ Superat (+${puntsGuanyats} XP)` : '✓ Guia Completada'}
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-950/90 text-rose-300 border border-rose-500/60 shadow-sm">
+                    ✗ No superada
                 </span>
             `;
-            cardClass = 'border-emerald-600/40 bg-slate-900/90 hover:border-emerald-500/80 hover:shadow-emerald-950/30';
+            cardClass = 'border-2 border-rose-500/80 bg-gradient-to-br from-rose-950/75 via-rose-950/40 to-slate-900/95 shadow-rose-950/50 hover:border-rose-400 hover:shadow-rose-500/20';
+            dividerClass = 'border-rose-800/60';
+        } else if (isCompletedWeb) {
+            // Tasca oberta on ja ha completat la part web (pendent de nota oficial d'Aules)
+            badgeHtml = `
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-blue-950/80 text-cyan-300 border border-cyan-500/50 shadow-sm">
+                    ${webMaxXP > 0 ? `✓ Web (+${puntsGuanyatsWeb} XP)` : '📋 Guia Completada'}
+                </span>
+            `;
+            cardClass = 'border border-blue-500/60 bg-slate-900/90 hover:border-cyan-400 hover:shadow-blue-950/50';
         } else if (isUnlocked) {
+            // Tasca oberta no completada: deixar com estava
             badgeHtml = `
                 <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-blue-950/80 text-blue-300 border border-blue-600/50">
-                    ${repte.punts === 0 ? '📋 Guia Disponible' : `⚡ Disponible (+${repte.punts} XP)`}
+                    ${webMaxXP === 0 ? '📋 Guia Disponible' : `⚡ Disponible (+${webMaxXP} XP)`}
                 </span>
             `;
-            cardClass = 'border-blue-600/40 bg-slate-900/90 hover:border-blue-500 hover:shadow-blue-950/50';
+            cardClass = 'border border-blue-600/40 bg-slate-900/90 hover:border-blue-500 hover:shadow-blue-950/50';
         } else {
+            // Tasca futura bloquejada: deixar com estava
             badgeHtml = `
                 <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-400 border border-slate-700">
                     🔒 Pendent d'obrir pel professor
                 </span>
             `;
-            cardClass = 'border-slate-800 bg-slate-900/40 opacity-70 cursor-not-allowed';
+            cardClass = 'border border-slate-800 bg-slate-900/40 opacity-70 cursor-not-allowed';
+        }
+
+        // Construcció de la puntuació inferior esquerra + check verd quan s'ha aconseguit
+        let scoreHtml = '';
+        if (isWebOnly) {
+            const earnedWeb = isOfficialPassed;
+            scoreHtml = `
+                <span class="text-xs font-black ${earnedWeb ? 'text-emerald-300' : 'text-amber-400'} flex items-center gap-1.5">
+                    <span>🏆 +${totalXP} XP</span>
+                    ${earnedWeb ? greenCheckSvg : ''}
+                </span>
+            `;
+        } else if (!isHybrid) {
+            // Tasca 100% Aules (webMaxXP === 0)
+            scoreHtml = `
+                <span class="text-xs font-black ${isOfficialPassed ? 'text-emerald-300' : 'text-amber-400'} flex items-center gap-1.5">
+                    <span>🏆 +${aulesXP} XP (Aules)</span>
+                    ${isOfficialPassed ? greenCheckSvg : ''}
+                </span>
+            `;
+        } else {
+            // Tasca mixta (Aules + Web)
+            const showBreakdown = isUnlocked || isCompletedWeb;
+            if (!showBreakdown && (isOfficialPassed || isFailedPast)) {
+                // Part web tancada i tasca ja avaluada a Aules (p. ex. Bloc 1 enguany): mostrar la puntuació oficial d'Aules
+                scoreHtml = `
+                    <span class="text-xs font-black ${isOfficialPassed ? 'text-emerald-300' : 'text-amber-400'} flex items-center gap-1.5" title="Puntuació oficial a Aules (+${aulesXP} XP)">
+                        <span>🏆 +${aulesXP} XP (Aules)</span>
+                        ${isOfficialPassed ? greenCheckSvg : ''}
+                    </span>
+                `;
+            } else if (showBreakdown && (isOfficialPassed || isCompletedWeb)) {
+                // Desglossament clar quan Web i Aules conviuen i alguna part ja està aconseguida
+                const webGotFull = isCompletedWeb && puntsGuanyatsWeb >= webMaxXP;
+                const webText = isCompletedWeb
+                    ? (puntsGuanyatsWeb < webMaxXP ? `Web +${puntsGuanyatsWeb}/${webMaxXP}` : `Web +${puntsGuanyatsWeb}`)
+                    : `Web +${webMaxXP}`;
+                scoreHtml = `
+                    <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-black leading-tight" title="Aules: +${aulesXP} XP · Web: +${webMaxXP} XP">
+                        <span class="${isOfficialPassed ? 'text-emerald-300' : 'text-amber-400'} inline-flex items-center gap-1">
+                            <span>🏆 Aules +${aulesXP}</span>
+                            ${isOfficialPassed ? greenCheckSvg : ''}
+                        </span>
+                        <span class="text-slate-600">·</span>
+                        <span class="${isCompletedWeb ? (webGotFull ? 'text-emerald-300' : 'text-cyan-300') : 'text-slate-400'} inline-flex items-center gap-1">
+                            <span>${webText} XP</span>
+                            ${isCompletedWeb && puntsGuanyatsWeb > 0 ? greenCheckSvg : ''}
+                        </span>
+                    </div>
+                `;
+            } else {
+                // Oberta sense començar o futura bloquejada
+                scoreHtml = `
+                    <span class="text-xs font-black text-amber-400 flex items-center gap-1" title="Aules (+${aulesXP} XP) + Web (+${webMaxXP} XP)">
+                        🏆 +${totalXP} XP
+                    </span>
+                `;
+            }
+        }
+
+        // Botó d'acció inferior dret
+        let actionBtnHtml = '';
+        if (isUnlocked) {
+            const isReview = isCompletedWeb || (isWebOnly && isOfficialPassed);
+            const btnStyle = isReview
+                ? 'bg-slate-800/90 hover:bg-slate-700 text-emerald-300 border border-emerald-600/60'
+                : (isOfficialPassed
+                    ? 'bg-emerald-700/80 hover:bg-emerald-600 text-white border border-emerald-400/50 hover:scale-105'
+                    : 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-blue-500/20 hover:scale-105');
+            actionBtnHtml = `
+                <button data-repte-id="${repte.id}" class="btn-start-repte px-4 py-2 rounded-xl text-xs font-extrabold transition-all shadow-md shrink-0 ${btnStyle}">
+                    ${isReview ? 'Revisar / Repetir' : 'Començar Repte 🚀'}
+                </button>
+            `;
+        } else if (isOfficialPassed) {
+            actionBtnHtml = `
+                <span class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-950/90 text-emerald-300 border border-emerald-500/50 shrink-0">
+                    ✓ Superada
+                </span>
+            `;
+        } else if (isFailedPast) {
+            actionBtnHtml = `
+                <span class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-rose-950/90 text-rose-300 border border-rose-500/50 shrink-0">
+                    Tancada
+                </span>
+            `;
+        } else {
+            actionBtnHtml = `
+                <button disabled class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-500 cursor-not-allowed shrink-0">
+                    Bloquejat
+                </button>
+            `;
         }
 
         return `
-            <div class="repte-card relative p-5 rounded-2xl border transition-all duration-200 shadow-lg flex flex-col justify-between ${cardClass}">
+            <div class="repte-card relative p-5 rounded-2xl transition-all duration-200 shadow-lg flex flex-col justify-between ${cardClass}">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-3">
-                        <span class="text-xs font-black uppercase tracking-wider text-slate-400">
+                        <span class="text-xs font-black uppercase tracking-wider ${isOfficialPassed ? 'text-emerald-300/90' : (isFailedPast ? 'text-rose-300/90' : 'text-slate-400')}">
                             ${repte.etiqueta || `Repte ${repte.numero || ''}`}
                         </span>
                         ${badgeHtml}
@@ -8166,27 +8461,15 @@ function renderDashboard() {
                     </p>
                 </div>
 
-                <div class="mt-auto pt-3 border-t border-slate-800/80 flex items-center justify-between">
-                    <span class="text-xs font-black text-amber-400 flex items-center gap-1">
-                        🏆 +${repte.puntsTotals || (repte.id && repte.id.startsWith('B2_') ? 75 : (repte.id && repte.id.startsWith('B3_') ? 125 : (repte.id === 'B4_P2' ? 325 : (repte.id === 'B4_P1' ? 125 : (repte.id && repte.id.startsWith('B5_') ? 325 : (repte.punts || 50))))))} XP${repte.punts === 0 ? ' (Aules)' : ''}
-                    </span>
-                    ${isUnlocked ? `
-                        <button data-repte-id="${repte.id}" class="btn-start-repte px-4 py-2 rounded-xl text-xs font-extrabold transition-all shadow-md ${isCompleted ? 'bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-700/50' : 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-blue-500/20 hover:scale-105'}">
-                            ${isCompleted ? 'Revisar / Repetir' : 'Començar Repte 🚀'}
-                        </button>
-                    ` : `
-                        <button disabled class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-500 cursor-not-allowed">
-                            Bloquejat
-                        </button>
-                    `}
+                <div class="mt-auto pt-3 border-t ${dividerClass} flex items-center justify-between gap-2">
+                    ${scoreHtml}
+                    ${actionBtnHtml}
                 </div>
             </div>
         `;
     }).join('');
 
     // Càlcul del seguiment de les 28 tasques curriculars de l'alumne
-    const unlockedBadges = student ? state.getStudentBadges(student.id) : [];
-    const studentClasseId = student ? student.classeId : null;
     const tasksProgress = CURRICULAR_TASKS.map(task => {
         const isDone = unlockedBadges.includes(task.id);
         const isPast = state.isTascaPassada(task.id, studentClasseId);
@@ -15584,9 +15867,12 @@ function renderMatriuTab() {
                         <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-amber-900/80 text-amber-300 border border-amber-500/50">
                             ${passedTasksCount} de 28 passades
                         </span>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-purple-900/70 text-purple-200 border border-purple-500/50">
+                            ${activeClasseTarget ? `Classe ${activeClasseTarget}` : 'Totes les meues classes'}
+                        </span>
                     </div>
                     <p class="text-xs text-amber-300/80 mt-1">
-                        Les tasques passades que un alumne <strong>no haja aconseguit</strong> apareixeran en <strong>roig (✗)</strong> tant a la matriu com al seu panell d'inici. Les pendents continuaran en blau. Clica qualsevol casella per alternar-la:
+                        Configuració independent per classe (sincronitzada al núvol). Les tasques passades que un alumne <strong>no haja aconseguit</strong> apareixeran en <strong>roig (✗)</strong> tant a la matriu, al panell de seguiment com a les targetes dels blocs. Clica qualsevol casella per alternar-la:
                     </p>
                 </div>
                 <button id="btn-close-config-passades" class="text-xs text-amber-300 hover:text-white bg-amber-900/60 hover:bg-amber-800 px-3 py-1.5 rounded-xl border border-amber-600/60 font-bold transition">
@@ -15597,6 +15883,9 @@ function renderMatriuTab() {
             <!-- Botons ràpids per blocs -->
             <div class="flex flex-wrap items-center gap-2 text-xs">
                 <span class="text-slate-400 font-bold mr-1">Accions ràpides:</span>
+                <button data-quick-bloc="NONE" class="btn-quick-passada px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-rose-900/60 text-slate-200 border border-slate-700 font-bold transition" title="Desmarca totes les tasques passades d'aquesta classe (0 passades)">
+                    🧹 Cap passada (0)
+                </button>
                 <button data-quick-bloc="B1_AULES" class="btn-quick-passada px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold transition">
                     ✓ Bloc 1 Aules (12 tasques)
                 </button>
@@ -15607,7 +15896,7 @@ function renderMatriuTab() {
                     ✓ Tot Bloc 2 (7)
                 </button>
                 <button data-quick-bloc="RESET_B1" class="btn-quick-passada px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-bold transition">
-                    ↺ Per defecte (Només Aules B1)
+                    ↺ Només Aules B1
                 </button>
             </div>
 
@@ -17565,20 +17854,10 @@ function setupTabEvents() {
             const act = btn.getAttribute('data-quick-bloc');
             const targetClass = selectedClasseForMatriu !== 'TOTES_MEUES' ? selectedClasseForMatriu : null;
             sound.playClick();
-            if (act === 'RESET_B1' || act === 'B1_AULES') {
-                state.setBlocTasquesPassades('B1', true, targetClass, false); // Només les 12 d'Aules
-                state.setBlocTasquesPassades('B2', false, targetClass, true);
-                state.setBlocTasquesPassades('B3', false, targetClass, true);
-                state.setBlocTasquesPassades('B4', false, targetClass, true);
-                state.setBlocTasquesPassades('B5', false, targetClass, true);
-                // Assegurar que Tour i Escape Room queden expressament en blau
-                const list = targetClass && state.classConfig[targetClass] ? state.classConfig[targetClass].tasquesPassades : state.tasquesPassades;
-                ['B1_R0', 'B1_FINAL'].forEach(id => {
-                    const idx = list.indexOf(id);
-                    if (idx >= 0) list.splice(idx, 1);
-                });
-                if (targetClass && state.classConfig[targetClass]) state.saveClassConfig();
-                else state.saveTasquesPassades();
+            if (act === 'NONE') {
+                state.clearTasquesPassades(targetClass);
+            } else if (act === 'RESET_B1' || act === 'B1_AULES') {
+                state.resetTasquesPassadesB1Aules(targetClass);
             } else if (act === 'B1_TOT') {
                 state.setBlocTasquesPassades('B1', true, targetClass, true);
             } else if (act === 'B2') {

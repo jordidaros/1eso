@@ -408,6 +408,62 @@ class AppState {
         localStorage.setItem('rdr_beneficis_adquirits', JSON.stringify(this.beneficisAdquirits));
     }
 
+    getDefaultTasquesPassadesForClass(classeId) {
+        // 1r A i 1r D (Alfonso) no han seguit el mateix temari del Bloc 1 al 1r trimestre: cap tasca passada per defecte
+        if (classeId === 'AD') return [];
+        return [
+            'B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5',
+            'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11',
+            'B1_A12'
+        ];
+    }
+
+    getDefaultOptionalPassadesForClass(classeId) {
+        if (classeId === 'AD') return [];
+        return OPTIONAL_TASKS.filter(t => t.passadaPerDefecte).map(t => t.id);
+    }
+
+    mergeCloudClassConfig(cloudConfig) {
+        if (!cloudConfig || typeof cloudConfig !== 'object') return;
+        const merged = {};
+        const allClassIds = Array.from(new Set([
+            ...Object.keys(this.classConfig || {}),
+            ...Object.keys(cloudConfig)
+        ]));
+        allClassIds.forEach(cid => {
+            const prev = (this.classConfig && this.classConfig[cid]) || {};
+            const cloud = cloudConfig[cid] || {};
+            merged[cid] = {
+                ...prev,
+                ...cloud,
+                reptesOberts: Array.isArray(cloud.reptesOberts)
+                    ? cloud.reptesOberts
+                    : (Array.isArray(prev.reptesOberts) ? prev.reptesOberts : ['B1_R0', 'B1_FINAL']),
+                tasquesPassades: Array.isArray(cloud.tasquesPassades)
+                    ? cloud.tasquesPassades
+                    : (Array.isArray(prev.tasquesPassades) ? prev.tasquesPassades : this.getDefaultTasquesPassadesForClass(cid)),
+                optionalPassades: Array.isArray(cloud.optionalPassades)
+                    ? cloud.optionalPassades
+                    : (Array.isArray(prev.optionalPassades) ? prev.optionalPassades : this.getDefaultOptionalPassadesForClass(cid))
+            };
+        });
+        this.classConfig = merged;
+        this.saveClassConfig();
+    }
+
+    syncClassExtraToCloud(classeId) {
+        if (!classeId || !this.classConfig[classeId]) return;
+        const cfg = this.classConfig[classeId];
+        supabaseManager.saveConfigExtra(classeId, {
+            tasquesPassades: Array.isArray(cfg.tasquesPassades)
+                ? cfg.tasquesPassades
+                : this.getDefaultTasquesPassadesForClass(classeId),
+            optionalPassades: Array.isArray(cfg.optionalPassades)
+                ? cfg.optionalPassades
+                : this.getDefaultOptionalPassadesForClass(classeId)
+        });
+    }
+
     loadClassConfig() {
         const isV3 = localStorage.getItem('rdr_config_v3');
         if (isV3) {
@@ -415,10 +471,16 @@ class AppState {
             if (saved) {
                 try {
                     const parsed = JSON.parse(saved);
-                    // Assegurar que B2_R1 estiga tancat a tots els grups
+                    // Assegurar que B2_R1 estiga tancat a tots els grups i que cada classe tinga els seus valors de tasques passades
                     Object.keys(parsed).forEach(cid => {
                         if (parsed[cid] && parsed[cid].reptesOberts) {
                             parsed[cid].reptesOberts = parsed[cid].reptesOberts.filter(id => id !== 'B2_R1');
+                        }
+                        if (parsed[cid] && !Array.isArray(parsed[cid].tasquesPassades)) {
+                            parsed[cid].tasquesPassades = this.getDefaultTasquesPassadesForClass(cid);
+                        }
+                        if (parsed[cid] && !Array.isArray(parsed[cid].optionalPassades)) {
+                            parsed[cid].optionalPassades = this.getDefaultOptionalPassadesForClass(cid);
                         }
                     });
                     return parsed;
@@ -429,9 +491,30 @@ class AppState {
         localStorage.setItem('rdr_config_v3', 'true');
         const defaultReptes = ['B1_R0', 'B1_FINAL'];
         const initialConfig = {
-            'BCE': { reptesOberts: [...defaultReptes], mecanografiaOberta: false, mecaMaxLevel: 0, botigaOberta: true },
-            'FG': { reptesOberts: [...defaultReptes], mecanografiaOberta: false, mecaMaxLevel: 0, botigaOberta: true },
-            'AD': { reptesOberts: [...defaultReptes], mecanografiaOberta: false, mecaMaxLevel: 0, botigaOberta: true }
+            'BCE': {
+                reptesOberts: [...defaultReptes],
+                mecanografiaOberta: false,
+                mecaMaxLevel: 0,
+                botigaOberta: true,
+                tasquesPassades: this.getDefaultTasquesPassadesForClass('BCE'),
+                optionalPassades: this.getDefaultOptionalPassadesForClass('BCE')
+            },
+            'FG': {
+                reptesOberts: [...defaultReptes],
+                mecanografiaOberta: false,
+                mecaMaxLevel: 0,
+                botigaOberta: true,
+                tasquesPassades: this.getDefaultTasquesPassadesForClass('FG'),
+                optionalPassades: this.getDefaultOptionalPassadesForClass('FG')
+            },
+            'AD': {
+                reptesOberts: [...defaultReptes],
+                mecanografiaOberta: false,
+                mecaMaxLevel: 0,
+                botigaOberta: true,
+                tasquesPassades: this.getDefaultTasquesPassadesForClass('AD'),
+                optionalPassades: this.getDefaultOptionalPassadesForClass('AD')
+            }
         };
         localStorage.setItem('rdr_class_config', JSON.stringify(initialConfig));
         return initialConfig;
@@ -470,28 +553,61 @@ class AppState {
     }
 
     isTascaPassada(tascaId, classeId = null) {
-        if (classeId && this.classConfig[classeId] && Array.isArray(this.classConfig[classeId].tasquesPassades)) {
-            return this.classConfig[classeId].tasquesPassades.includes(tascaId);
+        if (classeId) {
+            if (this.classConfig[classeId] && Array.isArray(this.classConfig[classeId].tasquesPassades)) {
+                return this.classConfig[classeId].tasquesPassades.includes(tascaId);
+            }
+            return this.getDefaultTasquesPassadesForClass(classeId).includes(tascaId);
+        }
+        // Sense classe concreta (p. ex. vista global "Totes les meues classes"): consultar les classes del docent
+        const teacherCids = this.isTeacherMode ? this.getTeacherClassIds() : [];
+        if (teacherCids.length > 0) {
+            return teacherCids.every(cid => this.isTascaPassada(tascaId, cid));
         }
         return this.tasquesPassades.includes(tascaId);
     }
 
-    toggleTascaPassada(tascaId, classeId = null) {
-        if (classeId && this.classConfig[classeId]) {
-            if (!Array.isArray(this.classConfig[classeId].tasquesPassades)) {
-                this.classConfig[classeId].tasquesPassades = [...this.tasquesPassades];
-            }
-            const list = this.classConfig[classeId].tasquesPassades;
-            const idx = list.indexOf(tascaId);
-            if (idx >= 0) list.splice(idx, 1);
-            else list.push(tascaId);
-            this.saveClassConfig();
-        } else {
-            const idx = this.tasquesPassades.indexOf(tascaId);
-            if (idx >= 0) this.tasquesPassades.splice(idx, 1);
-            else this.tasquesPassades.push(tascaId);
-            this.saveTasquesPassades();
+    _resolveTargetClassesForPassades(classeId = null) {
+        if (classeId && classeId !== 'TOTES_MEUES') return [classeId];
+        const teacherCids = this.isTeacherMode ? this.getTeacherClassIds() : [];
+        return teacherCids.length > 0 ? teacherCids : ['BCE', 'FG', 'AD'];
+    }
+
+    _ensureClassPassadesConfig(cid) {
+        if (!this.classConfig[cid]) {
+            this.classConfig[cid] = {
+                reptesOberts: ['B1_R0', 'B1_FINAL'],
+                mecanografiaOberta: false,
+                mecaMaxLevel: 0,
+                botigaOberta: true,
+                tasquesPassades: this.getDefaultTasquesPassadesForClass(cid),
+                optionalPassades: this.getDefaultOptionalPassadesForClass(cid)
+            };
         }
+        if (!Array.isArray(this.classConfig[cid].tasquesPassades)) {
+            this.classConfig[cid].tasquesPassades = this.getDefaultTasquesPassadesForClass(cid);
+        }
+        if (!Array.isArray(this.classConfig[cid].optionalPassades)) {
+            this.classConfig[cid].optionalPassades = this.getDefaultOptionalPassadesForClass(cid);
+        }
+        return this.classConfig[cid];
+    }
+
+    toggleTascaPassada(tascaId, classeId = null) {
+        const targets = this._resolveTargetClassesForPassades(classeId);
+        const currentlyPassed = targets.every(cid => this.isTascaPassada(tascaId, cid));
+        targets.forEach(cid => {
+            const cfg = this._ensureClassPassadesConfig(cid);
+            const list = cfg.tasquesPassades;
+            const idx = list.indexOf(tascaId);
+            if (currentlyPassed) {
+                if (idx >= 0) list.splice(idx, 1);
+            } else {
+                if (idx === -1) list.push(tascaId);
+            }
+            this.syncClassExtraToCloud(cid);
+        });
+        this.saveClassConfig();
         this.notify();
     }
 
@@ -501,25 +617,45 @@ class AppState {
             // A B1, per defecte només les 12 tasques d'Aules (el Tour i l'Escape Room són propis de la web)
             blocTaskIds = blocTaskIds.filter(id => id !== 'B1_R0' && id !== 'B1_FINAL');
         }
-        let list = this.tasquesPassades;
-        if (classeId && this.classConfig[classeId]) {
-            if (!Array.isArray(this.classConfig[classeId].tasquesPassades)) {
-                this.classConfig[classeId].tasquesPassades = [...this.tasquesPassades];
-            }
-            list = this.classConfig[classeId].tasquesPassades;
-        }
-
-        blocTaskIds.forEach(id => {
-            const idx = list.indexOf(id);
-            if (passat && idx === -1) list.push(id);
-            else if (!passat && idx >= 0) list.splice(idx, 1);
+        const targets = this._resolveTargetClassesForPassades(classeId);
+        targets.forEach(cid => {
+            const cfg = this._ensureClassPassadesConfig(cid);
+            const list = cfg.tasquesPassades;
+            blocTaskIds.forEach(id => {
+                const idx = list.indexOf(id);
+                if (passat && idx === -1) list.push(id);
+                else if (!passat && idx >= 0) list.splice(idx, 1);
+            });
+            this.syncClassExtraToCloud(cid);
         });
+        this.saveClassConfig();
+        this.notify();
+    }
 
-        if (classeId && this.classConfig[classeId]) {
-            this.saveClassConfig();
-        } else {
-            this.saveTasquesPassades();
-        }
+    clearTasquesPassades(classeId = null) {
+        const targets = this._resolveTargetClassesForPassades(classeId);
+        targets.forEach(cid => {
+            const cfg = this._ensureClassPassadesConfig(cid);
+            cfg.tasquesPassades = [];
+            this.syncClassExtraToCloud(cid);
+        });
+        this.saveClassConfig();
+        this.notify();
+    }
+
+    resetTasquesPassadesB1Aules(classeId = null) {
+        const b1Aules = [
+            'B1_A1', 'B1_A2', 'B1_A3', 'B1_A4', 'B1_A5',
+            'B1_A6', 'B1_A7', 'B1_A8', 'B1_A9', 'B1_A10', 'B1_A11',
+            'B1_A12'
+        ];
+        const targets = this._resolveTargetClassesForPassades(classeId);
+        targets.forEach(cid => {
+            const cfg = this._ensureClassPassadesConfig(cid);
+            cfg.tasquesPassades = [...b1Aules];
+            this.syncClassExtraToCloud(cid);
+        });
+        this.saveClassConfig();
         this.notify();
     }
 
@@ -529,13 +665,13 @@ class AppState {
         if (targetIdx === -1) return;
 
         const newPassed = allIds.slice(0, targetIdx + 1);
-        if (classeId && this.classConfig[classeId]) {
-            this.classConfig[classeId].tasquesPassades = newPassed;
-            this.saveClassConfig();
-        } else {
-            this.tasquesPassades = newPassed;
-            this.saveTasquesPassades();
-        }
+        const targets = this._resolveTargetClassesForPassades(classeId);
+        targets.forEach(cid => {
+            const cfg = this._ensureClassPassadesConfig(cid);
+            cfg.tasquesPassades = [...newPassed];
+            this.syncClassExtraToCloud(cid);
+        });
+        this.saveClassConfig();
         this.notify();
     }
 
@@ -561,29 +697,34 @@ class AppState {
     }
 
     isOptionalTaskPassada(optId, classeId = null) {
-        if (classeId && this.classConfig[classeId] && Array.isArray(this.classConfig[classeId].optionalPassades)) {
-            return this.classConfig[classeId].optionalPassades.includes(optId);
+        if (classeId) {
+            if (this.classConfig[classeId] && Array.isArray(this.classConfig[classeId].optionalPassades)) {
+                return this.classConfig[classeId].optionalPassades.includes(optId);
+            }
+            return this.getDefaultOptionalPassadesForClass(classeId).includes(optId);
+        }
+        const teacherCids = this.isTeacherMode ? this.getTeacherClassIds() : [];
+        if (teacherCids.length > 0) {
+            return teacherCids.every(cid => this.isOptionalTaskPassada(optId, cid));
         }
         return (this.optionalPassades || []).includes(optId);
     }
 
     toggleOptionalTaskPassada(optId, classeId = null) {
-        if (classeId && this.classConfig[classeId]) {
-            if (!Array.isArray(this.classConfig[classeId].optionalPassades)) {
-                this.classConfig[classeId].optionalPassades = [...(this.optionalPassades || [])];
-            }
-            const list = this.classConfig[classeId].optionalPassades;
+        const targets = this._resolveTargetClassesForPassades(classeId);
+        const currentlyPassed = targets.every(cid => this.isOptionalTaskPassada(optId, cid));
+        targets.forEach(cid => {
+            const cfg = this._ensureClassPassadesConfig(cid);
+            const list = cfg.optionalPassades;
             const idx = list.indexOf(optId);
-            if (idx >= 0) list.splice(idx, 1);
-            else list.push(optId);
-            this.saveClassConfig();
-        } else {
-            this.optionalPassades = this.optionalPassades || [];
-            const idx = this.optionalPassades.indexOf(optId);
-            if (idx >= 0) this.optionalPassades.splice(idx, 1);
-            else this.optionalPassades.push(optId);
-            this.saveOptionalPassades();
-        }
+            if (currentlyPassed) {
+                if (idx >= 0) list.splice(idx, 1);
+            } else {
+                if (idx === -1) list.push(optId);
+            }
+            this.syncClassExtraToCloud(cid);
+        });
+        this.saveClassConfig();
         this.notify();
     }
 
@@ -772,11 +913,10 @@ class AppState {
             // 3. Dades públiques de configuració i catàlegs
             const cloudConfig = await supabaseManager.getConfiguracioAula();
             if (cloudConfig) {
-                this.classConfig = cloudConfig;
-                this.saveClassConfig();
+                this.mergeCloudClassConfig(cloudConfig);
                 const refClasse = (this.currentStudent && this.currentStudent.classeId) || 'BCE';
-                if (cloudConfig[refClasse] && typeof cloudConfig[refClasse].mecaMaxLevel === 'number') {
-                    this.mecaMaxUnlockedLevel = cloudConfig[refClasse].mecaMaxLevel;
+                if (this.classConfig[refClasse] && typeof this.classConfig[refClasse].mecaMaxLevel === 'number') {
+                    this.mecaMaxUnlockedLevel = this.classConfig[refClasse].mecaMaxLevel;
                     localStorage.setItem('rdr_meca_max_level', this.mecaMaxUnlockedLevel.toString());
                 }
             }
@@ -903,12 +1043,11 @@ class AppState {
                 changed = true;
             }
             if (cloudConfig) {
-                this.classConfig = cloudConfig;
-                this.saveClassConfig();
+                this.mergeCloudClassConfig(cloudConfig);
                 const refClasse = (this.previewStudent && this.previewStudent.classeId) ||
                     (this.currentStudent && this.currentStudent.classeId) || 'BCE';
-                if (cloudConfig[refClasse] && typeof cloudConfig[refClasse].mecaMaxLevel === 'number') {
-                    this.mecaMaxUnlockedLevel = cloudConfig[refClasse].mecaMaxLevel;
+                if (this.classConfig[refClasse] && typeof this.classConfig[refClasse].mecaMaxLevel === 'number') {
+                    this.mecaMaxUnlockedLevel = this.classConfig[refClasse].mecaMaxLevel;
                     localStorage.setItem('rdr_meca_max_level', this.mecaMaxUnlockedLevel.toString());
                 }
                 changed = true;

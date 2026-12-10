@@ -515,9 +515,12 @@ function renderMatriuTab() {
                         <span class="text-xs font-black px-2.5 py-0.5 rounded-full bg-amber-900/80 text-amber-300 border border-amber-500/50">
                             ${passedTasksCount} de 28 passades
                         </span>
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-purple-900/70 text-purple-200 border border-purple-500/50">
+                            ${activeClasseTarget ? `Classe ${activeClasseTarget}` : 'Totes les meues classes'}
+                        </span>
                     </div>
                     <p class="text-xs text-amber-300/80 mt-1">
-                        Les tasques passades que un alumne <strong>no haja aconseguit</strong> apareixeran en <strong>roig (✗)</strong> tant a la matriu com al seu panell d'inici. Les pendents continuaran en blau. Clica qualsevol casella per alternar-la:
+                        Configuració independent per classe (sincronitzada al núvol). Les tasques passades que un alumne <strong>no haja aconseguit</strong> apareixeran en <strong>roig (✗)</strong> tant a la matriu, al panell de seguiment com a les targetes dels blocs. Clica qualsevol casella per alternar-la:
                     </p>
                 </div>
                 <button id="btn-close-config-passades" class="text-xs text-amber-300 hover:text-white bg-amber-900/60 hover:bg-amber-800 px-3 py-1.5 rounded-xl border border-amber-600/60 font-bold transition">
@@ -528,6 +531,9 @@ function renderMatriuTab() {
             <!-- Botons ràpids per blocs -->
             <div class="flex flex-wrap items-center gap-2 text-xs">
                 <span class="text-slate-400 font-bold mr-1">Accions ràpides:</span>
+                <button data-quick-bloc="NONE" class="btn-quick-passada px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-rose-900/60 text-slate-200 border border-slate-700 font-bold transition" title="Desmarca totes les tasques passades d'aquesta classe (0 passades)">
+                    🧹 Cap passada (0)
+                </button>
                 <button data-quick-bloc="B1_AULES" class="btn-quick-passada px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold transition">
                     ✓ Bloc 1 Aules (12 tasques)
                 </button>
@@ -538,7 +544,7 @@ function renderMatriuTab() {
                     ✓ Tot Bloc 2 (7)
                 </button>
                 <button data-quick-bloc="RESET_B1" class="btn-quick-passada px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-bold transition">
-                    ↺ Per defecte (Només Aules B1)
+                    ↺ Només Aules B1
                 </button>
             </div>
 
@@ -2496,20 +2502,10 @@ function setupTabEvents() {
             const act = btn.getAttribute('data-quick-bloc');
             const targetClass = selectedClasseForMatriu !== 'TOTES_MEUES' ? selectedClasseForMatriu : null;
             sound.playClick();
-            if (act === 'RESET_B1' || act === 'B1_AULES') {
-                state.setBlocTasquesPassades('B1', true, targetClass, false); // Només les 12 d'Aules
-                state.setBlocTasquesPassades('B2', false, targetClass, true);
-                state.setBlocTasquesPassades('B3', false, targetClass, true);
-                state.setBlocTasquesPassades('B4', false, targetClass, true);
-                state.setBlocTasquesPassades('B5', false, targetClass, true);
-                // Assegurar que Tour i Escape Room queden expressament en blau
-                const list = targetClass && state.classConfig[targetClass] ? state.classConfig[targetClass].tasquesPassades : state.tasquesPassades;
-                ['B1_R0', 'B1_FINAL'].forEach(id => {
-                    const idx = list.indexOf(id);
-                    if (idx >= 0) list.splice(idx, 1);
-                });
-                if (targetClass && state.classConfig[targetClass]) state.saveClassConfig();
-                else state.saveTasquesPassades();
+            if (act === 'NONE') {
+                state.clearTasquesPassades(targetClass);
+            } else if (act === 'RESET_B1' || act === 'B1_AULES') {
+                state.resetTasquesPassadesB1Aules(targetClass);
             } else if (act === 'B1_TOT') {
                 state.setBlocTasquesPassades('B1', true, targetClass, true);
             } else if (act === 'B2') {
