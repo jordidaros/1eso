@@ -4,17 +4,26 @@ import { AVATARS } from '../data/defaultStudents.js';
 import { getLevelForXP, INSIGNIES, NIVELLS } from '../data/gamificacio.js';
 import { sound } from '../audio.js';
 
-let activeFilter = null; // S'inicialitza automàticament a la classe de l'alumne o primera classe del docent
+let activeFilter = null; // S'inicialitza automàticament a la classe de l'alumne o classe activa del docent
 let ranquingFilterOwnerKey = null;
+let lastSyncedRanquingClasse = null;
 
 function ensureDefaultRanquingFilter(student, isTeacher, teacherClasses) {
-    const ownerKey = (state.previewStudent?.id || student?.id || state.currentTeacher?.id || 'anon') + '_' + (isTeacher && !state.previewStudent ? 'T' : 'S');
+    const ownerKey = (state.previewStudent?.id || student?.id || state.currentTeacher?.id || 'anon') + '_' + (isTeacher && !state.previewStudent ? `T_${state.teacherSessionNonce || 1}` : 'S');
+    if (isTeacher && !state.previewStudent && teacherClasses.length > 0) {
+        const activeGlobalClasse = state.getActiveTeacherClasseId();
+        if (ranquingFilterOwnerKey !== ownerKey || !activeFilter || lastSyncedRanquingClasse !== activeGlobalClasse) {
+            ranquingFilterOwnerKey = ownerKey;
+            lastSyncedRanquingClasse = activeGlobalClasse;
+            activeFilter = 'classe_' + activeGlobalClasse;
+        }
+        return;
+    }
     if (ranquingFilterOwnerKey !== ownerKey || !activeFilter) {
         ranquingFilterOwnerKey = ownerKey;
+        lastSyncedRanquingClasse = null;
         if (student) {
             activeFilter = 'classe'; // Per defecte la seua classe (BCE o FG)
-        } else if (isTeacher && teacherClasses.length > 0) {
-            activeFilter = 'classe_' + teacherClasses[0].id; // Per defecte la primera classe del professor
         } else {
             activeFilter = 'global';
         }
@@ -250,6 +259,12 @@ export function renderRanquing() {
     document.querySelectorAll('.btn-filter-rank').forEach(btn => {
         btn.addEventListener('click', () => {
             activeFilter = btn.getAttribute('data-filter');
+            if (isTeacher && activeFilter && activeFilter.startsWith('classe_')) {
+                const targetClasse = activeFilter.replace('classe_', '');
+                if (state.setActiveTeacherClasseId(targetClasse)) {
+                    lastSyncedRanquingClasse = targetClasse;
+                }
+            }
             sound.playClick();
             renderRanquing();
         });

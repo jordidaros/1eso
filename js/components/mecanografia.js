@@ -6,8 +6,9 @@ import { sound } from '../audio.js';
 
 let activeMecaTab = 'entrenament'; // 'entrenament', 'ranquing'
 let mecaSortBy = 'nivell'; // 'nivell', 'maxPpm', 'avgPpm', 'precisio'
-let mecaClassFilter = null; // S'inicialitza automàticament a la classe de l'alumne o primera classe del docent
+let mecaClassFilter = null; // S'inicialitza automàticament a la classe de l'alumne o classe activa del docent
 let mecaFilterOwnerKey = null;
+let lastSyncedMecaClasse = null;
 
 let activeLessonIndex = 0;
 let activeStageIndex = 0;
@@ -131,15 +132,23 @@ function getStudentHighestSequentialAllowedIdx(student, maxUnlocked, isDirectTea
 }
 
 function ensureDefaultMecaClassFilter(student) {
-    const ownerKey = (state.previewStudent?.id || student?.id || state.currentTeacher?.id || 'anon') + '_' + (state.isTeacherMode && !state.previewStudent ? 'T' : 'S');
+    const isDirectTeacher = state.isTeacherMode && !state.previewStudent && !student;
+    const ownerKey = (state.previewStudent?.id || student?.id || state.currentTeacher?.id || 'anon') + '_' + (isDirectTeacher ? `T_${state.teacherSessionNonce || 1}` : 'S');
+    if (isDirectTeacher) {
+        const activeGlobalClasse = state.getActiveTeacherClasseId();
+        if (mecaFilterOwnerKey !== ownerKey || !mecaClassFilter || lastSyncedMecaClasse !== activeGlobalClasse) {
+            mecaFilterOwnerKey = ownerKey;
+            lastSyncedMecaClasse = activeGlobalClasse;
+            mecaClassFilter = activeGlobalClasse;
+        }
+        return;
+    }
     if (mecaFilterOwnerKey !== ownerKey || !mecaClassFilter) {
         mecaFilterOwnerKey = ownerKey;
+        lastSyncedMecaClasse = null;
         const activeSt = state.previewStudent || student;
         if (activeSt && activeSt.classeId) {
             mecaClassFilter = activeSt.classeId;
-        } else if (state.isTeacherMode) {
-            const tClasses = state.getTeacherClassIds();
-            mecaClassFilter = (tClasses && tClasses.length > 0) ? tClasses[0] : 'BCE';
         } else {
             mecaClassFilter = 'BCE';
         }
@@ -862,6 +871,11 @@ function renderMecaRanquingView(main, navTabsHtml, student) {
     document.querySelectorAll('.btn-class-filter').forEach(btn => {
         btn.addEventListener('click', () => {
             mecaClassFilter = btn.getAttribute('data-class-filter');
+            if (state.isTeacherMode && !state.previewStudent && !state.currentStudent) {
+                if (state.setActiveTeacherClasseId(mecaClassFilter)) {
+                    lastSyncedMecaClasse = mecaClassFilter;
+                }
+            }
             sound.playClick();
             renderMecanografia();
         });

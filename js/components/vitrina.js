@@ -12,6 +12,9 @@ export function renderVitrina() {
 
     const student = state.currentStudent;
     const isTeacher = state.isTeacherMode;
+    const isDirectTeacher = isTeacher && !student && !state.previewStudent;
+    const activeTeacherClasse = isDirectTeacher ? state.getActiveTeacherClasseId() : null;
+    const teacherClasses = isDirectTeacher ? state.getTeacherClasses() : [];
 
     if (!student && !isTeacher) {
         main.innerHTML = `
@@ -125,8 +128,8 @@ export function renderVitrina() {
             }
         }
 
-        // Monedes en joc per a reptes especials (ESP_04 i ESP_10)
-        const studentClass = student ? student.classeId : (state.currentTeacher?.classes?.[0] || null);
+        // Monedes en joc per a reptes especials (ESP_04, ESP_05 i ESP_10)
+        const studentClass = student ? student.classeId : (activeTeacherClasse || state.getActiveTeacherClasseId());
         const relevantStudents = studentClass ? state.students.filter(s => s.classeId === studentClass) : state.students;
 
         let coinBountyBadgeHtml = '';
@@ -806,7 +809,18 @@ export function renderVitrina() {
                         <div class="text-xs text-amber-300 font-bold flex items-center gap-1.5">
                             <span>⭐</span> Destacada: <strong>${[...INSIGNIES, ...NIVELLS.map(n => ({ id: n.codi, nom: n.nom }))].find(i => i.id === student.insigniaDestacada)?.nom || 'Insígnia'}</strong>
                         </div>
-                    ` : ''}
+                    ` : (!student && isTeacher && teacherClasses.length > 1 ? `
+                        <div class="flex flex-wrap items-center gap-1.5 bg-purple-950/60 border border-purple-700/50 px-2.5 py-1 rounded-xl">
+                            <span class="text-[11px] font-bold text-purple-300 flex items-center gap-1">
+                                <span>🏫</span> Classe:
+                            </span>
+                            ${teacherClasses.map(c => `
+                                <button type="button" data-vitrina-classe="${c.id}" class="btn-vitrina-classe px-2.5 py-0.5 rounded-lg text-[11px] font-black transition cursor-pointer ${activeTeacherClasse === c.id ? 'bg-purple-600 text-white shadow' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                                    ${c.id}
+                                </button>
+                            `).join('')}
+                        </div>
+                    ` : '')}
                 </div>
             </div>
 
@@ -879,6 +893,17 @@ export function renderVitrina() {
         renderVitrina();
     });
 
+    document.querySelectorAll('.btn-vitrina-classe').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const cId = btn.getAttribute('data-vitrina-classe');
+            if (cId && cId !== state.getActiveTeacherClasseId()) {
+                sound.playClick();
+                state.setActiveTeacherClasseId(cId);
+                renderVitrina();
+            }
+        });
+    });
+
     document.querySelectorAll('.btn-filter').forEach(btn => {
         btn.addEventListener('click', () => {
             const f = btn.getAttribute('data-filter');
@@ -934,7 +959,7 @@ function showBadgeDetailModal(badge, isUnlocked, isDestacada) {
         badgePill = 'bg-indigo-950/90 text-indigo-200 border-indigo-400/60';
     }
 
-    const activeStudentClass = state.currentStudent ? state.currentStudent.classeId : (state.currentTeacher?.classes?.[0] || null);
+    const activeStudentClass = state.currentStudent ? state.currentStudent.classeId : state.getActiveTeacherClasseId();
     const relevantStudentsModal = activeStudentClass ? state.students.filter(s => s.classeId === activeStudentClass) : state.students;
 
     let specialBountyModalHtml = '';

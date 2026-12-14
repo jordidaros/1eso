@@ -15,7 +15,7 @@ export function renderDashboard() {
     // Determinar dinàmicament el Bloc Actiu (per defecte sempre Bloc 1 de moment, com ha demanat el professor)
     const activeBlocId = (() => {
         // En mode professor o si es consulta la classe, mirar la configuració real d'obertura de reptes de l'aula
-        const classeId = (state.currentStudent && state.currentStudent.classeId) || (state.previewStudent && state.previewStudent.classeId) || 'BCE';
+        const classeId = (state.currentStudent && state.currentStudent.classeId) || (state.previewStudent && state.previewStudent.classeId) || state.getActiveTeacherClasseId();
         const config = state.classConfig ? state.classConfig[classeId] : null;
         if (config && Array.isArray(config.reptesOberts) && config.reptesOberts.length > 0) {
             for (let i = BLOCS.length - 1; i >= 0; i--) {

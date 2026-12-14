@@ -371,7 +371,7 @@ export function showAddStudentModal(defaultClasseId = null) {
     const teacherClasses = state.getTeacherClasses();
     const effectiveClasseId = (defaultClasseId && teacherClasses.some(c => c.id === defaultClasseId)) 
         ? defaultClasseId 
-        : (teacherClasses[0]?.id || 'BCE');
+        : state.getActiveTeacherClasseId();
 
     const currentClassObj = teacherClasses.find(c => c.id === effectiveClasseId) || teacherClasses[0] || state.classes[0];
     const grupsOptions = (currentClassObj?.grups || []).map(g => `<option value="${g}">${g}</option>`).join('');
@@ -474,7 +474,7 @@ export function showBulkImportModal(defaultClasseId = null) {
     const teacherClasses = state.getTeacherClasses();
     const effectiveClasseId = (defaultClasseId && teacherClasses.some(c => c.id === defaultClasseId)) 
         ? defaultClasseId 
-        : (teacherClasses[0]?.id || 'BCE');
+        : state.getActiveTeacherClasseId();
 
     const classOptionsHtml = teacherClasses.map(c => `
         <option value="${c.id}" ${c.id === effectiveClasseId ? 'selected' : ''}>${c.nom} (${c.professor})</option>

@@ -60,6 +60,8 @@ class AppState {
         this.currentStudent = null;
         this.currentTeacher = null;
         this.isTeacherMode = false;
+        this.teacherSessionNonce = 1;
+        this.activeTeacherClasseId = null;
         this.previewStudent = null;
         this.savedTeacher = null;
         
@@ -2214,6 +2216,7 @@ class AppState {
     }
 
     logout() {
+        this.clearActiveTeacherClasseOverride();
         this.currentStudent = null;
         this.isTeacherMode = false;
         this.currentTeacher = null;
@@ -2250,8 +2253,10 @@ class AppState {
         }
 
         const teacher = res.professor;
+        this.clearActiveTeacherClasseOverride();
         this.currentTeacher = teacher;
         this.isTeacherMode = true;
+        this.teacherSessionNonce = (this.teacherSessionNonce || 0) + 1;
         this.currentStudent = null;
         this.previewStudent = null;
         localStorage.removeItem('rdr_session_student');
@@ -2267,6 +2272,7 @@ class AppState {
     }
 
     exitTeacherMode() {
+        this.clearActiveTeacherClasseOverride();
         this.currentTeacher = null;
         this.isTeacherMode = false;
         this.previewStudent = null;
@@ -2293,6 +2299,72 @@ class AppState {
             return this.currentTeacher.classes;
         }
         return this.classes.map(c => c.id);
+    }
+
+    // Determina la classe per defecte del professorat segons el dia i l'hora actuals
+    // Dilluns -> FG | Dimarts (< 12:00) -> FG, (>= 12:00) -> BCE | Dijous -> BCE | Resta -> BCE
+    getDefaultTeacherClasseId(now = new Date()) {
+        const teacherClassIds = this.getTeacherClassIds();
+        if (!teacherClassIds || teacherClassIds.length === 0) return 'BCE';
+        if (teacherClassIds.length === 1) return teacherClassIds[0];
+
+        if (teacherClassIds.includes('BCE') && teacherClassIds.includes('FG')) {
+            const day = now.getDay(); // 0=Dg, 1=Dl, 2=Dm, 3=Dc, 4=Dj, 5=Dv, 6=Ds
+            const hour = now.getHours();
+            if (day === 1) return 'FG';
+            if (day === 2) return hour < 12 ? 'FG' : 'BCE';
+            if (day === 4) return 'BCE';
+            return 'BCE';
+        }
+
+        return teacherClassIds[0] || 'BCE';
+    }
+
+    // Classe activa sincronitzada del docent a tota la plataforma (arranca per dia/hora i conserva canvis manuals)
+    getActiveTeacherClasseId() {
+        const teacherClassIds = this.getTeacherClassIds();
+        if (this.activeTeacherClasseId && teacherClassIds.includes(this.activeTeacherClasseId)) {
+            return this.activeTeacherClasseId;
+        }
+        const teacherKey = this.currentTeacher?.id || this.currentTeacher?.username || null;
+        if (teacherKey && typeof sessionStorage !== 'undefined') {
+            try {
+                const saved = sessionStorage.getItem(`rdr_active_teacher_classe_${teacherKey}`);
+                if (saved && teacherClassIds.includes(saved)) {
+                    this.activeTeacherClasseId = saved;
+                    return saved;
+                }
+            } catch (e) {}
+        }
+        const def = this.getDefaultTeacherClasseId();
+        this.activeTeacherClasseId = def;
+        return def;
+    }
+
+    setActiveTeacherClasseId(classeId) {
+        const teacherClassIds = this.getTeacherClassIds();
+        if (!classeId || !teacherClassIds.includes(classeId)) return false;
+        this.activeTeacherClasseId = classeId;
+        const teacherKey = this.currentTeacher?.id || this.currentTeacher?.username || null;
+        if (teacherKey && typeof sessionStorage !== 'undefined') {
+            try {
+                sessionStorage.setItem(`rdr_active_teacher_classe_${teacherKey}`, classeId);
+            } catch (e) {}
+        }
+        return true;
+    }
+
+    clearActiveTeacherClasseOverride() {
+        this.activeTeacherClasseId = null;
+        if (typeof sessionStorage !== 'undefined') {
+            try {
+                Object.keys(sessionStorage).forEach(k => {
+                    if (k.startsWith('rdr_active_teacher_classe_')) {
+                        sessionStorage.removeItem(k);
+                    }
+                });
+            } catch (e) {}
+        }
     }
 
     // Retorna el desglossament complet i auditable d'XP d'un alumne (Obligatòries, Web, Mecanografia, Especials, Kahoot, Convivència i per Blocs)
@@ -3100,11 +3172,13 @@ class AppState {
     }
 
     // Mode Previsualitzar com a alumne (real o alumne virtual avançat sense rànquing)
-    startPreviewMode(studentId) {
+    startPreviewMode(studentId, preferredClasseId = null) {
         let student = null;
         if (studentId === VIRTUAL_DEMO_STUDENT.id || studentId === '__VIRTUAL_DEMO__') {
             const teacherClassIds = this.getTeacherClassIds();
-            const demoClasse = teacherClassIds[0] || 'BCE';
+            const demoClasse = (preferredClasseId && teacherClassIds.includes(preferredClasseId))
+                ? preferredClasseId
+                : this.getActiveTeacherClasseId();
             const demoGrup = this.getDefaultGrupForClasse(demoClasse);
             student = {
                 ...VIRTUAL_DEMO_STUDENT,

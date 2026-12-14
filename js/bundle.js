@@ -4483,6 +4483,8 @@ class AppState {
         this.currentStudent = null;
         this.currentTeacher = null;
         this.isTeacherMode = false;
+        this.teacherSessionNonce = 1;
+        this.activeTeacherClasseId = null;
         this.previewStudent = null;
         this.savedTeacher = null;
         
@@ -6637,6 +6639,7 @@ class AppState {
     }
 
     logout() {
+        this.clearActiveTeacherClasseOverride();
         this.currentStudent = null;
         this.isTeacherMode = false;
         this.currentTeacher = null;
@@ -6673,8 +6676,10 @@ class AppState {
         }
 
         const teacher = res.professor;
+        this.clearActiveTeacherClasseOverride();
         this.currentTeacher = teacher;
         this.isTeacherMode = true;
+        this.teacherSessionNonce = (this.teacherSessionNonce || 0) + 1;
         this.currentStudent = null;
         this.previewStudent = null;
         localStorage.removeItem('rdr_session_student');
@@ -6690,6 +6695,7 @@ class AppState {
     }
 
     exitTeacherMode() {
+        this.clearActiveTeacherClasseOverride();
         this.currentTeacher = null;
         this.isTeacherMode = false;
         this.previewStudent = null;
@@ -6716,6 +6722,72 @@ class AppState {
             return this.currentTeacher.classes;
         }
         return this.classes.map(c => c.id);
+    }
+
+    // Determina la classe per defecte del professorat segons el dia i l'hora actuals
+    // Dilluns -> FG | Dimarts (< 12:00) -> FG, (>= 12:00) -> BCE | Dijous -> BCE | Resta -> BCE
+    getDefaultTeacherClasseId(now = new Date()) {
+        const teacherClassIds = this.getTeacherClassIds();
+        if (!teacherClassIds || teacherClassIds.length === 0) return 'BCE';
+        if (teacherClassIds.length === 1) return teacherClassIds[0];
+
+        if (teacherClassIds.includes('BCE') && teacherClassIds.includes('FG')) {
+            const day = now.getDay(); // 0=Dg, 1=Dl, 2=Dm, 3=Dc, 4=Dj, 5=Dv, 6=Ds
+            const hour = now.getHours();
+            if (day === 1) return 'FG';
+            if (day === 2) return hour < 12 ? 'FG' : 'BCE';
+            if (day === 4) return 'BCE';
+            return 'BCE';
+        }
+
+        return teacherClassIds[0] || 'BCE';
+    }
+
+    // Classe activa sincronitzada del docent a tota la plataforma (arranca per dia/hora i conserva canvis manuals)
+    getActiveTeacherClasseId() {
+        const teacherClassIds = this.getTeacherClassIds();
+        if (this.activeTeacherClasseId && teacherClassIds.includes(this.activeTeacherClasseId)) {
+            return this.activeTeacherClasseId;
+        }
+        const teacherKey = this.currentTeacher?.id || this.currentTeacher?.username || null;
+        if (teacherKey && typeof sessionStorage !== 'undefined') {
+            try {
+                const saved = sessionStorage.getItem(`rdr_active_teacher_classe_${teacherKey}`);
+                if (saved && teacherClassIds.includes(saved)) {
+                    this.activeTeacherClasseId = saved;
+                    return saved;
+                }
+            } catch (e) {}
+        }
+        const def = this.getDefaultTeacherClasseId();
+        this.activeTeacherClasseId = def;
+        return def;
+    }
+
+    setActiveTeacherClasseId(classeId) {
+        const teacherClassIds = this.getTeacherClassIds();
+        if (!classeId || !teacherClassIds.includes(classeId)) return false;
+        this.activeTeacherClasseId = classeId;
+        const teacherKey = this.currentTeacher?.id || this.currentTeacher?.username || null;
+        if (teacherKey && typeof sessionStorage !== 'undefined') {
+            try {
+                sessionStorage.setItem(`rdr_active_teacher_classe_${teacherKey}`, classeId);
+            } catch (e) {}
+        }
+        return true;
+    }
+
+    clearActiveTeacherClasseOverride() {
+        this.activeTeacherClasseId = null;
+        if (typeof sessionStorage !== 'undefined') {
+            try {
+                Object.keys(sessionStorage).forEach(k => {
+                    if (k.startsWith('rdr_active_teacher_classe_')) {
+                        sessionStorage.removeItem(k);
+                    }
+                });
+            } catch (e) {}
+        }
     }
 
     // Retorna el desglossament complet i auditable d'XP d'un alumne (Obligatòries, Web, Mecanografia, Especials, Kahoot, Convivència i per Blocs)
@@ -7523,11 +7595,13 @@ class AppState {
     }
 
     // Mode Previsualitzar com a alumne (real o alumne virtual avançat sense rànquing)
-    startPreviewMode(studentId) {
+    startPreviewMode(studentId, preferredClasseId = null) {
         let student = null;
         if (studentId === VIRTUAL_DEMO_STUDENT.id || studentId === '__VIRTUAL_DEMO__') {
             const teacherClassIds = this.getTeacherClassIds();
-            const demoClasse = teacherClassIds[0] || 'BCE';
+            const demoClasse = (preferredClasseId && teacherClassIds.includes(preferredClasseId))
+                ? preferredClasseId
+                : this.getActiveTeacherClasseId();
             const demoGrup = this.getDefaultGrupForClasse(demoClasse);
             student = {
                 ...VIRTUAL_DEMO_STUDENT,
@@ -8705,7 +8779,7 @@ function renderDashboard() {
     // Determinar dinàmicament el Bloc Actiu (per defecte sempre Bloc 1 de moment, com ha demanat el professor)
     const activeBlocId = (() => {
         // En mode professor o si es consulta la classe, mirar la configuració real d'obertura de reptes de l'aula
-        const classeId = (state.currentStudent && state.currentStudent.classeId) || (state.previewStudent && state.previewStudent.classeId) || 'BCE';
+        const classeId = (state.currentStudent && state.currentStudent.classeId) || (state.previewStudent && state.previewStudent.classeId) || state.getActiveTeacherClasseId();
         const config = state.classConfig ? state.classConfig[classeId] : null;
         if (config && Array.isArray(config.reptesOberts) && config.reptesOberts.length > 0) {
             for (let i = BLOCS.length - 1; i >= 0; i--) {
@@ -9543,6 +9617,9 @@ function renderVitrina() {
 
     const student = state.currentStudent;
     const isTeacher = state.isTeacherMode;
+    const isDirectTeacher = isTeacher && !student && !state.previewStudent;
+    const activeTeacherClasse = isDirectTeacher ? state.getActiveTeacherClasseId() : null;
+    const teacherClasses = isDirectTeacher ? state.getTeacherClasses() : [];
 
     if (!student && !isTeacher) {
         main.innerHTML = `
@@ -9656,8 +9733,8 @@ function renderVitrina() {
             }
         }
 
-        // Monedes en joc per a reptes especials (ESP_04 i ESP_10)
-        const studentClass = student ? student.classeId : (state.currentTeacher?.classes?.[0] || null);
+        // Monedes en joc per a reptes especials (ESP_04, ESP_05 i ESP_10)
+        const studentClass = student ? student.classeId : (activeTeacherClasse || state.getActiveTeacherClasseId());
         const relevantStudents = studentClass ? state.students.filter(s => s.classeId === studentClass) : state.students;
 
         let coinBountyBadgeHtml = '';
@@ -10337,7 +10414,18 @@ function renderVitrina() {
                         <div class="text-xs text-amber-300 font-bold flex items-center gap-1.5">
                             <span>⭐</span> Destacada: <strong>${[...INSIGNIES, ...NIVELLS.map(n => ({ id: n.codi, nom: n.nom }))].find(i => i.id === student.insigniaDestacada)?.nom || 'Insígnia'}</strong>
                         </div>
-                    ` : ''}
+                    ` : (!student && isTeacher && teacherClasses.length > 1 ? `
+                        <div class="flex flex-wrap items-center gap-1.5 bg-purple-950/60 border border-purple-700/50 px-2.5 py-1 rounded-xl">
+                            <span class="text-[11px] font-bold text-purple-300 flex items-center gap-1">
+                                <span>🏫</span> Classe:
+                            </span>
+                            ${teacherClasses.map(c => `
+                                <button type="button" data-vitrina-classe="${c.id}" class="btn-vitrina-classe px-2.5 py-0.5 rounded-lg text-[11px] font-black transition cursor-pointer ${activeTeacherClasse === c.id ? 'bg-purple-600 text-white shadow' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+                                    ${c.id}
+                                </button>
+                            `).join('')}
+                        </div>
+                    ` : '')}
                 </div>
             </div>
 
@@ -10410,6 +10498,17 @@ function renderVitrina() {
         renderVitrina();
     });
 
+    document.querySelectorAll('.btn-vitrina-classe').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const cId = btn.getAttribute('data-vitrina-classe');
+            if (cId && cId !== state.getActiveTeacherClasseId()) {
+                sound.playClick();
+                state.setActiveTeacherClasseId(cId);
+                renderVitrina();
+            }
+        });
+    });
+
     document.querySelectorAll('.btn-filter').forEach(btn => {
         btn.addEventListener('click', () => {
             const f = btn.getAttribute('data-filter');
@@ -10465,7 +10564,7 @@ function showBadgeDetailModal(badge, isUnlocked, isDestacada) {
         badgePill = 'bg-indigo-950/90 text-indigo-200 border-indigo-400/60';
     }
 
-    const activeStudentClass = state.currentStudent ? state.currentStudent.classeId : (state.currentTeacher?.classes?.[0] || null);
+    const activeStudentClass = state.currentStudent ? state.currentStudent.classeId : state.getActiveTeacherClasseId();
     const relevantStudentsModal = activeStudentClass ? state.students.filter(s => s.classeId === activeStudentClass) : state.students;
 
     let specialBountyModalHtml = '';
@@ -14336,8 +14435,9 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
 
 let activeMecaTab = 'entrenament'; // 'entrenament', 'ranquing'
 let mecaSortBy = 'nivell'; // 'nivell', 'maxPpm', 'avgPpm', 'precisio'
-let mecaClassFilter = null; // S'inicialitza automàticament a la classe de l'alumne o primera classe del docent
+let mecaClassFilter = null; // S'inicialitza automàticament a la classe de l'alumne o classe activa del docent
 let mecaFilterOwnerKey = null;
+let lastSyncedMecaClasse = null;
 
 let activeLessonIndex = 0;
 let activeStageIndex = 0;
@@ -14461,15 +14561,23 @@ function getStudentHighestSequentialAllowedIdx(student, maxUnlocked, isDirectTea
 }
 
 function ensureDefaultMecaClassFilter(student) {
-    const ownerKey = (state.previewStudent?.id || student?.id || state.currentTeacher?.id || 'anon') + '_' + (state.isTeacherMode && !state.previewStudent ? 'T' : 'S');
+    const isDirectTeacher = state.isTeacherMode && !state.previewStudent && !student;
+    const ownerKey = (state.previewStudent?.id || student?.id || state.currentTeacher?.id || 'anon') + '_' + (isDirectTeacher ? `T_${state.teacherSessionNonce || 1}` : 'S');
+    if (isDirectTeacher) {
+        const activeGlobalClasse = state.getActiveTeacherClasseId();
+        if (mecaFilterOwnerKey !== ownerKey || !mecaClassFilter || lastSyncedMecaClasse !== activeGlobalClasse) {
+            mecaFilterOwnerKey = ownerKey;
+            lastSyncedMecaClasse = activeGlobalClasse;
+            mecaClassFilter = activeGlobalClasse;
+        }
+        return;
+    }
     if (mecaFilterOwnerKey !== ownerKey || !mecaClassFilter) {
         mecaFilterOwnerKey = ownerKey;
+        lastSyncedMecaClasse = null;
         const activeSt = state.previewStudent || student;
         if (activeSt && activeSt.classeId) {
             mecaClassFilter = activeSt.classeId;
-        } else if (state.isTeacherMode) {
-            const tClasses = state.getTeacherClassIds();
-            mecaClassFilter = (tClasses && tClasses.length > 0) ? tClasses[0] : 'BCE';
         } else {
             mecaClassFilter = 'BCE';
         }
@@ -15192,6 +15300,11 @@ function renderMecaRanquingView(main, navTabsHtml, student) {
     document.querySelectorAll('.btn-class-filter').forEach(btn => {
         btn.addEventListener('click', () => {
             mecaClassFilter = btn.getAttribute('data-class-filter');
+            if (state.isTeacherMode && !state.previewStudent && !state.currentStudent) {
+                if (state.setActiveTeacherClasseId(mecaClassFilter)) {
+                    lastSyncedMecaClasse = mecaClassFilter;
+                }
+            }
             sound.playClick();
             renderMecanografia();
         });
@@ -15619,17 +15732,26 @@ function escapeChar(char) {
     // -------------------------------------------------------------
 // Classificació i Rànquing de l'alumnat
 
-let activeFilter = null; // S'inicialitza automàticament a la classe de l'alumne o primera classe del docent
+let activeFilter = null; // S'inicialitza automàticament a la classe de l'alumne o classe activa del docent
 let ranquingFilterOwnerKey = null;
+let lastSyncedRanquingClasse = null;
 
 function ensureDefaultRanquingFilter(student, isTeacher, teacherClasses) {
-    const ownerKey = (state.previewStudent?.id || student?.id || state.currentTeacher?.id || 'anon') + '_' + (isTeacher && !state.previewStudent ? 'T' : 'S');
+    const ownerKey = (state.previewStudent?.id || student?.id || state.currentTeacher?.id || 'anon') + '_' + (isTeacher && !state.previewStudent ? `T_${state.teacherSessionNonce || 1}` : 'S');
+    if (isTeacher && !state.previewStudent && teacherClasses.length > 0) {
+        const activeGlobalClasse = state.getActiveTeacherClasseId();
+        if (ranquingFilterOwnerKey !== ownerKey || !activeFilter || lastSyncedRanquingClasse !== activeGlobalClasse) {
+            ranquingFilterOwnerKey = ownerKey;
+            lastSyncedRanquingClasse = activeGlobalClasse;
+            activeFilter = 'classe_' + activeGlobalClasse;
+        }
+        return;
+    }
     if (ranquingFilterOwnerKey !== ownerKey || !activeFilter) {
         ranquingFilterOwnerKey = ownerKey;
+        lastSyncedRanquingClasse = null;
         if (student) {
             activeFilter = 'classe'; // Per defecte la seua classe (BCE o FG)
-        } else if (isTeacher && teacherClasses.length > 0) {
-            activeFilter = 'classe_' + teacherClasses[0].id; // Per defecte la primera classe del professor
         } else {
             activeFilter = 'global';
         }
@@ -15865,6 +15987,12 @@ function renderRanquing() {
     document.querySelectorAll('.btn-filter-rank').forEach(btn => {
         btn.addEventListener('click', () => {
             activeFilter = btn.getAttribute('data-filter');
+            if (isTeacher && activeFilter && activeFilter.startsWith('classe_')) {
+                const targetClasse = activeFilter.replace('classe_', '');
+                if (state.setActiveTeacherClasseId(targetClasse)) {
+                    lastSyncedRanquingClasse = targetClasse;
+                }
+            }
             sound.playClick();
             renderRanquing();
         });
@@ -15915,6 +16043,8 @@ function renderPodiumCard(st, pos, medal, classes, isTeacher = false) {
 // Panell de Control del Professorat (Avaluació, Obertura de Reptes i Exportació)
 
 let activeAdminTab = 'control'; // 'control', 'matriu', 'notes', 'alumnes', 'compres', 'supabase', 'usuaris', 'insignies'
+let adminOwnerKey = null;
+let lastSyncedAdminClasse = null;
 let selectedClasseForControl = null;
 let selectedClasseForNotes = null;
 let selectedGrupForNotes = 'TOTS';
@@ -15953,6 +16083,28 @@ if (typeof window !== 'undefined' && !window._adminTabListenerAttached) {
     });
 }
 
+function syncAdminTabsToClasse(classeId) {
+    if (!classeId || classeId === 'TOTES_MEUES') return;
+    lastSyncedAdminClasse = classeId;
+    if (selectedClasseForControl !== classeId) selectedClasseForControl = classeId;
+    if (selectedClasseForNotes !== classeId) {
+        selectedClasseForNotes = classeId;
+        selectedGrupForNotes = 'TOTS';
+    }
+    if (selectedClasseForAlumnes !== classeId) {
+        selectedClasseForAlumnes = classeId;
+        selectedGrupForAlumnes = 'TOTS';
+    }
+    if (selectedClasseForMatriu !== classeId) {
+        selectedClasseForMatriu = classeId;
+        selectedGrupForMatriu = 'TOTS';
+    }
+    if (selectedClasseForInsignies !== classeId) {
+        selectedClasseForInsignies = classeId;
+        selectedGrupForInsignies = 'TOTS';
+    }
+}
+
 function renderAdmin() {
     const main = document.getElementById('main-content');
     if (!main) return;
@@ -15965,29 +16117,54 @@ function renderAdmin() {
     const teacher = state.currentTeacher || state.teachers[0];
     const teacherClasses = state.getTeacherClasses();
     const teacherClassIds = state.getTeacherClassIds();
+    const activeGlobalClasse = state.getActiveTeacherClasseId();
     const isAdmin = teacher.id === 'admin';
+
+    // En iniciar o canviar de sessió docent, inicialitzar seleccions segons la classe activa (Compres manté TOTES_MEUES)
+    const ownerKey = `${teacher.id}_${state.teacherSessionNonce || 1}`;
+    if (adminOwnerKey !== ownerKey) {
+        adminOwnerKey = ownerKey;
+        selectedClasseForCompres = 'TOTES_MEUES';
+        syncAdminTabsToClasse(activeGlobalClasse);
+    } else if (lastSyncedAdminClasse !== activeGlobalClasse) {
+        // Si el docent ha canviat de classe des d'una altra pantalla (Vitrina, Rànquing, Mecanografia), sincronitzar el panell
+        syncAdminTabsToClasse(activeGlobalClasse);
+    }
 
     // Si no és l'administrador i s'intentava entrar a supabase, o si era la pestanya retirada de respostes, redirigir a control
     if ((activeAdminTab === 'supabase' && !isAdmin) || activeAdminTab === 'respostes') {
         activeAdminTab = 'control';
     }
 
-    // Validar seleccions (per defecte sempre filtrat per la primera classe del professor)
+    // Validar seleccions (per defecte sempre filtrat per la classe activa del professor)
     if (!selectedClasseForControl || (!teacherClassIds.includes(selectedClasseForControl) && selectedClasseForControl !== 'TOTES_MEUES')) {
-        selectedClasseForControl = teacherClassIds[0] || 'BCE';
+        selectedClasseForControl = activeGlobalClasse;
     }
     if (!selectedClasseForNotes || (!teacherClassIds.includes(selectedClasseForNotes) && selectedClasseForNotes !== 'TOTES_MEUES')) {
-        selectedClasseForNotes = teacherClassIds[0] || 'BCE';
+        selectedClasseForNotes = activeGlobalClasse;
     }
     if (!selectedClasseForAlumnes || (!teacherClassIds.includes(selectedClasseForAlumnes) && selectedClasseForAlumnes !== 'TOTES_MEUES')) {
-        selectedClasseForAlumnes = teacherClassIds[0] || 'BCE';
+        selectedClasseForAlumnes = activeGlobalClasse;
     }
     if (!selectedClasseForMatriu || (!teacherClassIds.includes(selectedClasseForMatriu) && selectedClasseForMatriu !== 'TOTES_MEUES')) {
-        selectedClasseForMatriu = teacherClassIds[0] || 'BCE';
+        selectedClasseForMatriu = activeGlobalClasse;
     }
     if (!selectedClasseForInsignies || (!teacherClassIds.includes(selectedClasseForInsignies) && selectedClasseForInsignies !== 'TOTES_MEUES')) {
-        selectedClasseForInsignies = teacherClassIds[0] || 'BCE';
+        selectedClasseForInsignies = activeGlobalClasse;
     }
+
+    // Classe activa actual al panell (si la pestanya té una classe concreta seleccionada, la respecta; si no, la global activa)
+    const activeTabClasseCandidate =
+        activeAdminTab === 'control' ? selectedClasseForControl :
+        activeAdminTab === 'matriu' ? selectedClasseForMatriu :
+        activeAdminTab === 'notes' ? selectedClasseForNotes :
+        activeAdminTab === 'alumnes' ? selectedClasseForAlumnes :
+        activeAdminTab === 'insignies' ? selectedClasseForInsignies :
+        activeAdminTab === 'compres' ? selectedClasseForCompres :
+        null;
+    const activePreviewClasseId = (activeTabClasseCandidate && teacherClassIds.includes(activeTabClasseCandidate))
+        ? activeTabClasseCandidate
+        : activeGlobalClasse;
 
     // Comptador de compres pendents a la Tenda per a les classes del docent
     const teacherStudentIds = new Set(state.students.filter(s => teacherClassIds.includes(s.classeId)).map(s => s.id));
@@ -16046,11 +16223,11 @@ function renderAdmin() {
         contentHtml = renderSupabaseTab();
     }
 
-    // Llista d'alumnes per a la previsualització ràpida (ordenada per cognoms)
-    const previewStudents = state.students.filter(s => teacherClassIds.includes(s.classeId));
+    // Llista d'alumnes per a la previsualització ràpida (filtrada per la classe activa actual i ordenada per cognoms)
+    const previewStudents = state.students.filter(s => s.classeId === activePreviewClasseId);
     previewStudents.sort((a, b) => getSortableSurname(a).localeCompare(getSortableSurname(b), 'ca', { sensitivity: 'base' }));
     const previewOptionsHtml = previewStudents.map(s => `
-        <option value="${s.id}">${getSortableSurname(s)} (${s.classeId} - ${s.grupId})</option>
+        <option value="${s.id}">${getSortableSurname(s)} (${s.grupId})</option>
     `).join('');
 
     main.innerHTML = `
@@ -16064,14 +16241,14 @@ function renderAdmin() {
                     <!-- Selector ràpid de Previsualització com a alumne (Real o Demo Virtual) -->
                     <div class="flex flex-wrap items-center gap-2 bg-amber-950/40 border border-amber-600/50 px-3 py-1.5 rounded-xl">
                         <span class="text-xs font-black text-amber-300 flex items-center gap-1">
-                            <span>👁️</span> Simular:
+                            <span>👁️</span> Simular (${activePreviewClasseId}):
                         </span>
                         <select id="sel-preview-student" class="bg-slate-900 border border-amber-700/60 text-xs font-bold text-amber-200 rounded-lg px-2.5 py-1 focus:outline-none focus:border-amber-400 max-w-[190px] truncate">
-                            <option value="">Tria un alumne real...</option>
+                            <option value="">Tria un alumne de ${activePreviewClasseId}...</option>
                             ${previewOptionsHtml}
                         </select>
-                        <button id="btn-preview-virtual-demo" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-600/90 hover:bg-indigo-500 text-white text-[11px] font-black border border-indigo-400/50 shadow transition flex items-center gap-1 whitespace-nowrap" title="Simula un alumne virtual avançat (Nivell 4, 825 XP, medalles) sense que aparega mai als rànquings">
-                            <span>🧪</span> Demo Avançat
+                        <button id="btn-preview-virtual-demo" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-600/90 hover:bg-indigo-500 text-white text-[11px] font-black border border-indigo-400/50 shadow transition flex items-center gap-1 whitespace-nowrap" title="Simula un alumne virtual avançat de la classe ${activePreviewClasseId} (Nivell 4, 825 XP, medalles) sense que aparega mai als rànquings">
+                            <span>🧪</span> Demo Avançat (${activePreviewClasseId})
                         </button>
                     </div>
                 </div>
@@ -18138,7 +18315,13 @@ function setupTabEvents() {
     // Control de classe a la pestanya de control
     document.querySelectorAll('.btn-sel-control-classe').forEach(btn => {
         btn.addEventListener('click', () => {
-            selectedClasseForControl = btn.getAttribute('data-sel-classe');
+            const val = btn.getAttribute('data-sel-classe');
+            if (val && val !== 'TOTES_MEUES') {
+                state.setActiveTeacherClasseId(val);
+                syncAdminTabsToClasse(val);
+            } else {
+                selectedClasseForControl = val;
+            }
             sound.playClick();
             renderAdmin();
         });
@@ -18236,7 +18419,12 @@ function setupTabEvents() {
 
     document.querySelectorAll('.btn-sel-compres-classe').forEach(btn => {
         btn.addEventListener('click', () => {
-            selectedClasseForCompres = btn.getAttribute('data-compres-classe');
+            const val = btn.getAttribute('data-compres-classe');
+            selectedClasseForCompres = val;
+            if (val && val !== 'TOTES_MEUES') {
+                state.setActiveTeacherClasseId(val);
+                syncAdminTabsToClasse(val);
+            }
             sound.playClick();
             renderAdmin();
         });
@@ -18268,8 +18456,14 @@ function setupTabEvents() {
 
     // Filtres i vista de Punts (Auditoria d'XP)
     document.getElementById('sel-notes-classe')?.addEventListener('change', (e) => {
-        selectedClasseForNotes = e.target.value;
-        selectedGrupForNotes = 'TOTS';
+        const val = e.target.value;
+        if (val && val !== 'TOTES_MEUES') {
+            state.setActiveTeacherClasseId(val);
+            syncAdminTabsToClasse(val);
+        } else {
+            selectedClasseForNotes = val;
+            selectedGrupForNotes = 'TOTS';
+        }
         renderAdmin();
     });
 
@@ -18332,8 +18526,14 @@ function setupTabEvents() {
 
     // Filtres i cerca de la pestanya Alumnes
     document.getElementById('sel-alumnes-classe')?.addEventListener('change', (e) => {
-        selectedClasseForAlumnes = e.target.value;
-        selectedGrupForAlumnes = 'TOTS';
+        const val = e.target.value;
+        if (val && val !== 'TOTES_MEUES') {
+            state.setActiveTeacherClasseId(val);
+            syncAdminTabsToClasse(val);
+        } else {
+            selectedClasseForAlumnes = val;
+            selectedGrupForAlumnes = 'TOTS';
+        }
         renderAdmin();
     });
 
@@ -18358,8 +18558,14 @@ function setupTabEvents() {
     // Esdeveniments de la Matriu de Tasques (Seguiment Curricular)
     document.querySelectorAll('.btn-sel-matriu-classe').forEach(btn => {
         btn.addEventListener('click', () => {
-            selectedClasseForMatriu = btn.getAttribute('data-matriu-classe');
-            selectedGrupForMatriu = 'TOTS';
+            const val = btn.getAttribute('data-matriu-classe');
+            if (val && val !== 'TOTES_MEUES') {
+                state.setActiveTeacherClasseId(val);
+                syncAdminTabsToClasse(val);
+            } else {
+                selectedClasseForMatriu = val;
+                selectedGrupForMatriu = 'TOTS';
+            }
             sound.playClick();
             renderAdmin();
         });
@@ -18516,7 +18722,7 @@ function setupTabEvents() {
 
     // Botó de simulació virtual avançada (no apareix mai als rànquings)
     document.getElementById('btn-preview-virtual-demo')?.addEventListener('click', () => {
-        state.startPreviewMode('__VIRTUAL_DEMO__');
+        state.startPreviewMode('__VIRTUAL_DEMO__', activePreviewClasseId);
     });
 
     // Pestanya Usuaris i Accés: Canvi de contrasenya personal
@@ -18553,10 +18759,10 @@ function setupTabEvents() {
 
     // Pestanya Usuaris i Accés: Botons d'alumnat i neteja demo
     document.getElementById('btn-users-add-student')?.addEventListener('click', () => {
-        window.dispatchEvent(new CustomEvent('open-add-student-modal', { detail: { classeId: selectedClasseForControl } }));
+        window.dispatchEvent(new CustomEvent('open-add-student-modal', { detail: { classeId: activePreviewClasseId } }));
     });
     document.getElementById('btn-users-bulk-import')?.addEventListener('click', () => {
-        window.dispatchEvent(new CustomEvent('open-bulk-import-modal', { detail: { classeId: selectedClasseForControl } }));
+        window.dispatchEvent(new CustomEvent('open-bulk-import-modal', { detail: { classeId: activePreviewClasseId } }));
     });
     document.getElementById('btn-users-clear-demo')?.addEventListener('click', () => {
         if (confirm('Vols eliminar tots els alumnes ficticis de prova de la memòria local per a deixar només el teu alumnat real?')) {
@@ -18629,19 +18835,19 @@ function setupTabEvents() {
     // Botons d'afegir i importar alumne
     document.getElementById('btn-admin-add-student')?.addEventListener('click', () => {
         window.dispatchEvent(new CustomEvent('open-add-student-modal', {
-            detail: { classeId: selectedClasseForControl }
+            detail: { classeId: activePreviewClasseId }
         }));
     });
 
     document.getElementById('btn-admin-bulk-import')?.addEventListener('click', () => {
         window.dispatchEvent(new CustomEvent('open-bulk-import-modal', {
-            detail: { classeId: selectedClasseForControl }
+            detail: { classeId: activePreviewClasseId }
         }));
     });
 
     // Assignar Insígnies en Bloc
     document.getElementById('btn-admin-bulk-badge')?.addEventListener('click', () => {
-        showBulkBadgeModal();
+        showBulkBadgeModal(activePreviewClasseId);
     });
 
     // Importar Punts d'Aules
@@ -18782,8 +18988,14 @@ function setupTabEvents() {
     // Filtre per classe i grup a la pestanya Catàleg d'Insígnies
     document.querySelectorAll('.btn-sel-insignies-classe').forEach(btn => {
         btn.addEventListener('click', () => {
-            selectedClasseForInsignies = btn.getAttribute('data-ins-classe');
-            selectedGrupForInsignies = 'TOTS';
+            const val = btn.getAttribute('data-ins-classe');
+            if (val && val !== 'TOTES_MEUES') {
+                state.setActiveTeacherClasseId(val);
+                syncAdminTabsToClasse(val);
+            } else {
+                selectedClasseForInsignies = val;
+                selectedGrupForInsignies = 'TOTS';
+            }
             sound.playClick();
             renderAdmin();
         });
@@ -19386,12 +19598,15 @@ function showImportPuntsAulesModal() {
 /**
  * Modal per a assignar o retirar una insígnia a una selecció d'alumnes amb caselles de verificació
  */
-function showBulkBadgeModal() {
+function showBulkBadgeModal(defaultClasseId = null) {
     const container = document.getElementById('modal-container');
     if (!container) return;
 
     const teacherClasses = state.getTeacherClasses();
     const teacherClassIds = state.getTeacherClassIds();
+    const initialBulkClasse = (defaultClasseId && teacherClassIds.includes(defaultClasseId))
+        ? defaultClasseId
+        : state.getActiveTeacherClasseId();
     const availableGroups = Array.from(new Set(teacherClasses.flatMap(c => c.grups || [])));
 
     // Catàleg d'insígnies complet organitzat per categories
@@ -19443,7 +19658,7 @@ function showBulkBadgeModal() {
                         <select id="bulk-filter-group" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-xs font-bold text-slate-100 focus:border-purple-500 focus:outline-none">
                             <option value="ALL">Tots els meus alumnes (${teacherClassIds.join(', ')})</option>
                             <optgroup label="Per Classe">
-                                ${teacherClasses.map(c => `<option value="CLASSE:${c.id}">Classe ${c.nom} (${c.id})</option>`).join('')}
+                                ${teacherClasses.map(c => `<option value="CLASSE:${c.id}" ${c.id === initialBulkClasse ? 'selected' : ''}>Classe ${c.nom} (${c.id})</option>`).join('')}
                             </optgroup>
                             <optgroup label="Per Grup">
                                 ${availableGroups.map(g => `<option value="GRUP:${g}">1r ESO ${g.replace('1', '')}</option>`).join('')}
@@ -20166,7 +20381,7 @@ function showAddStudentModal(defaultClasseId = null) {
     const teacherClasses = state.getTeacherClasses();
     const effectiveClasseId = (defaultClasseId && teacherClasses.some(c => c.id === defaultClasseId)) 
         ? defaultClasseId 
-        : (teacherClasses[0]?.id || 'BCE');
+        : state.getActiveTeacherClasseId();
 
     const currentClassObj = teacherClasses.find(c => c.id === effectiveClasseId) || teacherClasses[0] || state.classes[0];
     const grupsOptions = (currentClassObj?.grups || []).map(g => `<option value="${g}">${g}</option>`).join('');
@@ -20269,7 +20484,7 @@ function showBulkImportModal(defaultClasseId = null) {
     const teacherClasses = state.getTeacherClasses();
     const effectiveClasseId = (defaultClasseId && teacherClasses.some(c => c.id === defaultClasseId)) 
         ? defaultClasseId 
-        : (teacherClasses[0]?.id || 'BCE');
+        : state.getActiveTeacherClasseId();
 
     const classOptionsHtml = teacherClasses.map(c => `
         <option value="${c.id}" ${c.id === effectiveClasseId ? 'selected' : ''}>${c.nom} (${c.professor})</option>
