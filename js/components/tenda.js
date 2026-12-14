@@ -381,7 +381,7 @@ export function renderTenda() {
                             <span class="text-lg mb-1 block">🔍</span>
                             <strong class="text-white block mb-1">Bounties i Reptes Secrets (+1 🪙)</strong>
                             <p class="text-slate-400 text-[11px] leading-snug">
-                                Ser el 1r a explorar la vitrina, avisar d'errades als materials (Debugger) o trobar respostes secretes a la xarxa atorga 1 CiberCoin extra.
+                                Ser el 1r a explorar la vitrina, estar entre els 5 primers de la classe a avisar d'errades (Debugger) o trobar respostes secretes a la xarxa atorga 1 CiberCoin extra.
                             </p>
                         </div>
                     </div>

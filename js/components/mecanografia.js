@@ -28,6 +28,16 @@ function hasOpenModalInApp() {
     return !!(mc && mc.children && mc.children.length > 0);
 }
 
+if (typeof window !== 'undefined') {
+    window.__isMecaTypingActive = () => (
+        state.currentView === 'mecanografia' &&
+        activeMecaTab === 'entrenament' &&
+        !isFinished &&
+        currentInput.length > 0 &&
+        startTime !== null
+    );
+}
+
 function updateCapsLockBanner(capsActive) {
     isCapsLockOn = !!capsActive;
     const banner = document.getElementById('meca-capslock-banner');
@@ -1231,7 +1241,11 @@ function showMecanografiaCompletionModal(ppm, precisio, punts, alreadyCompleted 
         </div>
     `;
 
-    document.getElementById('modal-next-meca')?.addEventListener('click', () => {
+    document.getElementById('modal-next-meca')?.addEventListener('click', async () => {
+        // Si la següent lliçó encara figurava tancada en local, comprovar al núvol per si el professor acaba d'obrir-la
+        if (activeLessonIndex + 1 >= state.getMecaMaxUnlockedLevel()) {
+            await state.refreshLiveStateFromCloud({ force: true, source: 'meca_next' });
+        }
         container.innerHTML = '';
         advanceToNextLesson();
         renderMecanografia();

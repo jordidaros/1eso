@@ -11,6 +11,9 @@ import { renderVitrina } from './components/vitrina.js';
 import { renderTenda } from './components/tenda.js';
 
 function initApp() {
+    // Exposar refresc ràpid només de la barra superior (XP, monedes i nivell en directe)
+    window.__renderNavbarOnly = () => renderNavbar();
+
     // Configurar escolta de modals
     setupModals();
 

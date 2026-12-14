@@ -41,69 +41,77 @@ export function renderDashboard() {
         if (p.completat) totalReptesCompletats++;
     });
 
-    // Detectar el repte actiu de hui (estil PIAR / Gerard)
-    const bloc1 = BLOCS.find(b => b.id === 'B1');
-    const blocAct = BLOCS.find(b => b.id === activeBlocId) || bloc1;
-    
-    let activeRepteHui = null;
-    let heroBlocTitol = `${blocAct.titol}`;
-    let heroBadgeText = 'Repte Actiu a l\'Aula';
-    let heroButtonText = 'Començar el Repte de hui 🚀';
-    
-    const tourProg = progress['B1_R0'];
-    const escapeProg = progress['B1_FINAL'];
-
-    if ((!tourProg || !tourProg.completat) && state.isRepteUnlocked('B1_R0')) {
-        activeRepteHui = bloc1?.reptes.find(r => r.id === 'B1_R0');
-        heroBlocTitol = 'Bloc 1: Identitat Digital';
-        heroBadgeText = 'Pas 1: Benvinguda (+25 XP)';
-        heroButtonText = 'Començar el Tour Virtual 🚀';
-    } else if ((!escapeProg || !escapeProg.completat) && state.isRepteUnlocked('B1_FINAL')) {
-        activeRepteHui = bloc1?.reptes.find(r => r.id === 'B1_FINAL');
-        heroBlocTitol = 'Bloc 1: Missió Especial';
-        heroBadgeText = 'Pas 2: Escape Room (+50 XP)';
-        heroButtonText = 'Entrar a l\'Escape Room 🚀';
-    } else {
-        if (blocAct && blocAct.reptes) {
-            activeRepteHui = blocAct.reptes.find(r => state.isRepteUnlocked(r.id) && !(progress[r.id] && progress[r.id].completat));
-            if (!activeRepteHui) {
-                activeRepteHui = blocAct.reptes.find(r => state.isRepteUnlocked(r.id));
-            }
-        }
-        if (!activeRepteHui) {
-            for (const b of BLOCS) {
-                const candidate = b.reptes?.find(r => state.isRepteUnlocked(r.id) && !(progress[r.id] && progress[r.id].completat));
-                if (candidate) {
-                    activeRepteHui = candidate;
-                    heroBlocTitol = b.titol;
-                    break;
-                }
-            }
-        }
-        if (!activeRepteHui) {
-            for (const b of BLOCS) {
-                const candidate = b.reptes?.find(r => state.isRepteUnlocked(r.id));
-                if (candidate) {
-                    activeRepteHui = candidate;
-                    heroBlocTitol = b.titol;
-                    break;
-                }
-            }
-        }
-        if (activeRepteHui) {
-            const isCompleted = progress[activeRepteHui.id] && progress[activeRepteHui.id].completat;
-            heroBlocTitol = heroBlocTitol || blocAct.titol;
-            heroBadgeText = isCompleted ? 'Repte Superat (Revisió)' : 'Repte Actiu a l\'Aula';
-            heroButtonText = isCompleted ? 'Revisar Repte ➔' : `Començar ${activeRepteHui.titol} 🚀`;
-        }
-    }
-
-    const isRepteHuiCompleted = activeRepteHui && progress[activeRepteHui.id] && progress[activeRepteHui.id].completat;
-
-    // Dades d'insígnies i classe de l'alumne (per a targetes dels blocs i panell de seguiment)
+    // Dades d'insígnies i classe de l'alumne (per a Hero, targetes dels blocs i panell de seguiment)
     const unlockedBadges = student ? state.getStudentBadges(student.id) : [];
     const manualBadges = (student && Array.isArray(student.insignies)) ? student.insignies : [];
     const studentClasseId = student ? student.classeId : null;
+
+    // Una tasca es considera completada si consta al progrés web O ja té la insígnia oficial atorgada
+    const isRepteCompletedByStudent = (repteId) => {
+        if (!repteId) return false;
+        const p = progress[repteId];
+        return !!(p && p.completat) || unlockedBadges.includes(repteId);
+    };
+
+    // Detectar sempre la PRIMERA tasca pendent (no feta) que estiga OBERTA seguint l'ordre del temari (B1 -> B5)
+    const bloc1 = BLOCS.find(b => b.id === 'B1');
+    const blocAct = BLOCS.find(b => b.id === activeBlocId) || bloc1;
+
+    let activeRepteHui = null;
+    let activeRepteBloc = null;
+    let heroBlocTitol = `${blocAct.titol}`;
+    let heroBadgeText = 'Següent tasca pendent';
+    let heroButtonText = 'Començar el Repte de hui 🚀';
+
+    // 1. Primera tasca oberta i pendent en ordre curricular (B1 -> B5)
+    for (const b of BLOCS) {
+        const candidate = (b.reptes || []).find(r => state.isRepteUnlocked(r.id) && !isRepteCompletedByStudent(r.id));
+        if (candidate) {
+            activeRepteHui = candidate;
+            activeRepteBloc = b;
+            break;
+        }
+    }
+
+    // 2. Si totes les tasques obertes ja estan fetes, mostrar l'última oberta (la més recent) en mode revisió
+    if (!activeRepteHui) {
+        for (let i = BLOCS.length - 1; i >= 0; i--) {
+            const b = BLOCS[i];
+            const reptes = b.reptes || [];
+            for (let j = reptes.length - 1; j >= 0; j--) {
+                if (state.isRepteUnlocked(reptes[j].id)) {
+                    activeRepteHui = reptes[j];
+                    activeRepteBloc = b;
+                    break;
+                }
+            }
+            if (activeRepteHui) break;
+        }
+    }
+
+    const isRepteHuiCompleted = activeRepteHui ? isRepteCompletedByStudent(activeRepteHui.id) : false;
+
+    if (activeRepteHui) {
+        if (!isRepteHuiCompleted) {
+            if (activeRepteHui.id === 'B1_R0') {
+                heroBlocTitol = 'Bloc 1: Identitat Digital';
+                heroBadgeText = 'Següent tasca pendent (+25 XP)';
+                heroButtonText = 'Començar el Tour Virtual 🚀';
+            } else if (activeRepteHui.id === 'B1_FINAL') {
+                heroBlocTitol = 'Bloc 1: Missió Especial';
+                heroBadgeText = 'Següent tasca pendent (+50 XP)';
+                heroButtonText = 'Entrar a l\'Escape Room 🚀';
+            } else {
+                heroBlocTitol = activeRepteBloc ? `Bloc ${activeRepteBloc.numero}: ${activeRepteBloc.titol}` : blocAct.titol;
+                heroBadgeText = 'Següent tasca pendent';
+                heroButtonText = `Començar ${activeRepteHui.titol} 🚀`;
+            }
+        } else {
+            heroBlocTitol = activeRepteBloc ? `Bloc ${activeRepteBloc.numero}: ${activeRepteBloc.titol}` : blocAct.titol;
+            heroBadgeText = '✓ Al dia! (Revisió)';
+            heroButtonText = 'Revisar Repte ➔';
+        }
+    }
 
     // Icona SVG nítida del check verd al costat de la puntuació aconseguida
     const greenCheckSvg = `<svg class="w-4 h-4 text-emerald-400 shrink-0 drop-shadow-[0_0_6px_rgba(52,211,153,0.75)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Puntuació aconseguida" title="Puntuació aconseguida"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
@@ -633,10 +641,10 @@ export function renderDashboard() {
                                     <span class="text-xs text-slate-400 font-semibold">${heroBlocTitol}</span>
                                 </div>
                                 <h3 class="text-base sm:text-lg font-black text-white mt-0.5">
-                                    ${activeRepteHui.numero !== undefined ? `Repte ${activeRepteHui.numero}: ` : ''}${activeRepteHui.titol}
+                                    ${activeRepteHui.etiqueta ? `${activeRepteHui.etiqueta}: ` : (activeRepteHui.numero !== undefined ? `Repte ${activeRepteHui.numero}: ` : '')}${activeRepteHui.titol}
                                 </h3>
                                 <p class="text-xs text-slate-300 mt-0.5">
-                                    ${isRepteHuiCompleted ? '✓ Ja l\'has completat! Pots revisar les teues respostes o practicar mecanografia.' : activeRepteHui.descripcio}
+                                    ${isRepteHuiCompleted ? '✓ Ja has completat totes les tasques obertes! Pots revisar este repte o practicar mecanografia.' : activeRepteHui.descripcio}
                                 </p>
                             </div>
                         </div>

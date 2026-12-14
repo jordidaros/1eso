@@ -2826,7 +2826,20 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                     }
 
                     const reversedLetters = letters.split('').reverse().join('');
-                    const validWord = Object.keys(WORD_COORDS).find(w => letters.includes(w) || reversedLetters.includes(w));
+                    const matchesExactWordCoords = (word) => {
+                        const coords = WORD_COORDS[word];
+                        if (!coords || coords.length !== matchedCoords.length) return false;
+                        const forwardMatch = coords.every(([cr, cc], idx) => matchedCoords[idx][0] === cr && matchedCoords[idx][1] === cc);
+                        if (forwardMatch) return true;
+                        const reverseMatch = coords.every(([cr, cc], idx) => {
+                            const rev = matchedCoords[matchedCoords.length - 1 - idx];
+                            return rev[0] === cr && rev[1] === cc;
+                        });
+                        return reverseMatch;
+                    };
+                    const validWord = Object.keys(WORD_COORDS).find(w =>
+                        (letters === w || reversedLetters === w) && matchesExactWordCoords(w)
+                    );
 
                     if (validWord && !foundWords.includes(validWord)) {
                         foundWords.push(validWord);
@@ -2841,8 +2854,10 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                         renderEscapeRoom(main, currentBloc, currentRepte);
                     } else if (validWord && foundWords.includes(validWord)) {
                         if (statusEl) statusEl.textContent = `ℹ️ La paraula ${validWord} ja l'havies trobada!`;
+                    } else if (!letters) {
+                        if (statusEl) statusEl.textContent = `❌ Has de clicar en línia recta (horitzontal o vertical), des de la primera fins a l'última lletra de la paraula.`;
                     } else {
-                        if (statusEl) statusEl.textContent = `❌ Cap paraula vàlida seleccionada («${letters}»). Torna-ho a provar!`;
+                        if (statusEl) statusEl.textContent = `❌ Cap paraula vàlida seleccionada («${letters}»). Marca exactament de la primera a l'última lletra!`;
                     }
                 }
             });

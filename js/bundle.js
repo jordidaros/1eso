@@ -4185,7 +4185,7 @@ const INSIGNIES = [
     { id: 'ESP_02', nom: 'ESP - Mentor Digital', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_02_MentorDigital.jpg', descripcio: 'Insígnia especial atorgada quan l\'alumnat ajuda regularment i de manera solidària als companys a fer les tasques una vegada ha acabat la seua faena. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
     { id: 'ESP_03', nom: 'ESP - Velocista Digital', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_03_VelocistaDigital.jpg', descripcio: 'Insígnia especial atorgada quan l\'alumnat acaba regularment les tasques de forma ràpida, autònoma i amb un nivell excel·lent de qualitat i cura. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
     { id: 'ESP_04', nom: 'ESP - Explorador de Recursos', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_04_ExploradorRecursos.jpg', descripcio: 'Insígnia especial: Si has vist este missatge has d\'avisar al professor per tal que t\'assigne la insígnia «Explorador de recursos». Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP) i, a més, si eres el primer de la teua classe a descobrir-ho, una CiberCoin extra!' },
-    { id: 'ESP_05', nom: 'ESP - Debugger', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_05_Debugger.jpg', descripcio: 'Insígnia especial atorgada pel professorat a l\'alumnat que detecte, diagnostique o comunique alguna errada als materials i recursos utilitzats durant el curs. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP) i, a més, el primer alumne de la classe a reportar una errada s\'emportarà 1 CiberCoin extra!' },
+    { id: 'ESP_05', nom: 'ESP - Debugger', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_05_Debugger.jpg', descripcio: 'Insígnia especial atorgada pel professorat a l\'alumnat que detecte, diagnostique o comunique alguna errada als materials i recursos utilitzats durant el curs. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP) i, a més, els 5 primers alumnes de cada classe a reportar una errada s\'emportaran 1 CiberCoin extra cadascun!' },
     { id: 'ESP_06', nom: 'ESP - Guardonat en Equip', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_06_GuardonatEquip.jpg', descripcio: 'Insígnia especial atorgada pel professorat a l\'alumnat que en les tasques realitzades en equip demostre un treball cooperatiu exemplar, respectuós i coordinat. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
     { id: 'ESP_07', nom: 'ESP - Superador', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_07_Superador.jpg', descripcio: 'Insígnia especial atorgada quan l\'alumnat fa i supera una tasca opcional proposada a classe, demostrant constància i superació. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
     { id: 'ESP_08', nom: 'ESP - Visitant TIC', categoria: 'ESPECIAL', punts: 50, monedes: 0, imatge: 'assets/insignies/Ins_Esp_08_VisitantTIC.jpg', descripcio: 'Insígnia especial atorgada pel professorat a l\'alumnat que realitze la visita formativa al Museu de la Informàtica de la UPV. Rebre aquesta insígnia implica guanyar 50 punts d\'experiència (XP).' },
@@ -4540,6 +4540,9 @@ class AppState {
 
         // Sincronitzar amb el núvol en segon pla si està actiu
         this.syncWithCloud();
+
+        // Activar sincronització automàtica en viu i detecció de noves versions de la web
+        this.startLiveAutoSync();
     }
 
     loadMecaMaxUnlockedLevel() {
@@ -5497,6 +5500,382 @@ class AppState {
         }
     }
 
+    // -------------------------------------------------------------------------
+    // SINCRONITZACIÓ AUTOMÀTICA EN VIU I DETECCIÓ DE NOVES VERSIONS DE LA WEB
+    // -------------------------------------------------------------------------
+    getLoadedAppVersion() {
+        if (typeof document === 'undefined') return null;
+        try {
+            const scripts = Array.from(document.querySelectorAll('script[src]'));
+            for (const s of scripts) {
+                const src = s.getAttribute('src') || '';
+                const m = src.match(/bundle\.js\?v=([^&"'\s]+)/i);
+                if (m && m[1]) return m[1];
+            }
+        } catch(e) {}
+        return null;
+    }
+
+    _isUserBusyForUiRefresh() {
+        if (typeof document === 'undefined') return false;
+        // 1. Escrivint activament dins del Gimnàs de Mecanografia
+        if (typeof window !== 'undefined' && typeof window.__isMecaTypingActive === 'function' && window.__isMecaTypingActive()) {
+            return true;
+        }
+        // 2. Modal obert (no interrompre formularis ni celebracions)
+        const mc = document.getElementById('modal-container');
+        if (mc && mc.children && mc.children.length > 0) {
+            return true;
+        }
+        // 3. Usuari enfocant un camp d'entrada o selector
+        const activeEl = document.activeElement;
+        if (activeEl && activeEl.id !== 'hidden-typing-input' && ['INPUT', 'TEXTAREA', 'SELECT'].includes(activeEl.tagName)) {
+            return true;
+        }
+        return false;
+    }
+
+    _computeLiveSnapshot() {
+        const stu = this.currentStudent;
+        const refClasse = (this.previewStudent && this.previewStudent.classeId) ||
+            (stu && stu.classeId) || 'BCE';
+        const cfg = (this.classConfig && this.classConfig[refClasse]) ? this.classConfig[refClasse] : null;
+        const selfProgress = (stu && this.progress && this.progress[stu.id]) ? this.progress[stu.id] : null;
+        const viewNeedsPeers = ['ranquing', 'mecanografia', 'vitrina', 'admin'].includes(this.currentView);
+
+        return JSON.stringify({
+            self: stu ? {
+                id: stu.id,
+                alies: stu.alies,
+                avatar: stu.avatar,
+                punts: stu.punts || 0,
+                monedes: stu.monedes || 0,
+                insignies: Array.isArray(stu.insignies) ? stu.insignies : [],
+                destacada: stu.insigniaDestacada || null,
+                vip: stu.titolVip || null,
+                conv: stu.convivencia || null,
+                meca: stu.mecaStats || null
+            } : null,
+            cfg: cfg ? {
+                r: cfg.reptesOberts || [],
+                m: cfg.mecaMaxLevel || 0,
+                b: !!cfg.botigaOberta,
+                tp: cfg.tasquesPassades || [],
+                op: cfg.optionalPassades || []
+            } : null,
+            prog: selfProgress,
+            inact: this.inactiveBadges || [],
+            adq: (this.beneficisAdquirits || []).map(x => `${x.id}:${x.estat}`),
+            peers: viewNeedsPeers
+                ? (this.students || []).map(s => `${s.id}:${s.punts || 0}:${s.monedes || 0}:${(s.insignies || []).length}:${s.mecaStats?.maxLevel || 0}`)
+                : null
+        });
+    }
+
+    _showLiveToast(message, tone = 'info') {
+        if (typeof document === 'undefined' || !document.body) return;
+        const existing = document.getElementById('rdr-live-toast');
+        if (existing) existing.remove();
+        const toast = document.createElement('div');
+        toast.id = 'rdr-live-toast';
+        const colors = tone === 'emerald'
+            ? 'bg-emerald-950/95 border-emerald-400/70 text-emerald-100'
+            : 'bg-blue-950/95 border-cyan-400/70 text-cyan-100';
+        toast.className = `fixed bottom-4 right-4 z-50 px-4 py-2.5 rounded-2xl border shadow-2xl text-xs font-extrabold flex items-center gap-2 backdrop-blur-md animate-fade-in ${colors}`;
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        setTimeout(() => {
+            if (toast.parentNode) toast.remove();
+        }, 4500);
+    }
+
+    _showUpdateAvailableBanner() {
+        if (typeof document === 'undefined' || !document.body) return;
+        if (document.getElementById('rdr-app-update-banner')) return;
+        const banner = document.createElement('div');
+        banner.id = 'rdr-app-update-banner';
+        banner.className = 'fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-3 rounded-2xl bg-gradient-to-r from-indigo-950 via-blue-950 to-slate-900 border-2 border-cyan-400/80 text-white shadow-2xl flex items-center gap-3 text-xs font-bold backdrop-blur-md max-w-[92vw]';
+        banner.innerHTML = `
+            <span class="text-base shrink-0">✨</span>
+            <span>Hi ha una nova versió de la plataforma amb noves tasques o millores!</span>
+            <button type="button" id="btn-rdr-reload-now" class="px-3 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black whitespace-nowrap cursor-pointer transition">
+                🔄 Actualitzar ara
+            </button>
+        `;
+        document.body.appendChild(banner);
+        document.getElementById('btn-rdr-reload-now')?.addEventListener('click', () => {
+            window.location.reload();
+        });
+    }
+
+    async checkForAppUpdate(force = false) {
+        if (typeof window === 'undefined' || typeof fetch !== 'function') return false;
+        if (!window.location || window.location.protocol === 'file:') return false;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) return false;
+
+        const loadedVersion = this.getLoadedAppVersion();
+        if (!loadedVersion) return false;
+
+        const now = Date.now();
+        if (!force && this._lastVersionCheckAt && (now - this._lastVersionCheckAt) < 60000) {
+            return false;
+        }
+        this._lastVersionCheckAt = now;
+
+        try {
+            const resp = await fetch(`index.html?_vchk=${now}`, { cache: 'no-store' });
+            if (!resp.ok) return false;
+            const html = await resp.text();
+            const match = html.match(/bundle\.js\?v=([^&"'\s]+)/i);
+            const remoteVersion = match && match[1] ? match[1] : null;
+            if (remoteVersion && remoteVersion !== loadedVersion) {
+                this._updateAvailableVersion = remoteVersion;
+                const isBusy = this._isUserBusyForUiRefresh() || this.currentView === 'repte';
+                if (!isBusy) {
+                    this._showLiveToast('🔄 Nova versió disponible! Actualitzant la plataforma...', 'info');
+                    setTimeout(() => {
+                        try { window.location.reload(); } catch(e) {}
+                    }, 900);
+                } else {
+                    this._reloadOnNextSafeNavigation = true;
+                    this._showUpdateAvailableBanner();
+                }
+                return true;
+            }
+        } catch(e) {
+            // Silenciós si no hi ha xarxa o servei temporalment inaccessible
+        }
+        return false;
+    }
+
+    async refreshLiveStateFromCloud({ force = false, source = 'poll' } = {}) {
+        if (!supabaseManager.isCloudActive) return false;
+        if (this.isPreviewSimulation()) return false;
+        if (!this.isAuthenticated()) return false;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) return false;
+
+        const now = Date.now();
+        const minGap = force ? 1500 : 4000;
+        if (this._lastLiveSyncAt && (now - this._lastLiveSyncAt) < minGap) {
+            return false;
+        }
+        if (this._isLiveSyncing) return false;
+        this._isLiveSyncing = true;
+        this._lastLiveSyncAt = now;
+
+        try {
+            const wasHiddenLong = this._lastHiddenAt && (now - this._lastHiddenAt) > 300000; // > 5 min
+            if ((source === 'visibility' && wasHiddenLong) || source === 'session_check') {
+                this._lastHiddenAt = null;
+                if (supabaseManager.authToken) {
+                    const validation = await supabaseManager.validateSession();
+                    if (!validation.ok && !validation.networkError) {
+                        this.currentStudent = null;
+                        this.currentTeacher = null;
+                        this.isTeacherMode = false;
+                        this.previewStudent = null;
+                        this.students = [];
+                        localStorage.removeItem('rdr_session_student');
+                        localStorage.removeItem('rdr_session_teacher');
+                        localStorage.removeItem('rdr_students');
+                        localStorage.removeItem('rdr_teachers');
+                        this.notify();
+                        return true;
+                    }
+                }
+            }
+
+            const prevSnapshot = this._computeLiveSnapshot();
+            const prevMecaLevel = this.getMecaMaxUnlockedLevel();
+            const prevStudentBadgesCount = (this.currentStudent && Array.isArray(this.currentStudent.insignies))
+                ? this.currentStudent.insignies.length
+                : 0;
+            const prevStudentCoins = this.currentStudent ? (this.currentStudent.monedes || 0) : 0;
+
+            const shouldFetchCatalogs = force || source === 'visibility' || ((this._liveSyncTicks || 0) % 4 === 0);
+            this._liveSyncTicks = (this._liveSyncTicks || 0) + 1;
+
+            const [cloudStudents, cloudConfig, cloudProgress, cloudAdquirits, cloudInsignies, cloudBeneficis] = await Promise.all([
+                supabaseManager.getAlumnes(),
+                supabaseManager.getConfiguracioAula(),
+                supabaseManager.getProgresReptes(),
+                supabaseManager.getBeneficisAdquirits(),
+                shouldFetchCatalogs ? supabaseManager.getInsigniesCataleg() : Promise.resolve(null),
+                shouldFetchCatalogs ? supabaseManager.getBeneficisCataleg() : Promise.resolve(null)
+            ]);
+
+            // Si la sessió ha caducat al servidor (p. ex. pestanya oberta dies/setmanes), validar-la explícitament
+            if ((!Array.isArray(cloudStudents) || cloudStudents.length === 0) && supabaseManager.authToken) {
+                const validation = await supabaseManager.validateSession();
+                if (!validation.ok && !validation.networkError) {
+                    this.currentStudent = null;
+                    this.currentTeacher = null;
+                    this.isTeacherMode = false;
+                    this.previewStudent = null;
+                    this.students = [];
+                    localStorage.removeItem('rdr_session_student');
+                    localStorage.removeItem('rdr_session_teacher');
+                    localStorage.removeItem('rdr_students');
+                    localStorage.removeItem('rdr_teachers');
+                    this.notify();
+                    return true;
+                }
+            }
+
+            if (Array.isArray(cloudStudents) && cloudStudents.length > 0) {
+                const filtered = cloudStudents.filter(s => !s.isVirtualDemo && s.id !== VIRTUAL_DEMO_STUDENT.id);
+                this.students = filtered;
+                this.syncOfficialBadges();
+                this.saveStudents();
+                if (this.currentStudent && !this.currentStudent.isVirtualDemo) {
+                    const updatedIdx = this.students.findIndex(st =>
+                        st.id === this.currentStudent.id ||
+                        (st.nia && this.currentStudent.nia && st.nia === this.currentStudent.nia)
+                    );
+                    if (updatedIdx >= 0) {
+                        const cloudSelf = this.students[updatedIdx];
+                        const recentlySavedLocal = this._lastLocalStudentSaveAt && (Date.now() - this._lastLocalStudentSaveAt) < 5000;
+                        if (recentlySavedLocal && (this.currentStudent.punts || 0) >= (cloudSelf.punts || 0)) {
+                            this.students[updatedIdx] = { ...this.currentStudent };
+                        } else {
+                            this.currentStudent = cloudSelf;
+                            if (!this.previewStudent) {
+                                localStorage.setItem('rdr_session_student', JSON.stringify(cloudSelf));
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (cloudConfig) {
+                this.mergeCloudClassConfig(cloudConfig);
+                const refClasse = (this.previewStudent && this.previewStudent.classeId) ||
+                    (this.currentStudent && this.currentStudent.classeId) || 'BCE';
+                if (this.classConfig[refClasse] && typeof this.classConfig[refClasse].mecaMaxLevel === 'number') {
+                    this.mecaMaxUnlockedLevel = this.classConfig[refClasse].mecaMaxLevel;
+                    localStorage.setItem('rdr_meca_max_level', this.mecaMaxUnlockedLevel.toString());
+                }
+            }
+
+            if (cloudProgress) {
+                this.progress = { ...this.progress, ...cloudProgress };
+                this.saveProgress();
+            }
+
+            if (Array.isArray(cloudAdquirits)) {
+                const prevAdqJson = JSON.stringify((this.beneficisAdquirits || []).map(b => `${b.id}:${b.estat}`));
+                const nextAdqJson = JSON.stringify(cloudAdquirits.map(b => `${b.id}:${b.estat}`));
+                this.beneficisAdquirits = cloudAdquirits;
+                this.saveBeneficisAdquirits();
+                if (prevAdqJson !== nextAdqJson && this.isTeacherMode && !this.previewStudent) {
+                    window.dispatchEvent(new CustomEvent('check-teacher-purchases'));
+                }
+            }
+
+            if (Array.isArray(cloudInsignies) && cloudInsignies.length > 0) {
+                this.inactiveBadges = cloudInsignies
+                    .filter(b => b.activa === false)
+                    .map(b => b.id);
+                this.saveInactiveBadges();
+            }
+
+            if (Array.isArray(cloudBeneficis) && cloudBeneficis.length > 0) {
+                this.beneficisCataleg = cloudBeneficis;
+                localStorage.setItem('rdr_beneficis_cataleg', JSON.stringify(cloudBeneficis));
+            }
+
+            const afterSnapshot = this._computeLiveSnapshot();
+            if (afterSnapshot === prevSnapshot) {
+                return false;
+            }
+
+            const newMecaLevel = this.getMecaMaxUnlockedLevel();
+            const isMecaUnlockedMore = !this.isTeacherMode && newMecaLevel > prevMecaLevel;
+            const isInsideClosedRepte = this.currentView === 'repte' && this.activeRepteId && !this.isRepteUnlocked(this.activeRepteId);
+            const isTeacherAdminPoll = this.isTeacherMode && !this.previewStudent && this.currentView === 'admin' && source === 'poll';
+            const isBusy = this._isUserBusyForUiRefresh() || (this.currentView === 'repte' && !isInsideClosedRepte) || isTeacherAdminPoll;
+
+            if (isBusy) {
+                this._pendingUiRefresh = true;
+                if (typeof window !== 'undefined' && typeof window.__renderNavbarOnly === 'function') {
+                    window.__renderNavbarOnly();
+                }
+                if (isMecaUnlockedMore && this.currentView === 'mecanografia') {
+                    this._showLiveToast(`🔓 Noves lliçons de mecanografia obertes (fins a la ${newMecaLevel})!`, 'emerald');
+                }
+            } else {
+                this._pendingUiRefresh = false;
+                this.notify();
+                if (isMecaUnlockedMore && this.currentView === 'mecanografia') {
+                    this._showLiveToast(`🔓 S'ha obert fins a la lliçó ${newMecaLevel} de mecanografia!`, 'emerald');
+                }
+                // Si el professor ha atorgat una nova insígnia o CiberCoin a l'alumne en directe, mostrar notificació
+                if (this.currentStudent && !this.isTeacherMode && !this.previewStudent) {
+                    const newBadgesCount = Array.isArray(this.currentStudent.insignies) ? this.currentStudent.insignies.length : 0;
+                    const newCoins = this.currentStudent.monedes || 0;
+                    if (newBadgesCount > prevStudentBadgesCount && ['dashboard', 'vitrina', 'tenda', 'ranquing'].includes(this.currentView)) {
+                        setTimeout(() => {
+                            window.dispatchEvent(new CustomEvent('check-student-news', { detail: { student: this.currentStudent } }));
+                        }, 250);
+                    } else if (newCoins > prevStudentCoins) {
+                        this._showLiveToast(`🪙 Has rebut +${newCoins - prevStudentCoins} CiberCoin!`, 'emerald');
+                    }
+                }
+            }
+            return true;
+        } catch(e) {
+            console.warn('Error en sincronització en viu:', e);
+            return false;
+        } finally {
+            this._isLiveSyncing = false;
+        }
+    }
+
+    startLiveAutoSync() {
+        if (typeof window === 'undefined' || window._rdrLiveAutoSyncStarted) return;
+        window._rdrLiveAutoSyncStarted = true;
+
+        // 1. Sondeig periòdic intel·ligent cada 15 segons mentre la pestanya estiga visible
+        window._rdrLivePollTimer = setInterval(() => {
+            if (typeof document !== 'undefined' && document.visibilityState !== 'visible') return;
+            if (!this.isAuthenticated() || this.isPreviewSimulation()) return;
+            this.refreshLiveStateFromCloud({ source: 'poll' });
+            // Comprovar cada ~2 minuts si s'ha publicat una nova versió de la web
+            this._versionPollCounter = (this._versionPollCounter || 0) + 1;
+            if (this._versionPollCounter % 8 === 0) {
+                this.checkForAppUpdate(false);
+            }
+        }, 15000);
+
+        // 2. Refresc immediat en tornar a la pestanya (p. ex. despertar ordinador o canviar de pestanya)
+        if (typeof document !== 'undefined') {
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'hidden') {
+                    this._lastHiddenAt = Date.now();
+                } else if (document.visibilityState === 'visible') {
+                    if (this.isAuthenticated() && !this.isPreviewSimulation()) {
+                        this.refreshLiveStateFromCloud({ force: true, source: 'visibility' });
+                    }
+                    this.checkForAppUpdate(false);
+                }
+            });
+        }
+
+        // 3. Refresc en recuperar el focus de la finestra o la connexió a Internet
+        window.addEventListener('focus', () => {
+            if (this.isAuthenticated() && !this.isPreviewSimulation()) {
+                this.refreshLiveStateFromCloud({ source: 'focus' });
+            }
+        });
+
+        window.addEventListener('online', () => {
+            if (this.isAuthenticated() && !this.isPreviewSimulation()) {
+                this.refreshLiveStateFromCloud({ force: true, source: 'online' });
+            }
+            this.checkForAppUpdate(true);
+        });
+    }
+
     subscribe(fn) {
         this.listeners.push(fn);
         return () => {
@@ -5510,10 +5889,19 @@ class AppState {
 
     // Navegació amb suport per a historial del navegador i botó arrere
     setView(view, repteId = null, pushHistory = true) {
-        if (this.currentView === view && this.activeRepteId === repteId && !pushHistory) return;
+        // Si hi havia una nova versió pendent de recarregar en eixir d'un repte/meca, recarregar ara de forma neta
+        if (this._reloadOnNextSafeNavigation && view === 'dashboard' && typeof window !== 'undefined' && window.location && window.location.protocol !== 'file:') {
+            this._reloadOnNextSafeNavigation = false;
+            window.location.reload();
+            return;
+        }
+
+        const isSameView = (this.currentView === view && this.activeRepteId === repteId);
+        if (isSameView && !pushHistory) return;
 
         this.currentView = view;
         this.activeRepteId = repteId;
+        this._pendingUiRefresh = false;
         window.scrollTo({ top: 0, behavior: 'smooth' });
 
         if (pushHistory) {
@@ -5533,6 +5921,11 @@ class AppState {
         }
 
         this.notify();
+
+        // Sincronització ràpida en segon pla en canviar de pantalla (o en re-clicar la pestanya actual)
+        if (this.isAuthenticated() && !this.isPreviewSimulation()) {
+            this.refreshLiveStateFromCloud({ force: isSameView, source: 'nav' });
+        }
     }
 
     goBack() {
@@ -6720,6 +7113,50 @@ class AppState {
         return { ok: true, student, badge, avisos: nextA, completedNow, changed: true };
     }
 
+    // Quotes de CiberCoin per classe en insígnies especials manuals (1 🪙 per als N primers de cada classe)
+    getClassQuotaCoinLimit(badgeId) {
+        if (badgeId === 'ESP_04') return 1; // 1r de cada classe (+1 🪙)
+        if (badgeId === 'ESP_05') return 5; // 5 primers de cada classe (+1 🪙 cadascun)
+        return 0;
+    }
+
+    getClassQuotaCoinStatus(badgeId, classeId) {
+        const limit = this.getClassQuotaCoinLimit(badgeId);
+        if (!limit || !classeId) return { limit: 0, used: 0, remaining: 0 };
+        const used = (this.students || []).filter(s =>
+            !s.isVirtualDemo &&
+            s.classeId === classeId &&
+            Array.isArray(s.insignies) &&
+            s.insignies.includes(badgeId)
+        ).length;
+        return { limit, used, remaining: Math.max(0, limit - used) };
+    }
+
+    _recordQuotaCoinAward(student, badgeId) {
+        if (!student || !badgeId) return;
+        if (!student.escapeEstat || typeof student.escapeEstat !== 'object') {
+            student.escapeEstat = {};
+        }
+        if (!Array.isArray(student.escapeEstat._quotaCoins)) {
+            student.escapeEstat._quotaCoins = [];
+        }
+        if (!student.escapeEstat._quotaCoins.includes(badgeId)) {
+            student.escapeEstat._quotaCoins.push(badgeId);
+        }
+    }
+
+    _consumeQuotaCoinAward(student, badgeId) {
+        if (!student || !badgeId || !student.escapeEstat || !Array.isArray(student.escapeEstat._quotaCoins)) {
+            return false;
+        }
+        const idx = student.escapeEstat._quotaCoins.indexOf(badgeId);
+        if (idx >= 0) {
+            student.escapeEstat._quotaCoins.splice(idx, 1);
+            return true;
+        }
+        return false;
+    }
+
     // Assignació d'insígnia manual (Especials, Kahoot, Aules o Convivència)
     assignManualBadge(studentId, badgeId) {
         const student = this.students.find(s => s.id === studentId);
@@ -6740,6 +7177,24 @@ class AppState {
             return { ok: false, error: 'L\'alumne ja té esta insígnia assignada' };
         }
 
+        // Comprovar quota de CiberCoins per classe abans d'afegir la insígnia (ESP_04: 1r, ESP_05: 5 primers)
+        const quotaLimit = this.getClassQuotaCoinLimit(badgeId);
+        let quotaCoinBonus = 0;
+        let quotaRank = null;
+        if (quotaLimit > 0 && student.classeId) {
+            const holdersInClassBefore = (this.students || []).filter(s =>
+                !s.isVirtualDemo &&
+                s.classeId === student.classeId &&
+                s.id !== student.id &&
+                Array.isArray(s.insignies) &&
+                s.insignies.includes(badgeId)
+            ).length;
+            if (holdersInClassBefore < quotaLimit) {
+                quotaCoinBonus = 1;
+                quotaRank = holdersInClassBefore + 1;
+            }
+        }
+
         student.insignies.push(badgeId);
         const alreadyCompletedOnWeb = (badgeId === 'B1_R0' || badgeId === 'B1_FINAL') &&
             !!(this.progress && this.progress[student.id] && this.progress[student.id][badgeId] && this.progress[student.id][badgeId].completat);
@@ -6751,11 +7206,15 @@ class AppState {
             this.applyForcedPenaltyLock(student, badge);
         }
 
-        // Recompensa automàtica de Monedes Digitals (CiberCoins)
-        const monedesChange = badge.monedes || 0;
+        // Recompensa automàtica de Monedes Digitals (CiberCoins): base + quota per classe
+        const baseMonedes = badge.monedes || 0;
+        const monedesChange = baseMonedes + quotaCoinBonus;
         if (monedesChange > 0) {
             student.monedes = (student.monedes || 0) + monedesChange;
             student.monedesAcumulades = (student.monedesAcumulades || 0) + monedesChange;
+        }
+        if (quotaCoinBonus > 0) {
+            this._recordQuotaCoinAward(student, badgeId);
         }
 
         // Sincronitzar punts_aules com a Punts Insígnies per compatibilitat amb Supabase
@@ -6774,6 +7233,7 @@ class AppState {
             this.currentStudent.monedesAcumulades = student.monedesAcumulades;
             this.currentStudent.punts_aules = student.punts_aules;
             this.currentStudent.puntsAules = student.puntsAules;
+            this.currentStudent.escapeEstat = student.escapeEstat ? { ...student.escapeEstat } : {};
             localStorage.setItem('rdr_session_student', JSON.stringify(this.currentStudent));
         }
         const teacherId = this.currentTeacher ? this.currentTeacher.id : null;
@@ -6782,7 +7242,9 @@ class AppState {
             origen: badge.categoria === 'PENALITZACIO' ? 'convivencia' : (badge.categoria.startsWith('KAHOOT') ? 'kahoot' : 'manual'),
             puntsXp: puntsChange,
             atorgadaPer: teacherId,
-            motiu: badge.nom
+            motiu: quotaCoinBonus > 0
+                ? `${badge.nom} (${quotaLimit === 1 ? '1r' : `Top ${quotaRank}/${quotaLimit}`} classe ${student.classeId} · +1 🪙)`
+                : badge.nom
         });
         if (puntsChange !== 0) {
             supabaseManager.registrarMovimentPunts(
@@ -6794,12 +7256,24 @@ class AppState {
                 teacherId
             );
         }
-        if (monedesChange > 0) {
+        if (baseMonedes > 0) {
             supabaseManager.registrarMovimentMonedes(
                 student.id,
-                monedesChange,
+                baseMonedes,
                 'insignia',
                 `Recompensa insígnia: ${badge.nom}`,
+                badgeId,
+                teacherId
+            );
+        }
+        if (quotaCoinBonus > 0) {
+            supabaseManager.registrarMovimentMonedes(
+                student.id,
+                quotaCoinBonus,
+                'insignia',
+                quotaLimit === 1
+                    ? `1r de la classe ${student.classeId} en aconseguir ${badge.nom}`
+                    : `Top ${quotaRank}/${quotaLimit} de la classe ${student.classeId} en aconseguir ${badge.nom}`,
                 badgeId,
                 teacherId
             );
@@ -6809,7 +7283,7 @@ class AppState {
             this.checkAndAwardPlatinumBadge(student);
         }
         this.notify();
-        return { ok: true, student, badge };
+        return { ok: true, student, badge, monedesAtorgades: monedesChange, quotaRank, quotaLimit };
     }
 
     // Retirar insígnia manual
@@ -6840,8 +7314,9 @@ class AppState {
         const puntsChange = badge.punts || 0;
         student.punts = Math.max(0, (student.punts || 0) - puntsChange);
 
-        // Descomptar monedes atorgades si la insígnia en donava
-        const monedesChange = badge.monedes || 0;
+        // Descomptar monedes atorgades si la insígnia en donava (base + moneda de quota si la va rebre)
+        const revokedQuotaCoin = this._consumeQuotaCoinAward(student, badgeId) ? 1 : 0;
+        const monedesChange = (badge.monedes || 0) + revokedQuotaCoin;
         if (monedesChange > 0) {
             student.monedes = Math.max(0, (student.monedes || 0) - monedesChange);
             student.monedesAcumulades = Math.max(0, (student.monedesAcumulades || 0) - monedesChange);
@@ -6864,6 +7339,7 @@ class AppState {
             this.currentStudent.monedesAcumulades = student.monedesAcumulades;
             this.currentStudent.punts_aules = student.punts_aules;
             this.currentStudent.puntsAules = student.puntsAules;
+            this.currentStudent.escapeEstat = student.escapeEstat ? { ...student.escapeEstat } : {};
             localStorage.setItem('rdr_session_student', JSON.stringify(this.currentStudent));
         }
         const teacherId = this.currentTeacher ? this.currentTeacher.id : null;
@@ -6890,7 +7366,7 @@ class AppState {
             );
         }
         this.notify();
-        return { ok: true, student, badge };
+        return { ok: true, student, badge, monedesRetirades: monedesChange };
     }
 
     // Assignació d'insígnia a una llista concreta d'alumnes seleccionats
@@ -6902,8 +7378,10 @@ class AppState {
         }
 
         let count = 0;
+        let coinsAwardedCount = 0;
         const puntsChange = badge.punts || 0;
-        const monedesChange = badge.monedes || 0;
+        const baseMonedes = badge.monedes || 0;
+        const quotaLimit = this.getClassQuotaCoinLimit(badgeId);
         const teacherId = this.currentTeacher ? this.currentTeacher.id : null;
 
         studentIds.forEach(sId => {
@@ -6914,15 +7392,38 @@ class AppState {
             const hasBadge = student.insignies.includes(badgeId);
 
             if (!isRevoke && !hasBadge) {
+                let quotaCoinBonus = 0;
+                let quotaRank = null;
+                if (quotaLimit > 0 && student.classeId) {
+                    const holdersInClassBefore = (this.students || []).filter(s =>
+                        !s.isVirtualDemo &&
+                        s.classeId === student.classeId &&
+                        s.id !== student.id &&
+                        Array.isArray(s.insignies) &&
+                        s.insignies.includes(badgeId)
+                    ).length;
+                    if (holdersInClassBefore < quotaLimit) {
+                        quotaCoinBonus = 1;
+                        quotaRank = holdersInClassBefore + 1;
+                    }
+                }
+
                 student.insignies.push(badgeId);
                 const alreadyCompletedOnWeb = (badgeId === 'B1_R0' || badgeId === 'B1_FINAL') &&
                     !!(this.progress && this.progress[student.id] && this.progress[student.id][badgeId] && this.progress[student.id][badgeId].completat);
                 const effectivePunts = alreadyCompletedOnWeb ? 0 : puntsChange;
                 student.punts = Math.max(0, (student.punts || 0) + effectivePunts);
-                if (monedesChange > 0) {
-                    student.monedes = (student.monedes || 0) + monedesChange;
-                    student.monedesAcumulades = (student.monedesAcumulades || 0) + monedesChange;
+
+                const effectiveMonedes = baseMonedes + quotaCoinBonus;
+                if (effectiveMonedes > 0) {
+                    student.monedes = (student.monedes || 0) + effectiveMonedes;
+                    student.monedesAcumulades = (student.monedesAcumulades || 0) + effectiveMonedes;
+                    coinsAwardedCount += effectiveMonedes;
                 }
+                if (quotaCoinBonus > 0) {
+                    this._recordQuotaCoinAward(student, badgeId);
+                }
+
                 student.punts_aules = this.getStudentBadgePoints(student);
                 student.puntsAules = student.punts_aules;
 
@@ -6931,13 +7432,27 @@ class AppState {
                     origen: badge.categoria === 'PENALITZACIO' ? 'convivencia' : (badge.categoria.startsWith('KAHOOT') ? 'kahoot' : 'manual'),
                     puntsXp: effectivePunts,
                     atorgadaPer: teacherId,
-                    motiu: badge.nom
+                    motiu: quotaCoinBonus > 0
+                        ? `${badge.nom} (${quotaLimit === 1 ? '1r' : `Top ${quotaRank}/${quotaLimit}`} classe ${student.classeId} · +1 🪙)`
+                        : badge.nom
                 });
                 if (effectivePunts !== 0) {
                     supabaseManager.registrarMovimentPunts(student.id, badge.categoria === 'PENALITZACIO' ? 'convivencia' : 'insignia', effectivePunts, `Insígnia en bloc: ${badge.nom}`, badgeId, teacherId);
                 }
-                if (monedesChange > 0) {
-                    supabaseManager.registrarMovimentMonedes(student.id, monedesChange, 'insignia', `Recompensa insígnia en bloc: ${badge.nom}`, badgeId, teacherId);
+                if (baseMonedes > 0) {
+                    supabaseManager.registrarMovimentMonedes(student.id, baseMonedes, 'insignia', `Recompensa insígnia en bloc: ${badge.nom}`, badgeId, teacherId);
+                }
+                if (quotaCoinBonus > 0) {
+                    supabaseManager.registrarMovimentMonedes(
+                        student.id,
+                        quotaCoinBonus,
+                        'insignia',
+                        quotaLimit === 1
+                            ? `1r de la classe ${student.classeId} en aconseguir ${badge.nom}`
+                            : `Top ${quotaRank}/${quotaLimit} de la classe ${student.classeId} en aconseguir ${badge.nom}`,
+                        badgeId,
+                        teacherId
+                    );
                 }
                 count++;
                 this.ensureLevelBadges(student);
@@ -6948,9 +7463,11 @@ class AppState {
                     student.insigniaDestacada = null;
                 }
                 student.punts = Math.max(0, (student.punts || 0) - puntsChange);
-                if (monedesChange > 0) {
-                    student.monedes = Math.max(0, (student.monedes || 0) - monedesChange);
-                    student.monedesAcumulades = Math.max(0, (student.monedesAcumulades || 0) - monedesChange);
+                const revokedQuotaCoin = this._consumeQuotaCoinAward(student, badgeId) ? 1 : 0;
+                const effectiveMonedes = baseMonedes + revokedQuotaCoin;
+                if (effectiveMonedes > 0) {
+                    student.monedes = Math.max(0, (student.monedes || 0) - effectiveMonedes);
+                    student.monedesAcumulades = Math.max(0, (student.monedesAcumulades || 0) - effectiveMonedes);
                 }
                 student.punts_aules = this.getStudentBadgePoints(student);
                 student.puntsAules = student.punts_aules;
@@ -6960,8 +7477,8 @@ class AppState {
                 if (puntsChange !== 0) {
                     supabaseManager.registrarMovimentPunts(student.id, 'ajust_docent', -puntsChange, `Retirada en bloc: ${badge.nom}`, badgeId, teacherId);
                 }
-                if (monedesChange > 0) {
-                    supabaseManager.registrarMovimentMonedes(student.id, -monedesChange, 'ajust_docent', `Retirada en bloc: ${badge.nom}`, badgeId, teacherId);
+                if (effectiveMonedes > 0) {
+                    supabaseManager.registrarMovimentMonedes(student.id, -effectiveMonedes, 'ajust_docent', `Retirada en bloc: ${badge.nom}`, badgeId, teacherId);
                 }
                 count++;
             }
@@ -6983,7 +7500,7 @@ class AppState {
             });
         }
         this.notify();
-        return { ok: true, updated: count, totalTargeted: studentIds.length, badge };
+        return { ok: true, updated: count, totalTargeted: studentIds.length, coinsAwarded: coinsAwardedCount, badge };
     }
 
     // Assignació d'insígnia en bloc (per exemple: a tots els alumnes, o per classe/grup)
@@ -8214,69 +8731,77 @@ function renderDashboard() {
         if (p.completat) totalReptesCompletats++;
     });
 
-    // Detectar el repte actiu de hui (estil PIAR / Gerard)
-    const bloc1 = BLOCS.find(b => b.id === 'B1');
-    const blocAct = BLOCS.find(b => b.id === activeBlocId) || bloc1;
-    
-    let activeRepteHui = null;
-    let heroBlocTitol = `${blocAct.titol}`;
-    let heroBadgeText = 'Repte Actiu a l\'Aula';
-    let heroButtonText = 'Començar el Repte de hui 🚀';
-    
-    const tourProg = progress['B1_R0'];
-    const escapeProg = progress['B1_FINAL'];
-
-    if ((!tourProg || !tourProg.completat) && state.isRepteUnlocked('B1_R0')) {
-        activeRepteHui = bloc1?.reptes.find(r => r.id === 'B1_R0');
-        heroBlocTitol = 'Bloc 1: Identitat Digital';
-        heroBadgeText = 'Pas 1: Benvinguda (+25 XP)';
-        heroButtonText = 'Començar el Tour Virtual 🚀';
-    } else if ((!escapeProg || !escapeProg.completat) && state.isRepteUnlocked('B1_FINAL')) {
-        activeRepteHui = bloc1?.reptes.find(r => r.id === 'B1_FINAL');
-        heroBlocTitol = 'Bloc 1: Missió Especial';
-        heroBadgeText = 'Pas 2: Escape Room (+50 XP)';
-        heroButtonText = 'Entrar a l\'Escape Room 🚀';
-    } else {
-        if (blocAct && blocAct.reptes) {
-            activeRepteHui = blocAct.reptes.find(r => state.isRepteUnlocked(r.id) && !(progress[r.id] && progress[r.id].completat));
-            if (!activeRepteHui) {
-                activeRepteHui = blocAct.reptes.find(r => state.isRepteUnlocked(r.id));
-            }
-        }
-        if (!activeRepteHui) {
-            for (const b of BLOCS) {
-                const candidate = b.reptes?.find(r => state.isRepteUnlocked(r.id) && !(progress[r.id] && progress[r.id].completat));
-                if (candidate) {
-                    activeRepteHui = candidate;
-                    heroBlocTitol = b.titol;
-                    break;
-                }
-            }
-        }
-        if (!activeRepteHui) {
-            for (const b of BLOCS) {
-                const candidate = b.reptes?.find(r => state.isRepteUnlocked(r.id));
-                if (candidate) {
-                    activeRepteHui = candidate;
-                    heroBlocTitol = b.titol;
-                    break;
-                }
-            }
-        }
-        if (activeRepteHui) {
-            const isCompleted = progress[activeRepteHui.id] && progress[activeRepteHui.id].completat;
-            heroBlocTitol = heroBlocTitol || blocAct.titol;
-            heroBadgeText = isCompleted ? 'Repte Superat (Revisió)' : 'Repte Actiu a l\'Aula';
-            heroButtonText = isCompleted ? 'Revisar Repte ➔' : `Començar ${activeRepteHui.titol} 🚀`;
-        }
-    }
-
-    const isRepteHuiCompleted = activeRepteHui && progress[activeRepteHui.id] && progress[activeRepteHui.id].completat;
-
-    // Dades d'insígnies i classe de l'alumne (per a targetes dels blocs i panell de seguiment)
+    // Dades d'insígnies i classe de l'alumne (per a Hero, targetes dels blocs i panell de seguiment)
     const unlockedBadges = student ? state.getStudentBadges(student.id) : [];
     const manualBadges = (student && Array.isArray(student.insignies)) ? student.insignies : [];
     const studentClasseId = student ? student.classeId : null;
+
+    // Una tasca es considera completada si consta al progrés web O ja té la insígnia oficial atorgada
+    const isRepteCompletedByStudent = (repteId) => {
+        if (!repteId) return false;
+        const p = progress[repteId];
+        return !!(p && p.completat) || unlockedBadges.includes(repteId);
+    };
+
+    // Detectar sempre la PRIMERA tasca pendent (no feta) que estiga OBERTA seguint l'ordre del temari (B1 -> B5)
+    const bloc1 = BLOCS.find(b => b.id === 'B1');
+    const blocAct = BLOCS.find(b => b.id === activeBlocId) || bloc1;
+
+    let activeRepteHui = null;
+    let activeRepteBloc = null;
+    let heroBlocTitol = `${blocAct.titol}`;
+    let heroBadgeText = 'Següent tasca pendent';
+    let heroButtonText = 'Començar el Repte de hui 🚀';
+
+    // 1. Primera tasca oberta i pendent en ordre curricular (B1 -> B5)
+    for (const b of BLOCS) {
+        const candidate = (b.reptes || []).find(r => state.isRepteUnlocked(r.id) && !isRepteCompletedByStudent(r.id));
+        if (candidate) {
+            activeRepteHui = candidate;
+            activeRepteBloc = b;
+            break;
+        }
+    }
+
+    // 2. Si totes les tasques obertes ja estan fetes, mostrar l'última oberta (la més recent) en mode revisió
+    if (!activeRepteHui) {
+        for (let i = BLOCS.length - 1; i >= 0; i--) {
+            const b = BLOCS[i];
+            const reptes = b.reptes || [];
+            for (let j = reptes.length - 1; j >= 0; j--) {
+                if (state.isRepteUnlocked(reptes[j].id)) {
+                    activeRepteHui = reptes[j];
+                    activeRepteBloc = b;
+                    break;
+                }
+            }
+            if (activeRepteHui) break;
+        }
+    }
+
+    const isRepteHuiCompleted = activeRepteHui ? isRepteCompletedByStudent(activeRepteHui.id) : false;
+
+    if (activeRepteHui) {
+        if (!isRepteHuiCompleted) {
+            if (activeRepteHui.id === 'B1_R0') {
+                heroBlocTitol = 'Bloc 1: Identitat Digital';
+                heroBadgeText = 'Següent tasca pendent (+25 XP)';
+                heroButtonText = 'Començar el Tour Virtual 🚀';
+            } else if (activeRepteHui.id === 'B1_FINAL') {
+                heroBlocTitol = 'Bloc 1: Missió Especial';
+                heroBadgeText = 'Següent tasca pendent (+50 XP)';
+                heroButtonText = 'Entrar a l\'Escape Room 🚀';
+            } else {
+                heroBlocTitol = activeRepteBloc ? `Bloc ${activeRepteBloc.numero}: ${activeRepteBloc.titol}` : blocAct.titol;
+                heroBadgeText = 'Següent tasca pendent';
+                heroButtonText = `Començar ${activeRepteHui.titol} 🚀`;
+            }
+        } else {
+            heroBlocTitol = activeRepteBloc ? `Bloc ${activeRepteBloc.numero}: ${activeRepteBloc.titol}` : blocAct.titol;
+            heroBadgeText = '✓ Al dia! (Revisió)';
+            heroButtonText = 'Revisar Repte ➔';
+        }
+    }
 
     // Icona SVG nítida del check verd al costat de la puntuació aconseguida
     const greenCheckSvg = `<svg class="w-4 h-4 text-emerald-400 shrink-0 drop-shadow-[0_0_6px_rgba(52,211,153,0.75)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-label="Puntuació aconseguida" title="Puntuació aconseguida"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
@@ -8806,10 +9331,10 @@ function renderDashboard() {
                                     <span class="text-xs text-slate-400 font-semibold">${heroBlocTitol}</span>
                                 </div>
                                 <h3 class="text-base sm:text-lg font-black text-white mt-0.5">
-                                    ${activeRepteHui.numero !== undefined ? `Repte ${activeRepteHui.numero}: ` : ''}${activeRepteHui.titol}
+                                    ${activeRepteHui.etiqueta ? `${activeRepteHui.etiqueta}: ` : (activeRepteHui.numero !== undefined ? `Repte ${activeRepteHui.numero}: ` : '')}${activeRepteHui.titol}
                                 </h3>
                                 <p class="text-xs text-slate-300 mt-0.5">
-                                    ${isRepteHuiCompleted ? '✓ Ja l\'has completat! Pots revisar les teues respostes o practicar mecanografia.' : activeRepteHui.descripcio}
+                                    ${isRepteHuiCompleted ? '✓ Ja has completat totes les tasques obertes! Pots revisar este repte o practicar mecanografia.' : activeRepteHui.descripcio}
                                 </p>
                             </div>
                         </div>
@@ -9150,16 +9675,17 @@ function renderVitrina() {
                 coinBountyPillHtml = `<span class="text-[9px] font-bold text-slate-500 flex items-center gap-0.5" title="La CiberCoin ja ha sigut guanyada pel primer alumne de la classe">🪙 Reclamada</span>`;
             }
         } else if (b.id === 'ESP_05') {
-            const hasWinner = relevantStudents.some(s => (s.insignies || []).includes('ESP_05'));
-            if (!hasWinner) {
-                coinBountyPillHtml = `<span class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-amber-500/20 text-yellow-300 border border-amber-500/50 flex items-center gap-0.5 animate-pulse" title="1 CiberCoin per al primer alumne de la classe que reporte una errada!">🪙 1 en joc!</span>`;
+            const winnersCount = relevantStudents.filter(s => (s.insignies || []).includes('ESP_05')).length;
+            const remaining = Math.max(0, 5 - winnersCount);
+            if (remaining > 0) {
+                coinBountyPillHtml = `<span class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-amber-500/20 text-yellow-300 border border-amber-500/50 flex items-center gap-0.5 animate-pulse" title="Queden ${remaining} de 5 CiberCoins en joc (1 per a cadascun dels 5 primers alumnes de la classe que reporten una errada)!">🪙 ${remaining}/5 en joc!</span>`;
                 coinBountyBadgeHtml = `
-                    <div class="absolute -top-2 -right-1 px-1.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-black text-[9px] shadow flex items-center gap-0.5 z-10 animate-bounce" title="Hi ha 1 CiberCoin en joc per a qui reporte una errada!">
-                        🪙 1 en joc
+                    <div class="absolute -top-2 -right-1 px-1.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-black text-[9px] shadow flex items-center gap-0.5 z-10 animate-bounce" title="Hi ha ${remaining} de 5 CiberCoins en joc per als 5 primers de la classe que reporten una errada!">
+                        🪙 ${remaining}/5 en joc
                     </div>
                 `;
             } else {
-                coinBountyPillHtml = `<span class="text-[9px] font-bold text-slate-500 flex items-center gap-0.5" title="La CiberCoin ja ha sigut guanyada a la teua classe">🪙 Reclamada</span>`;
+                coinBountyPillHtml = `<span class="text-[9px] font-bold text-slate-500 flex items-center gap-0.5" title="Les 5 CiberCoins ja han sigut guanyades a la teua classe">🪙 5/5 Reclamades</span>`;
             }
         } else if (b.id === 'ESP_10') {
             const winnersCount = relevantStudents.filter(s => (s.insignies || []).includes('ESP_10')).length;
@@ -9959,16 +10485,17 @@ function showBadgeDetailModal(badge, isUnlocked, isDestacada) {
             </div>
         `;
     } else if (badge.id === 'ESP_05') {
-        const hasWinner = relevantStudentsModal.some(s => (s.insignies || []).includes('ESP_05'));
+        const winnersCount = relevantStudentsModal.filter(s => (s.insignies || []).includes('ESP_05')).length;
+        const remaining = Math.max(0, 5 - winnersCount);
         specialBountyModalHtml = `
-            <div class="p-3 rounded-2xl ${hasWinner ? 'bg-slate-950/80 border-slate-800 text-slate-400' : 'bg-amber-950/50 border-amber-500/60 text-amber-300'} border text-xs mb-4 flex items-center gap-2.5 text-left">
+            <div class="p-3 rounded-2xl ${remaining === 0 ? 'bg-slate-950/80 border-slate-800 text-slate-400' : 'bg-amber-950/50 border-amber-500/60 text-amber-300'} border text-xs mb-4 flex items-center gap-2.5 text-left">
                 <span class="text-2xl shrink-0">🪙</span>
                 <div>
-                    <strong class="text-white block font-black mb-0.5">Premi Especial: 1 CiberCoin per al primer alumne</strong>
+                    <strong class="text-white block font-black mb-0.5">Premi Especial: 1 CiberCoin per als 5 primers de cada classe</strong>
                     <p class="text-[11px] leading-tight">
-                        ${hasWinner 
-                            ? '⚠️ La CiberCoin d\'este repte ja ha sigut atorgada al primer alumne de la teua classe que va detectar una errada. Rebràs els 50 XP en aconseguir la insígnia!' 
-                            : '✨ <strong>CiberCoin encara en joc!</strong> El primer alumne de la classe que detecte i reporte una errada als materials guanyarà 1 CiberCoin extra!'}
+                        ${remaining > 0 
+                            ? `✨ <strong>Queden ${remaining} de 5 CiberCoins en joc!</strong> Els 5 primers alumnes de la classe que detecten i reporten una errada als materials guanyaran 1 CiberCoin extra cadascun.` 
+                            : '⚠️ Les 5 CiberCoins d\'este repte ja han sigut atorgades a la teua classe. Igualment rebràs els 50 XP en aconseguir la insígnia!'}
                     </p>
                 </div>
             </div>
@@ -10446,7 +10973,7 @@ function renderTenda() {
                             <span class="text-lg mb-1 block">🔍</span>
                             <strong class="text-white block mb-1">Bounties i Reptes Secrets (+1 🪙)</strong>
                             <p class="text-slate-400 text-[11px] leading-snug">
-                                Ser el 1r a explorar la vitrina, avisar d'errades als materials (Debugger) o trobar respostes secretes a la xarxa atorga 1 CiberCoin extra.
+                                Ser el 1r a explorar la vitrina, estar entre els 5 primers de la classe a avisar d'errades (Debugger) o trobar respostes secretes a la xarxa atorga 1 CiberCoin extra.
                             </p>
                         </div>
                     </div>
@@ -13476,7 +14003,20 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                     }
 
                     const reversedLetters = letters.split('').reverse().join('');
-                    const validWord = Object.keys(WORD_COORDS).find(w => letters.includes(w) || reversedLetters.includes(w));
+                    const matchesExactWordCoords = (word) => {
+                        const coords = WORD_COORDS[word];
+                        if (!coords || coords.length !== matchedCoords.length) return false;
+                        const forwardMatch = coords.every(([cr, cc], idx) => matchedCoords[idx][0] === cr && matchedCoords[idx][1] === cc);
+                        if (forwardMatch) return true;
+                        const reverseMatch = coords.every(([cr, cc], idx) => {
+                            const rev = matchedCoords[matchedCoords.length - 1 - idx];
+                            return rev[0] === cr && rev[1] === cc;
+                        });
+                        return reverseMatch;
+                    };
+                    const validWord = Object.keys(WORD_COORDS).find(w =>
+                        (letters === w || reversedLetters === w) && matchesExactWordCoords(w)
+                    );
 
                     if (validWord && !foundWords.includes(validWord)) {
                         foundWords.push(validWord);
@@ -13491,8 +14031,10 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                         renderEscapeRoom(main, currentBloc, currentRepte);
                     } else if (validWord && foundWords.includes(validWord)) {
                         if (statusEl) statusEl.textContent = `ℹ️ La paraula ${validWord} ja l'havies trobada!`;
+                    } else if (!letters) {
+                        if (statusEl) statusEl.textContent = `❌ Has de clicar en línia recta (horitzontal o vertical), des de la primera fins a l'última lletra de la paraula.`;
                     } else {
-                        if (statusEl) statusEl.textContent = `❌ Cap paraula vàlida seleccionada («${letters}»). Torna-ho a provar!`;
+                        if (statusEl) statusEl.textContent = `❌ Cap paraula vàlida seleccionada («${letters}»). Marca exactament de la primera a l'última lletra!`;
                     }
                 }
             });
@@ -13814,6 +14356,16 @@ let mecaWrongKeyFlash = false;
 function hasOpenModalInApp() {
     const mc = document.getElementById('modal-container');
     return !!(mc && mc.children && mc.children.length > 0);
+}
+
+if (typeof window !== 'undefined') {
+    window.__isMecaTypingActive = () => (
+        state.currentView === 'mecanografia' &&
+        activeMecaTab === 'entrenament' &&
+        !isFinished &&
+        currentInput.length > 0 &&
+        startTime !== null
+    );
 }
 
 function updateCapsLockBanner(capsActive) {
@@ -15019,7 +15571,11 @@ function showMecanografiaCompletionModal(ppm, precisio, punts, alreadyCompleted 
         </div>
     `;
 
-    document.getElementById('modal-next-meca')?.addEventListener('click', () => {
+    document.getElementById('modal-next-meca')?.addEventListener('click', async () => {
+        // Si la següent lliçó encara figurava tancada en local, comprovar al núvol per si el professor acaba d'obrir-la
+        if (activeLessonIndex + 1 >= state.getMecaMaxUnlockedLevel()) {
+            await state.refreshLiveStateFromCloud({ force: true, source: 'meca_next' });
+        }
         container.innerHTML = '';
         advanceToNextLesson();
         renderMecanografia();
@@ -18545,17 +19101,24 @@ function showManageBadgesModal(studentId) {
     const renderBadgeItem = (b) => {
         const hasBadge = assignedBadges.includes(b.id);
         const isNegative = b.categoria === 'PENALITZACIO';
+        const quotaStatus = state.getClassQuotaCoinStatus(b.id, student.classeId);
+        const quotaPillHtml = quotaStatus.limit > 0
+            ? (quotaStatus.remaining > 0
+                ? `<span class="text-[10px] font-black px-1.5 py-0.2 rounded-full bg-yellow-950 text-yellow-300 border border-yellow-600 flex items-center gap-0.5" title="1 CiberCoin automàtica per als ${quotaStatus.limit === 1 ? '1r alumne' : `${quotaStatus.limit} primers alumnes`} de ${student.classeId} (${quotaStatus.used}/${quotaStatus.limit} atorgades)">🪙 +1 (${quotaStatus.remaining}/${quotaStatus.limit} en joc)</span>`
+                : `<span class="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-slate-900 text-slate-400 border border-slate-700" title="Les ${quotaStatus.limit} CiberCoins de la classe ${student.classeId} ja s'han atorgat">🪙 ${quotaStatus.limit}/${quotaStatus.limit} esgotades</span>`)
+            : '';
         return `
             <div class="flex items-center justify-between p-3 rounded-2xl ${hasBadge ? (isNegative ? 'bg-rose-950/40 border border-rose-700/60' : 'bg-purple-950/50 border border-purple-600/60 shadow-md') : 'bg-slate-800/60 border border-slate-700/60 opacity-80 hover:opacity-100'} transition-all">
                 <div class="flex items-center gap-3">
                     <img src="${b.imatge}" alt="${b.nom}" class="w-10 h-10 rounded-xl object-contain bg-slate-950 border ${hasBadge ? (isNegative ? 'border-rose-500' : 'border-amber-400') : 'border-slate-700'} shadow" />
                     <div>
-                        <div class="flex items-center gap-2">
+                        <div class="flex items-center gap-2 flex-wrap">
                             <span class="text-xs font-black text-white">${b.nom}</span>
                             <span class="text-[10px] font-black px-1.5 py-0.2 rounded-full ${b.punts > 0 ? 'bg-amber-950 text-amber-300 border border-amber-600' : (b.punts < 0 ? 'bg-rose-950 text-rose-300 border border-rose-600' : 'bg-slate-800 text-slate-300')}">
                                 ${b.punts > 0 ? `+${b.punts} XP` : (b.punts < 0 ? `${b.punts} XP` : '0 XP')}
                             </span>
                             ${b.monedes ? `<span class="text-[10px] font-black px-1.5 py-0.2 rounded-full bg-yellow-950 text-yellow-300 border border-yellow-600 flex items-center gap-0.5">🪙 +${b.monedes}</span>` : ''}
+                            ${quotaPillHtml}
                         </div>
                         <p class="text-[10px] text-slate-400 line-clamp-1 mt-0.5">${b.descripcio || b.criteri || ''}</p>
                     </div>
@@ -19022,7 +19585,8 @@ function showBulkBadgeModal() {
         if (res.ok) {
             sound.playSuccess();
             const actionText = isRevoke ? 'retirat' : 'assignat';
-            alert(`✅ S'ha ${actionText} la insígnia «${res.badge.nom}» a ${res.updated} alumnes dels ${res.totalTargeted} seleccionats!`);
+            const coinsInfo = (!isRevoke && res.coinsAwarded > 0) ? ` (+${res.coinsAwarded} 🪙 CiberCoin${res.coinsAwarded > 1 ? 's' : ''} atorgades!)` : '';
+            alert(`✅ S'ha ${actionText} la insígnia «${res.badge.nom}» a ${res.updated} alumnes dels ${res.totalTargeted} seleccionats!${coinsInfo}`);
             renderAdmin();
         } else {
             alert(res.error);
@@ -19116,6 +19680,15 @@ function openBadgeHoldersModal(badgeId, filterClasse = 'TOTES_MEUES', activeSubT
                                 <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${catStyle.badgePill}">${catStyle.icon || '🎖️'} ${catStyle.nom}</span>
                                 <span class="text-[10px] font-black text-amber-300">${badge.punts > 0 ? `+${badge.punts} XP` : `${badge.punts} XP`}</span>
                                 ${badge.monedes > 0 ? `<span class="text-[10px] font-black text-yellow-300">🪙 +${badge.monedes}</span>` : ''}
+                                ${(() => {
+                                    const qLimit = state.getClassQuotaCoinLimit(badge.id);
+                                    if (!qLimit) return '';
+                                    if (filterClasse !== 'TOTES_MEUES') {
+                                        const qs = state.getClassQuotaCoinStatus(badge.id, filterClasse);
+                                        return `<span class="text-[10px] font-black px-2 py-0.5 rounded-full ${qs.remaining > 0 ? 'bg-yellow-950/90 text-yellow-300 border border-yellow-500/60' : 'bg-slate-800 text-slate-400 border border-slate-700'}">🪙 ${qs.remaining}/${qs.limit} en joc (${filterClasse})</span>`;
+                                    }
+                                    return `<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-yellow-950/90 text-yellow-300 border border-yellow-500/60">🪙 +1 (${qLimit === 1 ? '1r' : `${qLimit} primers`}/classe)</span>`;
+                                })()}
                             </div>
                             <h3 class="text-lg font-black text-white mt-0.5">${badge.nom}</h3>
                             <p class="text-[11px] text-slate-400 mt-0.5">${badge.descripcio || ''}</p>
@@ -20825,9 +21398,10 @@ function checkAndShowTeacherPurchaseModal() {
     // -------------------------------------------------------------
     // 8. RENDERITZACIÓ PRINCIPAL I INICIALITZACIÓ
     // -------------------------------------------------------------
-    // Exposem per a ús en consola / debug si cal
+    // Exposem per a ús en consola / debug i refresc lleuger de barra superior
     window.state = state;
     window.sound = sound;
+    window.__renderNavbarOnly = () => renderNavbar();
 
     function renderApp() {
         renderNavbar();

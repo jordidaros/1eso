@@ -3193,17 +3193,24 @@ export function showManageBadgesModal(studentId) {
     const renderBadgeItem = (b) => {
         const hasBadge = assignedBadges.includes(b.id);
         const isNegative = b.categoria === 'PENALITZACIO';
+        const quotaStatus = state.getClassQuotaCoinStatus(b.id, student.classeId);
+        const quotaPillHtml = quotaStatus.limit > 0
+            ? (quotaStatus.remaining > 0
+                ? `<span class="text-[10px] font-black px-1.5 py-0.2 rounded-full bg-yellow-950 text-yellow-300 border border-yellow-600 flex items-center gap-0.5" title="1 CiberCoin automàtica per als ${quotaStatus.limit === 1 ? '1r alumne' : `${quotaStatus.limit} primers alumnes`} de ${student.classeId} (${quotaStatus.used}/${quotaStatus.limit} atorgades)">🪙 +1 (${quotaStatus.remaining}/${quotaStatus.limit} en joc)</span>`
+                : `<span class="text-[10px] font-bold px-1.5 py-0.2 rounded-full bg-slate-900 text-slate-400 border border-slate-700" title="Les ${quotaStatus.limit} CiberCoins de la classe ${student.classeId} ja s'han atorgat">🪙 ${quotaStatus.limit}/${quotaStatus.limit} esgotades</span>`)
+            : '';
         return `
             <div class="flex items-center justify-between p-3 rounded-2xl ${hasBadge ? (isNegative ? 'bg-rose-950/40 border border-rose-700/60' : 'bg-purple-950/50 border border-purple-600/60 shadow-md') : 'bg-slate-800/60 border border-slate-700/60 opacity-80 hover:opacity-100'} transition-all">
                 <div class="flex items-center gap-3">
                     <img src="${b.imatge}" alt="${b.nom}" class="w-10 h-10 rounded-xl object-contain bg-slate-950 border ${hasBadge ? (isNegative ? 'border-rose-500' : 'border-amber-400') : 'border-slate-700'} shadow" />
                     <div>
-                        <div class="flex items-center gap-2">
+                        <div class="flex items-center gap-2 flex-wrap">
                             <span class="text-xs font-black text-white">${b.nom}</span>
                             <span class="text-[10px] font-black px-1.5 py-0.2 rounded-full ${b.punts > 0 ? 'bg-amber-950 text-amber-300 border border-amber-600' : (b.punts < 0 ? 'bg-rose-950 text-rose-300 border border-rose-600' : 'bg-slate-800 text-slate-300')}">
                                 ${b.punts > 0 ? `+${b.punts} XP` : (b.punts < 0 ? `${b.punts} XP` : '0 XP')}
                             </span>
                             ${b.monedes ? `<span class="text-[10px] font-black px-1.5 py-0.2 rounded-full bg-yellow-950 text-yellow-300 border border-yellow-600 flex items-center gap-0.5">🪙 +${b.monedes}</span>` : ''}
+                            ${quotaPillHtml}
                         </div>
                         <p class="text-[10px] text-slate-400 line-clamp-1 mt-0.5">${b.descripcio || b.criteri || ''}</p>
                     </div>
@@ -3670,7 +3677,8 @@ export function showBulkBadgeModal() {
         if (res.ok) {
             sound.playSuccess();
             const actionText = isRevoke ? 'retirat' : 'assignat';
-            alert(`✅ S'ha ${actionText} la insígnia «${res.badge.nom}» a ${res.updated} alumnes dels ${res.totalTargeted} seleccionats!`);
+            const coinsInfo = (!isRevoke && res.coinsAwarded > 0) ? ` (+${res.coinsAwarded} 🪙 CiberCoin${res.coinsAwarded > 1 ? 's' : ''} atorgades!)` : '';
+            alert(`✅ S'ha ${actionText} la insígnia «${res.badge.nom}» a ${res.updated} alumnes dels ${res.totalTargeted} seleccionats!${coinsInfo}`);
             renderAdmin();
         } else {
             alert(res.error);
@@ -3764,6 +3772,15 @@ function openBadgeHoldersModal(badgeId, filterClasse = 'TOTES_MEUES', activeSubT
                                 <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${catStyle.badgePill}">${catStyle.icon || '🎖️'} ${catStyle.nom}</span>
                                 <span class="text-[10px] font-black text-amber-300">${badge.punts > 0 ? `+${badge.punts} XP` : `${badge.punts} XP`}</span>
                                 ${badge.monedes > 0 ? `<span class="text-[10px] font-black text-yellow-300">🪙 +${badge.monedes}</span>` : ''}
+                                ${(() => {
+                                    const qLimit = state.getClassQuotaCoinLimit(badge.id);
+                                    if (!qLimit) return '';
+                                    if (filterClasse !== 'TOTES_MEUES') {
+                                        const qs = state.getClassQuotaCoinStatus(badge.id, filterClasse);
+                                        return `<span class="text-[10px] font-black px-2 py-0.5 rounded-full ${qs.remaining > 0 ? 'bg-yellow-950/90 text-yellow-300 border border-yellow-500/60' : 'bg-slate-800 text-slate-400 border border-slate-700'}">🪙 ${qs.remaining}/${qs.limit} en joc (${filterClasse})</span>`;
+                                    }
+                                    return `<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-yellow-950/90 text-yellow-300 border border-yellow-500/60">🪙 +1 (${qLimit === 1 ? '1r' : `${qLimit} primers`}/classe)</span>`;
+                                })()}
                             </div>
                             <h3 class="text-lg font-black text-white mt-0.5">${badge.nom}</h3>
                             <p class="text-[11px] text-slate-400 mt-0.5">${badge.descripcio || ''}</p>

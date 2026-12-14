@@ -117,6 +117,9 @@ class AppState {
 
         // Sincronitzar amb el núvol en segon pla si està actiu
         this.syncWithCloud();
+
+        // Activar sincronització automàtica en viu i detecció de noves versions de la web
+        this.startLiveAutoSync();
     }
 
     loadMecaMaxUnlockedLevel() {
@@ -1074,6 +1077,382 @@ class AppState {
         }
     }
 
+    // -------------------------------------------------------------------------
+    // SINCRONITZACIÓ AUTOMÀTICA EN VIU I DETECCIÓ DE NOVES VERSIONS DE LA WEB
+    // -------------------------------------------------------------------------
+    getLoadedAppVersion() {
+        if (typeof document === 'undefined') return null;
+        try {
+            const scripts = Array.from(document.querySelectorAll('script[src]'));
+            for (const s of scripts) {
+                const src = s.getAttribute('src') || '';
+                const m = src.match(/bundle\.js\?v=([^&"'\s]+)/i);
+                if (m && m[1]) return m[1];
+            }
+        } catch(e) {}
+        return null;
+    }
+
+    _isUserBusyForUiRefresh() {
+        if (typeof document === 'undefined') return false;
+        // 1. Escrivint activament dins del Gimnàs de Mecanografia
+        if (typeof window !== 'undefined' && typeof window.__isMecaTypingActive === 'function' && window.__isMecaTypingActive()) {
+            return true;
+        }
+        // 2. Modal obert (no interrompre formularis ni celebracions)
+        const mc = document.getElementById('modal-container');
+        if (mc && mc.children && mc.children.length > 0) {
+            return true;
+        }
+        // 3. Usuari enfocant un camp d'entrada o selector
+        const activeEl = document.activeElement;
+        if (activeEl && activeEl.id !== 'hidden-typing-input' && ['INPUT', 'TEXTAREA', 'SELECT'].includes(activeEl.tagName)) {
+            return true;
+        }
+        return false;
+    }
+
+    _computeLiveSnapshot() {
+        const stu = this.currentStudent;
+        const refClasse = (this.previewStudent && this.previewStudent.classeId) ||
+            (stu && stu.classeId) || 'BCE';
+        const cfg = (this.classConfig && this.classConfig[refClasse]) ? this.classConfig[refClasse] : null;
+        const selfProgress = (stu && this.progress && this.progress[stu.id]) ? this.progress[stu.id] : null;
+        const viewNeedsPeers = ['ranquing', 'mecanografia', 'vitrina', 'admin'].includes(this.currentView);
+
+        return JSON.stringify({
+            self: stu ? {
+                id: stu.id,
+                alies: stu.alies,
+                avatar: stu.avatar,
+                punts: stu.punts || 0,
+                monedes: stu.monedes || 0,
+                insignies: Array.isArray(stu.insignies) ? stu.insignies : [],
+                destacada: stu.insigniaDestacada || null,
+                vip: stu.titolVip || null,
+                conv: stu.convivencia || null,
+                meca: stu.mecaStats || null
+            } : null,
+            cfg: cfg ? {
+                r: cfg.reptesOberts || [],
+                m: cfg.mecaMaxLevel || 0,
+                b: !!cfg.botigaOberta,
+                tp: cfg.tasquesPassades || [],
+                op: cfg.optionalPassades || []
+            } : null,
+            prog: selfProgress,
+            inact: this.inactiveBadges || [],
+            adq: (this.beneficisAdquirits || []).map(x => `${x.id}:${x.estat}`),
+            peers: viewNeedsPeers
+                ? (this.students || []).map(s => `${s.id}:${s.punts || 0}:${s.monedes || 0}:${(s.insignies || []).length}:${s.mecaStats?.maxLevel || 0}`)
+                : null
+        });
+    }
+
+    _showLiveToast(message, tone = 'info') {
+        if (typeof document === 'undefined' || !document.body) return;
+        const existing = document.getElementById('rdr-live-toast');
+        if (existing) existing.remove();
+        const toast = document.createElement('div');
+        toast.id = 'rdr-live-toast';
+        const colors = tone === 'emerald'
+            ? 'bg-emerald-950/95 border-emerald-400/70 text-emerald-100'
+            : 'bg-blue-950/95 border-cyan-400/70 text-cyan-100';
+        toast.className = `fixed bottom-4 right-4 z-50 px-4 py-2.5 rounded-2xl border shadow-2xl text-xs font-extrabold flex items-center gap-2 backdrop-blur-md animate-fade-in ${colors}`;
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        setTimeout(() => {
+            if (toast.parentNode) toast.remove();
+        }, 4500);
+    }
+
+    _showUpdateAvailableBanner() {
+        if (typeof document === 'undefined' || !document.body) return;
+        if (document.getElementById('rdr-app-update-banner')) return;
+        const banner = document.createElement('div');
+        banner.id = 'rdr-app-update-banner';
+        banner.className = 'fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-3 rounded-2xl bg-gradient-to-r from-indigo-950 via-blue-950 to-slate-900 border-2 border-cyan-400/80 text-white shadow-2xl flex items-center gap-3 text-xs font-bold backdrop-blur-md max-w-[92vw]';
+        banner.innerHTML = `
+            <span class="text-base shrink-0">✨</span>
+            <span>Hi ha una nova versió de la plataforma amb noves tasques o millores!</span>
+            <button type="button" id="btn-rdr-reload-now" class="px-3 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black whitespace-nowrap cursor-pointer transition">
+                🔄 Actualitzar ara
+            </button>
+        `;
+        document.body.appendChild(banner);
+        document.getElementById('btn-rdr-reload-now')?.addEventListener('click', () => {
+            window.location.reload();
+        });
+    }
+
+    async checkForAppUpdate(force = false) {
+        if (typeof window === 'undefined' || typeof fetch !== 'function') return false;
+        if (!window.location || window.location.protocol === 'file:') return false;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) return false;
+
+        const loadedVersion = this.getLoadedAppVersion();
+        if (!loadedVersion) return false;
+
+        const now = Date.now();
+        if (!force && this._lastVersionCheckAt && (now - this._lastVersionCheckAt) < 60000) {
+            return false;
+        }
+        this._lastVersionCheckAt = now;
+
+        try {
+            const resp = await fetch(`index.html?_vchk=${now}`, { cache: 'no-store' });
+            if (!resp.ok) return false;
+            const html = await resp.text();
+            const match = html.match(/bundle\.js\?v=([^&"'\s]+)/i);
+            const remoteVersion = match && match[1] ? match[1] : null;
+            if (remoteVersion && remoteVersion !== loadedVersion) {
+                this._updateAvailableVersion = remoteVersion;
+                const isBusy = this._isUserBusyForUiRefresh() || this.currentView === 'repte';
+                if (!isBusy) {
+                    this._showLiveToast('🔄 Nova versió disponible! Actualitzant la plataforma...', 'info');
+                    setTimeout(() => {
+                        try { window.location.reload(); } catch(e) {}
+                    }, 900);
+                } else {
+                    this._reloadOnNextSafeNavigation = true;
+                    this._showUpdateAvailableBanner();
+                }
+                return true;
+            }
+        } catch(e) {
+            // Silenciós si no hi ha xarxa o servei temporalment inaccessible
+        }
+        return false;
+    }
+
+    async refreshLiveStateFromCloud({ force = false, source = 'poll' } = {}) {
+        if (!supabaseManager.isCloudActive) return false;
+        if (this.isPreviewSimulation()) return false;
+        if (!this.isAuthenticated()) return false;
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) return false;
+
+        const now = Date.now();
+        const minGap = force ? 1500 : 4000;
+        if (this._lastLiveSyncAt && (now - this._lastLiveSyncAt) < minGap) {
+            return false;
+        }
+        if (this._isLiveSyncing) return false;
+        this._isLiveSyncing = true;
+        this._lastLiveSyncAt = now;
+
+        try {
+            const wasHiddenLong = this._lastHiddenAt && (now - this._lastHiddenAt) > 300000; // > 5 min
+            if ((source === 'visibility' && wasHiddenLong) || source === 'session_check') {
+                this._lastHiddenAt = null;
+                if (supabaseManager.authToken) {
+                    const validation = await supabaseManager.validateSession();
+                    if (!validation.ok && !validation.networkError) {
+                        this.currentStudent = null;
+                        this.currentTeacher = null;
+                        this.isTeacherMode = false;
+                        this.previewStudent = null;
+                        this.students = [];
+                        localStorage.removeItem('rdr_session_student');
+                        localStorage.removeItem('rdr_session_teacher');
+                        localStorage.removeItem('rdr_students');
+                        localStorage.removeItem('rdr_teachers');
+                        this.notify();
+                        return true;
+                    }
+                }
+            }
+
+            const prevSnapshot = this._computeLiveSnapshot();
+            const prevMecaLevel = this.getMecaMaxUnlockedLevel();
+            const prevStudentBadgesCount = (this.currentStudent && Array.isArray(this.currentStudent.insignies))
+                ? this.currentStudent.insignies.length
+                : 0;
+            const prevStudentCoins = this.currentStudent ? (this.currentStudent.monedes || 0) : 0;
+
+            const shouldFetchCatalogs = force || source === 'visibility' || ((this._liveSyncTicks || 0) % 4 === 0);
+            this._liveSyncTicks = (this._liveSyncTicks || 0) + 1;
+
+            const [cloudStudents, cloudConfig, cloudProgress, cloudAdquirits, cloudInsignies, cloudBeneficis] = await Promise.all([
+                supabaseManager.getAlumnes(),
+                supabaseManager.getConfiguracioAula(),
+                supabaseManager.getProgresReptes(),
+                supabaseManager.getBeneficisAdquirits(),
+                shouldFetchCatalogs ? supabaseManager.getInsigniesCataleg() : Promise.resolve(null),
+                shouldFetchCatalogs ? supabaseManager.getBeneficisCataleg() : Promise.resolve(null)
+            ]);
+
+            // Si la sessió ha caducat al servidor (p. ex. pestanya oberta dies/setmanes), validar-la explícitament
+            if ((!Array.isArray(cloudStudents) || cloudStudents.length === 0) && supabaseManager.authToken) {
+                const validation = await supabaseManager.validateSession();
+                if (!validation.ok && !validation.networkError) {
+                    this.currentStudent = null;
+                    this.currentTeacher = null;
+                    this.isTeacherMode = false;
+                    this.previewStudent = null;
+                    this.students = [];
+                    localStorage.removeItem('rdr_session_student');
+                    localStorage.removeItem('rdr_session_teacher');
+                    localStorage.removeItem('rdr_students');
+                    localStorage.removeItem('rdr_teachers');
+                    this.notify();
+                    return true;
+                }
+            }
+
+            if (Array.isArray(cloudStudents) && cloudStudents.length > 0) {
+                const filtered = cloudStudents.filter(s => !s.isVirtualDemo && s.id !== VIRTUAL_DEMO_STUDENT.id);
+                this.students = filtered;
+                this.syncOfficialBadges();
+                this.saveStudents();
+                if (this.currentStudent && !this.currentStudent.isVirtualDemo) {
+                    const updatedIdx = this.students.findIndex(st =>
+                        st.id === this.currentStudent.id ||
+                        (st.nia && this.currentStudent.nia && st.nia === this.currentStudent.nia)
+                    );
+                    if (updatedIdx >= 0) {
+                        const cloudSelf = this.students[updatedIdx];
+                        const recentlySavedLocal = this._lastLocalStudentSaveAt && (Date.now() - this._lastLocalStudentSaveAt) < 5000;
+                        if (recentlySavedLocal && (this.currentStudent.punts || 0) >= (cloudSelf.punts || 0)) {
+                            this.students[updatedIdx] = { ...this.currentStudent };
+                        } else {
+                            this.currentStudent = cloudSelf;
+                            if (!this.previewStudent) {
+                                localStorage.setItem('rdr_session_student', JSON.stringify(cloudSelf));
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (cloudConfig) {
+                this.mergeCloudClassConfig(cloudConfig);
+                const refClasse = (this.previewStudent && this.previewStudent.classeId) ||
+                    (this.currentStudent && this.currentStudent.classeId) || 'BCE';
+                if (this.classConfig[refClasse] && typeof this.classConfig[refClasse].mecaMaxLevel === 'number') {
+                    this.mecaMaxUnlockedLevel = this.classConfig[refClasse].mecaMaxLevel;
+                    localStorage.setItem('rdr_meca_max_level', this.mecaMaxUnlockedLevel.toString());
+                }
+            }
+
+            if (cloudProgress) {
+                this.progress = { ...this.progress, ...cloudProgress };
+                this.saveProgress();
+            }
+
+            if (Array.isArray(cloudAdquirits)) {
+                const prevAdqJson = JSON.stringify((this.beneficisAdquirits || []).map(b => `${b.id}:${b.estat}`));
+                const nextAdqJson = JSON.stringify(cloudAdquirits.map(b => `${b.id}:${b.estat}`));
+                this.beneficisAdquirits = cloudAdquirits;
+                this.saveBeneficisAdquirits();
+                if (prevAdqJson !== nextAdqJson && this.isTeacherMode && !this.previewStudent) {
+                    window.dispatchEvent(new CustomEvent('check-teacher-purchases'));
+                }
+            }
+
+            if (Array.isArray(cloudInsignies) && cloudInsignies.length > 0) {
+                this.inactiveBadges = cloudInsignies
+                    .filter(b => b.activa === false)
+                    .map(b => b.id);
+                this.saveInactiveBadges();
+            }
+
+            if (Array.isArray(cloudBeneficis) && cloudBeneficis.length > 0) {
+                this.beneficisCataleg = cloudBeneficis;
+                localStorage.setItem('rdr_beneficis_cataleg', JSON.stringify(cloudBeneficis));
+            }
+
+            const afterSnapshot = this._computeLiveSnapshot();
+            if (afterSnapshot === prevSnapshot) {
+                return false;
+            }
+
+            const newMecaLevel = this.getMecaMaxUnlockedLevel();
+            const isMecaUnlockedMore = !this.isTeacherMode && newMecaLevel > prevMecaLevel;
+            const isInsideClosedRepte = this.currentView === 'repte' && this.activeRepteId && !this.isRepteUnlocked(this.activeRepteId);
+            const isTeacherAdminPoll = this.isTeacherMode && !this.previewStudent && this.currentView === 'admin' && source === 'poll';
+            const isBusy = this._isUserBusyForUiRefresh() || (this.currentView === 'repte' && !isInsideClosedRepte) || isTeacherAdminPoll;
+
+            if (isBusy) {
+                this._pendingUiRefresh = true;
+                if (typeof window !== 'undefined' && typeof window.__renderNavbarOnly === 'function') {
+                    window.__renderNavbarOnly();
+                }
+                if (isMecaUnlockedMore && this.currentView === 'mecanografia') {
+                    this._showLiveToast(`🔓 Noves lliçons de mecanografia obertes (fins a la ${newMecaLevel})!`, 'emerald');
+                }
+            } else {
+                this._pendingUiRefresh = false;
+                this.notify();
+                if (isMecaUnlockedMore && this.currentView === 'mecanografia') {
+                    this._showLiveToast(`🔓 S'ha obert fins a la lliçó ${newMecaLevel} de mecanografia!`, 'emerald');
+                }
+                // Si el professor ha atorgat una nova insígnia o CiberCoin a l'alumne en directe, mostrar notificació
+                if (this.currentStudent && !this.isTeacherMode && !this.previewStudent) {
+                    const newBadgesCount = Array.isArray(this.currentStudent.insignies) ? this.currentStudent.insignies.length : 0;
+                    const newCoins = this.currentStudent.monedes || 0;
+                    if (newBadgesCount > prevStudentBadgesCount && ['dashboard', 'vitrina', 'tenda', 'ranquing'].includes(this.currentView)) {
+                        setTimeout(() => {
+                            window.dispatchEvent(new CustomEvent('check-student-news', { detail: { student: this.currentStudent } }));
+                        }, 250);
+                    } else if (newCoins > prevStudentCoins) {
+                        this._showLiveToast(`🪙 Has rebut +${newCoins - prevStudentCoins} CiberCoin!`, 'emerald');
+                    }
+                }
+            }
+            return true;
+        } catch(e) {
+            console.warn('Error en sincronització en viu:', e);
+            return false;
+        } finally {
+            this._isLiveSyncing = false;
+        }
+    }
+
+    startLiveAutoSync() {
+        if (typeof window === 'undefined' || window._rdrLiveAutoSyncStarted) return;
+        window._rdrLiveAutoSyncStarted = true;
+
+        // 1. Sondeig periòdic intel·ligent cada 15 segons mentre la pestanya estiga visible
+        window._rdrLivePollTimer = setInterval(() => {
+            if (typeof document !== 'undefined' && document.visibilityState !== 'visible') return;
+            if (!this.isAuthenticated() || this.isPreviewSimulation()) return;
+            this.refreshLiveStateFromCloud({ source: 'poll' });
+            // Comprovar cada ~2 minuts si s'ha publicat una nova versió de la web
+            this._versionPollCounter = (this._versionPollCounter || 0) + 1;
+            if (this._versionPollCounter % 8 === 0) {
+                this.checkForAppUpdate(false);
+            }
+        }, 15000);
+
+        // 2. Refresc immediat en tornar a la pestanya (p. ex. despertar ordinador o canviar de pestanya)
+        if (typeof document !== 'undefined') {
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'hidden') {
+                    this._lastHiddenAt = Date.now();
+                } else if (document.visibilityState === 'visible') {
+                    if (this.isAuthenticated() && !this.isPreviewSimulation()) {
+                        this.refreshLiveStateFromCloud({ force: true, source: 'visibility' });
+                    }
+                    this.checkForAppUpdate(false);
+                }
+            });
+        }
+
+        // 3. Refresc en recuperar el focus de la finestra o la connexió a Internet
+        window.addEventListener('focus', () => {
+            if (this.isAuthenticated() && !this.isPreviewSimulation()) {
+                this.refreshLiveStateFromCloud({ source: 'focus' });
+            }
+        });
+
+        window.addEventListener('online', () => {
+            if (this.isAuthenticated() && !this.isPreviewSimulation()) {
+                this.refreshLiveStateFromCloud({ force: true, source: 'online' });
+            }
+            this.checkForAppUpdate(true);
+        });
+    }
+
     subscribe(fn) {
         this.listeners.push(fn);
         return () => {
@@ -1087,10 +1466,19 @@ class AppState {
 
     // Navegació amb suport per a historial del navegador i botó arrere
     setView(view, repteId = null, pushHistory = true) {
-        if (this.currentView === view && this.activeRepteId === repteId && !pushHistory) return;
+        // Si hi havia una nova versió pendent de recarregar en eixir d'un repte/meca, recarregar ara de forma neta
+        if (this._reloadOnNextSafeNavigation && view === 'dashboard' && typeof window !== 'undefined' && window.location && window.location.protocol !== 'file:') {
+            this._reloadOnNextSafeNavigation = false;
+            window.location.reload();
+            return;
+        }
+
+        const isSameView = (this.currentView === view && this.activeRepteId === repteId);
+        if (isSameView && !pushHistory) return;
 
         this.currentView = view;
         this.activeRepteId = repteId;
+        this._pendingUiRefresh = false;
         window.scrollTo({ top: 0, behavior: 'smooth' });
 
         if (pushHistory) {
@@ -1110,6 +1498,11 @@ class AppState {
         }
 
         this.notify();
+
+        // Sincronització ràpida en segon pla en canviar de pantalla (o en re-clicar la pestanya actual)
+        if (this.isAuthenticated() && !this.isPreviewSimulation()) {
+            this.refreshLiveStateFromCloud({ force: isSameView, source: 'nav' });
+        }
     }
 
     goBack() {
@@ -2297,6 +2690,50 @@ class AppState {
         return { ok: true, student, badge, avisos: nextA, completedNow, changed: true };
     }
 
+    // Quotes de CiberCoin per classe en insígnies especials manuals (1 🪙 per als N primers de cada classe)
+    getClassQuotaCoinLimit(badgeId) {
+        if (badgeId === 'ESP_04') return 1; // 1r de cada classe (+1 🪙)
+        if (badgeId === 'ESP_05') return 5; // 5 primers de cada classe (+1 🪙 cadascun)
+        return 0;
+    }
+
+    getClassQuotaCoinStatus(badgeId, classeId) {
+        const limit = this.getClassQuotaCoinLimit(badgeId);
+        if (!limit || !classeId) return { limit: 0, used: 0, remaining: 0 };
+        const used = (this.students || []).filter(s =>
+            !s.isVirtualDemo &&
+            s.classeId === classeId &&
+            Array.isArray(s.insignies) &&
+            s.insignies.includes(badgeId)
+        ).length;
+        return { limit, used, remaining: Math.max(0, limit - used) };
+    }
+
+    _recordQuotaCoinAward(student, badgeId) {
+        if (!student || !badgeId) return;
+        if (!student.escapeEstat || typeof student.escapeEstat !== 'object') {
+            student.escapeEstat = {};
+        }
+        if (!Array.isArray(student.escapeEstat._quotaCoins)) {
+            student.escapeEstat._quotaCoins = [];
+        }
+        if (!student.escapeEstat._quotaCoins.includes(badgeId)) {
+            student.escapeEstat._quotaCoins.push(badgeId);
+        }
+    }
+
+    _consumeQuotaCoinAward(student, badgeId) {
+        if (!student || !badgeId || !student.escapeEstat || !Array.isArray(student.escapeEstat._quotaCoins)) {
+            return false;
+        }
+        const idx = student.escapeEstat._quotaCoins.indexOf(badgeId);
+        if (idx >= 0) {
+            student.escapeEstat._quotaCoins.splice(idx, 1);
+            return true;
+        }
+        return false;
+    }
+
     // Assignació d'insígnia manual (Especials, Kahoot, Aules o Convivència)
     assignManualBadge(studentId, badgeId) {
         const student = this.students.find(s => s.id === studentId);
@@ -2317,6 +2754,24 @@ class AppState {
             return { ok: false, error: 'L\'alumne ja té esta insígnia assignada' };
         }
 
+        // Comprovar quota de CiberCoins per classe abans d'afegir la insígnia (ESP_04: 1r, ESP_05: 5 primers)
+        const quotaLimit = this.getClassQuotaCoinLimit(badgeId);
+        let quotaCoinBonus = 0;
+        let quotaRank = null;
+        if (quotaLimit > 0 && student.classeId) {
+            const holdersInClassBefore = (this.students || []).filter(s =>
+                !s.isVirtualDemo &&
+                s.classeId === student.classeId &&
+                s.id !== student.id &&
+                Array.isArray(s.insignies) &&
+                s.insignies.includes(badgeId)
+            ).length;
+            if (holdersInClassBefore < quotaLimit) {
+                quotaCoinBonus = 1;
+                quotaRank = holdersInClassBefore + 1;
+            }
+        }
+
         student.insignies.push(badgeId);
         const alreadyCompletedOnWeb = (badgeId === 'B1_R0' || badgeId === 'B1_FINAL') &&
             !!(this.progress && this.progress[student.id] && this.progress[student.id][badgeId] && this.progress[student.id][badgeId].completat);
@@ -2328,11 +2783,15 @@ class AppState {
             this.applyForcedPenaltyLock(student, badge);
         }
 
-        // Recompensa automàtica de Monedes Digitals (CiberCoins)
-        const monedesChange = badge.monedes || 0;
+        // Recompensa automàtica de Monedes Digitals (CiberCoins): base + quota per classe
+        const baseMonedes = badge.monedes || 0;
+        const monedesChange = baseMonedes + quotaCoinBonus;
         if (monedesChange > 0) {
             student.monedes = (student.monedes || 0) + monedesChange;
             student.monedesAcumulades = (student.monedesAcumulades || 0) + monedesChange;
+        }
+        if (quotaCoinBonus > 0) {
+            this._recordQuotaCoinAward(student, badgeId);
         }
 
         // Sincronitzar punts_aules com a Punts Insígnies per compatibilitat amb Supabase
@@ -2351,6 +2810,7 @@ class AppState {
             this.currentStudent.monedesAcumulades = student.monedesAcumulades;
             this.currentStudent.punts_aules = student.punts_aules;
             this.currentStudent.puntsAules = student.puntsAules;
+            this.currentStudent.escapeEstat = student.escapeEstat ? { ...student.escapeEstat } : {};
             localStorage.setItem('rdr_session_student', JSON.stringify(this.currentStudent));
         }
         const teacherId = this.currentTeacher ? this.currentTeacher.id : null;
@@ -2359,7 +2819,9 @@ class AppState {
             origen: badge.categoria === 'PENALITZACIO' ? 'convivencia' : (badge.categoria.startsWith('KAHOOT') ? 'kahoot' : 'manual'),
             puntsXp: puntsChange,
             atorgadaPer: teacherId,
-            motiu: badge.nom
+            motiu: quotaCoinBonus > 0
+                ? `${badge.nom} (${quotaLimit === 1 ? '1r' : `Top ${quotaRank}/${quotaLimit}`} classe ${student.classeId} · +1 🪙)`
+                : badge.nom
         });
         if (puntsChange !== 0) {
             supabaseManager.registrarMovimentPunts(
@@ -2371,12 +2833,24 @@ class AppState {
                 teacherId
             );
         }
-        if (monedesChange > 0) {
+        if (baseMonedes > 0) {
             supabaseManager.registrarMovimentMonedes(
                 student.id,
-                monedesChange,
+                baseMonedes,
                 'insignia',
                 `Recompensa insígnia: ${badge.nom}`,
+                badgeId,
+                teacherId
+            );
+        }
+        if (quotaCoinBonus > 0) {
+            supabaseManager.registrarMovimentMonedes(
+                student.id,
+                quotaCoinBonus,
+                'insignia',
+                quotaLimit === 1
+                    ? `1r de la classe ${student.classeId} en aconseguir ${badge.nom}`
+                    : `Top ${quotaRank}/${quotaLimit} de la classe ${student.classeId} en aconseguir ${badge.nom}`,
                 badgeId,
                 teacherId
             );
@@ -2386,7 +2860,7 @@ class AppState {
             this.checkAndAwardPlatinumBadge(student);
         }
         this.notify();
-        return { ok: true, student, badge };
+        return { ok: true, student, badge, monedesAtorgades: monedesChange, quotaRank, quotaLimit };
     }
 
     // Retirar insígnia manual
@@ -2417,8 +2891,9 @@ class AppState {
         const puntsChange = badge.punts || 0;
         student.punts = Math.max(0, (student.punts || 0) - puntsChange);
 
-        // Descomptar monedes atorgades si la insígnia en donava
-        const monedesChange = badge.monedes || 0;
+        // Descomptar monedes atorgades si la insígnia en donava (base + moneda de quota si la va rebre)
+        const revokedQuotaCoin = this._consumeQuotaCoinAward(student, badgeId) ? 1 : 0;
+        const monedesChange = (badge.monedes || 0) + revokedQuotaCoin;
         if (monedesChange > 0) {
             student.monedes = Math.max(0, (student.monedes || 0) - monedesChange);
             student.monedesAcumulades = Math.max(0, (student.monedesAcumulades || 0) - monedesChange);
@@ -2441,6 +2916,7 @@ class AppState {
             this.currentStudent.monedesAcumulades = student.monedesAcumulades;
             this.currentStudent.punts_aules = student.punts_aules;
             this.currentStudent.puntsAules = student.puntsAules;
+            this.currentStudent.escapeEstat = student.escapeEstat ? { ...student.escapeEstat } : {};
             localStorage.setItem('rdr_session_student', JSON.stringify(this.currentStudent));
         }
         const teacherId = this.currentTeacher ? this.currentTeacher.id : null;
@@ -2467,7 +2943,7 @@ class AppState {
             );
         }
         this.notify();
-        return { ok: true, student, badge };
+        return { ok: true, student, badge, monedesRetirades: monedesChange };
     }
 
     // Assignació d'insígnia a una llista concreta d'alumnes seleccionats
@@ -2479,8 +2955,10 @@ class AppState {
         }
 
         let count = 0;
+        let coinsAwardedCount = 0;
         const puntsChange = badge.punts || 0;
-        const monedesChange = badge.monedes || 0;
+        const baseMonedes = badge.monedes || 0;
+        const quotaLimit = this.getClassQuotaCoinLimit(badgeId);
         const teacherId = this.currentTeacher ? this.currentTeacher.id : null;
 
         studentIds.forEach(sId => {
@@ -2491,15 +2969,38 @@ class AppState {
             const hasBadge = student.insignies.includes(badgeId);
 
             if (!isRevoke && !hasBadge) {
+                let quotaCoinBonus = 0;
+                let quotaRank = null;
+                if (quotaLimit > 0 && student.classeId) {
+                    const holdersInClassBefore = (this.students || []).filter(s =>
+                        !s.isVirtualDemo &&
+                        s.classeId === student.classeId &&
+                        s.id !== student.id &&
+                        Array.isArray(s.insignies) &&
+                        s.insignies.includes(badgeId)
+                    ).length;
+                    if (holdersInClassBefore < quotaLimit) {
+                        quotaCoinBonus = 1;
+                        quotaRank = holdersInClassBefore + 1;
+                    }
+                }
+
                 student.insignies.push(badgeId);
                 const alreadyCompletedOnWeb = (badgeId === 'B1_R0' || badgeId === 'B1_FINAL') &&
                     !!(this.progress && this.progress[student.id] && this.progress[student.id][badgeId] && this.progress[student.id][badgeId].completat);
                 const effectivePunts = alreadyCompletedOnWeb ? 0 : puntsChange;
                 student.punts = Math.max(0, (student.punts || 0) + effectivePunts);
-                if (monedesChange > 0) {
-                    student.monedes = (student.monedes || 0) + monedesChange;
-                    student.monedesAcumulades = (student.monedesAcumulades || 0) + monedesChange;
+
+                const effectiveMonedes = baseMonedes + quotaCoinBonus;
+                if (effectiveMonedes > 0) {
+                    student.monedes = (student.monedes || 0) + effectiveMonedes;
+                    student.monedesAcumulades = (student.monedesAcumulades || 0) + effectiveMonedes;
+                    coinsAwardedCount += effectiveMonedes;
                 }
+                if (quotaCoinBonus > 0) {
+                    this._recordQuotaCoinAward(student, badgeId);
+                }
+
                 student.punts_aules = this.getStudentBadgePoints(student);
                 student.puntsAules = student.punts_aules;
 
@@ -2508,13 +3009,27 @@ class AppState {
                     origen: badge.categoria === 'PENALITZACIO' ? 'convivencia' : (badge.categoria.startsWith('KAHOOT') ? 'kahoot' : 'manual'),
                     puntsXp: effectivePunts,
                     atorgadaPer: teacherId,
-                    motiu: badge.nom
+                    motiu: quotaCoinBonus > 0
+                        ? `${badge.nom} (${quotaLimit === 1 ? '1r' : `Top ${quotaRank}/${quotaLimit}`} classe ${student.classeId} · +1 🪙)`
+                        : badge.nom
                 });
                 if (effectivePunts !== 0) {
                     supabaseManager.registrarMovimentPunts(student.id, badge.categoria === 'PENALITZACIO' ? 'convivencia' : 'insignia', effectivePunts, `Insígnia en bloc: ${badge.nom}`, badgeId, teacherId);
                 }
-                if (monedesChange > 0) {
-                    supabaseManager.registrarMovimentMonedes(student.id, monedesChange, 'insignia', `Recompensa insígnia en bloc: ${badge.nom}`, badgeId, teacherId);
+                if (baseMonedes > 0) {
+                    supabaseManager.registrarMovimentMonedes(student.id, baseMonedes, 'insignia', `Recompensa insígnia en bloc: ${badge.nom}`, badgeId, teacherId);
+                }
+                if (quotaCoinBonus > 0) {
+                    supabaseManager.registrarMovimentMonedes(
+                        student.id,
+                        quotaCoinBonus,
+                        'insignia',
+                        quotaLimit === 1
+                            ? `1r de la classe ${student.classeId} en aconseguir ${badge.nom}`
+                            : `Top ${quotaRank}/${quotaLimit} de la classe ${student.classeId} en aconseguir ${badge.nom}`,
+                        badgeId,
+                        teacherId
+                    );
                 }
                 count++;
                 this.ensureLevelBadges(student);
@@ -2525,9 +3040,11 @@ class AppState {
                     student.insigniaDestacada = null;
                 }
                 student.punts = Math.max(0, (student.punts || 0) - puntsChange);
-                if (monedesChange > 0) {
-                    student.monedes = Math.max(0, (student.monedes || 0) - monedesChange);
-                    student.monedesAcumulades = Math.max(0, (student.monedesAcumulades || 0) - monedesChange);
+                const revokedQuotaCoin = this._consumeQuotaCoinAward(student, badgeId) ? 1 : 0;
+                const effectiveMonedes = baseMonedes + revokedQuotaCoin;
+                if (effectiveMonedes > 0) {
+                    student.monedes = Math.max(0, (student.monedes || 0) - effectiveMonedes);
+                    student.monedesAcumulades = Math.max(0, (student.monedesAcumulades || 0) - effectiveMonedes);
                 }
                 student.punts_aules = this.getStudentBadgePoints(student);
                 student.puntsAules = student.punts_aules;
@@ -2537,8 +3054,8 @@ class AppState {
                 if (puntsChange !== 0) {
                     supabaseManager.registrarMovimentPunts(student.id, 'ajust_docent', -puntsChange, `Retirada en bloc: ${badge.nom}`, badgeId, teacherId);
                 }
-                if (monedesChange > 0) {
-                    supabaseManager.registrarMovimentMonedes(student.id, -monedesChange, 'ajust_docent', `Retirada en bloc: ${badge.nom}`, badgeId, teacherId);
+                if (effectiveMonedes > 0) {
+                    supabaseManager.registrarMovimentMonedes(student.id, -effectiveMonedes, 'ajust_docent', `Retirada en bloc: ${badge.nom}`, badgeId, teacherId);
                 }
                 count++;
             }
@@ -2560,7 +3077,7 @@ class AppState {
             });
         }
         this.notify();
-        return { ok: true, updated: count, totalTargeted: studentIds.length, badge };
+        return { ok: true, updated: count, totalTargeted: studentIds.length, coinsAwarded: coinsAwardedCount, badge };
     }
 
     // Assignació d'insígnia en bloc (per exemple: a tots els alumnes, o per classe/grup)

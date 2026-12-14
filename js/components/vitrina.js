@@ -144,16 +144,17 @@ export function renderVitrina() {
                 coinBountyPillHtml = `<span class="text-[9px] font-bold text-slate-500 flex items-center gap-0.5" title="La CiberCoin ja ha sigut guanyada pel primer alumne de la classe">🪙 Reclamada</span>`;
             }
         } else if (b.id === 'ESP_05') {
-            const hasWinner = relevantStudents.some(s => (s.insignies || []).includes('ESP_05'));
-            if (!hasWinner) {
-                coinBountyPillHtml = `<span class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-amber-500/20 text-yellow-300 border border-amber-500/50 flex items-center gap-0.5 animate-pulse" title="1 CiberCoin per al primer alumne de la classe que reporte una errada!">🪙 1 en joc!</span>`;
+            const winnersCount = relevantStudents.filter(s => (s.insignies || []).includes('ESP_05')).length;
+            const remaining = Math.max(0, 5 - winnersCount);
+            if (remaining > 0) {
+                coinBountyPillHtml = `<span class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-amber-500/20 text-yellow-300 border border-amber-500/50 flex items-center gap-0.5 animate-pulse" title="Queden ${remaining} de 5 CiberCoins en joc (1 per a cadascun dels 5 primers alumnes de la classe que reporten una errada)!">🪙 ${remaining}/5 en joc!</span>`;
                 coinBountyBadgeHtml = `
-                    <div class="absolute -top-2 -right-1 px-1.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-black text-[9px] shadow flex items-center gap-0.5 z-10 animate-bounce" title="Hi ha 1 CiberCoin en joc per a qui reporte una errada!">
-                        🪙 1 en joc
+                    <div class="absolute -top-2 -right-1 px-1.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-black text-[9px] shadow flex items-center gap-0.5 z-10 animate-bounce" title="Hi ha ${remaining} de 5 CiberCoins en joc per als 5 primers de la classe que reporten una errada!">
+                        🪙 ${remaining}/5 en joc
                     </div>
                 `;
             } else {
-                coinBountyPillHtml = `<span class="text-[9px] font-bold text-slate-500 flex items-center gap-0.5" title="La CiberCoin ja ha sigut guanyada a la teua classe">🪙 Reclamada</span>`;
+                coinBountyPillHtml = `<span class="text-[9px] font-bold text-slate-500 flex items-center gap-0.5" title="Les 5 CiberCoins ja han sigut guanyades a la teua classe">🪙 5/5 Reclamades</span>`;
             }
         } else if (b.id === 'ESP_10') {
             const winnersCount = relevantStudents.filter(s => (s.insignies || []).includes('ESP_10')).length;
@@ -953,16 +954,17 @@ function showBadgeDetailModal(badge, isUnlocked, isDestacada) {
             </div>
         `;
     } else if (badge.id === 'ESP_05') {
-        const hasWinner = relevantStudentsModal.some(s => (s.insignies || []).includes('ESP_05'));
+        const winnersCount = relevantStudentsModal.filter(s => (s.insignies || []).includes('ESP_05')).length;
+        const remaining = Math.max(0, 5 - winnersCount);
         specialBountyModalHtml = `
-            <div class="p-3 rounded-2xl ${hasWinner ? 'bg-slate-950/80 border-slate-800 text-slate-400' : 'bg-amber-950/50 border-amber-500/60 text-amber-300'} border text-xs mb-4 flex items-center gap-2.5 text-left">
+            <div class="p-3 rounded-2xl ${remaining === 0 ? 'bg-slate-950/80 border-slate-800 text-slate-400' : 'bg-amber-950/50 border-amber-500/60 text-amber-300'} border text-xs mb-4 flex items-center gap-2.5 text-left">
                 <span class="text-2xl shrink-0">🪙</span>
                 <div>
-                    <strong class="text-white block font-black mb-0.5">Premi Especial: 1 CiberCoin per al primer alumne</strong>
+                    <strong class="text-white block font-black mb-0.5">Premi Especial: 1 CiberCoin per als 5 primers de cada classe</strong>
                     <p class="text-[11px] leading-tight">
-                        ${hasWinner 
-                            ? '⚠️ La CiberCoin d\'este repte ja ha sigut atorgada al primer alumne de la teua classe que va detectar una errada. Rebràs els 50 XP en aconseguir la insígnia!' 
-                            : '✨ <strong>CiberCoin encara en joc!</strong> El primer alumne de la classe que detecte i reporte una errada als materials guanyarà 1 CiberCoin extra!'}
+                        ${remaining > 0 
+                            ? `✨ <strong>Queden ${remaining} de 5 CiberCoins en joc!</strong> Els 5 primers alumnes de la classe que detecten i reporten una errada als materials guanyaran 1 CiberCoin extra cadascun.` 
+                            : '⚠️ Les 5 CiberCoins d\'este repte ja han sigut atorgades a la teua classe. Igualment rebràs els 50 XP en aconseguir la insígnia!'}
                     </p>
                 </div>
             </div>
