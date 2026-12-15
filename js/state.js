@@ -1622,15 +1622,32 @@ class AppState {
         this.currentStudent.avatar = avatarId || this.currentStudent.avatar || 'robot-1';
         this.currentStudent.onboardingCompletat = true;
 
+        // Atorgar automàticament la insígnia «ESP - Benvingut» (ESP_01, 0 XP, 0 🪙) en completar l'onboarding
+        this.currentStudent.insignies = Array.isArray(this.currentStudent.insignies) ? this.currentStudent.insignies : [];
+        let grantedWelcomeBadge = false;
+        if (!this.currentStudent.insignies.includes('ESP_01')) {
+            this.currentStudent.insignies.push('ESP_01');
+            grantedWelcomeBadge = true;
+        }
+
         const idx = this.students.findIndex(s => s.id === this.currentStudent.id);
         if (idx >= 0) this.students[idx] = { ...this.currentStudent };
 
         this.saveStudents();
         localStorage.setItem('rdr_session_student', JSON.stringify(this.currentStudent));
-        supabaseManager.saveAlumne(this.currentStudent);
+        if (!this.isPreviewSimulation()) {
+            supabaseManager.saveAlumne(this.currentStudent);
+            if (grantedWelcomeBadge) {
+                supabaseManager.saveAlumneInsignia(this.currentStudent.id, 'ESP_01', {
+                    origen: 'onboarding',
+                    puntsXp: 0,
+                    monedes: 0
+                });
+            }
+        }
         sound.playSuccess();
         this.notify();
-        return { ok: true };
+        return { ok: true, grantedWelcomeBadge };
     }
 
     // Gestió d'estat de Convivència (columna pròpia `convivencia`, amb fallback per a dades antigues)
@@ -2471,12 +2488,32 @@ class AppState {
             const entry = sProg[rId];
             if (!entry || !entry.completat) return;
             const badge = badgeById.get(rId);
-            const xp = typeof entry.punts === 'number' && entry.punts > 0 ? entry.punts : (badge ? (badge.punts || 0) : 25);
+            const xp = (typeof entry.punts === 'number' && !isNaN(entry.punts))
+                ? entry.punts
+                : (badge ? (badge.punts || 0) : 25);
             const bKey = getBlocKey(rId, entry.blocId);
+            const notaVal = (typeof entry.nota === 'number' && !isNaN(entry.nota))
+                ? entry.nota
+                : (entry.respostes && typeof entry.respostes.nota === 'number' && !isNaN(entry.respostes.nota) ? entry.respostes.nota : null);
+            const encertsVal = (entry.respostes && typeof entry.respostes.encerts === 'number') ? entry.respostes.encerts : null;
+            const totalVal = (entry.respostes && typeof entry.respostes.total === 'number') ? entry.respostes.total : null;
+            const guiaCompletada = !!(entry.respostes && entry.respostes.guiaCompletada);
             web += xp;
             blocs[bKey].web += xp;
             seenWebIds.add(rId);
-            detalls.push({ grup: 'web', bloc: bKey, id: rId, nom: badge ? badge.nom : `Repte Web (${rId})`, xp });
+            detalls.push({
+                grup: 'web',
+                bloc: bKey,
+                id: rId,
+                nom: badge ? badge.nom : `Repte Web (${rId})`,
+                xp,
+                nota: notaVal,
+                encerts: encertsVal,
+                total: totalVal,
+                data: entry.data || null,
+                guiaCompletada,
+                origen: 'progres'
+            });
         });
 
         WEB_ONLY_IDS.forEach(wId => {
@@ -2487,7 +2524,19 @@ class AppState {
                     web += xp;
                     blocs.B1.web += xp;
                     seenWebIds.add(wId);
-                    detalls.push({ grup: 'web', bloc: 'B1', id: wId, nom: `${badge ? badge.nom : wId} (assignat manualment)`, xp });
+                    detalls.push({
+                        grup: 'web',
+                        bloc: 'B1',
+                        id: wId,
+                        nom: `${badge ? badge.nom : wId} (assignat manualment)`,
+                        xp,
+                        nota: null,
+                        encerts: null,
+                        total: null,
+                        data: null,
+                        guiaCompletada: false,
+                        origen: 'manual'
+                    });
                 } else {
                     avisosAuditoria.push(`«${badge ? badge.nom : wId}» consta tant a progrés web com a insígnies manuals (comptat només 1 vegada).`);
                 }
@@ -3323,19 +3372,22 @@ class AppState {
         this.notify();
     }
 
-    // Completar repte i sumar punts
-    completeRepte(blocId, repteId, puntsGuanyats, respostes = {}) {
-        if (!this.currentStudent) return;
+    // Completar repte i sumar punts (intent únic: no permet re-enviar ni sobreescriure si ja està completat)
+    completeRepte(blocId, repteId, puntsGuanyats, respostes = {}, forceOverwrite = false) {
+        if (!this.currentStudent) return false;
         const sId = this.currentStudent.id;
         if (!this.progress[sId]) this.progress[sId] = {};
         
         const prev = this.progress[sId][repteId] || { completat: false, punts: 0 };
-        const jaCompletat = prev.completat;
-        const puntsIncrement = jaCompletat ? Math.max(0, puntsGuanyats - prev.punts) : puntsGuanyats;
+        if (prev.completat && !forceOverwrite) {
+            return false;
+        }
+        const puntsIncrement = prev.completat ? Math.max(0, puntsGuanyats - prev.punts) : puntsGuanyats;
 
         this.progress[sId][repteId] = {
             completat: true,
-            punts: Math.max(prev.punts, puntsGuanyats),
+            punts: prev.completat ? Math.max(prev.punts, puntsGuanyats) : puntsGuanyats,
+            nota: typeof respostes?.nota === 'number' ? respostes.nota : (prev.nota ?? null),
             respostes: { ...(prev.respostes || {}), ...respostes },
             data: new Date().toISOString()
         };

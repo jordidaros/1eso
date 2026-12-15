@@ -3,6 +3,23 @@ import { state } from '../state.js';
 import { BLOCS } from '../data/continguts.js';
 import { sound } from '../audio.js';
 
+// Comprova si una activitat d'avaluació (quiz, classificador o emparellar) està completament contestada
+function isEvalActivityAnswered(act, savedAnswer) {
+    if (!savedAnswer) return false;
+    if (act.tipus === 'quiz') {
+        return savedAnswer.opcioIdx !== undefined;
+    }
+    if (act.tipus === 'classificador') {
+        const total = (act.elements || []).length;
+        return total > 0 && savedAnswer.elements && Object.keys(savedAnswer.elements).length >= total;
+    }
+    if (act.tipus === 'emparellar') {
+        const total = (act.parelles || []).length;
+        return total > 0 && savedAnswer.parelles && Object.keys(savedAnswer.parelles).length >= total;
+    }
+    return true;
+}
+
 export function renderRepteEngine() {
     const main = document.getElementById('main-content');
     if (!main) return;
@@ -155,13 +172,14 @@ export function renderRepteEngine() {
 
     if (currentRepte.guiaWord && currentRepte.guiaWord.passos) {
         totalSteps = currentRepte.guiaWord.passos.length;
-        completedSteps = Object.values(savedPassos).filter(Boolean).length;
+        completedSteps = isCompleted ? totalSteps : Object.values(savedPassos).filter(Boolean).length;
         const pct = totalSteps > 0 ? Math.round((completedSteps / totalSteps) * 100) : 0;
 
-        // Generar targetes de conceptes de suport per a incrustar al pas 5
+        // Generar targetes de conceptes de suport (sempre visibles o revelables en marcar el pas)
         let conceptesHtml = '';
+        let conceptesDefsHtml = '';
         if (currentRepte.teoria && currentRepte.teoria.definicions) {
-            const defs = currentRepte.teoria.definicions.map(d => `
+            conceptesDefsHtml = currentRepte.teoria.definicions.map(d => `
                 <div class="p-3.5 rounded-xl bg-slate-900/90 border border-blue-900/60 shadow-inner">
                     <span class="text-xs font-black text-blue-400 block mb-1">📌 ${d.terme}</span>
                     <p class="text-xs text-slate-300 leading-relaxed">${d.desc}</p>
@@ -174,14 +192,15 @@ export function renderRepteEngine() {
                         <span>📖</span> Definicions Fonamentals de Suport (Llig-les i redacta-les amb les teues pròpies paraules):
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                        ${defs}
+                        ${conceptesDefsHtml}
                     </div>
                 </div>
             `;
         }
 
         const passosHtml = currentRepte.guiaWord.passos.map((p, pIdx) => {
-            const isChecked = !!savedPassos[pIdx];
+            const isChecked = isCompleted || !!savedPassos[pIdx];
+            const revealOnCheck = p.revelarConceptes === 'al_marcar' && !!conceptesDefsHtml;
             return `
                 <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/80 border ${isChecked ? 'border-emerald-500/50 bg-emerald-950/10' : 'border-slate-800'} transition-all">
                     <div class="flex items-start gap-3.5 mb-2.5">
@@ -204,17 +223,28 @@ export function renderRepteEngine() {
                                     <span class="leading-relaxed">${p.consell}</span>
                                 </div>
                             ` : ''}
-                            ${p.revelarConceptes ? conceptesHtml : ''}
+                            ${p.revelarConceptes === true ? conceptesHtml : ''}
                         </div>
                     </div>
 
                     <!-- Casella de verificació integrada al peu de cada pas -->
-                    <label class="pas-checkbox-label mt-3 flex items-start gap-3 p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border ${isChecked ? 'border-emerald-500/60 bg-emerald-950/20' : 'border-slate-700/60'} transition cursor-pointer select-none">
-                        <input type="checkbox" data-pas-idx="${pIdx}" ${isChecked ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded text-emerald-500 bg-slate-900 border-slate-700 focus:ring-emerald-500">
+                    <label class="pas-checkbox-label mt-3 flex items-start gap-3 p-3 rounded-xl bg-slate-800/80 ${isCompleted ? 'opacity-80 cursor-default' : 'hover:bg-slate-800 cursor-pointer'} border ${isChecked ? 'border-emerald-500/60 bg-emerald-950/20' : 'border-slate-700/60'} transition select-none">
+                        <input type="checkbox" data-pas-idx="${pIdx}" ${isChecked ? 'checked' : ''} ${isCompleted ? 'disabled' : ''} class="mt-0.5 w-4 h-4 rounded text-emerald-500 bg-slate-900 border-slate-700 focus:ring-emerald-500">
                         <span class="text-xs sm:text-sm font-bold ${isChecked ? 'line-through text-slate-400' : 'text-emerald-300'} leading-relaxed flex-1">
                             ${p.casella}
                         </span>
                     </label>
+
+                    ${revealOnCheck ? `
+                        <div data-conceptes-pas="${pIdx}" class="${isChecked ? '' : 'hidden'} mt-3.5 p-4 rounded-2xl bg-emerald-950/25 border border-emerald-500/40 animate-fade-in">
+                            <div class="flex items-center gap-2 mb-2.5 text-xs font-black uppercase tracking-wider text-emerald-300">
+                                <span>✅</span> Targetes de Comprovació (Compara-les amb el que has buscat i escrit amb les teues paraules):
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                ${conceptesDefsHtml}
+                            </div>
+                        </div>
+                    ` : ''}
                 </div>
             `;
         }).join('');
@@ -258,49 +288,81 @@ export function renderRepteEngine() {
         `;
     }
 
-    // 3. Activitats de Resum i Avaluació Final (amb Bloqueig/Desbloqueig i 1 Sol Intent)
-    const allStepsCompleted = totalSteps === 0 || completedSteps === totalSteps;
+    // 3. Activitats de Resum i Avaluació Final (amb Bloqueig/Desbloqueig i 1 Sol Intent Estricte)
+    const allStepsCompleted = isCompleted || totalSteps === 0 || completedSteps === totalSteps;
     const testStorageKey = `rdr_test_${studentId}_${currentRepte.id}`;
     let savedTest = {};
     try {
         savedTest = JSON.parse(localStorage.getItem(testStorageKey) || '{}');
     } catch(e) {}
+    if (progress && progress.respostes && progress.respostes.testRespostes && typeof progress.respostes.testRespostes === 'object') {
+        savedTest = { ...savedTest, ...progress.respostes.testRespostes };
+    }
 
     const activitatsLlista = currentRepte.activitatsAvaluacio || currentRepte.activitats || [];
+    const totalPreguntes = activitatsLlista.length;
+    let encerts = 0;
+    let answeredActs = 0;
+    activitatsLlista.forEach((act, aIdx) => {
+        if (isEvalActivityAnswered(act, savedTest[aIdx])) {
+            answeredActs++;
+            if (savedTest[aIdx] && savedTest[aIdx].correcta) encerts++;
+        }
+    });
+
+    const allTestAnswered = totalPreguntes === 0 || answeredActs === totalPreguntes;
+    const savedNota = (progress && typeof progress.nota === 'number')
+        ? progress.nota.toFixed(1)
+        : (progress && progress.respostes && typeof progress.respostes.nota === 'number'
+            ? progress.respostes.nota.toFixed(1)
+            : (answeredActs > 0 && totalPreguntes > 0 ? ((encerts / totalPreguntes) * 10).toFixed(1) : '--'));
+    const savedEncerts = (isCompleted && progress && progress.respostes && typeof progress.respostes.encerts === 'number')
+        ? progress.respostes.encerts
+        : encerts;
+    const notaPreviewNum = (answeredActs > 0 && totalPreguntes > 0)
+        ? Number(((encerts / totalPreguntes) * 10).toFixed(1))
+        : null;
+    const xpPreview = (notaPreviewNum !== null && notaPreviewNum >= 5)
+        ? Math.round((notaPreviewNum / 10) * repteWebXP)
+        : 0;
+    const canSubmit = !isCompleted && allStepsCompleted && (isAulesOnly ? true : allTestAnswered);
+
     let finalTestHtml = '';
 
     if (activitatsLlista.length > 0) {
-        // Càlcul de nota actual del test
-        const totalPreguntes = activitatsLlista.length;
-        let encerts = 0;
-        let respostesTotals = 0;
-        activitatsLlista.forEach((act, aIdx) => {
-            if (savedTest[aIdx] !== undefined) {
-                respostesTotals++;
-                if (savedTest[aIdx].correcta) encerts++;
-            }
-        });
-
-        const notaActual = respostesTotals > 0 ? ((encerts / totalPreguntes) * 10).toFixed(1) : '--';
+        const notaActual = isCompleted ? savedNota : (answeredActs > 0 ? ((encerts / totalPreguntes) * 10).toFixed(1) : '--');
+        const encertsDisplay = isCompleted ? savedEncerts : encerts;
 
         const activitatsRenders = activitatsLlista.map((act, actIdx) => {
-            return renderEvaluationActivity(act, actIdx, savedTest[actIdx]);
+            return renderEvaluationActivity(act, actIdx, savedTest[actIdx], isCompleted);
         }).join('');
 
         finalTestHtml = `
             <div id="final-test-section" class="mt-8">
                 ${allStepsCompleted ? `
                     <div id="final-test-unlocked" class="space-y-6 animate-fade-in">
-                        <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-emerald-950/50 via-slate-900 to-teal-950/40 border border-emerald-500/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
+                        <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-r ${isCompleted ? 'from-slate-900 via-emerald-950/40 to-slate-900 border-emerald-500/60' : 'from-emerald-950/50 via-slate-900 to-teal-950/40 border-emerald-500/50'} border flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
                             <div class="flex items-center gap-3">
-                                <span class="text-3xl">🎯</span>
+                                <span class="text-3xl">${isCompleted ? '🔒' : '🎯'}</span>
                                 <div>
                                     <h3 class="text-base sm:text-lg font-black text-white">Test de Reforç i Avaluació Final</h3>
-                                    <p class="text-xs text-emerald-300">Pensa bé abans de prémer: <strong>només disposes d'1 intent per pregunta</strong> per a fixar la teua nota!</p>
+                                    ${isCompleted ? `
+                                        <p class="text-xs text-emerald-300"><strong>Test ja entregat i bloquejat (1 sol intent).</strong> Has obtingut <strong>+${progress.punts || 0} XP Web</strong> (${(progress.punts || 0) > 0 ? 'proporcionals a la teua nota' : 'calia un mínim de 5 per a sumar XP web'}).</p>
+                                    ` : `
+                                        <p class="text-xs text-emerald-300">Pensa bé abans de prémer: <strong>1 sol intent definitiu</strong>. A partir del <strong>5/10</strong> sumes XP proporcional (fins a +${repteWebXP} XP); per davall del 5 són 0 XP.</p>
+                                    `}
                                 </div>
                             </div>
                             <div id="test-score-badge" class="px-4 py-2.5 rounded-2xl bg-slate-800 border border-slate-700 text-xs font-black text-amber-400 shrink-0 text-center shadow">
-                                Nota del Test: <span class="text-white text-sm">${notaActual}</span> / 10 (${encerts}/${totalPreguntes} encerts)
+                                Nota del Test: <span class="text-white text-sm">${notaActual}</span> / 10 (${encertsDisplay}/${totalPreguntes} encerts)
+                                ${isCompleted
+                                    ? `<span class="block text-[11px] ${(progress.punts || 0) > 0 ? 'text-emerald-300' : 'text-rose-300'} mt-0.5">+${progress.punts || 0} XP registrats</span>`
+                                    : (answeredActs > 0
+                                        ? (notaPreviewNum >= 5
+                                            ? `<span class="block text-[11px] text-cyan-300 mt-0.5">Provisió actual: +${xpPreview} / ${repteWebXP} XP</span>`
+                                            : `<span class="block text-[11px] text-rose-300 mt-0.5">Sota el 5: 0 XP (cal ≥ 5)</span>`)
+                                        : '')
+                                }
                             </div>
                         </div>
 
@@ -382,23 +444,41 @@ export function renderRepteEngine() {
 
             <!-- Botó per a Finalitzar i Guardar Punts -->
             <div class="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-                ${isAulesOnly ? `
+                ${isCompleted ? `
+                    <div class="flex items-center gap-3 text-left">
+                        <span class="w-10 h-10 rounded-2xl bg-emerald-950/70 border border-emerald-500/50 flex items-center justify-center text-lg shrink-0">🔒</span>
+                        <span class="text-xs text-slate-300 leading-relaxed">
+                            ${isAulesOnly
+                                ? `<strong class="text-emerald-300">Guia ja completada!</strong> Recorda entregar la tasca a Aules per a sumar <strong>+${repteAulesXP} XP</strong>.`
+                                : `<strong class="text-emerald-300">Repte ja entregat i bloquejat (1 sol intent).</strong><br/><span class="text-slate-400 text-[11px]">Nota registrada: <strong class="text-white">${savedNota} / 10</strong> • <strong class="text-amber-400">+${progress.punts || 0} XP Web</strong></span>`
+                            }
+                        </span>
+                    </div>
+                    <button id="btn-back-dashboard-bottom" class="w-full sm:w-auto px-6 py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm rounded-2xl border border-slate-700 transition">
+                        ← Tornar al Tauler
+                    </button>
+                ` : (isAulesOnly ? `
                     <span class="text-xs text-slate-400 text-center sm:text-left leading-relaxed">
                         Esta activitat es qualifica directament amb l'entrega a Aules (<strong>+${repteAulesXP} XP i insígnia oficial</strong>).<br/>
                         <span class="text-blue-300 text-[11px]">Marca tots els passos de la guia i registra-la com a revisada quan l'hages entregada!</span>
                     </span>
-                    <button id="btn-submit-repte" class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-extrabold text-sm rounded-2xl shadow-xl shadow-indigo-950/50 hover:scale-105 transition-all">
-                        Marcar Guia com a Completada ✓
+                    <button id="btn-submit-repte" ${canSubmit ? '' : 'disabled'} class="w-full sm:w-auto px-8 py-3.5 ${canSubmit ? 'bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white shadow-xl shadow-indigo-950/50 hover:scale-105' : 'bg-slate-800 border border-slate-700 text-slate-500 cursor-not-allowed'} font-extrabold text-sm rounded-2xl transition-all">
+                        ${canSubmit ? 'Marcar Guia com a Completada ✓' : `🔒 Completa la guia (${completedSteps}/${totalSteps})`}
                     </button>
                 ` : `
                     <span class="text-xs text-slate-400 text-center sm:text-left leading-relaxed">
-                        Completa la guia i el test per a sumar <strong>+${repteWebXP} XP Web</strong>.<br/>
+                        Completa tots els passos i respon totes les preguntes del test per a sumar fins a <strong>+${repteWebXP} XP Web</strong> (proporcional a partir del <strong>5/10</strong>, <strong>1 sol intent</strong>).<br/>
                         <span class="text-blue-300 text-[11px]">Recorda que en entregar la teua tasca a Aules el professor sumarà els <strong>+${repteAulesXP} XP restants</strong> (${repteTotalXP} XP totals).</span>
                     </span>
-                    <button id="btn-submit-repte" class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 text-white font-extrabold text-sm rounded-2xl shadow-xl shadow-emerald-950/50 hover:scale-105 transition-all">
-                        Registrar el Repte i Sumar XP 🚀
+                    <button id="btn-submit-repte" ${canSubmit ? '' : 'disabled'} class="w-full sm:w-auto px-8 py-3.5 ${canSubmit ? 'bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 text-white shadow-xl shadow-emerald-950/50 hover:scale-105' : 'bg-slate-800 border border-slate-700 text-slate-500 cursor-not-allowed'} font-extrabold text-sm rounded-2xl transition-all">
+                        ${canSubmit
+                            ? 'Registrar el Repte i Sumar XP 🚀'
+                            : (!allStepsCompleted
+                                ? `🔒 Completa tots els passos (${completedSteps}/${totalSteps})`
+                                : `🔒 Contesta tot el test (${answeredActs}/${totalPreguntes})`)
+                        }
                     </button>
-                `}
+                `)}
             </div>
         </div>
     `;
@@ -408,24 +488,32 @@ export function renderRepteEngine() {
         state.goBack();
     });
 
+    document.getElementById('btn-back-dashboard-bottom')?.addEventListener('click', () => {
+        sound.playClick();
+        state.setView('dashboard');
+    });
+
     document.getElementById('btn-submit-repte')?.addEventListener('click', () => {
         handleSubmitRepte(currentBloc.id, currentRepte.id, repteWebXP, repteAulesXP);
     });
 
     // Inicialitzar interactius
-    setupRepteInteractions(currentRepte, studentId, totalSteps);
+    setupRepteInteractions(currentRepte, studentId, totalSteps, isCompleted);
 }
 
-// Renderització d'una activitat d'avaluació amb suport d'1 sol intent
-function renderEvaluationActivity(act, actIdx, savedAnswer) {
-    const isLocked = savedAnswer !== undefined;
+// Renderització d'una activitat d'avaluació amb suport d'1 sol intent (i bloqueig definitiu si ja entregat)
+function renderEvaluationActivity(act, actIdx, savedAnswer, forceLocked = false) {
+    const hasAnswer = savedAnswer !== undefined;
+    const isLocked = hasAnswer || forceLocked;
 
     if (act.tipus === 'quiz') {
+        const hasQuizAns = hasAnswer && savedAnswer.opcioIdx !== undefined;
+        const quizLocked = hasQuizAns || forceLocked;
         const opcionsHtml = act.opcions.map((opt, oIdx) => {
             let extraClass = 'bg-slate-800 hover:bg-slate-700/80 border-slate-700 text-slate-200';
             let icon = '';
 
-            if (isLocked) {
+            if (hasQuizAns) {
                 if (oIdx === savedAnswer.opcioIdx) {
                     if (savedAnswer.correcta) {
                         extraClass = 'bg-emerald-950/60 border-emerald-500 text-emerald-200';
@@ -440,10 +528,15 @@ function renderEvaluationActivity(act, actIdx, savedAnswer) {
                 } else {
                     extraClass = 'bg-slate-900 border-slate-800 text-slate-500';
                 }
+            } else if (forceLocked) {
+                extraClass = opt.correcta
+                    ? 'bg-emerald-950/30 border-emerald-700/60 text-emerald-300'
+                    : 'bg-slate-900 border-slate-800 text-slate-500';
+                icon = opt.correcta ? '✓' : '';
             }
 
             return `
-                <button data-eval-act="${actIdx}" data-eval-opt="${oIdx}" data-correcta="${opt.correcta}" data-explicacio="${encodeURIComponent(opt.explicacio || '')}" ${isLocked ? 'disabled' : ''} class="btn-eval-opt w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm font-semibold transition-all flex items-start justify-between gap-3 ${extraClass} ${isLocked ? 'cursor-default' : ''}">
+                <button data-eval-act="${actIdx}" data-eval-opt="${oIdx}" data-correcta="${opt.correcta}" data-explicacio="${encodeURIComponent(opt.explicacio || '')}" ${quizLocked ? 'disabled' : ''} class="btn-eval-opt w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm font-semibold transition-all flex items-start justify-between gap-3 ${extraClass} ${quizLocked ? 'cursor-default' : ''}">
                     <span class="leading-relaxed">${opt.text}</span>
                     <span class="feedback-icon text-base shrink-0">${icon}</span>
                 </button>
@@ -451,7 +544,7 @@ function renderEvaluationActivity(act, actIdx, savedAnswer) {
         }).join('');
 
         let feedbackHtml = '';
-        if (isLocked) {
+        if (hasQuizAns) {
             const exp = savedAnswer.explicacio || '';
             const isCorrect = savedAnswer.correcta;
             feedbackHtml = `
@@ -460,7 +553,7 @@ function renderEvaluationActivity(act, actIdx, savedAnswer) {
                     ${exp ? `<p class="mt-1 text-slate-300 font-normal leading-relaxed">${exp}</p>` : ''}
                 </div>
             `;
-        } else {
+        } else if (!forceLocked) {
             feedbackHtml = `<div id="eval-feedback-${actIdx}" class="hidden mt-3.5 p-3.5 rounded-xl text-xs font-semibold leading-relaxed"></div>`;
         }
 
@@ -470,11 +563,11 @@ function renderEvaluationActivity(act, actIdx, savedAnswer) {
                     <span class="text-[11px] font-black text-amber-400 uppercase tracking-wider">
                         ${act.titol || `Pregunta ${actIdx + 1}`}
                     </span>
-                    ${isLocked ? `
+                    ${hasQuizAns ? `
                         <span class="text-[11px] font-black ${savedAnswer.correcta ? 'text-emerald-400' : 'text-rose-400'}">
                             ${savedAnswer.correcta ? 'Encertat (+Punts)' : 'Fallat (0 Punts)'}
                         </span>
-                    ` : '<span class="text-[11px] font-bold text-slate-500">1 sol intent</span>'}
+                    ` : (forceLocked ? '<span class="text-[11px] font-bold text-slate-500">🔒 Bloquejat</span>' : '<span class="text-[11px] font-bold text-slate-500">1 sol intent</span>')}
                 </div>
                 <p class="text-sm sm:text-base font-bold text-white mb-4 leading-relaxed">${act.pregunta}</p>
                 <div class="space-y-2.5">${opcionsHtml}</div>
@@ -485,15 +578,15 @@ function renderEvaluationActivity(act, actIdx, savedAnswer) {
 
     if (act.tipus === 'classificador') {
         const categories = act.categories || ['Digital', 'Analògic'];
-        const savedElements = (isLocked && savedAnswer.elements) || {};
+        const savedElements = (hasAnswer && savedAnswer.elements) || {};
 
         const itemsHtml = act.elements.map((el, elIdx) => {
             const elAnswer = savedElements[elIdx];
-            const isElLocked = elAnswer !== undefined;
+            const isElLocked = elAnswer !== undefined || forceLocked;
 
             const catButtons = categories.map(cat => {
                 let btnClass = 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700';
-                if (isElLocked) {
+                if (elAnswer !== undefined) {
                     if (elAnswer.tria === cat) {
                         btnClass = elAnswer.correcta ? 'bg-emerald-600 text-white border-emerald-500' : 'bg-rose-600 text-white border-rose-500';
                     } else if (cat.toLowerCase() === (el.categoria || el.tipus).toLowerCase()) {
@@ -501,6 +594,10 @@ function renderEvaluationActivity(act, actIdx, savedAnswer) {
                     } else {
                         btnClass = 'bg-slate-900 text-slate-600 border-slate-800';
                     }
+                } else if (forceLocked) {
+                    btnClass = cat.toLowerCase() === (el.categoria || el.tipus).toLowerCase()
+                        ? 'bg-emerald-950/40 text-emerald-300 border-emerald-800'
+                        : 'bg-slate-900 text-slate-600 border-slate-800';
                 }
 
                 return `
@@ -531,14 +628,15 @@ function renderEvaluationActivity(act, actIdx, savedAnswer) {
 
     if (act.tipus === 'emparellar') {
         const parelles = act.parelles || [];
-        const savedParelles = (isLocked && savedAnswer.parelles) || {};
+        const savedParelles = (hasAnswer && savedAnswer.parelles) || {};
         // Opcions ordenades alfabèticament de forma determinista per evitar l'ordre original
         const opcionsOrdenades = [...parelles.map(p => p.definicio)].sort((a, b) => a.localeCompare(b, 'ca'));
 
         const rowsHtml = parelles.map((par, pIdx) => {
             const ans = savedParelles[pIdx];
-            const isRowLocked = ans !== undefined;
-            const rowBorder = isRowLocked
+            const hasRowAns = ans !== undefined;
+            const isRowLocked = hasRowAns || forceLocked;
+            const rowBorder = hasRowAns
                 ? (ans.correcta ? 'border-emerald-500/60 bg-emerald-950/20' : 'border-rose-500/60 bg-rose-950/20')
                 : 'border-slate-700/60 bg-slate-800/70';
 
@@ -546,17 +644,17 @@ function renderEvaluationActivity(act, actIdx, savedAnswer) {
                 <div class="p-3.5 rounded-2xl border ${rowBorder} flex flex-col gap-2">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                         <span class="text-xs sm:text-sm font-black text-indigo-200 flex items-center gap-1.5">
-                            <span>${isRowLocked ? (ans.correcta ? '✅' : '❌') : '🔗'}</span>
+                            <span>${hasRowAns ? (ans.correcta ? '✅' : '❌') : (forceLocked ? '🔒' : '🔗')}</span>
                             <span>${par.concepte}</span>
                         </span>
                         <select data-eval-match-act="${actIdx}" data-pair-idx="${pIdx}" data-correct-def="${encodeURIComponent(par.definicio)}" ${isRowLocked ? 'disabled' : ''} class="sel-eval-match w-full sm:w-auto sm:max-w-sm px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold text-slate-200 focus:outline-none focus:border-indigo-500 ${isRowLocked ? 'opacity-90 cursor-default' : 'cursor-pointer'}">
                             <option value="">-- Tria la definició o funció --</option>
                             ${opcionsOrdenades.map(def => `
-                                <option value="${encodeURIComponent(def)}" ${isRowLocked && ans.tria === def ? 'selected' : ''}>${def}</option>
+                                <option value="${encodeURIComponent(def)}" ${hasRowAns && ans.tria === def ? 'selected' : ''}>${def}</option>
                             `).join('')}
                         </select>
                     </div>
-                    ${isRowLocked && !ans.correcta ? `
+                    ${(hasRowAns && !ans.correcta) || (forceLocked && !hasRowAns) ? `
                         <p class="text-[11px] text-emerald-300 font-semibold pl-5">✓ Correcta: ${par.definicio}</p>
                     ` : ''}
                 </div>
@@ -577,7 +675,7 @@ function renderEvaluationActivity(act, actIdx, savedAnswer) {
     return '';
 }
 
-function setupRepteInteractions(currentRepte, studentId, totalSteps) {
+function setupRepteInteractions(currentRepte, studentId, totalSteps, isCompleted = false) {
     // 1. Escalfament interactiu
     document.querySelectorAll('.btn-warmup-opt').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -648,6 +746,12 @@ function setupRepteInteractions(currentRepte, studentId, totalSteps) {
                 }
             }
 
+            // Revelar o amagar targetes de comprovació vinculades a este pas (si en té)
+            const conceptesBox = document.querySelector(`[data-conceptes-pas="${idx}"]`);
+            if (conceptesBox) {
+                conceptesBox.classList.toggle('hidden', !chk.checked);
+            }
+
             // Recalcular passos
             const completed = Object.values(savedPassos).filter(Boolean).length;
             const pct = totalSteps > 0 ? Math.round((completed / totalSteps) * 100) : 0;
@@ -659,14 +763,24 @@ function setupRepteInteractions(currentRepte, studentId, totalSteps) {
             const lockedBadge = document.getElementById('test-locked-badge');
             if (lockedBadge) lockedBadge.textContent = `Portes ${completed} de ${totalSteps} passos fets`;
 
-            // Si s'han completat tots els passos, refrescar per a desbloquejar el test final
-            if (completed === totalSteps) {
+            const submitBtn = document.getElementById('btn-submit-repte');
+            if (submitBtn && submitBtn.disabled && completed < totalSteps) {
+                submitBtn.textContent = currentRepte.punts === 0
+                    ? `🔒 Completa la guia (${completed}/${totalSteps})`
+                    : `🔒 Completa tots els passos (${completed}/${totalSteps})`;
+            }
+
+            // Si s'han completat tots els passos (o s'ha desmarcat un pas quan el test/botó ja estava obert), refrescar
+            const isTestCurrentlyUnlocked = !!document.getElementById('final-test-unlocked');
+            const isSubmitCurrentlyEnabled = !!(submitBtn && !submitBtn.disabled);
+            if (completed === totalSteps || ((isTestCurrentlyUnlocked || isSubmitCurrentlyEnabled) && completed < totalSteps)) {
                 renderRepteEngine();
             }
         });
     });
 
-    // 3. Respostes d'1 sol intent per al test final
+    // 3. Respostes d'1 sol intent per al test final (bloquejat definitivament si ja està completat)
+    if (isCompleted) return;
     const testStorageKey = `rdr_test_${studentId}_${currentRepte.id}`;
     let savedTest = {};
     try { savedTest = JSON.parse(localStorage.getItem(testStorageKey) || '{}'); } catch(e) {}
@@ -778,22 +892,29 @@ function handleSubmitRepte(blocId, repteId, puntsMax, aulesPunts = 50) {
     }
 
     const studentId = state.currentStudent.id;
+    const existingProg = state.progress[studentId] && state.progress[studentId][repteId];
+    if (existingProg && existingProg.completat) {
+        sound.playError();
+        return;
+    }
+
     const repteObj = BLOCS.find(b => b.id === blocId)?.reptes.find(r => r.id === repteId);
+
+    // Comprovar sempre que tots els passos de la guia estiguen marcats
+    const stepsStorageKey = `rdr_passos_${studentId}_${repteId}`;
+    let savedPassos = {};
+    try { savedPassos = JSON.parse(localStorage.getItem(stepsStorageKey) || '{}'); } catch(e) {}
+    const totalSteps = repteObj?.guiaWord?.passos?.length || 0;
+    const completedSteps = Object.values(savedPassos).filter(Boolean).length;
+
+    if (totalSteps > 0 && completedSteps < totalSteps) {
+        sound.playError();
+        alert(`Encara et falten ${totalSteps - completedSteps} passos per marcar a la guia pràctica abans de registrar el repte!`);
+        return;
+    }
 
     // Si és una tasca exclusivament de guia (0 XP Web, 50 XP Aules)
     if (puntsMax === 0) {
-        const stepsStorageKey = `rdr_passos_${studentId}_${repteId}`;
-        let savedPassos = {};
-        try { savedPassos = JSON.parse(localStorage.getItem(stepsStorageKey) || '{}'); } catch(e) {}
-        const totalSteps = repteObj?.guiaWord?.passos?.length || 0;
-        const completedSteps = Object.values(savedPassos).filter(Boolean).length;
-
-        if (totalSteps > 0 && completedSteps < totalSteps) {
-            sound.playError();
-            alert(`Encara et falten ${totalSteps - completedSteps} passos per marcar a la guia pràctica abans de completar-la!`);
-            return;
-        }
-
         state.completeRepte(blocId, repteId, 0, { guiaCompletada: true });
 
         const container = document.getElementById('modal-container');
@@ -827,8 +948,16 @@ function handleSubmitRepte(blocId, repteId, puntsMax, aulesPunts = 50) {
     let savedTest = {};
     try { savedTest = JSON.parse(localStorage.getItem(testStorageKey) || '{}'); } catch(e) {}
 
-    // Calcular nota del test
+    // Comprovar que TOTES les activitats del test final estiguen completament contestades
     const actList = repteObj?.activitatsAvaluacio || [];
+    const unanswered = actList.filter((a, idx) => !isEvalActivityAnswered(a, savedTest[idx])).length;
+    if (actList.length > 0 && unanswered > 0) {
+        sound.playError();
+        alert(`Has de contestar totes les activitats del test final abans de registrar el repte! Encara te'n falten ${unanswered}.`);
+        return;
+    }
+
+    // Calcular nota del test (proporcional a partir del 5/10; < 5 = 0 XP; 1 sol intent definitiu)
     const totalActs = actList.length || 1;
     let encerts = 0;
     actList.forEach((a, idx) => {
@@ -836,27 +965,31 @@ function handleSubmitRepte(blocId, repteId, puntsMax, aulesPunts = 50) {
     });
 
     const nota = totalActs > 0 ? Number(((encerts / totalActs) * 10).toFixed(1)) : 10;
-    const puntsAconseguits = Math.round((nota / 10) * puntsMax);
+    const aprovat = nota >= 5;
+    const puntsAconseguits = aprovat ? Math.round((nota / 10) * puntsMax) : 0;
 
-    state.completeRepte(blocId, repteId, puntsAconseguits, { nota: nota, encerts: encerts, total: totalActs });
+    state.completeRepte(blocId, repteId, puntsAconseguits, { nota: nota, encerts: encerts, total: totalActs, testRespostes: savedTest });
 
     // Modal de celebració amb la nota oficial aconseguida
     const container = document.getElementById('modal-container');
     if (container) {
         container.innerHTML = `
             <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm animate-fade-in">
-                <div class="bg-slate-900 border border-emerald-500/60 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl relative text-slate-100">
-                    <div class="w-16 h-16 mx-auto mb-3 bg-gradient-to-tr from-emerald-500 to-teal-400 rounded-2xl flex items-center justify-center text-3xl shadow-lg shadow-emerald-500/30">
-                        🎉
+                <div class="bg-slate-900 border ${aprovat ? 'border-emerald-500/60' : 'border-amber-500/60'} rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl relative text-slate-100">
+                    <div class="w-16 h-16 mx-auto mb-3 bg-gradient-to-tr ${aprovat ? 'from-emerald-500 to-teal-400 shadow-emerald-500/30' : 'from-amber-500 to-rose-500 shadow-amber-500/30'} rounded-2xl flex items-center justify-center text-3xl shadow-lg">
+                        ${aprovat ? '🎉' : '📝'}
                     </div>
-                    <h3 class="text-xl font-black text-white">Repte Completat!</h3>
+                    <h3 class="text-xl font-black text-white">${aprovat ? 'Repte Completat!' : 'Test Registrat'}</h3>
                     <div class="my-3 p-3 rounded-2xl bg-slate-800/80 border border-slate-700">
                         <span class="text-xs text-slate-400 block mb-0.5">La teua Nota al Test Final:</span>
-                        <span class="text-2xl font-black text-emerald-400">${nota} / 10</span>
+                        <span class="text-2xl font-black ${aprovat ? 'text-emerald-400' : 'text-rose-400'}">${nota} / 10</span>
                     </div>
                     <p class="text-xs text-slate-300 mb-5 leading-relaxed">
-                        Has aconseguit <strong class="text-amber-400">+${puntsAconseguits} XP Web</strong> per al teu rànquing.<br/>
-                        <span class="text-[11px] text-blue-300 mt-1.5 block">Recorda entregar la teua tasca a Aules per a sumar la insígnia oficial i la resta de punts (+${aulesPunts} XP)!</span>
+                        ${aprovat
+                            ? `Has aconseguit <strong class="text-amber-400">+${puntsAconseguits} XP Web</strong> per al teu rànquing.`
+                            : `Com que la nota és inferior a 5, este test suma <strong class="text-rose-300">0 XP Web</strong>. Ànim per al pròxim!`
+                        }<br/>
+                        <span class="text-[11px] text-blue-300 mt-1.5 block">Recorda entregar la teua tasca a Aules per a sumar la insígnia oficial i els <strong>+${aulesPunts} XP</strong> d'Aules!</span>
                     </p>
                     <button id="modal-celebrate-close" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs py-3.5 rounded-xl shadow-lg transition">
                         Continuar la Missió ➔
@@ -2650,7 +2783,13 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
         const quizKey = `rdr_escape_quiz_${studentId}`;
         let currentQuiz = {};
         try { currentQuiz = JSON.parse(localStorage.getItem(quizKey) || '{}'); } catch(e) {}
+        if (progress && progress.respostes && progress.respostes.escapeQuiz && typeof progress.respostes.escapeQuiz === 'object') {
+            currentQuiz = { ...currentQuiz, ...progress.respostes.escapeQuiz };
+        }
         const preguntes = f4Data.preguntes || [];
+        const savedNotaEsc = (progress && typeof progress.nota === 'number')
+            ? progress.nota
+            : (progress && progress.respostes && typeof progress.respostes.nota === 'number' ? progress.respostes.nota : null);
 
         const questionsHtml = preguntes.map((q, qIdx) => {
             const chosen = currentQuiz[qIdx];
@@ -2662,9 +2801,16 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                     <div class="space-y-2">
                         ${q.opcions.map((opt, oIdx) => {
                             const isChecked = chosen === oIdx;
+                            let optStyle = isChecked ? 'border-amber-500/70 bg-amber-950/20' : 'border-slate-800';
+                            if (isCompleted) {
+                                if (isChecked && opt.correcta) optStyle = 'border-emerald-500/80 bg-emerald-950/30';
+                                else if (isChecked && !opt.correcta) optStyle = 'border-rose-500/80 bg-rose-950/30';
+                                else if (opt.correcta) optStyle = 'border-emerald-700/60 bg-emerald-950/15';
+                                else optStyle = 'border-slate-800/80 opacity-60';
+                            }
                             return `
-                                <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-900 hover:bg-slate-850 border ${isChecked ? 'border-amber-500/70 bg-amber-950/20' : 'border-slate-800'} cursor-pointer transition select-none">
-                                    <input type="radio" name="escape_final_${qIdx}" value="${oIdx}" ${isChecked ? 'checked' : ''} class="mt-0.5 text-amber-500 bg-slate-900 border-slate-700">
+                                <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-900 ${isCompleted ? 'cursor-default' : 'hover:bg-slate-850 cursor-pointer'} border ${optStyle} transition select-none">
+                                    <input type="radio" name="escape_final_${qIdx}" value="${oIdx}" ${isChecked ? 'checked' : ''} ${isCompleted ? 'disabled' : ''} class="mt-0.5 text-amber-500 bg-slate-900 border-slate-700">
                                     <span class="text-xs sm:text-sm text-slate-200 font-medium leading-relaxed">${opt.text}</span>
                                 </label>
                             `;
@@ -2677,16 +2823,21 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
 
         phaseContentHtml = `
             <div class="p-6 sm:p-7 rounded-3xl bg-slate-900/90 border border-amber-500/40 shadow-xl space-y-6">
-                <div class="border-b border-slate-800 pb-3 flex items-center justify-between gap-3">
+                <div class="border-b border-slate-800 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-2.5">
-                        <span class="text-2xl">🎯</span>
+                        <span class="text-2xl">${isCompleted ? '🔒' : '🎯'}</span>
                         <div>
                             <h3 class="text-base sm:text-lg font-black text-white">${f4Data.titol}</h3>
-                            <p class="text-xs text-slate-400">${f4Data.descripcio}</p>
+                            <p class="text-xs text-slate-400">
+                                ${isCompleted
+                                    ? `Escape Room completat i bloquejat (1 sol intent). Nota Fase 4: <strong class="text-white">${savedNotaEsc !== null ? `${savedNotaEsc}/10` : '--'}</strong> • <strong class="text-amber-400">+${progress.punts || 0} XP registrats</strong>.`
+                                    : `${f4Data.descripcio} <strong>1 sol intent definitiu:</strong> +25 XP assegurats per les Fases 1–3 + fins a +25 XP proporcionals si traus ≥ 5/10.`
+                                }
+                            </p>
                         </div>
                     </div>
-                    <span class="text-xs font-black px-3 py-1.5 rounded-xl bg-amber-950 border border-amber-700 text-amber-300">
-                        🏆 Recompensa: +50 XP
+                    <span class="text-xs font-black px-3 py-1.5 rounded-xl bg-amber-950 border border-amber-700 text-amber-300 shrink-0 text-center">
+                        🏆 25 XP (F1–3) + fins a 25 XP (F4)
                     </span>
                 </div>
 
@@ -2695,9 +2846,20 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                 </div>
 
                 <div class="pt-4 border-t border-slate-800">
-                    <button id="btn-submit-escape-final" class="w-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 hover:to-orange-400 text-white font-black text-sm py-4 rounded-2xl shadow-xl shadow-amber-950/40 transition">
-                        🏆 Finalitzar l'Escape Room i Reclamar els +50 XP ➔
-                    </button>
+                    ${isCompleted ? `
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 rounded-2xl bg-emerald-950/30 border border-emerald-600/40">
+                            <span class="text-xs font-bold text-emerald-300">
+                                🔒 Escape Room ja entregat i tancat (Nota Fase 4: <strong class="text-white">${savedNotaEsc !== null ? `${savedNotaEsc}/10` : '--'}</strong> • <strong class="text-amber-400">+${progress.punts || 0} XP Web</strong>)
+                            </span>
+                            <button id="btn-escape-done-dashboard" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-700 transition">
+                                ← Tornar al Tauler
+                            </button>
+                        </div>
+                    ` : `
+                        <button id="btn-submit-escape-final" class="w-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 hover:to-orange-400 text-white font-black text-sm py-4 rounded-2xl shadow-xl shadow-amber-950/40 transition">
+                            🏆 Finalitzar l'Escape Room (1 Sol Intent) i Reclamar els XP ➔
+                        </button>
+                    `}
                 </div>
             </div>
         `;
@@ -3063,6 +3225,12 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
 
     // ESDEVENIMENTS FASE 4: TEST FINAL
     else if (activePhase === 4) {
+        document.getElementById('btn-escape-done-dashboard')?.addEventListener('click', () => {
+            sound.playClick();
+            state.setView('dashboard');
+        });
+        if (isCompleted) return;
+
         const quizKey = `rdr_escape_quiz_${studentId}`;
         let currentQuiz = {};
         try { currentQuiz = JSON.parse(localStorage.getItem(quizKey) || '{}'); } catch(e) {}
@@ -3078,6 +3246,12 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
         });
 
         document.getElementById('btn-submit-escape-final')?.addEventListener('click', () => {
+            const existingEsc = student && state.progress[student.id] && state.progress[student.id][currentRepte.id];
+            if (existingEsc && existingEsc.completat) {
+                sound.playError();
+                return;
+            }
+
             const preguntes = f4Data.preguntes || [];
             let answeredAll = true;
             let encerts = 0;
@@ -3095,6 +3269,7 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                     return;
                 }
                 const optIdx = parseInt(selected.value, 10);
+                currentQuiz[qIdx] = optIdx;
                 const opt = q.opcions[optIdx];
                 if (opt && opt.correcta) {
                     encerts++;
@@ -3117,9 +3292,22 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                 return;
             }
 
-            const nota = encerts; // sobre 10
+            const totalPregs = preguntes.length || 10;
+            const nota = Number(((encerts / totalPregs) * 10).toFixed(1));
+            const xpFases13 = 25;
+            const xpFase4 = nota >= 5 ? Math.round((nota / 10) * 25) : 0;
+            const xpTotals = xpFases13 + xpFase4;
+
+            localStorage.setItem(quizKey, JSON.stringify(currentQuiz));
             sound.playLevelUp();
-            state.completeRepte(currentBloc.id, currentRepte.id, 50, { nota: nota, encerts: encerts, total: 10 });
+            state.completeRepte(currentBloc.id, currentRepte.id, xpTotals, {
+                nota: nota,
+                encerts: encerts,
+                total: totalPregs,
+                xpFases13: xpFases13,
+                xpFase4: xpFase4,
+                escapeQuiz: currentQuiz
+            });
 
             const container = document.getElementById('modal-container');
             if (container) {
@@ -3129,13 +3317,16 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                             <div class="w-16 h-16 mx-auto mb-3 bg-gradient-to-tr from-amber-500 to-orange-500 rounded-2xl flex items-center justify-center text-3xl shadow-lg shadow-amber-500/30">
                                 🏆
                             </div>
-                            <h3 class="text-xl font-black text-white">Escape Room Superat!</h3>
-                            <div class="my-3 p-3 rounded-2xl bg-amber-950/60 border border-amber-700/60">
-                                <span class="text-xs text-amber-300 block mb-0.5">Nota Test Final: ${nota} / 10</span>
-                                <span class="text-2xl font-black text-amber-400">+50 XP Guanyats!</span>
+                            <h3 class="text-xl font-black text-white">Escape Room Completat!</h3>
+                            <div class="my-3 p-3.5 rounded-2xl bg-amber-950/60 border border-amber-700/60 space-y-1">
+                                <span class="text-xs text-amber-200 block">Nota Fase 4: <strong class="text-white">${nota} / 10</strong> (${encerts}/${totalPregs})</span>
+                                <span class="text-2xl font-black text-amber-400 block">+${xpTotals} XP Guanyats!</span>
+                                <span class="text-[11px] text-slate-300 block">
+                                    Fases 1–3: <strong>+${xpFases13} XP</strong> · Fase 4: <strong class="${xpFase4 > 0 ? 'text-emerald-300' : 'text-rose-300'}">+${xpFase4} XP</strong>${xpFase4 === 0 ? ' (< 5/10)' : ''}
+                                </span>
                             </div>
                             <p class="text-xs text-slate-300 mb-5 leading-relaxed">
-                                Enhorabona! Has desxifrat totes 4 fases de l'Escape Room, repassat el Bloc 1 i preparat el terreny per al maquinari del Bloc 2.
+                                Has completat totes 4 fases de l'Escape Room i repassat el Bloc 1. Ja estàs preparat/da per al Bloc 2!
                             </p>
                             <button id="modal-escape-close" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs py-3.5 rounded-xl shadow-lg transition">
                                 Tornar al Tauler Triomfant ➔

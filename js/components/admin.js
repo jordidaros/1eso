@@ -956,6 +956,9 @@ function renderNotesTab() {
                         🔧
                     </button>
                 ` : ''}
+                <button type="button" data-web-student-id="${s.id}" data-web-bloc="TOTS" title="Veure el desglossament de punts per tasques a la web" class="btn-open-web-breakdown px-1.5 py-0.5 rounded-lg bg-cyan-950/60 hover:bg-cyan-700 text-cyan-300 hover:text-white border border-cyan-700/60 text-[10px] font-bold transition cursor-pointer">
+                    🌐
+                </button>
                 <button type="button" data-audit-id="${s.id}" title="Veure el desglossament detallat d'XP línia a línia" class="btn-open-xp-audit px-1.5 py-0.5 rounded-lg bg-slate-800 hover:bg-purple-700 text-slate-300 hover:text-white border border-slate-700 text-[10px] font-bold transition cursor-pointer">
                     🔍
                 </button>
@@ -1016,11 +1019,11 @@ function renderNotesTab() {
         if (isBlocsMode) {
             const renderBlocCell = (bKey) => {
                 const b = bd.blocs[bKey];
-                const tip = `${bKey} — Aules: ${b.aules} XP · Web: ${b.web} XP`;
+                const tip = `${bKey} — Aules: ${b.aules} XP · Web: ${b.web} XP (clica per veure tasques web de ${bKey})`;
                 if (b.total === 0) return `<td class="px-2 py-2.5 text-center text-slate-600" title="${tip}">0</td>`;
                 return `<td class="px-2 py-2.5 text-center" title="${tip}">
                     <span class="font-black text-blue-200">${b.total}</span>
-                    ${b.web > 0 ? `<span class="block text-[9px] text-cyan-400 leading-none mt-0.5">+${b.web}w</span>` : ''}
+                    ${b.web > 0 ? `<button type="button" data-web-student-id="${s.id}" data-web-bloc="${bKey}" class="btn-open-web-breakdown block mx-auto text-[9px] text-cyan-400 hover:text-cyan-200 hover:underline leading-none mt-0.5 cursor-pointer">+${b.web}w</button>` : ''}
                 </td>`;
             };
             return `
@@ -1068,7 +1071,9 @@ function renderNotesTab() {
                     ${fmtVal(bd.obligatories, 'text-blue-300')}
                 </td>
                 <td class="px-2.5 py-2.5 bg-cyan-950/15 text-center whitespace-nowrap">
-                    ${fmtVal(bd.web, 'text-cyan-300')}
+                    <button type="button" data-web-student-id="${s.id}" data-web-bloc="TOTS" title="Clica per veure el detall de cada tasca web" class="btn-open-web-breakdown inline-flex items-center gap-1 px-1.5 py-0.5 rounded-lg hover:bg-cyan-900/50 transition cursor-pointer">
+                        ${fmtVal(bd.web, 'text-cyan-300')}
+                    </button>
                 </td>
                 <td class="px-2.5 py-2.5 bg-orange-950/15 text-center whitespace-nowrap" title="${mecaTip}">
                     ${mecaCellHtml}
@@ -2454,6 +2459,17 @@ function setupTabEvents() {
         });
     });
 
+    document.querySelectorAll('.btn-open-web-breakdown').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const sId = btn.getAttribute('data-web-student-id');
+            const bloc = btn.getAttribute('data-web-bloc') || 'TOTS';
+            if (sId) {
+                sound.playClick();
+                showStudentWebPointsModal(sId, bloc);
+            }
+        });
+    });
+
     document.querySelectorAll('.btn-reconcile-one').forEach(btn => {
         btn.addEventListener('click', () => {
             const sId = btn.getAttribute('data-reconcile-id');
@@ -3097,17 +3113,22 @@ function showStudentPointsAuditModal(studentId) {
                     </span>
                 </div>
                 <div class="space-y-1">
-                    ${items.map(it => `
-                        <div class="flex items-center justify-between gap-2 text-[11px] text-slate-300 py-0.5">
-                            <span class="truncate">
-                                ${it.bloc ? `<span class="text-[9px] font-black px-1 py-0.2 rounded bg-slate-800 text-slate-400 mr-1">${it.bloc}</span>` : ''}
-                                ${it.nom}
-                            </span>
-                            <span class="font-mono font-bold whitespace-nowrap ${it.xp < 0 ? 'text-rose-400' : 'text-emerald-400'}">
-                                ${it.xp > 0 ? `+${it.xp}` : it.xp} XP
-                            </span>
-                        </div>
-                    `).join('')}
+                    ${items.map(it => {
+                        const notaChip = (it.grup === 'web' && typeof it.nota === 'number')
+                            ? `<span class="ml-1.5 text-[10px] font-bold px-1.5 py-0.2 rounded bg-cyan-950/70 border border-cyan-800/60 text-cyan-300">Nota ${it.nota.toFixed(1)}/10${(typeof it.encerts === 'number' && typeof it.total === 'number') ? ` (${it.encerts}/${it.total})` : ''}</span>`
+                            : '';
+                        return `
+                            <div class="flex items-center justify-between gap-2 text-[11px] text-slate-300 py-0.5">
+                                <span class="truncate">
+                                    ${it.bloc ? `<span class="text-[9px] font-black px-1 py-0.2 rounded bg-slate-800 text-slate-400 mr-1">${it.bloc}</span>` : ''}
+                                    ${it.nom}${notaChip}
+                                </span>
+                                <span class="font-mono font-bold whitespace-nowrap ${it.xp < 0 ? 'text-rose-400' : (it.xp === 0 ? 'text-slate-400' : 'text-emerald-400')}">
+                                    ${it.xp > 0 ? `+${it.xp}` : it.xp} XP
+                                </span>
+                            </div>
+                        `;
+                    }).join('')}
                 </div>
             </div>
         `;
@@ -3174,7 +3195,10 @@ function showStudentPointsAuditModal(studentId) {
                             </div>
                         ` : ''}
                     </div>
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <button type="button" id="btn-audit-open-web" class="px-3 py-2 rounded-xl bg-cyan-950/70 hover:bg-cyan-800 text-cyan-200 border border-cyan-700/60 font-bold text-xs transition cursor-pointer">
+                            🌐 Tasques Web
+                        </button>
                         <button type="button" id="btn-audit-open-badges" class="px-3.5 py-2 rounded-xl bg-purple-900/70 hover:bg-purple-800 text-purple-200 border border-purple-700/60 font-bold text-xs transition cursor-pointer">
                             🏅 Gestionar Mèrits
                         </button>
@@ -3194,6 +3218,10 @@ function showStudentPointsAuditModal(studentId) {
     document.getElementById('modal-xp-audit-backdrop')?.addEventListener('click', (e) => {
         if (e.target.id === 'modal-xp-audit-backdrop') close();
     });
+    document.getElementById('btn-audit-open-web')?.addEventListener('click', () => {
+        close();
+        showStudentWebPointsModal(studentId, 'TOTS');
+    });
     document.getElementById('btn-audit-open-badges')?.addEventListener('click', () => {
         close();
         showManageBadgesModal(studentId);
@@ -3204,6 +3232,249 @@ function showStudentPointsAuditModal(studentId) {
         renderAdmin();
         showStudentPointsAuditModal(studentId);
     });
+}
+
+/**
+ * Modal dedicat al desglossament de punts obtinguts a la WEB separats per cada tasca
+ */
+function showStudentWebPointsModal(studentId, initialBloc = 'TOTS') {
+    const container = document.getElementById('modal-container');
+    const student = state.students.find(s => s.id === studentId);
+    if (!container || !student) return;
+
+    let activeBlocFilter = initialBloc || 'TOTS';
+    let onlyCompleted = false;
+
+    const renderModal = () => {
+        const bd = state.getStudentPointsBreakdown(student);
+        const lvl = getLevelForXP(bd.guardat);
+        const webDetallsMap = new Map(bd.detalls.filter(d => d.grup === 'web').map(d => [d.id, d]));
+
+        // Construir llista completa de tasques web a partir de BLOCS
+        const allWebTasks = [];
+        BLOCS.forEach(bloc => {
+            (bloc.reptes || []).forEach(r => {
+                const maxWebXP = typeof r.punts === 'number' ? r.punts : 25;
+                const det = webDetallsMap.get(r.id) || null;
+                allWebTasks.push({
+                    blocId: bloc.id,
+                    blocTitol: bloc.titol,
+                    blocIcon: bloc.icon,
+                    id: r.id,
+                    titol: r.titol,
+                    etiqueta: r.etiqueta || (r.numero !== undefined ? `Repte ${r.numero}` : ''),
+                    maxWebXP,
+                    isAulesOnly: maxWebXP === 0,
+                    completat: !!det,
+                    xp: det ? det.xp : 0,
+                    nota: det ? det.nota : null,
+                    encerts: det ? det.encerts : null,
+                    total: det ? det.total : null,
+                    data: det ? det.data : null,
+                    origen: det ? det.origen : null
+                });
+            });
+        });
+
+        // Afegir qualsevol registre web orfe o extra que existisca a detalls però no estiga a BLOCS
+        bd.detalls.filter(d => d.grup === 'web').forEach(det => {
+            if (!allWebTasks.some(t => t.id === det.id)) {
+                allWebTasks.push({
+                    blocId: det.bloc || 'B1',
+                    blocTitol: 'Altres',
+                    blocIcon: '🌐',
+                    id: det.id,
+                    titol: det.nom,
+                    etiqueta: '',
+                    maxWebXP: det.xp,
+                    isAulesOnly: false,
+                    completat: true,
+                    xp: det.xp,
+                    nota: det.nota,
+                    encerts: det.encerts,
+                    total: det.total,
+                    data: det.data,
+                    origen: det.origen
+                });
+            }
+        });
+
+        const completedCount = allWebTasks.filter(t => t.completat).length;
+        const scorableTasks = allWebTasks.filter(t => !t.isAulesOnly);
+        const completedScorableCount = scorableTasks.filter(t => t.completat).length;
+
+        const filteredTasks = allWebTasks.filter(t => {
+            if (activeBlocFilter !== 'TOTS' && t.blocId !== activeBlocFilter) return false;
+            if (onlyCompleted && !t.completat) return false;
+            return true;
+        });
+
+        const filteredXP = filteredTasks.reduce((acc, t) => acc + (t.completat ? t.xp : 0), 0);
+
+        const formatDateShort = (iso) => {
+            if (!iso) return '';
+            try {
+                const d = new Date(iso);
+                if (isNaN(d.getTime())) return '';
+                return d.toLocaleDateString('ca-ES', { day: '2-digit', month: '2-digit', year: '2-digit' });
+            } catch (e) {
+                return '';
+            }
+        };
+
+        // Agrupar per bloc per a una lectura neta
+        const blocKeys = ['B1', 'B2', 'B3', 'B4', 'B5'];
+        const sectionsHtml = blocKeys.map(bKey => {
+            const items = filteredTasks.filter(t => t.blocId === bKey);
+            if (items.length === 0) return '';
+            const blocObj = BLOCS.find(b => b.id === bKey);
+            const blocDone = items.filter(t => t.completat).length;
+            const blocXP = items.reduce((acc, t) => acc + (t.completat ? t.xp : 0), 0);
+
+            return `
+                <div class="rounded-2xl bg-slate-950/75 border border-slate-800 overflow-hidden">
+                    <div class="px-4 py-2.5 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between gap-2">
+                        <span class="text-xs font-black text-white">
+                            ${blocObj ? `${blocObj.icon} ${bKey}: ${blocObj.titol}` : bKey}
+                            <span class="ml-1.5 text-[10px] font-bold text-slate-400">(${blocDone}/${items.length} completades)</span>
+                        </span>
+                        <span class="px-2 py-0.5 rounded-lg bg-cyan-950/60 border border-cyan-800/60 text-cyan-300 text-[11px] font-black">
+                            +${blocXP} XP Web
+                        </span>
+                    </div>
+                    <div class="divide-y divide-slate-800/70">
+                        ${items.map(t => {
+                            const statusBadge = t.completat
+                                ? (t.isAulesOnly
+                                    ? '<span class="px-2 py-0.5 rounded-md bg-blue-950/70 border border-blue-700/50 text-blue-300 text-[10px] font-bold">📋 Guia feta</span>'
+                                    : `<span class="px-2 py-0.5 rounded-md bg-emerald-950/70 border border-emerald-700/50 text-emerald-300 text-[10px] font-bold">✅ Feta${t.origen === 'manual' ? ' (manual)' : ''}</span>`)
+                                : '<span class="px-2 py-0.5 rounded-md bg-slate-800/80 border border-slate-700/60 text-slate-500 text-[10px] font-semibold">⏳ Pendent</span>';
+
+                            const notaHtml = (t.completat && typeof t.nota === 'number')
+                                ? `<span class="px-2 py-0.5 rounded-md ${t.nota >= 5 ? 'bg-cyan-950/70 border-cyan-700/50 text-cyan-200' : 'bg-rose-950/70 border-rose-700/50 text-rose-300'} border text-[10px] font-black">Nota: ${t.nota.toFixed(1)}/10${(typeof t.encerts === 'number' && typeof t.total === 'number') ? ` (${t.encerts}/${t.total})` : ''}</span>`
+                                : '';
+
+                            const dateStr = t.completat ? formatDateShort(t.data) : '';
+                            const xpDisplay = t.isAulesOnly
+                                ? '<span class="text-[11px] font-bold text-slate-500">0 XP (Aules)</span>'
+                                : (t.completat
+                                    ? `<span class="font-mono font-black text-xs ${t.xp === t.maxWebXP ? 'text-emerald-400' : (t.xp > 0 ? 'text-amber-300' : 'text-rose-400')}">+${t.xp}</span><span class="font-mono text-[10px] text-slate-500"> / ${t.maxWebXP} XP</span>`
+                                    : `<span class="font-mono text-[11px] text-slate-600">— / ${t.maxWebXP} XP</span>`);
+
+                            return `
+                                <div class="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${t.completat ? 'bg-cyan-950/10' : ''}">
+                                    <div class="min-w-0 flex-1">
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            <span class="font-mono text-[10px] font-black px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 border border-slate-700">${t.id}</span>
+                                            <span class="text-xs font-bold ${t.completat ? 'text-white' : 'text-slate-400'} truncate">${t.titol}</span>
+                                        </div>
+                                        <div class="flex items-center gap-1.5 flex-wrap mt-1">
+                                            ${statusBadge}
+                                            ${notaHtml}
+                                            ${dateStr ? `<span class="text-[10px] text-slate-500">📅 ${dateStr}</span>` : ''}
+                                        </div>
+                                    </div>
+                                    <div class="text-left sm:text-right shrink-0">
+                                        ${xpDisplay}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }).filter(Boolean).join('');
+
+        container.innerHTML = `
+            <div id="modal-web-points-backdrop" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm animate-fade-in">
+                <div class="bg-slate-900 border border-cyan-500/60 rounded-3xl max-w-3xl w-full p-6 shadow-2xl text-slate-100 max-h-[90vh] flex flex-col">
+                    <div class="flex items-start justify-between gap-3 pb-4 mb-4 border-b border-slate-800">
+                        <div>
+                            <span class="text-[10px] font-black uppercase tracking-wider text-cyan-400">🌐 Desglossament de Puntuació Web per Tasques</span>
+                            <h3 class="text-lg font-black text-white mt-0.5">${student.nomReal || student.alies}</h3>
+                            <p class="text-xs text-slate-400">
+                                ${student.alies ? `Àlies: <strong class="text-blue-300">«${student.alies}»</strong> · ` : ''}
+                                1r ${student.grupId ? student.grupId.replace('1', '') : ''} (${student.classeId}) · ${lvl.nom}
+                            </p>
+                        </div>
+                        <button type="button" id="btn-close-web-points" class="text-slate-400 hover:text-white text-xl px-2 py-1 rounded-lg hover:bg-slate-800 transition cursor-pointer">✕</button>
+                    </div>
+
+                    <!-- Filtres ràpids per bloc i estat -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-4">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            ${['TOTS', 'B1', 'B2', 'B3', 'B4', 'B5'].map(b => `
+                                <button type="button" data-web-filter-bloc="${b}" class="btn-web-filter-bloc px-2.5 py-1 rounded-xl text-[11px] font-extrabold border transition cursor-pointer ${activeBlocFilter === b ? 'bg-cyan-600 text-white border-cyan-400' : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'}">
+                                    ${b === 'TOTS' ? 'Tots els blocs' : b}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-300 cursor-pointer select-none">
+                            <input type="checkbox" id="chk-web-only-done" ${onlyCompleted ? 'checked' : ''} class="w-3.5 h-3.5 rounded text-cyan-500 bg-slate-800 border-slate-600">
+                            <span>Només completades (${completedCount})</span>
+                        </label>
+                    </div>
+
+                    <!-- Llistat de tasques web -->
+                    <div class="space-y-3 overflow-y-auto flex-1 pr-1 custom-scrollbar mb-4">
+                        ${sectionsHtml || '<p class="text-center py-10 text-xs text-slate-500">No hi ha cap tasca web que coincidisca amb el filtre actual.</p>'}
+                    </div>
+
+                    <!-- Peu resum -->
+                    <div class="pt-4 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <div class="flex items-center gap-4 text-xs">
+                            <div>
+                                <span class="text-slate-400 block text-[10px] uppercase font-bold">Total Web Alumne</span>
+                                <span class="font-black text-cyan-300 text-sm">+${bd.web} XP</span>
+                            </div>
+                            ${activeBlocFilter !== 'TOTS' ? `
+                                <div>
+                                    <span class="text-slate-400 block text-[10px] uppercase font-bold">Mostrat (${activeBlocFilter})</span>
+                                    <span class="font-black text-white text-sm">+${filteredXP} XP</span>
+                                </div>
+                            ` : ''}
+                            <div>
+                                <span class="text-slate-400 block text-[10px] uppercase font-bold">Tests Web Fets</span>
+                                <span class="font-black text-emerald-300 text-sm">${completedScorableCount} / ${scorableTasks.length}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="btn-web-to-full-audit" class="px-3.5 py-2 rounded-xl bg-purple-900/70 hover:bg-purple-800 text-purple-200 border border-purple-700/60 font-bold text-xs transition cursor-pointer">
+                                🔍 Auditoria Total d'XP
+                            </button>
+                            <button type="button" id="btn-web-close-bottom" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-xs transition cursor-pointer">
+                                Tancar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        const close = () => { container.innerHTML = ''; };
+        document.getElementById('btn-close-web-points')?.addEventListener('click', close);
+        document.getElementById('btn-web-close-bottom')?.addEventListener('click', close);
+        document.getElementById('modal-web-points-backdrop')?.addEventListener('click', (e) => {
+            if (e.target.id === 'modal-web-points-backdrop') close();
+        });
+        document.getElementById('btn-web-to-full-audit')?.addEventListener('click', () => {
+            close();
+            showStudentPointsAuditModal(studentId);
+        });
+        document.querySelectorAll('.btn-web-filter-bloc').forEach(btn => {
+            btn.addEventListener('click', () => {
+                sound.playClick();
+                activeBlocFilter = btn.getAttribute('data-web-filter-bloc') || 'TOTS';
+                renderModal();
+            });
+        });
+        document.getElementById('chk-web-only-done')?.addEventListener('change', (e) => {
+            onlyCompleted = !!e.target.checked;
+            renderModal();
+        });
+    };
+
+    renderModal();
 }
 
 /**

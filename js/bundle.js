@@ -1467,9 +1467,9 @@ const BLOCS = [
                         {
                             num: 5,
                             titol: 'Investigar i redactar els 3 conceptes clau',
-                            detall: 'Respon amb les teues pròpies paraules (sense copiar i apegar!) a les preguntes 4, 5 i 6: Què és la petjada digital? En què consistix el dret a l\'oblit? Què són els trolls a Internet? Consulta les targetes de suport ací baix:',
-                            revelarConceptes: true,
-                            casella: 'He redactat amb les meues paraules: petjada digital, dret a l\'oblit i trolls.'
+                            detall: 'Busca per Internet i respon amb les teues pròpies paraules (sense copiar i apegar!) a les preguntes 4, 5 i 6: Què és la petjada digital? En què consistix el dret a l\'oblit? Què són els trolls a Internet?',
+                            revelarConceptes: 'al_marcar',
+                            casella: 'He buscat i redactat amb les meues paraules: petjada digital, dret a l\'oblit i trolls.'
                         },
                         {
                             num: 6,
@@ -1534,13 +1534,13 @@ const BLOCS = [
                 },
                 explicacioPrevia: {
                     icon: '🛡️',
-                    titol: 'Explicació Prèvia: El Vídeo de Virgínia i els Ciberdelictes',
+                    titol: 'Explicació Prèvia: El Vídeo de Virgínia i la Protecció a la Xarxa',
                     subtitol: 'Visualitzem «Un vídeo muy especial» (6:37) a classe o a Aules abans de contestar',
                     targetes: [
                         {
                             icon: '🎬',
                             titol: 'El cas de Virgínia',
-                            desc: 'Al vídeo veurem com compartir informació o imatges íntimes pot escapar del nostre control en segons i convertir-se en <strong>ciberassetjament (ciberbullying)</strong> o <strong>sexting/sextorsió</strong>.'
+                            desc: 'Al vídeo veurem una situació real on compartir informació o imatges privades pot escapar del nostre control en segons. Fixa\'t bé en què passa per a investigar després com s\'anomena este fenomen.'
                         },
                         {
                             icon: '🚨',
@@ -1552,6 +1552,13 @@ const BLOCS = [
                             titol: 'Com actuar si hi ha un problema?',
                             desc: 'Mai et quedes callat/da ni cedisques a xantatges: <strong>guarda proves (captures)</strong>, bloqueja l\'agressor i <strong>parla immediatament amb els teus pares o professors</strong>.'
                         }
+                    ]
+                },
+                teoria: {
+                    definicions: [
+                        { terme: 'Ciberassetjament (Ciberbullying)', desc: 'Assetjament, burla, humiliació o difusió de continguts per fer mal a una persona utilitzant Internet, mòbils o xarxes socials.' },
+                        { terme: 'Sexting i Sextorsió', desc: 'Enviament de fotos o vídeos íntims a través del mòbil (sexting) que pot derivar en xantatge o difusió sense permís (sextorsió).' },
+                        { terme: 'Grooming', desc: 'Engany d\'un adult que es fa passar per una altra persona a Internet per guanyar-se la confiança d\'un menor amb finalitats abusives.' }
                     ]
                 },
                 guiaWord: {
@@ -1582,8 +1589,9 @@ const BLOCS = [
                         {
                             num: 4,
                             titol: 'Identificar el terme del fenomen (Pregunta 4)',
-                            detall: 'Investiga i indica quin terme definix exactament el que li passa a Virgínia (explica breument en què consistix el ciberassetjament / sexting / grooming segons el que observes).',
-                            casella: 'He identificat i explicat el terme de la pregunta 4.'
+                            detall: 'Investiga per Internet i indica quin terme definix exactament el que li passa a Virgínia, explicant amb les teues paraules en què consistix.',
+                            revelarConceptes: 'al_marcar',
+                            casella: 'He investigat, identificat i explicat el terme de la pregunta 4.'
                         },
                         {
                             num: 5,
@@ -1942,7 +1950,7 @@ const BLOCS = [
                         {
                             num: 2,
                             titol: 'Superar el Simulacre d\'Entrenament (just ací davall)',
-                            detall: 'En marcar este últim pas es desbloquejarà el simulacre de 6 preguntes (+25 XP Web). Pensa bé cada resposta: 1 sol intent per pregunta!',
+                            detall: 'En marcar este últim pas es desbloquejarà el simulacre de 6 preguntes (fins a +25 XP Web proporcionals a la nota). Pensa bé cada resposta: 1 sol intent definitiu!',
                             casella: 'Estic preparat/da per a fer el simulacre i després respondre el Test Oficial d\'Aules.'
                         }
                     ]
@@ -2313,9 +2321,9 @@ const BLOCS = [
                         {
                             num: 5,
                             titol: 'Redacció de les 3 Definicions Fonamentals',
-                            detall: 'Dins de l\'apartat d\'Introducció, redacta amb les teues pròpies paraules què és: Dispositiu digital, Ordinador i Informàtica. Consulta les targetes de suport que tens just ací baix:',
-                            revelarConceptes: true,
-                            casella: 'He redactat amb les meues paraules les definicions de: Dispositiu Digital, Ordinador i Informàtica.'
+                            detall: 'Dins de l\'apartat d\'Introducció, busca per Internet (o en un diccionari) i redacta amb les teues pròpies paraules què és: Dispositiu digital, Ordinador i Informàtica.',
+                            revelarConceptes: 'al_marcar',
+                            casella: 'He buscat i redactat amb les meues paraules les definicions de: Dispositiu Digital, Ordinador i Informàtica.'
                         },
                         {
                             num: 6,
@@ -2408,51 +2416,195 @@ const BLOCS = [
                 id: 'B2_R2',
                 numero: 2,
                 titol: 'Hardware (Maquinari)',
-                descripcio: 'Obrim la caixa de l\'ordinador: la Unitat Central, els perifèrics i l\'emmagatzematge.',
+                descripcio: 'Obrim l\'ordinador per dins i per fora: definix què és el Hardware i crea els subapartats de Unitat Central, Perifèrics i Unitats d\'Emmagatzematge al teu document de treball.',
                 punts: 25,
-                teoria: {
-                    partsPrincipals: [
-                        { nom: 'Placa Base (Motherboard)', desc: 'La gran placa de circuits on es connecten tots els components de l\'ordinador.' },
-                        { nom: 'Microprocessador (CPU)', desc: 'El cervell de l\'equip! S\'encarrega d\'executar les instruccions i fer els càlculs.' },
-                        { nom: 'Memòria RAM', desc: 'Memòria de treball ultra-ràpida i volàtil (si s\'apaga el llum, s\'esborra tot el que no s\'haja guardat).' },
-                        { nom: 'Ports de connexió', desc: 'USB, HDMI, Ethernet RJ-45, Jack d\'àudio... per on connectem els dispositius externs.' }
+                aulesPunts: 50,
+                puntsTotals: 75,
+
+                // 1. Escalfament / Activitat inicial de diagnòstic abans d'obrir el Word
+                activitatInicial: {
+                    titol: '⚡ Escalfament: Què és Hardware i què no ho és?',
+                    instruccions: 'Abans d\'obrir el teu document a OneDrive, posa a prova el teu instint informàtic:',
+                    pregunta: 'Quina d\'estes opcions està formada ÚNICAMENT per elements de Hardware (Maquinari)?',
+                    opcions: [
+                        { text: 'Windows, Google Chrome, Microsoft Word i WhatsApp.', correcta: false, explicacio: 'Això són programes i aplicacions (Software/Programari): no els podem tocar físicament.' },
+                        { text: 'La Placa Base, el Microprocessador, la Memòria RAM, el teclat i una memòria USB.', correcta: true, explicacio: 'Exacte! El Hardware (o Maquinari) és tot el conjunt de components físics i tangibles que formen un ordinador.' },
+                        { text: 'Una foto en JPG, el teu document .docx i una contrasenya segura.', correcta: false, explicacio: 'Són arxius i dades digitals que es guarden dins del maquinari, però no són components físics.' }
                     ]
                 },
-                activitats: [
+
+                // 1.5. Explicació Prèvia: mapa visual dels 3 grans subapartats del Repte 2
+                explicacioPrevia: {
+                    icon: '🔧',
+                    titol: 'Explicació Prèvia: Les 3 Grans Famílies del Hardware',
+                    subtitol: 'Mapa ràpid dels continguts que desenvoluparàs en este repte dins del teu document',
+                    intro: 'El <strong>Hardware (o Maquinari)</strong> és la part física de l\'ordinador: totes les peces electròniques, cables i dispositius que podem veure i tocar. Per a estudiar-lo amb ordre el dividirem en <strong>3 subapartats</strong>:',
+                    targetes: [
+                        {
+                            icon: '🧠',
+                            titol: '1. Unitat Central (Interior)',
+                            punts: [
+                                '<strong>Placa Base:</strong> el gran circuit on es connecten i comuniquen totes les peces.',
+                                '<strong>Microprocessador (CPU):</strong> el «cervell» que executa instruccions i càlculs.',
+                                '<strong>Memòria RAM:</strong> memòria de treball molt ràpida i <em>volàtil</em> (es buida en apagar).',
+                                '<strong>Ports:</strong> connectors per a cables i dispositius (USB, HDMI, Ethernet RJ-45, Jack...).'
+                            ]
+                        },
+                        {
+                            icon: '🖱️',
+                            titol: '2. Perifèrics (Exterior)',
+                            punts: [
+                                '<strong>Entrada:</strong> introdueixen dades a l\'equip (teclat, ratolí, micròfon, webcam, escàner).',
+                                '<strong>Eixida:</strong> mostren resultats a l\'usuari (monitor, altaveus, auriculars, impressora).',
+                                '<strong>Mixtes:</strong> fan entrada i eixida alhora (pantalla tàctil, impressora multifunció, ulleres VR).'
+                            ]
+                        },
+                        {
+                            icon: '💾',
+                            titol: '3. Unitats d\'Emmagatzematge',
+                            punts: [
+                                '<strong>Discs Durs (HDD i SSD):</strong> emmagatzematge principal (magnètic en plats o electrònic molt ràpid).',
+                                '<strong>Discs Òptics:</strong> CD, DVD i Blu-ray, que es lligen i graven amb un raig làser.',
+                                '<strong>Memòries USB (Pendrives):</strong> memòria flash portàtil de butxaca i sense peces mòbils.'
+                            ]
+                        }
+                    ],
+                    alerta: 'No confongues mai la <strong>Memòria RAM</strong> (temporal i volàtil: s\'esborra en apagar l\'ordinador) amb les <strong>Unitats d\'Emmagatzematge</strong> (permanents: guarden les teues fotos, treballs i sistema operatiu encara que no hi haja electricitat).'
+                },
+
+                // 2. Guia oficial de treball en Word amb caselles integrades (basada en B2 - Repte 2.pdf)
+                guiaWord: {
+                    icon: '📝',
+                    titol: 'Guia Oficial de Treball en Word (OneDrive)',
+                    subtitol: 'Continua el teu document acumulatiu del Repte 1, completa els 8 passos i entrega\'l a Aules',
+                    arxiu: 'Dispositius Digitals.docx (continuació B2R1)',
+                    passos: [
+                        {
+                            num: 1,
+                            titol: 'Crear el nou apartat «Hardware (o Maquinari)»',
+                            detall: 'Obri a la carpeta «Informàtica» del teu OneDrive el document que vas crear al Repte 1. Al final de l\'apartat d\'Introducció, inserta un Salt de Pàgina (Ctrl + Retorn) i crea un nou punt principal anomenat «Hardware» (o «Hardware (Maquinari)») amb el mateix format i estil «Títol 1» que vas utilitzar en «Introducció».',
+                            consell: 'Mantindre exactament els mateixos estils (Títol 1 per a apartats grans i Títol 2 per a subapartats) farà que la Taula de Continguts s\'actualitze sola i sense errades.',
+                            casella: 'He obert el meu document del Repte 1 i he creat l\'apartat «Hardware» amb estil Títol 1 coherent amb «Introducció».'
+                        },
+                        {
+                            num: 2,
+                            titol: 'Definició de Hardware',
+                            detall: 'Just davall del títol «Hardware», busca i escriu amb claredat la definició de Hardware (Maquinari). Consulta les targetes de suport ací baix per a inspirar-te i redactar-ho amb les teues pròpies paraules:',
+                            revelarConceptes: true,
+                            casella: 'He escrit la definició clara i correcta de Hardware.'
+                        },
+                        {
+                            num: 3,
+                            titol: 'Subapartat: Unitat Central (+ Ports i Imatges)',
+                            detall: 'Crea un subapartat (estil «Títol 2») anomenat «Unitat Central». Explica què és i definix les seues 4 parts principals: Placa Base, Microprocessador, Memòria RAM i Ports. Respecte als Ports, a més de definir-los, posa exemples reals (USB, HDMI, Ethernet RJ-45, Jack...). Afegeix imatges nítides de cadascun dels components!',
+                            consell: 'Redimensiona sempre les imatges des de les cantonades per no deformar-les i posa un peu o títol breu a cada component perquè quede molt net.',
+                            casella: 'He creat «Unitat Central» amb Placa Base, Microprocessador, Memòria RAM, Ports (amb exemples) i imatges de cadascun.'
+                        },
+                        {
+                            num: 4,
+                            titol: 'Subapartat: Perifèrics (Entrada, Eixida i Mixtes)',
+                            detall: 'Crea un altre subapartat (estil «Títol 2») anomenat «Perifèrics». Busca i explica què són els perifèrics i definix els 3 tipus principals: Entrada, Eixida i Mixtes. Posa diversos exemples de cada tipus i mostra imatges de cadascun dels perifèrics.',
+                            consell: 'Pots organitzar cada tipus amb un xicotet subtítol (Títol 3 o negreta) i una llista amb pics perquè siga molt fàcil de llegir.',
+                            casella: 'He creat «Perifèrics» definint Entrada, Eixida i Mixtes, amb exemples i imatges de cada tipus.'
+                        },
+                        {
+                            num: 5,
+                            titol: 'Subapartat: Unitats d\'Emmagatzematge (Definició i Funcionament)',
+                            detall: 'Crea un tercer subapartat (estil «Títol 2») anomenat «Unitats d\'Emmagatzematge». Busca què són, definix i explica COM FUNCIONEN els 3 tipus principals: Discs Durs (HDD/SSD), Discs Òptics (CD/DVD/Blu-ray) i Memòries USB. Posa exemples de cada tipus i inserta imatges de cadascuna de les unitats.',
+                            consell: 'Recorda indicar com guarda les dades cadascuna: magnetisme (HDD), xips de memòria flash/electrònica (SSD i USB) i raig làser (Discs Òptics).',
+                            casella: 'He creat «Unitats d\'Emmagatzematge» explicant com funcionen Discs Durs, Discs Òptics i Memòries USB, amb exemples i imatges.'
+                        },
+                        {
+                            num: 6,
+                            titol: 'Format coherent i neteja de text copiat d\'Internet',
+                            detall: 'Revisa tot l\'apartat de Hardware: assegura\'t d\'usar la mateixa lletra, mida i color que al Repte 1. Si has copiat alguna informació d\'Internet, elimina enllaços blaus, subratllats, fons grisos i referències com «[1]» o «[editar]».',
+                            consell: 'En Word, usa «Apegar només text» (Ctrl + Maj + V) o selecciona el text apegat i polsa el botó d\'esborrar format perquè s\'adapte al teu document.',
+                            casella: 'He revisat l\'ortografia i la coherència del format (mateixa font i mida, sense enllaços blaus ni referències d\'Internet).'
+                        },
+                        {
+                            num: 7,
+                            titol: 'Actualitzar la Taula de Continguts (Pàgina 2)',
+                            detall: 'Torna a la pàgina 2 (l\'índex automàtic del document), fes clic sobre la Taula de Continguts i polsa «Actualitzar taula» ➔ «Actualitzar tota la taula». Comprova que ara apareix «Hardware» i els 3 subapartats amb els números de pàgina correctes!',
+                            casella: 'He anat a la pàgina de l\'índex i he actualitzat la Taula de Continguts automàtica.'
+                        },
+                        {
+                            num: 8,
+                            titol: 'Guardar i Entregar el document a Aules',
+                            detall: 'Comprova que tots els canvis estan guardats al teu OneDrive (pots descarregar una còpia .docx) i entrega el document actualitzat a la tasca «Repte 2» d\'Aules.',
+                            casella: 'He guardat el document complet i l\'he entregat a la tasca del Repte 2 d\'Aules.'
+                        }
+                    ]
+                },
+
+                // 3. Conceptes de suport teòric (mostrats al pas 2 amb revelarConceptes: true)
+                teoria: {
+                    definicions: [
+                        { terme: 'Hardware (Maquinari)', desc: 'Conjunt de totes les parts físiques, elèctriques i electròniques d\'un sistema informàtic (caixa, placa base, CPU, memòries, pantalla, teclat, cables...). En resum: tot allò que es pot veure i tocar.' },
+                        { terme: 'RAM (Volàtil) vs Emmagatzematge', desc: 'La Memòria RAM guarda temporalment els programes oberts però s\'esborra en apagar l\'equip; les Unitats d\'Emmagatzematge (HDD, SSD, USB) conserven les dades de manera permanent sense electricitat.' },
+                        { terme: 'Com Funcionen les Unitats', desc: 'Els discs durs HDD graven dades magnèticament en plats giratoris; els SSD i les memòries USB usen xips de memòria flash sense peces mòbils; els discs òptics (CD, DVD, Blu-ray) es lligen i graven amb un raig làser.' }
+                    ]
+                },
+
+                // 4. Activitats de resum i avaluació final (1 sol intent, desbloquejades en acabar la guia)
+                activitatsAvaluacio: [
                     {
-                        tipus: 'taller_pc',
-                        titol: 'Taller: Munta la Unitat Central',
-                        instruccions: 'Fes clic o arrossega cada component intern a la seua funció corresponent dins de la torre:',
-                        slots: [
-                            { id: 'cpu', nom: 'El cervell calculador de l\'ordinador', correcte: 'Microprocessador (CPU)' },
-                            { id: 'ram', nom: 'Memòria volàtil de treball que s\'esborra en apagar l\'equip', correcte: 'Memòria RAM' },
-                            { id: 'motherboard', nom: 'La placa gran on es connecta tot', correcte: 'Placa Base' },
-                            { id: 'power', nom: 'Transforma el corrent elèctric de la paret en energia apta', correcte: 'Font d\'Alimentació' },
-                            { id: 'ssd', nom: 'Guarda les teues fotos, jocs i sistema operatiu de forma permanent', correcte: 'Disc SSD / HDD' }
-                        ],
-                        opcionsDisponibles: [
-                            'Microprocessador (CPU)',
-                            'Memòria RAM',
-                            'Placa Base',
-                            'Font d\'Alimentació',
-                            'Disc SSD / HDD',
-                            'Ratolí òptic'
+                        tipus: 'emparellar',
+                        titol: '1. Taller: Munta la Unitat Central',
+                        instruccions: 'Relaciona cada component intern de la Unitat Central amb la seua funció exacta (1 sol intent per fila):',
+                        parelles: [
+                            { concepte: 'Microprocessador (CPU)', definicio: 'El cervell de l\'ordinador: executa instruccions i fa milions de càlculs per segon' },
+                            { concepte: 'Placa Base (Motherboard)', definicio: 'La gran placa de circuits on es connecten i comuniquen tots els components' },
+                            { concepte: 'Memòria RAM', definicio: 'Memòria de treball molt ràpida i volàtil que s\'esborra en apagar l\'equip' },
+                            { concepte: 'Ports de connexió', definicio: 'Connectors (USB, HDMI, Ethernet, Jack...) per enllaçar cables i dispositius externs' },
+                            { concepte: 'Disc Dur / SSD', definicio: 'Unitat que guarda el sistema operatiu i els teus arxius de forma permanent' }
                         ]
                     },
                     {
-                        tipus: 'classificador_periferics',
-                        titol: 'Classifica els Perifèrics',
-                        instruccions: 'Classifica cada dispositiu segons el sentit de la informació (Entrada, Eixida o Mixt):',
+                        tipus: 'classificador',
+                        titol: '2. Classificador de Perifèrics (Entrada, Eixida o Mixt)',
+                        instruccions: 'Classifica cada perifèric segons el sentit de la informació (1 sol intent per element):',
+                        categories: ['Entrada', 'Eixida', 'Mixt'],
                         elements: [
                             { nom: 'Teclat', categoria: 'Entrada' },
-                            { nom: 'Monitor / Pantalla', categoria: 'Eixida' },
-                            { nom: 'Ratolí', categoria: 'Entrada' },
+                            { nom: 'Monitor / Pantalla convencional', categoria: 'Eixida' },
+                            { nom: 'Pantalla tàctil (mòbil o tauleta)', categoria: 'Mixt' },
+                            { nom: 'Ratolí òptic', categoria: 'Entrada' },
+                            { nom: 'Impressora multifunció (amb escàner)', categoria: 'Mixt' },
                             { nom: 'Altaveus', categoria: 'Eixida' },
                             { nom: 'Micròfon', categoria: 'Entrada' },
-                            { nom: 'Impressora tradicional', categoria: 'Eixida' },
-                            { nom: 'Pantalla tàctil', categoria: 'Mixt' },
-                            { nom: 'Impressora Multifunció (amb escàner)', categoria: 'Mixt' },
+                            { nom: 'Impressora tradicional (només imprimix)', categoria: 'Eixida' },
                             { nom: 'Ulleres de Realitat Virtual amb sensors', categoria: 'Mixt' }
+                        ]
+                    },
+                    {
+                        tipus: 'quiz',
+                        titol: '3. Ports de Connexió a la Pràctica',
+                        pregunta: 'Quina d\'estes combinacions relaciona correctament cada port amb el seu ús principal?',
+                        opcions: [
+                            { text: 'HDMI = vídeo i àudio en alta definició; Ethernet (RJ-45) = xarxa/Internet per cable; USB = perifèrics i memòries externes.', correcta: true, explicacio: 'Molt bé! Són tres dels ports més importants que trobaràs en ordinadors de sobretaula i portàtils.' },
+                            { text: 'HDMI = només corrent elèctric; USB = només internet per fibra; Jack = vídeo 4K.', correcta: false, explicacio: 'Incorrecte: el Jack és per a àudio (auriculars/micròfon), HDMI porta vídeo i àudio, i USB connecta perifèrics i emmagatzematge.' },
+                            { text: 'Tots els ports d\'un ordinador tenen la mateixa forma i serveixen per a endollar qualsevol cable.', correcta: false, explicacio: 'Fals: cada port té una forma i una funció específica per a evitar connexions errònies.' }
+                        ]
+                    },
+                    {
+                        tipus: 'emparellar',
+                        titol: '4. Com Funcionen les Unitats d\'Emmagatzematge?',
+                        instruccions: 'Emparella cada unitat d\'emmagatzematge amb la seua tecnologia de funcionament (1 sol intent per fila):',
+                        parelles: [
+                            { concepte: 'Disc Dur tradicional (HDD)', definicio: 'Grava dades magnèticament sobre plats metàl·lics que giren a gran velocitat' },
+                            { concepte: 'Disc d\'Estat Sòlid (SSD)', definicio: 'Utilitza xips de memòria electrònica molt ràpids i silenciosos sense peces mòbils' },
+                            { concepte: 'Discs Òptics (CD, DVD, Blu-ray)', definicio: 'Lligen i graven la informació mitjançant un raig làser sobre la superfície del disc' },
+                            { concepte: 'Memòria USB (Pendrive)', definicio: 'Dispositiu portàtil de memòria flash de butxaca que es connecta al port USB' }
+                        ]
+                    },
+                    {
+                        tipus: 'quiz',
+                        titol: '5. Actualització de la Taula de Continguts',
+                        pregunta: 'Després d\'afegir l\'apartat «Hardware» (Títol 1) i els seus 3 subapartats (Títol 2) al teu document, què has de fer a la pàgina 2 abans d\'entregar-lo a Aules?',
+                        opcions: [
+                            { text: 'Esborrar la pàgina 2 perquè ja tenim prou text al treball.', correcta: false, explicacio: 'Mai! L\'índex és fonamental a la rúbrica i ha de correspondre sempre amb tot el contingut del treball.' },
+                            { text: 'Escriure a mà els nous títols i inventar els números de pàgina amb puntets.', correcta: false, explicacio: 'No cal fer-ho a mà: precisament per això hem utilitzat els estils Títol 1 i Títol 2!' },
+                            { text: 'Clicar sobre la Taula de Continguts i polsar «Actualitzar taula» ➔ «Actualitzar tota la taula».', correcta: true, explicacio: 'Exacte! En 2 clics Word incorpora automàticament «Hardware», «Unitat Central», «Perifèrics» i «Unitats d\'Emmagatzematge» amb les seues pàgines reals.' }
                         ]
                     }
                 ]
@@ -6045,15 +6197,32 @@ class AppState {
         this.currentStudent.avatar = avatarId || this.currentStudent.avatar || 'robot-1';
         this.currentStudent.onboardingCompletat = true;
 
+        // Atorgar automàticament la insígnia «ESP - Benvingut» (ESP_01, 0 XP, 0 🪙) en completar l'onboarding
+        this.currentStudent.insignies = Array.isArray(this.currentStudent.insignies) ? this.currentStudent.insignies : [];
+        let grantedWelcomeBadge = false;
+        if (!this.currentStudent.insignies.includes('ESP_01')) {
+            this.currentStudent.insignies.push('ESP_01');
+            grantedWelcomeBadge = true;
+        }
+
         const idx = this.students.findIndex(s => s.id === this.currentStudent.id);
         if (idx >= 0) this.students[idx] = { ...this.currentStudent };
 
         this.saveStudents();
         localStorage.setItem('rdr_session_student', JSON.stringify(this.currentStudent));
-        supabaseManager.saveAlumne(this.currentStudent);
+        if (!this.isPreviewSimulation()) {
+            supabaseManager.saveAlumne(this.currentStudent);
+            if (grantedWelcomeBadge) {
+                supabaseManager.saveAlumneInsignia(this.currentStudent.id, 'ESP_01', {
+                    origen: 'onboarding',
+                    puntsXp: 0,
+                    monedes: 0
+                });
+            }
+        }
         sound.playSuccess();
         this.notify();
-        return { ok: true };
+        return { ok: true, grantedWelcomeBadge };
     }
 
     // Gestió d'estat de Convivència (columna pròpia `convivencia`, amb fallback per a dades antigues)
@@ -6894,12 +7063,32 @@ class AppState {
             const entry = sProg[rId];
             if (!entry || !entry.completat) return;
             const badge = badgeById.get(rId);
-            const xp = typeof entry.punts === 'number' && entry.punts > 0 ? entry.punts : (badge ? (badge.punts || 0) : 25);
+            const xp = (typeof entry.punts === 'number' && !isNaN(entry.punts))
+                ? entry.punts
+                : (badge ? (badge.punts || 0) : 25);
             const bKey = getBlocKey(rId, entry.blocId);
+            const notaVal = (typeof entry.nota === 'number' && !isNaN(entry.nota))
+                ? entry.nota
+                : (entry.respostes && typeof entry.respostes.nota === 'number' && !isNaN(entry.respostes.nota) ? entry.respostes.nota : null);
+            const encertsVal = (entry.respostes && typeof entry.respostes.encerts === 'number') ? entry.respostes.encerts : null;
+            const totalVal = (entry.respostes && typeof entry.respostes.total === 'number') ? entry.respostes.total : null;
+            const guiaCompletada = !!(entry.respostes && entry.respostes.guiaCompletada);
             web += xp;
             blocs[bKey].web += xp;
             seenWebIds.add(rId);
-            detalls.push({ grup: 'web', bloc: bKey, id: rId, nom: badge ? badge.nom : `Repte Web (${rId})`, xp });
+            detalls.push({
+                grup: 'web',
+                bloc: bKey,
+                id: rId,
+                nom: badge ? badge.nom : `Repte Web (${rId})`,
+                xp,
+                nota: notaVal,
+                encerts: encertsVal,
+                total: totalVal,
+                data: entry.data || null,
+                guiaCompletada,
+                origen: 'progres'
+            });
         });
 
         WEB_ONLY_IDS.forEach(wId => {
@@ -6910,7 +7099,19 @@ class AppState {
                     web += xp;
                     blocs.B1.web += xp;
                     seenWebIds.add(wId);
-                    detalls.push({ grup: 'web', bloc: 'B1', id: wId, nom: `${badge ? badge.nom : wId} (assignat manualment)`, xp });
+                    detalls.push({
+                        grup: 'web',
+                        bloc: 'B1',
+                        id: wId,
+                        nom: `${badge ? badge.nom : wId} (assignat manualment)`,
+                        xp,
+                        nota: null,
+                        encerts: null,
+                        total: null,
+                        data: null,
+                        guiaCompletada: false,
+                        origen: 'manual'
+                    });
                 } else {
                     avisosAuditoria.push(`«${badge ? badge.nom : wId}» consta tant a progrés web com a insígnies manuals (comptat només 1 vegada).`);
                 }
@@ -7746,19 +7947,22 @@ class AppState {
         this.notify();
     }
 
-    // Completar repte i sumar punts
-    completeRepte(blocId, repteId, puntsGuanyats, respostes = {}) {
-        if (!this.currentStudent) return;
+    // Completar repte i sumar punts (intent únic: no permet re-enviar ni sobreescriure si ja està completat)
+    completeRepte(blocId, repteId, puntsGuanyats, respostes = {}, forceOverwrite = false) {
+        if (!this.currentStudent) return false;
         const sId = this.currentStudent.id;
         if (!this.progress[sId]) this.progress[sId] = {};
         
         const prev = this.progress[sId][repteId] || { completat: false, punts: 0 };
-        const jaCompletat = prev.completat;
-        const puntsIncrement = jaCompletat ? Math.max(0, puntsGuanyats - prev.punts) : puntsGuanyats;
+        if (prev.completat && !forceOverwrite) {
+            return false;
+        }
+        const puntsIncrement = prev.completat ? Math.max(0, puntsGuanyats - prev.punts) : puntsGuanyats;
 
         this.progress[sId][repteId] = {
             completat: true,
-            punts: Math.max(prev.punts, puntsGuanyats),
+            punts: prev.completat ? Math.max(prev.punts, puntsGuanyats) : puntsGuanyats,
+            nota: typeof respostes?.nota === 'number' ? respostes.nota : (prev.nota ?? null),
             respostes: { ...(prev.respostes || {}), ...respostes },
             data: new Date().toISOString()
         };
@@ -11279,6 +11483,23 @@ function openConfirmPurchaseModal(student, rec) {
     // -------------------------------------------------------------
 // Motor d'execució interactiu dels reptes didàctics
 
+// Comprova si una activitat d'avaluació (quiz, classificador o emparellar) està completament contestada
+function isEvalActivityAnswered(act, savedAnswer) {
+    if (!savedAnswer) return false;
+    if (act.tipus === 'quiz') {
+        return savedAnswer.opcioIdx !== undefined;
+    }
+    if (act.tipus === 'classificador') {
+        const total = (act.elements || []).length;
+        return total > 0 && savedAnswer.elements && Object.keys(savedAnswer.elements).length >= total;
+    }
+    if (act.tipus === 'emparellar') {
+        const total = (act.parelles || []).length;
+        return total > 0 && savedAnswer.parelles && Object.keys(savedAnswer.parelles).length >= total;
+    }
+    return true;
+}
+
 function renderRepteEngine() {
     const main = document.getElementById('main-content');
     if (!main) return;
@@ -11431,13 +11652,14 @@ function renderRepteEngine() {
 
     if (currentRepte.guiaWord && currentRepte.guiaWord.passos) {
         totalSteps = currentRepte.guiaWord.passos.length;
-        completedSteps = Object.values(savedPassos).filter(Boolean).length;
+        completedSteps = isCompleted ? totalSteps : Object.values(savedPassos).filter(Boolean).length;
         const pct = totalSteps > 0 ? Math.round((completedSteps / totalSteps) * 100) : 0;
 
-        // Generar targetes de conceptes de suport per a incrustar al pas 5
+        // Generar targetes de conceptes de suport (sempre visibles o revelables en marcar el pas)
         let conceptesHtml = '';
+        let conceptesDefsHtml = '';
         if (currentRepte.teoria && currentRepte.teoria.definicions) {
-            const defs = currentRepte.teoria.definicions.map(d => `
+            conceptesDefsHtml = currentRepte.teoria.definicions.map(d => `
                 <div class="p-3.5 rounded-xl bg-slate-900/90 border border-blue-900/60 shadow-inner">
                     <span class="text-xs font-black text-blue-400 block mb-1">📌 ${d.terme}</span>
                     <p class="text-xs text-slate-300 leading-relaxed">${d.desc}</p>
@@ -11450,14 +11672,15 @@ function renderRepteEngine() {
                         <span>📖</span> Definicions Fonamentals de Suport (Llig-les i redacta-les amb les teues pròpies paraules):
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                        ${defs}
+                        ${conceptesDefsHtml}
                     </div>
                 </div>
             `;
         }
 
         const passosHtml = currentRepte.guiaWord.passos.map((p, pIdx) => {
-            const isChecked = !!savedPassos[pIdx];
+            const isChecked = isCompleted || !!savedPassos[pIdx];
+            const revealOnCheck = p.revelarConceptes === 'al_marcar' && !!conceptesDefsHtml;
             return `
                 <div class="p-4 sm:p-5 rounded-2xl bg-slate-900/80 border ${isChecked ? 'border-emerald-500/50 bg-emerald-950/10' : 'border-slate-800'} transition-all">
                     <div class="flex items-start gap-3.5 mb-2.5">
@@ -11480,17 +11703,28 @@ function renderRepteEngine() {
                                     <span class="leading-relaxed">${p.consell}</span>
                                 </div>
                             ` : ''}
-                            ${p.revelarConceptes ? conceptesHtml : ''}
+                            ${p.revelarConceptes === true ? conceptesHtml : ''}
                         </div>
                     </div>
 
                     <!-- Casella de verificació integrada al peu de cada pas -->
-                    <label class="pas-checkbox-label mt-3 flex items-start gap-3 p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 border ${isChecked ? 'border-emerald-500/60 bg-emerald-950/20' : 'border-slate-700/60'} transition cursor-pointer select-none">
-                        <input type="checkbox" data-pas-idx="${pIdx}" ${isChecked ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded text-emerald-500 bg-slate-900 border-slate-700 focus:ring-emerald-500">
+                    <label class="pas-checkbox-label mt-3 flex items-start gap-3 p-3 rounded-xl bg-slate-800/80 ${isCompleted ? 'opacity-80 cursor-default' : 'hover:bg-slate-800 cursor-pointer'} border ${isChecked ? 'border-emerald-500/60 bg-emerald-950/20' : 'border-slate-700/60'} transition select-none">
+                        <input type="checkbox" data-pas-idx="${pIdx}" ${isChecked ? 'checked' : ''} ${isCompleted ? 'disabled' : ''} class="mt-0.5 w-4 h-4 rounded text-emerald-500 bg-slate-900 border-slate-700 focus:ring-emerald-500">
                         <span class="text-xs sm:text-sm font-bold ${isChecked ? 'line-through text-slate-400' : 'text-emerald-300'} leading-relaxed flex-1">
                             ${p.casella}
                         </span>
                     </label>
+
+                    ${revealOnCheck ? `
+                        <div data-conceptes-pas="${pIdx}" class="${isChecked ? '' : 'hidden'} mt-3.5 p-4 rounded-2xl bg-emerald-950/25 border border-emerald-500/40 animate-fade-in">
+                            <div class="flex items-center gap-2 mb-2.5 text-xs font-black uppercase tracking-wider text-emerald-300">
+                                <span>✅</span> Targetes de Comprovació (Compara-les amb el que has buscat i escrit amb les teues paraules):
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                ${conceptesDefsHtml}
+                            </div>
+                        </div>
+                    ` : ''}
                 </div>
             `;
         }).join('');
@@ -11534,49 +11768,81 @@ function renderRepteEngine() {
         `;
     }
 
-    // 3. Activitats de Resum i Avaluació Final (amb Bloqueig/Desbloqueig i 1 Sol Intent)
-    const allStepsCompleted = totalSteps === 0 || completedSteps === totalSteps;
+    // 3. Activitats de Resum i Avaluació Final (amb Bloqueig/Desbloqueig i 1 Sol Intent Estricte)
+    const allStepsCompleted = isCompleted || totalSteps === 0 || completedSteps === totalSteps;
     const testStorageKey = `rdr_test_${studentId}_${currentRepte.id}`;
     let savedTest = {};
     try {
         savedTest = JSON.parse(localStorage.getItem(testStorageKey) || '{}');
     } catch(e) {}
+    if (progress && progress.respostes && progress.respostes.testRespostes && typeof progress.respostes.testRespostes === 'object') {
+        savedTest = { ...savedTest, ...progress.respostes.testRespostes };
+    }
 
     const activitatsLlista = currentRepte.activitatsAvaluacio || currentRepte.activitats || [];
+    const totalPreguntes = activitatsLlista.length;
+    let encerts = 0;
+    let answeredActs = 0;
+    activitatsLlista.forEach((act, aIdx) => {
+        if (isEvalActivityAnswered(act, savedTest[aIdx])) {
+            answeredActs++;
+            if (savedTest[aIdx] && savedTest[aIdx].correcta) encerts++;
+        }
+    });
+
+    const allTestAnswered = totalPreguntes === 0 || answeredActs === totalPreguntes;
+    const savedNota = (progress && typeof progress.nota === 'number')
+        ? progress.nota.toFixed(1)
+        : (progress && progress.respostes && typeof progress.respostes.nota === 'number'
+            ? progress.respostes.nota.toFixed(1)
+            : (answeredActs > 0 && totalPreguntes > 0 ? ((encerts / totalPreguntes) * 10).toFixed(1) : '--'));
+    const savedEncerts = (isCompleted && progress && progress.respostes && typeof progress.respostes.encerts === 'number')
+        ? progress.respostes.encerts
+        : encerts;
+    const notaPreviewNum = (answeredActs > 0 && totalPreguntes > 0)
+        ? Number(((encerts / totalPreguntes) * 10).toFixed(1))
+        : null;
+    const xpPreview = (notaPreviewNum !== null && notaPreviewNum >= 5)
+        ? Math.round((notaPreviewNum / 10) * repteWebXP)
+        : 0;
+    const canSubmit = !isCompleted && allStepsCompleted && (isAulesOnly ? true : allTestAnswered);
+
     let finalTestHtml = '';
 
     if (activitatsLlista.length > 0) {
-        // Càlcul de nota actual del test
-        const totalPreguntes = activitatsLlista.length;
-        let encerts = 0;
-        let respostesTotals = 0;
-        activitatsLlista.forEach((act, aIdx) => {
-            if (savedTest[aIdx] !== undefined) {
-                respostesTotals++;
-                if (savedTest[aIdx].correcta) encerts++;
-            }
-        });
-
-        const notaActual = respostesTotals > 0 ? ((encerts / totalPreguntes) * 10).toFixed(1) : '--';
+        const notaActual = isCompleted ? savedNota : (answeredActs > 0 ? ((encerts / totalPreguntes) * 10).toFixed(1) : '--');
+        const encertsDisplay = isCompleted ? savedEncerts : encerts;
 
         const activitatsRenders = activitatsLlista.map((act, actIdx) => {
-            return renderEvaluationActivity(act, actIdx, savedTest[actIdx]);
+            return renderEvaluationActivity(act, actIdx, savedTest[actIdx], isCompleted);
         }).join('');
 
         finalTestHtml = `
             <div id="final-test-section" class="mt-8">
                 ${allStepsCompleted ? `
                     <div id="final-test-unlocked" class="space-y-6 animate-fade-in">
-                        <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-emerald-950/50 via-slate-900 to-teal-950/40 border border-emerald-500/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
+                        <div class="p-5 sm:p-6 rounded-3xl bg-gradient-to-r ${isCompleted ? 'from-slate-900 via-emerald-950/40 to-slate-900 border-emerald-500/60' : 'from-emerald-950/50 via-slate-900 to-teal-950/40 border-emerald-500/50'} border flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
                             <div class="flex items-center gap-3">
-                                <span class="text-3xl">🎯</span>
+                                <span class="text-3xl">${isCompleted ? '🔒' : '🎯'}</span>
                                 <div>
                                     <h3 class="text-base sm:text-lg font-black text-white">Test de Reforç i Avaluació Final</h3>
-                                    <p class="text-xs text-emerald-300">Pensa bé abans de prémer: <strong>només disposes d'1 intent per pregunta</strong> per a fixar la teua nota!</p>
+                                    ${isCompleted ? `
+                                        <p class="text-xs text-emerald-300"><strong>Test ja entregat i bloquejat (1 sol intent).</strong> Has obtingut <strong>+${progress.punts || 0} XP Web</strong> (${(progress.punts || 0) > 0 ? 'proporcionals a la teua nota' : 'calia un mínim de 5 per a sumar XP web'}).</p>
+                                    ` : `
+                                        <p class="text-xs text-emerald-300">Pensa bé abans de prémer: <strong>1 sol intent definitiu</strong>. A partir del <strong>5/10</strong> sumes XP proporcional (fins a +${repteWebXP} XP); per davall del 5 són 0 XP.</p>
+                                    `}
                                 </div>
                             </div>
                             <div id="test-score-badge" class="px-4 py-2.5 rounded-2xl bg-slate-800 border border-slate-700 text-xs font-black text-amber-400 shrink-0 text-center shadow">
-                                Nota del Test: <span class="text-white text-sm">${notaActual}</span> / 10 (${encerts}/${totalPreguntes} encerts)
+                                Nota del Test: <span class="text-white text-sm">${notaActual}</span> / 10 (${encertsDisplay}/${totalPreguntes} encerts)
+                                ${isCompleted
+                                    ? `<span class="block text-[11px] ${(progress.punts || 0) > 0 ? 'text-emerald-300' : 'text-rose-300'} mt-0.5">+${progress.punts || 0} XP registrats</span>`
+                                    : (answeredActs > 0
+                                        ? (notaPreviewNum >= 5
+                                            ? `<span class="block text-[11px] text-cyan-300 mt-0.5">Provisió actual: +${xpPreview} / ${repteWebXP} XP</span>`
+                                            : `<span class="block text-[11px] text-rose-300 mt-0.5">Sota el 5: 0 XP (cal ≥ 5)</span>`)
+                                        : '')
+                                }
                             </div>
                         </div>
 
@@ -11658,23 +11924,41 @@ function renderRepteEngine() {
 
             <!-- Botó per a Finalitzar i Guardar Punts -->
             <div class="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
-                ${isAulesOnly ? `
+                ${isCompleted ? `
+                    <div class="flex items-center gap-3 text-left">
+                        <span class="w-10 h-10 rounded-2xl bg-emerald-950/70 border border-emerald-500/50 flex items-center justify-center text-lg shrink-0">🔒</span>
+                        <span class="text-xs text-slate-300 leading-relaxed">
+                            ${isAulesOnly
+                                ? `<strong class="text-emerald-300">Guia ja completada!</strong> Recorda entregar la tasca a Aules per a sumar <strong>+${repteAulesXP} XP</strong>.`
+                                : `<strong class="text-emerald-300">Repte ja entregat i bloquejat (1 sol intent).</strong><br/><span class="text-slate-400 text-[11px]">Nota registrada: <strong class="text-white">${savedNota} / 10</strong> • <strong class="text-amber-400">+${progress.punts || 0} XP Web</strong></span>`
+                            }
+                        </span>
+                    </div>
+                    <button id="btn-back-dashboard-bottom" class="w-full sm:w-auto px-6 py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm rounded-2xl border border-slate-700 transition">
+                        ← Tornar al Tauler
+                    </button>
+                ` : (isAulesOnly ? `
                     <span class="text-xs text-slate-400 text-center sm:text-left leading-relaxed">
                         Esta activitat es qualifica directament amb l'entrega a Aules (<strong>+${repteAulesXP} XP i insígnia oficial</strong>).<br/>
                         <span class="text-blue-300 text-[11px]">Marca tots els passos de la guia i registra-la com a revisada quan l'hages entregada!</span>
                     </span>
-                    <button id="btn-submit-repte" class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-extrabold text-sm rounded-2xl shadow-xl shadow-indigo-950/50 hover:scale-105 transition-all">
-                        Marcar Guia com a Completada ✓
+                    <button id="btn-submit-repte" ${canSubmit ? '' : 'disabled'} class="w-full sm:w-auto px-8 py-3.5 ${canSubmit ? 'bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white shadow-xl shadow-indigo-950/50 hover:scale-105' : 'bg-slate-800 border border-slate-700 text-slate-500 cursor-not-allowed'} font-extrabold text-sm rounded-2xl transition-all">
+                        ${canSubmit ? 'Marcar Guia com a Completada ✓' : `🔒 Completa la guia (${completedSteps}/${totalSteps})`}
                     </button>
                 ` : `
                     <span class="text-xs text-slate-400 text-center sm:text-left leading-relaxed">
-                        Completa la guia i el test per a sumar <strong>+${repteWebXP} XP Web</strong>.<br/>
+                        Completa tots els passos i respon totes les preguntes del test per a sumar fins a <strong>+${repteWebXP} XP Web</strong> (proporcional a partir del <strong>5/10</strong>, <strong>1 sol intent</strong>).<br/>
                         <span class="text-blue-300 text-[11px]">Recorda que en entregar la teua tasca a Aules el professor sumarà els <strong>+${repteAulesXP} XP restants</strong> (${repteTotalXP} XP totals).</span>
                     </span>
-                    <button id="btn-submit-repte" class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 text-white font-extrabold text-sm rounded-2xl shadow-xl shadow-emerald-950/50 hover:scale-105 transition-all">
-                        Registrar el Repte i Sumar XP 🚀
+                    <button id="btn-submit-repte" ${canSubmit ? '' : 'disabled'} class="w-full sm:w-auto px-8 py-3.5 ${canSubmit ? 'bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 hover:from-emerald-500 hover:to-cyan-500 text-white shadow-xl shadow-emerald-950/50 hover:scale-105' : 'bg-slate-800 border border-slate-700 text-slate-500 cursor-not-allowed'} font-extrabold text-sm rounded-2xl transition-all">
+                        ${canSubmit
+                            ? 'Registrar el Repte i Sumar XP 🚀'
+                            : (!allStepsCompleted
+                                ? `🔒 Completa tots els passos (${completedSteps}/${totalSteps})`
+                                : `🔒 Contesta tot el test (${answeredActs}/${totalPreguntes})`)
+                        }
                     </button>
-                `}
+                `)}
             </div>
         </div>
     `;
@@ -11684,24 +11968,32 @@ function renderRepteEngine() {
         state.goBack();
     });
 
+    document.getElementById('btn-back-dashboard-bottom')?.addEventListener('click', () => {
+        sound.playClick();
+        state.setView('dashboard');
+    });
+
     document.getElementById('btn-submit-repte')?.addEventListener('click', () => {
         handleSubmitRepte(currentBloc.id, currentRepte.id, repteWebXP, repteAulesXP);
     });
 
     // Inicialitzar interactius
-    setupRepteInteractions(currentRepte, studentId, totalSteps);
+    setupRepteInteractions(currentRepte, studentId, totalSteps, isCompleted);
 }
 
-// Renderització d'una activitat d'avaluació amb suport d'1 sol intent
-function renderEvaluationActivity(act, actIdx, savedAnswer) {
-    const isLocked = savedAnswer !== undefined;
+// Renderització d'una activitat d'avaluació amb suport d'1 sol intent (i bloqueig definitiu si ja entregat)
+function renderEvaluationActivity(act, actIdx, savedAnswer, forceLocked = false) {
+    const hasAnswer = savedAnswer !== undefined;
+    const isLocked = hasAnswer || forceLocked;
 
     if (act.tipus === 'quiz') {
+        const hasQuizAns = hasAnswer && savedAnswer.opcioIdx !== undefined;
+        const quizLocked = hasQuizAns || forceLocked;
         const opcionsHtml = act.opcions.map((opt, oIdx) => {
             let extraClass = 'bg-slate-800 hover:bg-slate-700/80 border-slate-700 text-slate-200';
             let icon = '';
 
-            if (isLocked) {
+            if (hasQuizAns) {
                 if (oIdx === savedAnswer.opcioIdx) {
                     if (savedAnswer.correcta) {
                         extraClass = 'bg-emerald-950/60 border-emerald-500 text-emerald-200';
@@ -11716,10 +12008,15 @@ function renderEvaluationActivity(act, actIdx, savedAnswer) {
                 } else {
                     extraClass = 'bg-slate-900 border-slate-800 text-slate-500';
                 }
+            } else if (forceLocked) {
+                extraClass = opt.correcta
+                    ? 'bg-emerald-950/30 border-emerald-700/60 text-emerald-300'
+                    : 'bg-slate-900 border-slate-800 text-slate-500';
+                icon = opt.correcta ? '✓' : '';
             }
 
             return `
-                <button data-eval-act="${actIdx}" data-eval-opt="${oIdx}" data-correcta="${opt.correcta}" data-explicacio="${encodeURIComponent(opt.explicacio || '')}" ${isLocked ? 'disabled' : ''} class="btn-eval-opt w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm font-semibold transition-all flex items-start justify-between gap-3 ${extraClass} ${isLocked ? 'cursor-default' : ''}">
+                <button data-eval-act="${actIdx}" data-eval-opt="${oIdx}" data-correcta="${opt.correcta}" data-explicacio="${encodeURIComponent(opt.explicacio || '')}" ${quizLocked ? 'disabled' : ''} class="btn-eval-opt w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm font-semibold transition-all flex items-start justify-between gap-3 ${extraClass} ${quizLocked ? 'cursor-default' : ''}">
                     <span class="leading-relaxed">${opt.text}</span>
                     <span class="feedback-icon text-base shrink-0">${icon}</span>
                 </button>
@@ -11727,7 +12024,7 @@ function renderEvaluationActivity(act, actIdx, savedAnswer) {
         }).join('');
 
         let feedbackHtml = '';
-        if (isLocked) {
+        if (hasQuizAns) {
             const exp = savedAnswer.explicacio || '';
             const isCorrect = savedAnswer.correcta;
             feedbackHtml = `
@@ -11736,7 +12033,7 @@ function renderEvaluationActivity(act, actIdx, savedAnswer) {
                     ${exp ? `<p class="mt-1 text-slate-300 font-normal leading-relaxed">${exp}</p>` : ''}
                 </div>
             `;
-        } else {
+        } else if (!forceLocked) {
             feedbackHtml = `<div id="eval-feedback-${actIdx}" class="hidden mt-3.5 p-3.5 rounded-xl text-xs font-semibold leading-relaxed"></div>`;
         }
 
@@ -11746,11 +12043,11 @@ function renderEvaluationActivity(act, actIdx, savedAnswer) {
                     <span class="text-[11px] font-black text-amber-400 uppercase tracking-wider">
                         ${act.titol || `Pregunta ${actIdx + 1}`}
                     </span>
-                    ${isLocked ? `
+                    ${hasQuizAns ? `
                         <span class="text-[11px] font-black ${savedAnswer.correcta ? 'text-emerald-400' : 'text-rose-400'}">
                             ${savedAnswer.correcta ? 'Encertat (+Punts)' : 'Fallat (0 Punts)'}
                         </span>
-                    ` : '<span class="text-[11px] font-bold text-slate-500">1 sol intent</span>'}
+                    ` : (forceLocked ? '<span class="text-[11px] font-bold text-slate-500">🔒 Bloquejat</span>' : '<span class="text-[11px] font-bold text-slate-500">1 sol intent</span>')}
                 </div>
                 <p class="text-sm sm:text-base font-bold text-white mb-4 leading-relaxed">${act.pregunta}</p>
                 <div class="space-y-2.5">${opcionsHtml}</div>
@@ -11761,15 +12058,15 @@ function renderEvaluationActivity(act, actIdx, savedAnswer) {
 
     if (act.tipus === 'classificador') {
         const categories = act.categories || ['Digital', 'Analògic'];
-        const savedElements = (isLocked && savedAnswer.elements) || {};
+        const savedElements = (hasAnswer && savedAnswer.elements) || {};
 
         const itemsHtml = act.elements.map((el, elIdx) => {
             const elAnswer = savedElements[elIdx];
-            const isElLocked = elAnswer !== undefined;
+            const isElLocked = elAnswer !== undefined || forceLocked;
 
             const catButtons = categories.map(cat => {
                 let btnClass = 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700';
-                if (isElLocked) {
+                if (elAnswer !== undefined) {
                     if (elAnswer.tria === cat) {
                         btnClass = elAnswer.correcta ? 'bg-emerald-600 text-white border-emerald-500' : 'bg-rose-600 text-white border-rose-500';
                     } else if (cat.toLowerCase() === (el.categoria || el.tipus).toLowerCase()) {
@@ -11777,6 +12074,10 @@ function renderEvaluationActivity(act, actIdx, savedAnswer) {
                     } else {
                         btnClass = 'bg-slate-900 text-slate-600 border-slate-800';
                     }
+                } else if (forceLocked) {
+                    btnClass = cat.toLowerCase() === (el.categoria || el.tipus).toLowerCase()
+                        ? 'bg-emerald-950/40 text-emerald-300 border-emerald-800'
+                        : 'bg-slate-900 text-slate-600 border-slate-800';
                 }
 
                 return `
@@ -11807,14 +12108,15 @@ function renderEvaluationActivity(act, actIdx, savedAnswer) {
 
     if (act.tipus === 'emparellar') {
         const parelles = act.parelles || [];
-        const savedParelles = (isLocked && savedAnswer.parelles) || {};
+        const savedParelles = (hasAnswer && savedAnswer.parelles) || {};
         // Opcions ordenades alfabèticament de forma determinista per evitar l'ordre original
         const opcionsOrdenades = [...parelles.map(p => p.definicio)].sort((a, b) => a.localeCompare(b, 'ca'));
 
         const rowsHtml = parelles.map((par, pIdx) => {
             const ans = savedParelles[pIdx];
-            const isRowLocked = ans !== undefined;
-            const rowBorder = isRowLocked
+            const hasRowAns = ans !== undefined;
+            const isRowLocked = hasRowAns || forceLocked;
+            const rowBorder = hasRowAns
                 ? (ans.correcta ? 'border-emerald-500/60 bg-emerald-950/20' : 'border-rose-500/60 bg-rose-950/20')
                 : 'border-slate-700/60 bg-slate-800/70';
 
@@ -11822,17 +12124,17 @@ function renderEvaluationActivity(act, actIdx, savedAnswer) {
                 <div class="p-3.5 rounded-2xl border ${rowBorder} flex flex-col gap-2">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                         <span class="text-xs sm:text-sm font-black text-indigo-200 flex items-center gap-1.5">
-                            <span>${isRowLocked ? (ans.correcta ? '✅' : '❌') : '🔗'}</span>
+                            <span>${hasRowAns ? (ans.correcta ? '✅' : '❌') : (forceLocked ? '🔒' : '🔗')}</span>
                             <span>${par.concepte}</span>
                         </span>
                         <select data-eval-match-act="${actIdx}" data-pair-idx="${pIdx}" data-correct-def="${encodeURIComponent(par.definicio)}" ${isRowLocked ? 'disabled' : ''} class="sel-eval-match w-full sm:w-auto sm:max-w-sm px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold text-slate-200 focus:outline-none focus:border-indigo-500 ${isRowLocked ? 'opacity-90 cursor-default' : 'cursor-pointer'}">
                             <option value="">-- Tria la definició o funció --</option>
                             ${opcionsOrdenades.map(def => `
-                                <option value="${encodeURIComponent(def)}" ${isRowLocked && ans.tria === def ? 'selected' : ''}>${def}</option>
+                                <option value="${encodeURIComponent(def)}" ${hasRowAns && ans.tria === def ? 'selected' : ''}>${def}</option>
                             `).join('')}
                         </select>
                     </div>
-                    ${isRowLocked && !ans.correcta ? `
+                    ${(hasRowAns && !ans.correcta) || (forceLocked && !hasRowAns) ? `
                         <p class="text-[11px] text-emerald-300 font-semibold pl-5">✓ Correcta: ${par.definicio}</p>
                     ` : ''}
                 </div>
@@ -11853,7 +12155,7 @@ function renderEvaluationActivity(act, actIdx, savedAnswer) {
     return '';
 }
 
-function setupRepteInteractions(currentRepte, studentId, totalSteps) {
+function setupRepteInteractions(currentRepte, studentId, totalSteps, isCompleted = false) {
     // 1. Escalfament interactiu
     document.querySelectorAll('.btn-warmup-opt').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -11924,6 +12226,12 @@ function setupRepteInteractions(currentRepte, studentId, totalSteps) {
                 }
             }
 
+            // Revelar o amagar targetes de comprovació vinculades a este pas (si en té)
+            const conceptesBox = document.querySelector(`[data-conceptes-pas="${idx}"]`);
+            if (conceptesBox) {
+                conceptesBox.classList.toggle('hidden', !chk.checked);
+            }
+
             // Recalcular passos
             const completed = Object.values(savedPassos).filter(Boolean).length;
             const pct = totalSteps > 0 ? Math.round((completed / totalSteps) * 100) : 0;
@@ -11935,14 +12243,24 @@ function setupRepteInteractions(currentRepte, studentId, totalSteps) {
             const lockedBadge = document.getElementById('test-locked-badge');
             if (lockedBadge) lockedBadge.textContent = `Portes ${completed} de ${totalSteps} passos fets`;
 
-            // Si s'han completat tots els passos, refrescar per a desbloquejar el test final
-            if (completed === totalSteps) {
+            const submitBtn = document.getElementById('btn-submit-repte');
+            if (submitBtn && submitBtn.disabled && completed < totalSteps) {
+                submitBtn.textContent = currentRepte.punts === 0
+                    ? `🔒 Completa la guia (${completed}/${totalSteps})`
+                    : `🔒 Completa tots els passos (${completed}/${totalSteps})`;
+            }
+
+            // Si s'han completat tots els passos (o s'ha desmarcat un pas quan el test/botó ja estava obert), refrescar
+            const isTestCurrentlyUnlocked = !!document.getElementById('final-test-unlocked');
+            const isSubmitCurrentlyEnabled = !!(submitBtn && !submitBtn.disabled);
+            if (completed === totalSteps || ((isTestCurrentlyUnlocked || isSubmitCurrentlyEnabled) && completed < totalSteps)) {
                 renderRepteEngine();
             }
         });
     });
 
-    // 3. Respostes d'1 sol intent per al test final
+    // 3. Respostes d'1 sol intent per al test final (bloquejat definitivament si ja està completat)
+    if (isCompleted) return;
     const testStorageKey = `rdr_test_${studentId}_${currentRepte.id}`;
     let savedTest = {};
     try { savedTest = JSON.parse(localStorage.getItem(testStorageKey) || '{}'); } catch(e) {}
@@ -12054,22 +12372,29 @@ function handleSubmitRepte(blocId, repteId, puntsMax, aulesPunts = 50) {
     }
 
     const studentId = state.currentStudent.id;
+    const existingProg = state.progress[studentId] && state.progress[studentId][repteId];
+    if (existingProg && existingProg.completat) {
+        sound.playError();
+        return;
+    }
+
     const repteObj = BLOCS.find(b => b.id === blocId)?.reptes.find(r => r.id === repteId);
+
+    // Comprovar sempre que tots els passos de la guia estiguen marcats
+    const stepsStorageKey = `rdr_passos_${studentId}_${repteId}`;
+    let savedPassos = {};
+    try { savedPassos = JSON.parse(localStorage.getItem(stepsStorageKey) || '{}'); } catch(e) {}
+    const totalSteps = repteObj?.guiaWord?.passos?.length || 0;
+    const completedSteps = Object.values(savedPassos).filter(Boolean).length;
+
+    if (totalSteps > 0 && completedSteps < totalSteps) {
+        sound.playError();
+        alert(`Encara et falten ${totalSteps - completedSteps} passos per marcar a la guia pràctica abans de registrar el repte!`);
+        return;
+    }
 
     // Si és una tasca exclusivament de guia (0 XP Web, 50 XP Aules)
     if (puntsMax === 0) {
-        const stepsStorageKey = `rdr_passos_${studentId}_${repteId}`;
-        let savedPassos = {};
-        try { savedPassos = JSON.parse(localStorage.getItem(stepsStorageKey) || '{}'); } catch(e) {}
-        const totalSteps = repteObj?.guiaWord?.passos?.length || 0;
-        const completedSteps = Object.values(savedPassos).filter(Boolean).length;
-
-        if (totalSteps > 0 && completedSteps < totalSteps) {
-            sound.playError();
-            alert(`Encara et falten ${totalSteps - completedSteps} passos per marcar a la guia pràctica abans de completar-la!`);
-            return;
-        }
-
         state.completeRepte(blocId, repteId, 0, { guiaCompletada: true });
 
         const container = document.getElementById('modal-container');
@@ -12103,8 +12428,16 @@ function handleSubmitRepte(blocId, repteId, puntsMax, aulesPunts = 50) {
     let savedTest = {};
     try { savedTest = JSON.parse(localStorage.getItem(testStorageKey) || '{}'); } catch(e) {}
 
-    // Calcular nota del test
+    // Comprovar que TOTES les activitats del test final estiguen completament contestades
     const actList = repteObj?.activitatsAvaluacio || [];
+    const unanswered = actList.filter((a, idx) => !isEvalActivityAnswered(a, savedTest[idx])).length;
+    if (actList.length > 0 && unanswered > 0) {
+        sound.playError();
+        alert(`Has de contestar totes les activitats del test final abans de registrar el repte! Encara te'n falten ${unanswered}.`);
+        return;
+    }
+
+    // Calcular nota del test (proporcional a partir del 5/10; < 5 = 0 XP; 1 sol intent definitiu)
     const totalActs = actList.length || 1;
     let encerts = 0;
     actList.forEach((a, idx) => {
@@ -12112,27 +12445,31 @@ function handleSubmitRepte(blocId, repteId, puntsMax, aulesPunts = 50) {
     });
 
     const nota = totalActs > 0 ? Number(((encerts / totalActs) * 10).toFixed(1)) : 10;
-    const puntsAconseguits = Math.round((nota / 10) * puntsMax);
+    const aprovat = nota >= 5;
+    const puntsAconseguits = aprovat ? Math.round((nota / 10) * puntsMax) : 0;
 
-    state.completeRepte(blocId, repteId, puntsAconseguits, { nota: nota, encerts: encerts, total: totalActs });
+    state.completeRepte(blocId, repteId, puntsAconseguits, { nota: nota, encerts: encerts, total: totalActs, testRespostes: savedTest });
 
     // Modal de celebració amb la nota oficial aconseguida
     const container = document.getElementById('modal-container');
     if (container) {
         container.innerHTML = `
             <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm animate-fade-in">
-                <div class="bg-slate-900 border border-emerald-500/60 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl relative text-slate-100">
-                    <div class="w-16 h-16 mx-auto mb-3 bg-gradient-to-tr from-emerald-500 to-teal-400 rounded-2xl flex items-center justify-center text-3xl shadow-lg shadow-emerald-500/30">
-                        🎉
+                <div class="bg-slate-900 border ${aprovat ? 'border-emerald-500/60' : 'border-amber-500/60'} rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl relative text-slate-100">
+                    <div class="w-16 h-16 mx-auto mb-3 bg-gradient-to-tr ${aprovat ? 'from-emerald-500 to-teal-400 shadow-emerald-500/30' : 'from-amber-500 to-rose-500 shadow-amber-500/30'} rounded-2xl flex items-center justify-center text-3xl shadow-lg">
+                        ${aprovat ? '🎉' : '📝'}
                     </div>
-                    <h3 class="text-xl font-black text-white">Repte Completat!</h3>
+                    <h3 class="text-xl font-black text-white">${aprovat ? 'Repte Completat!' : 'Test Registrat'}</h3>
                     <div class="my-3 p-3 rounded-2xl bg-slate-800/80 border border-slate-700">
                         <span class="text-xs text-slate-400 block mb-0.5">La teua Nota al Test Final:</span>
-                        <span class="text-2xl font-black text-emerald-400">${nota} / 10</span>
+                        <span class="text-2xl font-black ${aprovat ? 'text-emerald-400' : 'text-rose-400'}">${nota} / 10</span>
                     </div>
                     <p class="text-xs text-slate-300 mb-5 leading-relaxed">
-                        Has aconseguit <strong class="text-amber-400">+${puntsAconseguits} XP Web</strong> per al teu rànquing.<br/>
-                        <span class="text-[11px] text-blue-300 mt-1.5 block">Recorda entregar la teua tasca a Aules per a sumar la insígnia oficial i la resta de punts (+${aulesPunts} XP)!</span>
+                        ${aprovat
+                            ? `Has aconseguit <strong class="text-amber-400">+${puntsAconseguits} XP Web</strong> per al teu rànquing.`
+                            : `Com que la nota és inferior a 5, este test suma <strong class="text-rose-300">0 XP Web</strong>. Ànim per al pròxim!`
+                        }<br/>
+                        <span class="text-[11px] text-blue-300 mt-1.5 block">Recorda entregar la teua tasca a Aules per a sumar la insígnia oficial i els <strong>+${aulesPunts} XP</strong> d'Aules!</span>
                     </p>
                     <button id="modal-celebrate-close" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs py-3.5 rounded-xl shadow-lg transition">
                         Continuar la Missió ➔
@@ -13926,7 +14263,13 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
         const quizKey = `rdr_escape_quiz_${studentId}`;
         let currentQuiz = {};
         try { currentQuiz = JSON.parse(localStorage.getItem(quizKey) || '{}'); } catch(e) {}
+        if (progress && progress.respostes && progress.respostes.escapeQuiz && typeof progress.respostes.escapeQuiz === 'object') {
+            currentQuiz = { ...currentQuiz, ...progress.respostes.escapeQuiz };
+        }
         const preguntes = f4Data.preguntes || [];
+        const savedNotaEsc = (progress && typeof progress.nota === 'number')
+            ? progress.nota
+            : (progress && progress.respostes && typeof progress.respostes.nota === 'number' ? progress.respostes.nota : null);
 
         const questionsHtml = preguntes.map((q, qIdx) => {
             const chosen = currentQuiz[qIdx];
@@ -13938,9 +14281,16 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                     <div class="space-y-2">
                         ${q.opcions.map((opt, oIdx) => {
                             const isChecked = chosen === oIdx;
+                            let optStyle = isChecked ? 'border-amber-500/70 bg-amber-950/20' : 'border-slate-800';
+                            if (isCompleted) {
+                                if (isChecked && opt.correcta) optStyle = 'border-emerald-500/80 bg-emerald-950/30';
+                                else if (isChecked && !opt.correcta) optStyle = 'border-rose-500/80 bg-rose-950/30';
+                                else if (opt.correcta) optStyle = 'border-emerald-700/60 bg-emerald-950/15';
+                                else optStyle = 'border-slate-800/80 opacity-60';
+                            }
                             return `
-                                <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-900 hover:bg-slate-850 border ${isChecked ? 'border-amber-500/70 bg-amber-950/20' : 'border-slate-800'} cursor-pointer transition select-none">
-                                    <input type="radio" name="escape_final_${qIdx}" value="${oIdx}" ${isChecked ? 'checked' : ''} class="mt-0.5 text-amber-500 bg-slate-900 border-slate-700">
+                                <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-900 ${isCompleted ? 'cursor-default' : 'hover:bg-slate-850 cursor-pointer'} border ${optStyle} transition select-none">
+                                    <input type="radio" name="escape_final_${qIdx}" value="${oIdx}" ${isChecked ? 'checked' : ''} ${isCompleted ? 'disabled' : ''} class="mt-0.5 text-amber-500 bg-slate-900 border-slate-700">
                                     <span class="text-xs sm:text-sm text-slate-200 font-medium leading-relaxed">${opt.text}</span>
                                 </label>
                             `;
@@ -13953,16 +14303,21 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
 
         phaseContentHtml = `
             <div class="p-6 sm:p-7 rounded-3xl bg-slate-900/90 border border-amber-500/40 shadow-xl space-y-6">
-                <div class="border-b border-slate-800 pb-3 flex items-center justify-between gap-3">
+                <div class="border-b border-slate-800 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-2.5">
-                        <span class="text-2xl">🎯</span>
+                        <span class="text-2xl">${isCompleted ? '🔒' : '🎯'}</span>
                         <div>
                             <h3 class="text-base sm:text-lg font-black text-white">${f4Data.titol}</h3>
-                            <p class="text-xs text-slate-400">${f4Data.descripcio}</p>
+                            <p class="text-xs text-slate-400">
+                                ${isCompleted
+                                    ? `Escape Room completat i bloquejat (1 sol intent). Nota Fase 4: <strong class="text-white">${savedNotaEsc !== null ? `${savedNotaEsc}/10` : '--'}</strong> • <strong class="text-amber-400">+${progress.punts || 0} XP registrats</strong>.`
+                                    : `${f4Data.descripcio} <strong>1 sol intent definitiu:</strong> +25 XP assegurats per les Fases 1–3 + fins a +25 XP proporcionals si traus ≥ 5/10.`
+                                }
+                            </p>
                         </div>
                     </div>
-                    <span class="text-xs font-black px-3 py-1.5 rounded-xl bg-amber-950 border border-amber-700 text-amber-300">
-                        🏆 Recompensa: +50 XP
+                    <span class="text-xs font-black px-3 py-1.5 rounded-xl bg-amber-950 border border-amber-700 text-amber-300 shrink-0 text-center">
+                        🏆 25 XP (F1–3) + fins a 25 XP (F4)
                     </span>
                 </div>
 
@@ -13971,9 +14326,20 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                 </div>
 
                 <div class="pt-4 border-t border-slate-800">
-                    <button id="btn-submit-escape-final" class="w-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 hover:to-orange-400 text-white font-black text-sm py-4 rounded-2xl shadow-xl shadow-amber-950/40 transition">
-                        🏆 Finalitzar l'Escape Room i Reclamar els +50 XP ➔
-                    </button>
+                    ${isCompleted ? `
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 rounded-2xl bg-emerald-950/30 border border-emerald-600/40">
+                            <span class="text-xs font-bold text-emerald-300">
+                                🔒 Escape Room ja entregat i tancat (Nota Fase 4: <strong class="text-white">${savedNotaEsc !== null ? `${savedNotaEsc}/10` : '--'}</strong> • <strong class="text-amber-400">+${progress.punts || 0} XP Web</strong>)
+                            </span>
+                            <button id="btn-escape-done-dashboard" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-700 transition">
+                                ← Tornar al Tauler
+                            </button>
+                        </div>
+                    ` : `
+                        <button id="btn-submit-escape-final" class="w-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-400 hover:to-orange-400 text-white font-black text-sm py-4 rounded-2xl shadow-xl shadow-amber-950/40 transition">
+                            🏆 Finalitzar l'Escape Room (1 Sol Intent) i Reclamar els XP ➔
+                        </button>
+                    `}
                 </div>
             </div>
         `;
@@ -14339,6 +14705,12 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
 
     // ESDEVENIMENTS FASE 4: TEST FINAL
     else if (activePhase === 4) {
+        document.getElementById('btn-escape-done-dashboard')?.addEventListener('click', () => {
+            sound.playClick();
+            state.setView('dashboard');
+        });
+        if (isCompleted) return;
+
         const quizKey = `rdr_escape_quiz_${studentId}`;
         let currentQuiz = {};
         try { currentQuiz = JSON.parse(localStorage.getItem(quizKey) || '{}'); } catch(e) {}
@@ -14354,6 +14726,12 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
         });
 
         document.getElementById('btn-submit-escape-final')?.addEventListener('click', () => {
+            const existingEsc = student && state.progress[student.id] && state.progress[student.id][currentRepte.id];
+            if (existingEsc && existingEsc.completat) {
+                sound.playError();
+                return;
+            }
+
             const preguntes = f4Data.preguntes || [];
             let answeredAll = true;
             let encerts = 0;
@@ -14371,6 +14749,7 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                     return;
                 }
                 const optIdx = parseInt(selected.value, 10);
+                currentQuiz[qIdx] = optIdx;
                 const opt = q.opcions[optIdx];
                 if (opt && opt.correcta) {
                     encerts++;
@@ -14393,9 +14772,22 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                 return;
             }
 
-            const nota = encerts; // sobre 10
+            const totalPregs = preguntes.length || 10;
+            const nota = Number(((encerts / totalPregs) * 10).toFixed(1));
+            const xpFases13 = 25;
+            const xpFase4 = nota >= 5 ? Math.round((nota / 10) * 25) : 0;
+            const xpTotals = xpFases13 + xpFase4;
+
+            localStorage.setItem(quizKey, JSON.stringify(currentQuiz));
             sound.playLevelUp();
-            state.completeRepte(currentBloc.id, currentRepte.id, 50, { nota: nota, encerts: encerts, total: 10 });
+            state.completeRepte(currentBloc.id, currentRepte.id, xpTotals, {
+                nota: nota,
+                encerts: encerts,
+                total: totalPregs,
+                xpFases13: xpFases13,
+                xpFase4: xpFase4,
+                escapeQuiz: currentQuiz
+            });
 
             const container = document.getElementById('modal-container');
             if (container) {
@@ -14405,13 +14797,16 @@ function renderEscapeRoom(main, currentBloc, currentRepte) {
                             <div class="w-16 h-16 mx-auto mb-3 bg-gradient-to-tr from-amber-500 to-orange-500 rounded-2xl flex items-center justify-center text-3xl shadow-lg shadow-amber-500/30">
                                 🏆
                             </div>
-                            <h3 class="text-xl font-black text-white">Escape Room Superat!</h3>
-                            <div class="my-3 p-3 rounded-2xl bg-amber-950/60 border border-amber-700/60">
-                                <span class="text-xs text-amber-300 block mb-0.5">Nota Test Final: ${nota} / 10</span>
-                                <span class="text-2xl font-black text-amber-400">+50 XP Guanyats!</span>
+                            <h3 class="text-xl font-black text-white">Escape Room Completat!</h3>
+                            <div class="my-3 p-3.5 rounded-2xl bg-amber-950/60 border border-amber-700/60 space-y-1">
+                                <span class="text-xs text-amber-200 block">Nota Fase 4: <strong class="text-white">${nota} / 10</strong> (${encerts}/${totalPregs})</span>
+                                <span class="text-2xl font-black text-amber-400 block">+${xpTotals} XP Guanyats!</span>
+                                <span class="text-[11px] text-slate-300 block">
+                                    Fases 1–3: <strong>+${xpFases13} XP</strong> · Fase 4: <strong class="${xpFase4 > 0 ? 'text-emerald-300' : 'text-rose-300'}">+${xpFase4} XP</strong>${xpFase4 === 0 ? ' (< 5/10)' : ''}
+                                </span>
                             </div>
                             <p class="text-xs text-slate-300 mb-5 leading-relaxed">
-                                Enhorabona! Has desxifrat totes 4 fases de l'Escape Room, repassat el Bloc 1 i preparat el terreny per al maquinari del Bloc 2.
+                                Has completat totes 4 fases de l'Escape Room i repassat el Bloc 1. Ja estàs preparat/da per al Bloc 2!
                             </p>
                             <button id="modal-escape-close" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-extrabold text-xs py-3.5 rounded-xl shadow-lg transition">
                                 Tornar al Tauler Triomfant ➔
@@ -16992,6 +17387,9 @@ function renderNotesTab() {
                         🔧
                     </button>
                 ` : ''}
+                <button type="button" data-web-student-id="${s.id}" data-web-bloc="TOTS" title="Veure el desglossament de punts per tasques a la web" class="btn-open-web-breakdown px-1.5 py-0.5 rounded-lg bg-cyan-950/60 hover:bg-cyan-700 text-cyan-300 hover:text-white border border-cyan-700/60 text-[10px] font-bold transition cursor-pointer">
+                    🌐
+                </button>
                 <button type="button" data-audit-id="${s.id}" title="Veure el desglossament detallat d'XP línia a línia" class="btn-open-xp-audit px-1.5 py-0.5 rounded-lg bg-slate-800 hover:bg-purple-700 text-slate-300 hover:text-white border border-slate-700 text-[10px] font-bold transition cursor-pointer">
                     🔍
                 </button>
@@ -17052,11 +17450,11 @@ function renderNotesTab() {
         if (isBlocsMode) {
             const renderBlocCell = (bKey) => {
                 const b = bd.blocs[bKey];
-                const tip = `${bKey} — Aules: ${b.aules} XP · Web: ${b.web} XP`;
+                const tip = `${bKey} — Aules: ${b.aules} XP · Web: ${b.web} XP (clica per veure tasques web de ${bKey})`;
                 if (b.total === 0) return `<td class="px-2 py-2.5 text-center text-slate-600" title="${tip}">0</td>`;
                 return `<td class="px-2 py-2.5 text-center" title="${tip}">
                     <span class="font-black text-blue-200">${b.total}</span>
-                    ${b.web > 0 ? `<span class="block text-[9px] text-cyan-400 leading-none mt-0.5">+${b.web}w</span>` : ''}
+                    ${b.web > 0 ? `<button type="button" data-web-student-id="${s.id}" data-web-bloc="${bKey}" class="btn-open-web-breakdown block mx-auto text-[9px] text-cyan-400 hover:text-cyan-200 hover:underline leading-none mt-0.5 cursor-pointer">+${b.web}w</button>` : ''}
                 </td>`;
             };
             return `
@@ -17104,7 +17502,9 @@ function renderNotesTab() {
                     ${fmtVal(bd.obligatories, 'text-blue-300')}
                 </td>
                 <td class="px-2.5 py-2.5 bg-cyan-950/15 text-center whitespace-nowrap">
-                    ${fmtVal(bd.web, 'text-cyan-300')}
+                    <button type="button" data-web-student-id="${s.id}" data-web-bloc="TOTS" title="Clica per veure el detall de cada tasca web" class="btn-open-web-breakdown inline-flex items-center gap-1 px-1.5 py-0.5 rounded-lg hover:bg-cyan-900/50 transition cursor-pointer">
+                        ${fmtVal(bd.web, 'text-cyan-300')}
+                    </button>
                 </td>
                 <td class="px-2.5 py-2.5 bg-orange-950/15 text-center whitespace-nowrap" title="${mecaTip}">
                     ${mecaCellHtml}
@@ -18490,6 +18890,17 @@ function setupTabEvents() {
         });
     });
 
+    document.querySelectorAll('.btn-open-web-breakdown').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const sId = btn.getAttribute('data-web-student-id');
+            const bloc = btn.getAttribute('data-web-bloc') || 'TOTS';
+            if (sId) {
+                sound.playClick();
+                showStudentWebPointsModal(sId, bloc);
+            }
+        });
+    });
+
     document.querySelectorAll('.btn-reconcile-one').forEach(btn => {
         btn.addEventListener('click', () => {
             const sId = btn.getAttribute('data-reconcile-id');
@@ -19133,17 +19544,22 @@ function showStudentPointsAuditModal(studentId) {
                     </span>
                 </div>
                 <div class="space-y-1">
-                    ${items.map(it => `
-                        <div class="flex items-center justify-between gap-2 text-[11px] text-slate-300 py-0.5">
-                            <span class="truncate">
-                                ${it.bloc ? `<span class="text-[9px] font-black px-1 py-0.2 rounded bg-slate-800 text-slate-400 mr-1">${it.bloc}</span>` : ''}
-                                ${it.nom}
-                            </span>
-                            <span class="font-mono font-bold whitespace-nowrap ${it.xp < 0 ? 'text-rose-400' : 'text-emerald-400'}">
-                                ${it.xp > 0 ? `+${it.xp}` : it.xp} XP
-                            </span>
-                        </div>
-                    `).join('')}
+                    ${items.map(it => {
+                        const notaChip = (it.grup === 'web' && typeof it.nota === 'number')
+                            ? `<span class="ml-1.5 text-[10px] font-bold px-1.5 py-0.2 rounded bg-cyan-950/70 border border-cyan-800/60 text-cyan-300">Nota ${it.nota.toFixed(1)}/10${(typeof it.encerts === 'number' && typeof it.total === 'number') ? ` (${it.encerts}/${it.total})` : ''}</span>`
+                            : '';
+                        return `
+                            <div class="flex items-center justify-between gap-2 text-[11px] text-slate-300 py-0.5">
+                                <span class="truncate">
+                                    ${it.bloc ? `<span class="text-[9px] font-black px-1 py-0.2 rounded bg-slate-800 text-slate-400 mr-1">${it.bloc}</span>` : ''}
+                                    ${it.nom}${notaChip}
+                                </span>
+                                <span class="font-mono font-bold whitespace-nowrap ${it.xp < 0 ? 'text-rose-400' : (it.xp === 0 ? 'text-slate-400' : 'text-emerald-400')}">
+                                    ${it.xp > 0 ? `+${it.xp}` : it.xp} XP
+                                </span>
+                            </div>
+                        `;
+                    }).join('')}
                 </div>
             </div>
         `;
@@ -19210,7 +19626,10 @@ function showStudentPointsAuditModal(studentId) {
                             </div>
                         ` : ''}
                     </div>
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <button type="button" id="btn-audit-open-web" class="px-3 py-2 rounded-xl bg-cyan-950/70 hover:bg-cyan-800 text-cyan-200 border border-cyan-700/60 font-bold text-xs transition cursor-pointer">
+                            🌐 Tasques Web
+                        </button>
                         <button type="button" id="btn-audit-open-badges" class="px-3.5 py-2 rounded-xl bg-purple-900/70 hover:bg-purple-800 text-purple-200 border border-purple-700/60 font-bold text-xs transition cursor-pointer">
                             🏅 Gestionar Mèrits
                         </button>
@@ -19230,6 +19649,10 @@ function showStudentPointsAuditModal(studentId) {
     document.getElementById('modal-xp-audit-backdrop')?.addEventListener('click', (e) => {
         if (e.target.id === 'modal-xp-audit-backdrop') close();
     });
+    document.getElementById('btn-audit-open-web')?.addEventListener('click', () => {
+        close();
+        showStudentWebPointsModal(studentId, 'TOTS');
+    });
     document.getElementById('btn-audit-open-badges')?.addEventListener('click', () => {
         close();
         showManageBadgesModal(studentId);
@@ -19240,6 +19663,249 @@ function showStudentPointsAuditModal(studentId) {
         renderAdmin();
         showStudentPointsAuditModal(studentId);
     });
+}
+
+/**
+ * Modal dedicat al desglossament de punts obtinguts a la WEB separats per cada tasca
+ */
+function showStudentWebPointsModal(studentId, initialBloc = 'TOTS') {
+    const container = document.getElementById('modal-container');
+    const student = state.students.find(s => s.id === studentId);
+    if (!container || !student) return;
+
+    let activeBlocFilter = initialBloc || 'TOTS';
+    let onlyCompleted = false;
+
+    const renderModal = () => {
+        const bd = state.getStudentPointsBreakdown(student);
+        const lvl = getLevelForXP(bd.guardat);
+        const webDetallsMap = new Map(bd.detalls.filter(d => d.grup === 'web').map(d => [d.id, d]));
+
+        // Construir llista completa de tasques web a partir de BLOCS
+        const allWebTasks = [];
+        BLOCS.forEach(bloc => {
+            (bloc.reptes || []).forEach(r => {
+                const maxWebXP = typeof r.punts === 'number' ? r.punts : 25;
+                const det = webDetallsMap.get(r.id) || null;
+                allWebTasks.push({
+                    blocId: bloc.id,
+                    blocTitol: bloc.titol,
+                    blocIcon: bloc.icon,
+                    id: r.id,
+                    titol: r.titol,
+                    etiqueta: r.etiqueta || (r.numero !== undefined ? `Repte ${r.numero}` : ''),
+                    maxWebXP,
+                    isAulesOnly: maxWebXP === 0,
+                    completat: !!det,
+                    xp: det ? det.xp : 0,
+                    nota: det ? det.nota : null,
+                    encerts: det ? det.encerts : null,
+                    total: det ? det.total : null,
+                    data: det ? det.data : null,
+                    origen: det ? det.origen : null
+                });
+            });
+        });
+
+        // Afegir qualsevol registre web orfe o extra que existisca a detalls però no estiga a BLOCS
+        bd.detalls.filter(d => d.grup === 'web').forEach(det => {
+            if (!allWebTasks.some(t => t.id === det.id)) {
+                allWebTasks.push({
+                    blocId: det.bloc || 'B1',
+                    blocTitol: 'Altres',
+                    blocIcon: '🌐',
+                    id: det.id,
+                    titol: det.nom,
+                    etiqueta: '',
+                    maxWebXP: det.xp,
+                    isAulesOnly: false,
+                    completat: true,
+                    xp: det.xp,
+                    nota: det.nota,
+                    encerts: det.encerts,
+                    total: det.total,
+                    data: det.data,
+                    origen: det.origen
+                });
+            }
+        });
+
+        const completedCount = allWebTasks.filter(t => t.completat).length;
+        const scorableTasks = allWebTasks.filter(t => !t.isAulesOnly);
+        const completedScorableCount = scorableTasks.filter(t => t.completat).length;
+
+        const filteredTasks = allWebTasks.filter(t => {
+            if (activeBlocFilter !== 'TOTS' && t.blocId !== activeBlocFilter) return false;
+            if (onlyCompleted && !t.completat) return false;
+            return true;
+        });
+
+        const filteredXP = filteredTasks.reduce((acc, t) => acc + (t.completat ? t.xp : 0), 0);
+
+        const formatDateShort = (iso) => {
+            if (!iso) return '';
+            try {
+                const d = new Date(iso);
+                if (isNaN(d.getTime())) return '';
+                return d.toLocaleDateString('ca-ES', { day: '2-digit', month: '2-digit', year: '2-digit' });
+            } catch (e) {
+                return '';
+            }
+        };
+
+        // Agrupar per bloc per a una lectura neta
+        const blocKeys = ['B1', 'B2', 'B3', 'B4', 'B5'];
+        const sectionsHtml = blocKeys.map(bKey => {
+            const items = filteredTasks.filter(t => t.blocId === bKey);
+            if (items.length === 0) return '';
+            const blocObj = BLOCS.find(b => b.id === bKey);
+            const blocDone = items.filter(t => t.completat).length;
+            const blocXP = items.reduce((acc, t) => acc + (t.completat ? t.xp : 0), 0);
+
+            return `
+                <div class="rounded-2xl bg-slate-950/75 border border-slate-800 overflow-hidden">
+                    <div class="px-4 py-2.5 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between gap-2">
+                        <span class="text-xs font-black text-white">
+                            ${blocObj ? `${blocObj.icon} ${bKey}: ${blocObj.titol}` : bKey}
+                            <span class="ml-1.5 text-[10px] font-bold text-slate-400">(${blocDone}/${items.length} completades)</span>
+                        </span>
+                        <span class="px-2 py-0.5 rounded-lg bg-cyan-950/60 border border-cyan-800/60 text-cyan-300 text-[11px] font-black">
+                            +${blocXP} XP Web
+                        </span>
+                    </div>
+                    <div class="divide-y divide-slate-800/70">
+                        ${items.map(t => {
+                            const statusBadge = t.completat
+                                ? (t.isAulesOnly
+                                    ? '<span class="px-2 py-0.5 rounded-md bg-blue-950/70 border border-blue-700/50 text-blue-300 text-[10px] font-bold">📋 Guia feta</span>'
+                                    : `<span class="px-2 py-0.5 rounded-md bg-emerald-950/70 border border-emerald-700/50 text-emerald-300 text-[10px] font-bold">✅ Feta${t.origen === 'manual' ? ' (manual)' : ''}</span>`)
+                                : '<span class="px-2 py-0.5 rounded-md bg-slate-800/80 border border-slate-700/60 text-slate-500 text-[10px] font-semibold">⏳ Pendent</span>';
+
+                            const notaHtml = (t.completat && typeof t.nota === 'number')
+                                ? `<span class="px-2 py-0.5 rounded-md ${t.nota >= 5 ? 'bg-cyan-950/70 border-cyan-700/50 text-cyan-200' : 'bg-rose-950/70 border-rose-700/50 text-rose-300'} border text-[10px] font-black">Nota: ${t.nota.toFixed(1)}/10${(typeof t.encerts === 'number' && typeof t.total === 'number') ? ` (${t.encerts}/${t.total})` : ''}</span>`
+                                : '';
+
+                            const dateStr = t.completat ? formatDateShort(t.data) : '';
+                            const xpDisplay = t.isAulesOnly
+                                ? '<span class="text-[11px] font-bold text-slate-500">0 XP (Aules)</span>'
+                                : (t.completat
+                                    ? `<span class="font-mono font-black text-xs ${t.xp === t.maxWebXP ? 'text-emerald-400' : (t.xp > 0 ? 'text-amber-300' : 'text-rose-400')}">+${t.xp}</span><span class="font-mono text-[10px] text-slate-500"> / ${t.maxWebXP} XP</span>`
+                                    : `<span class="font-mono text-[11px] text-slate-600">— / ${t.maxWebXP} XP</span>`);
+
+                            return `
+                                <div class="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${t.completat ? 'bg-cyan-950/10' : ''}">
+                                    <div class="min-w-0 flex-1">
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            <span class="font-mono text-[10px] font-black px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 border border-slate-700">${t.id}</span>
+                                            <span class="text-xs font-bold ${t.completat ? 'text-white' : 'text-slate-400'} truncate">${t.titol}</span>
+                                        </div>
+                                        <div class="flex items-center gap-1.5 flex-wrap mt-1">
+                                            ${statusBadge}
+                                            ${notaHtml}
+                                            ${dateStr ? `<span class="text-[10px] text-slate-500">📅 ${dateStr}</span>` : ''}
+                                        </div>
+                                    </div>
+                                    <div class="text-left sm:text-right shrink-0">
+                                        ${xpDisplay}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }).filter(Boolean).join('');
+
+        container.innerHTML = `
+            <div id="modal-web-points-backdrop" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm animate-fade-in">
+                <div class="bg-slate-900 border border-cyan-500/60 rounded-3xl max-w-3xl w-full p-6 shadow-2xl text-slate-100 max-h-[90vh] flex flex-col">
+                    <div class="flex items-start justify-between gap-3 pb-4 mb-4 border-b border-slate-800">
+                        <div>
+                            <span class="text-[10px] font-black uppercase tracking-wider text-cyan-400">🌐 Desglossament de Puntuació Web per Tasques</span>
+                            <h3 class="text-lg font-black text-white mt-0.5">${student.nomReal || student.alies}</h3>
+                            <p class="text-xs text-slate-400">
+                                ${student.alies ? `Àlies: <strong class="text-blue-300">«${student.alies}»</strong> · ` : ''}
+                                1r ${student.grupId ? student.grupId.replace('1', '') : ''} (${student.classeId}) · ${lvl.nom}
+                            </p>
+                        </div>
+                        <button type="button" id="btn-close-web-points" class="text-slate-400 hover:text-white text-xl px-2 py-1 rounded-lg hover:bg-slate-800 transition cursor-pointer">✕</button>
+                    </div>
+
+                    <!-- Filtres ràpids per bloc i estat -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-4">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            ${['TOTS', 'B1', 'B2', 'B3', 'B4', 'B5'].map(b => `
+                                <button type="button" data-web-filter-bloc="${b}" class="btn-web-filter-bloc px-2.5 py-1 rounded-xl text-[11px] font-extrabold border transition cursor-pointer ${activeBlocFilter === b ? 'bg-cyan-600 text-white border-cyan-400' : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'}">
+                                    ${b === 'TOTS' ? 'Tots els blocs' : b}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-300 cursor-pointer select-none">
+                            <input type="checkbox" id="chk-web-only-done" ${onlyCompleted ? 'checked' : ''} class="w-3.5 h-3.5 rounded text-cyan-500 bg-slate-800 border-slate-600">
+                            <span>Només completades (${completedCount})</span>
+                        </label>
+                    </div>
+
+                    <!-- Llistat de tasques web -->
+                    <div class="space-y-3 overflow-y-auto flex-1 pr-1 custom-scrollbar mb-4">
+                        ${sectionsHtml || '<p class="text-center py-10 text-xs text-slate-500">No hi ha cap tasca web que coincidisca amb el filtre actual.</p>'}
+                    </div>
+
+                    <!-- Peu resum -->
+                    <div class="pt-4 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <div class="flex items-center gap-4 text-xs">
+                            <div>
+                                <span class="text-slate-400 block text-[10px] uppercase font-bold">Total Web Alumne</span>
+                                <span class="font-black text-cyan-300 text-sm">+${bd.web} XP</span>
+                            </div>
+                            ${activeBlocFilter !== 'TOTS' ? `
+                                <div>
+                                    <span class="text-slate-400 block text-[10px] uppercase font-bold">Mostrat (${activeBlocFilter})</span>
+                                    <span class="font-black text-white text-sm">+${filteredXP} XP</span>
+                                </div>
+                            ` : ''}
+                            <div>
+                                <span class="text-slate-400 block text-[10px] uppercase font-bold">Tests Web Fets</span>
+                                <span class="font-black text-emerald-300 text-sm">${completedScorableCount} / ${scorableTasks.length}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="btn-web-to-full-audit" class="px-3.5 py-2 rounded-xl bg-purple-900/70 hover:bg-purple-800 text-purple-200 border border-purple-700/60 font-bold text-xs transition cursor-pointer">
+                                🔍 Auditoria Total d'XP
+                            </button>
+                            <button type="button" id="btn-web-close-bottom" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-xs transition cursor-pointer">
+                                Tancar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        const close = () => { container.innerHTML = ''; };
+        document.getElementById('btn-close-web-points')?.addEventListener('click', close);
+        document.getElementById('btn-web-close-bottom')?.addEventListener('click', close);
+        document.getElementById('modal-web-points-backdrop')?.addEventListener('click', (e) => {
+            if (e.target.id === 'modal-web-points-backdrop') close();
+        });
+        document.getElementById('btn-web-to-full-audit')?.addEventListener('click', () => {
+            close();
+            showStudentPointsAuditModal(studentId);
+        });
+        document.querySelectorAll('.btn-web-filter-bloc').forEach(btn => {
+            btn.addEventListener('click', () => {
+                sound.playClick();
+                activeBlocFilter = btn.getAttribute('data-web-filter-bloc') || 'TOTS';
+                renderModal();
+            });
+        });
+        document.getElementById('chk-web-only-done')?.addEventListener('change', (e) => {
+            onlyCompleted = !!e.target.checked;
+            renderModal();
+        });
+    };
+
+    renderModal();
 }
 
 /**

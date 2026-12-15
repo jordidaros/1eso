@@ -927,9 +927,9 @@ export const BLOCS = [
                         {
                             num: 5,
                             titol: 'Investigar i redactar els 3 conceptes clau',
-                            detall: 'Respon amb les teues pròpies paraules (sense copiar i apegar!) a les preguntes 4, 5 i 6: Què és la petjada digital? En què consistix el dret a l\'oblit? Què són els trolls a Internet? Consulta les targetes de suport ací baix:',
-                            revelarConceptes: true,
-                            casella: 'He redactat amb les meues paraules: petjada digital, dret a l\'oblit i trolls.'
+                            detall: 'Busca per Internet i respon amb les teues pròpies paraules (sense copiar i apegar!) a les preguntes 4, 5 i 6: Què és la petjada digital? En què consistix el dret a l\'oblit? Què són els trolls a Internet?',
+                            revelarConceptes: 'al_marcar',
+                            casella: 'He buscat i redactat amb les meues paraules: petjada digital, dret a l\'oblit i trolls.'
                         },
                         {
                             num: 6,
@@ -994,13 +994,13 @@ export const BLOCS = [
                 },
                 explicacioPrevia: {
                     icon: '🛡️',
-                    titol: 'Explicació Prèvia: El Vídeo de Virgínia i els Ciberdelictes',
+                    titol: 'Explicació Prèvia: El Vídeo de Virgínia i la Protecció a la Xarxa',
                     subtitol: 'Visualitzem «Un vídeo muy especial» (6:37) a classe o a Aules abans de contestar',
                     targetes: [
                         {
                             icon: '🎬',
                             titol: 'El cas de Virgínia',
-                            desc: 'Al vídeo veurem com compartir informació o imatges íntimes pot escapar del nostre control en segons i convertir-se en <strong>ciberassetjament (ciberbullying)</strong> o <strong>sexting/sextorsió</strong>.'
+                            desc: 'Al vídeo veurem una situació real on compartir informació o imatges privades pot escapar del nostre control en segons. Fixa\'t bé en què passa per a investigar després com s\'anomena este fenomen.'
                         },
                         {
                             icon: '🚨',
@@ -1012,6 +1012,13 @@ export const BLOCS = [
                             titol: 'Com actuar si hi ha un problema?',
                             desc: 'Mai et quedes callat/da ni cedisques a xantatges: <strong>guarda proves (captures)</strong>, bloqueja l\'agressor i <strong>parla immediatament amb els teus pares o professors</strong>.'
                         }
+                    ]
+                },
+                teoria: {
+                    definicions: [
+                        { terme: 'Ciberassetjament (Ciberbullying)', desc: 'Assetjament, burla, humiliació o difusió de continguts per fer mal a una persona utilitzant Internet, mòbils o xarxes socials.' },
+                        { terme: 'Sexting i Sextorsió', desc: 'Enviament de fotos o vídeos íntims a través del mòbil (sexting) que pot derivar en xantatge o difusió sense permís (sextorsió).' },
+                        { terme: 'Grooming', desc: 'Engany d\'un adult que es fa passar per una altra persona a Internet per guanyar-se la confiança d\'un menor amb finalitats abusives.' }
                     ]
                 },
                 guiaWord: {
@@ -1042,8 +1049,9 @@ export const BLOCS = [
                         {
                             num: 4,
                             titol: 'Identificar el terme del fenomen (Pregunta 4)',
-                            detall: 'Investiga i indica quin terme definix exactament el que li passa a Virgínia (explica breument en què consistix el ciberassetjament / sexting / grooming segons el que observes).',
-                            casella: 'He identificat i explicat el terme de la pregunta 4.'
+                            detall: 'Investiga per Internet i indica quin terme definix exactament el que li passa a Virgínia, explicant amb les teues paraules en què consistix.',
+                            revelarConceptes: 'al_marcar',
+                            casella: 'He investigat, identificat i explicat el terme de la pregunta 4.'
                         },
                         {
                             num: 5,
@@ -1402,7 +1410,7 @@ export const BLOCS = [
                         {
                             num: 2,
                             titol: 'Superar el Simulacre d\'Entrenament (just ací davall)',
-                            detall: 'En marcar este últim pas es desbloquejarà el simulacre de 6 preguntes (+25 XP Web). Pensa bé cada resposta: 1 sol intent per pregunta!',
+                            detall: 'En marcar este últim pas es desbloquejarà el simulacre de 6 preguntes (fins a +25 XP Web proporcionals a la nota). Pensa bé cada resposta: 1 sol intent definitiu!',
                             casella: 'Estic preparat/da per a fer el simulacre i després respondre el Test Oficial d\'Aules.'
                         }
                     ]
@@ -1773,9 +1781,9 @@ export const BLOCS = [
                         {
                             num: 5,
                             titol: 'Redacció de les 3 Definicions Fonamentals',
-                            detall: 'Dins de l\'apartat d\'Introducció, redacta amb les teues pròpies paraules què és: Dispositiu digital, Ordinador i Informàtica. Consulta les targetes de suport que tens just ací baix:',
-                            revelarConceptes: true,
-                            casella: 'He redactat amb les meues paraules les definicions de: Dispositiu Digital, Ordinador i Informàtica.'
+                            detall: 'Dins de l\'apartat d\'Introducció, busca per Internet (o en un diccionari) i redacta amb les teues pròpies paraules què és: Dispositiu digital, Ordinador i Informàtica.',
+                            revelarConceptes: 'al_marcar',
+                            casella: 'He buscat i redactat amb les meues paraules les definicions de: Dispositiu Digital, Ordinador i Informàtica.'
                         },
                         {
                             num: 6,
@@ -1868,51 +1876,195 @@ export const BLOCS = [
                 id: 'B2_R2',
                 numero: 2,
                 titol: 'Hardware (Maquinari)',
-                descripcio: 'Obrim la caixa de l\'ordinador: la Unitat Central, els perifèrics i l\'emmagatzematge.',
+                descripcio: 'Obrim l\'ordinador per dins i per fora: definix què és el Hardware i crea els subapartats de Unitat Central, Perifèrics i Unitats d\'Emmagatzematge al teu document de treball.',
                 punts: 25,
-                teoria: {
-                    partsPrincipals: [
-                        { nom: 'Placa Base (Motherboard)', desc: 'La gran placa de circuits on es connecten tots els components de l\'ordinador.' },
-                        { nom: 'Microprocessador (CPU)', desc: 'El cervell de l\'equip! S\'encarrega d\'executar les instruccions i fer els càlculs.' },
-                        { nom: 'Memòria RAM', desc: 'Memòria de treball ultra-ràpida i volàtil (si s\'apaga el llum, s\'esborra tot el que no s\'haja guardat).' },
-                        { nom: 'Ports de connexió', desc: 'USB, HDMI, Ethernet RJ-45, Jack d\'àudio... per on connectem els dispositius externs.' }
+                aulesPunts: 50,
+                puntsTotals: 75,
+
+                // 1. Escalfament / Activitat inicial de diagnòstic abans d'obrir el Word
+                activitatInicial: {
+                    titol: '⚡ Escalfament: Què és Hardware i què no ho és?',
+                    instruccions: 'Abans d\'obrir el teu document a OneDrive, posa a prova el teu instint informàtic:',
+                    pregunta: 'Quina d\'estes opcions està formada ÚNICAMENT per elements de Hardware (Maquinari)?',
+                    opcions: [
+                        { text: 'Windows, Google Chrome, Microsoft Word i WhatsApp.', correcta: false, explicacio: 'Això són programes i aplicacions (Software/Programari): no els podem tocar físicament.' },
+                        { text: 'La Placa Base, el Microprocessador, la Memòria RAM, el teclat i una memòria USB.', correcta: true, explicacio: 'Exacte! El Hardware (o Maquinari) és tot el conjunt de components físics i tangibles que formen un ordinador.' },
+                        { text: 'Una foto en JPG, el teu document .docx i una contrasenya segura.', correcta: false, explicacio: 'Són arxius i dades digitals que es guarden dins del maquinari, però no són components físics.' }
                     ]
                 },
-                activitats: [
+
+                // 1.5. Explicació Prèvia: mapa visual dels 3 grans subapartats del Repte 2
+                explicacioPrevia: {
+                    icon: '🔧',
+                    titol: 'Explicació Prèvia: Les 3 Grans Famílies del Hardware',
+                    subtitol: 'Mapa ràpid dels continguts que desenvoluparàs en este repte dins del teu document',
+                    intro: 'El <strong>Hardware (o Maquinari)</strong> és la part física de l\'ordinador: totes les peces electròniques, cables i dispositius que podem veure i tocar. Per a estudiar-lo amb ordre el dividirem en <strong>3 subapartats</strong>:',
+                    targetes: [
+                        {
+                            icon: '🧠',
+                            titol: '1. Unitat Central (Interior)',
+                            punts: [
+                                '<strong>Placa Base:</strong> el gran circuit on es connecten i comuniquen totes les peces.',
+                                '<strong>Microprocessador (CPU):</strong> el «cervell» que executa instruccions i càlculs.',
+                                '<strong>Memòria RAM:</strong> memòria de treball molt ràpida i <em>volàtil</em> (es buida en apagar).',
+                                '<strong>Ports:</strong> connectors per a cables i dispositius (USB, HDMI, Ethernet RJ-45, Jack...).'
+                            ]
+                        },
+                        {
+                            icon: '🖱️',
+                            titol: '2. Perifèrics (Exterior)',
+                            punts: [
+                                '<strong>Entrada:</strong> introdueixen dades a l\'equip (teclat, ratolí, micròfon, webcam, escàner).',
+                                '<strong>Eixida:</strong> mostren resultats a l\'usuari (monitor, altaveus, auriculars, impressora).',
+                                '<strong>Mixtes:</strong> fan entrada i eixida alhora (pantalla tàctil, impressora multifunció, ulleres VR).'
+                            ]
+                        },
+                        {
+                            icon: '💾',
+                            titol: '3. Unitats d\'Emmagatzematge',
+                            punts: [
+                                '<strong>Discs Durs (HDD i SSD):</strong> emmagatzematge principal (magnètic en plats o electrònic molt ràpid).',
+                                '<strong>Discs Òptics:</strong> CD, DVD i Blu-ray, que es lligen i graven amb un raig làser.',
+                                '<strong>Memòries USB (Pendrives):</strong> memòria flash portàtil de butxaca i sense peces mòbils.'
+                            ]
+                        }
+                    ],
+                    alerta: 'No confongues mai la <strong>Memòria RAM</strong> (temporal i volàtil: s\'esborra en apagar l\'ordinador) amb les <strong>Unitats d\'Emmagatzematge</strong> (permanents: guarden les teues fotos, treballs i sistema operatiu encara que no hi haja electricitat).'
+                },
+
+                // 2. Guia oficial de treball en Word amb caselles integrades (basada en B2 - Repte 2.pdf)
+                guiaWord: {
+                    icon: '📝',
+                    titol: 'Guia Oficial de Treball en Word (OneDrive)',
+                    subtitol: 'Continua el teu document acumulatiu del Repte 1, completa els 8 passos i entrega\'l a Aules',
+                    arxiu: 'Dispositius Digitals.docx (continuació B2R1)',
+                    passos: [
+                        {
+                            num: 1,
+                            titol: 'Crear el nou apartat «Hardware (o Maquinari)»',
+                            detall: 'Obri a la carpeta «Informàtica» del teu OneDrive el document que vas crear al Repte 1. Al final de l\'apartat d\'Introducció, inserta un Salt de Pàgina (Ctrl + Retorn) i crea un nou punt principal anomenat «Hardware» (o «Hardware (Maquinari)») amb el mateix format i estil «Títol 1» que vas utilitzar en «Introducció».',
+                            consell: 'Mantindre exactament els mateixos estils (Títol 1 per a apartats grans i Títol 2 per a subapartats) farà que la Taula de Continguts s\'actualitze sola i sense errades.',
+                            casella: 'He obert el meu document del Repte 1 i he creat l\'apartat «Hardware» amb estil Títol 1 coherent amb «Introducció».'
+                        },
+                        {
+                            num: 2,
+                            titol: 'Definició de Hardware',
+                            detall: 'Just davall del títol «Hardware», busca i escriu amb claredat la definició de Hardware (Maquinari). Consulta les targetes de suport ací baix per a inspirar-te i redactar-ho amb les teues pròpies paraules:',
+                            revelarConceptes: true,
+                            casella: 'He escrit la definició clara i correcta de Hardware.'
+                        },
+                        {
+                            num: 3,
+                            titol: 'Subapartat: Unitat Central (+ Ports i Imatges)',
+                            detall: 'Crea un subapartat (estil «Títol 2») anomenat «Unitat Central». Explica què és i definix les seues 4 parts principals: Placa Base, Microprocessador, Memòria RAM i Ports. Respecte als Ports, a més de definir-los, posa exemples reals (USB, HDMI, Ethernet RJ-45, Jack...). Afegeix imatges nítides de cadascun dels components!',
+                            consell: 'Redimensiona sempre les imatges des de les cantonades per no deformar-les i posa un peu o títol breu a cada component perquè quede molt net.',
+                            casella: 'He creat «Unitat Central» amb Placa Base, Microprocessador, Memòria RAM, Ports (amb exemples) i imatges de cadascun.'
+                        },
+                        {
+                            num: 4,
+                            titol: 'Subapartat: Perifèrics (Entrada, Eixida i Mixtes)',
+                            detall: 'Crea un altre subapartat (estil «Títol 2») anomenat «Perifèrics». Busca i explica què són els perifèrics i definix els 3 tipus principals: Entrada, Eixida i Mixtes. Posa diversos exemples de cada tipus i mostra imatges de cadascun dels perifèrics.',
+                            consell: 'Pots organitzar cada tipus amb un xicotet subtítol (Títol 3 o negreta) i una llista amb pics perquè siga molt fàcil de llegir.',
+                            casella: 'He creat «Perifèrics» definint Entrada, Eixida i Mixtes, amb exemples i imatges de cada tipus.'
+                        },
+                        {
+                            num: 5,
+                            titol: 'Subapartat: Unitats d\'Emmagatzematge (Definició i Funcionament)',
+                            detall: 'Crea un tercer subapartat (estil «Títol 2») anomenat «Unitats d\'Emmagatzematge». Busca què són, definix i explica COM FUNCIONEN els 3 tipus principals: Discs Durs (HDD/SSD), Discs Òptics (CD/DVD/Blu-ray) i Memòries USB. Posa exemples de cada tipus i inserta imatges de cadascuna de les unitats.',
+                            consell: 'Recorda indicar com guarda les dades cadascuna: magnetisme (HDD), xips de memòria flash/electrònica (SSD i USB) i raig làser (Discs Òptics).',
+                            casella: 'He creat «Unitats d\'Emmagatzematge» explicant com funcionen Discs Durs, Discs Òptics i Memòries USB, amb exemples i imatges.'
+                        },
+                        {
+                            num: 6,
+                            titol: 'Format coherent i neteja de text copiat d\'Internet',
+                            detall: 'Revisa tot l\'apartat de Hardware: assegura\'t d\'usar la mateixa lletra, mida i color que al Repte 1. Si has copiat alguna informació d\'Internet, elimina enllaços blaus, subratllats, fons grisos i referències com «[1]» o «[editar]».',
+                            consell: 'En Word, usa «Apegar només text» (Ctrl + Maj + V) o selecciona el text apegat i polsa el botó d\'esborrar format perquè s\'adapte al teu document.',
+                            casella: 'He revisat l\'ortografia i la coherència del format (mateixa font i mida, sense enllaços blaus ni referències d\'Internet).'
+                        },
+                        {
+                            num: 7,
+                            titol: 'Actualitzar la Taula de Continguts (Pàgina 2)',
+                            detall: 'Torna a la pàgina 2 (l\'índex automàtic del document), fes clic sobre la Taula de Continguts i polsa «Actualitzar taula» ➔ «Actualitzar tota la taula». Comprova que ara apareix «Hardware» i els 3 subapartats amb els números de pàgina correctes!',
+                            casella: 'He anat a la pàgina de l\'índex i he actualitzat la Taula de Continguts automàtica.'
+                        },
+                        {
+                            num: 8,
+                            titol: 'Guardar i Entregar el document a Aules',
+                            detall: 'Comprova que tots els canvis estan guardats al teu OneDrive (pots descarregar una còpia .docx) i entrega el document actualitzat a la tasca «Repte 2» d\'Aules.',
+                            casella: 'He guardat el document complet i l\'he entregat a la tasca del Repte 2 d\'Aules.'
+                        }
+                    ]
+                },
+
+                // 3. Conceptes de suport teòric (mostrats al pas 2 amb revelarConceptes: true)
+                teoria: {
+                    definicions: [
+                        { terme: 'Hardware (Maquinari)', desc: 'Conjunt de totes les parts físiques, elèctriques i electròniques d\'un sistema informàtic (caixa, placa base, CPU, memòries, pantalla, teclat, cables...). En resum: tot allò que es pot veure i tocar.' },
+                        { terme: 'RAM (Volàtil) vs Emmagatzematge', desc: 'La Memòria RAM guarda temporalment els programes oberts però s\'esborra en apagar l\'equip; les Unitats d\'Emmagatzematge (HDD, SSD, USB) conserven les dades de manera permanent sense electricitat.' },
+                        { terme: 'Com Funcionen les Unitats', desc: 'Els discs durs HDD graven dades magnèticament en plats giratoris; els SSD i les memòries USB usen xips de memòria flash sense peces mòbils; els discs òptics (CD, DVD, Blu-ray) es lligen i graven amb un raig làser.' }
+                    ]
+                },
+
+                // 4. Activitats de resum i avaluació final (1 sol intent, desbloquejades en acabar la guia)
+                activitatsAvaluacio: [
                     {
-                        tipus: 'taller_pc',
-                        titol: 'Taller: Munta la Unitat Central',
-                        instruccions: 'Fes clic o arrossega cada component intern a la seua funció corresponent dins de la torre:',
-                        slots: [
-                            { id: 'cpu', nom: 'El cervell calculador de l\'ordinador', correcte: 'Microprocessador (CPU)' },
-                            { id: 'ram', nom: 'Memòria volàtil de treball que s\'esborra en apagar l\'equip', correcte: 'Memòria RAM' },
-                            { id: 'motherboard', nom: 'La placa gran on es connecta tot', correcte: 'Placa Base' },
-                            { id: 'power', nom: 'Transforma el corrent elèctric de la paret en energia apta', correcte: 'Font d\'Alimentació' },
-                            { id: 'ssd', nom: 'Guarda les teues fotos, jocs i sistema operatiu de forma permanent', correcte: 'Disc SSD / HDD' }
-                        ],
-                        opcionsDisponibles: [
-                            'Microprocessador (CPU)',
-                            'Memòria RAM',
-                            'Placa Base',
-                            'Font d\'Alimentació',
-                            'Disc SSD / HDD',
-                            'Ratolí òptic'
+                        tipus: 'emparellar',
+                        titol: '1. Taller: Munta la Unitat Central',
+                        instruccions: 'Relaciona cada component intern de la Unitat Central amb la seua funció exacta (1 sol intent per fila):',
+                        parelles: [
+                            { concepte: 'Microprocessador (CPU)', definicio: 'El cervell de l\'ordinador: executa instruccions i fa milions de càlculs per segon' },
+                            { concepte: 'Placa Base (Motherboard)', definicio: 'La gran placa de circuits on es connecten i comuniquen tots els components' },
+                            { concepte: 'Memòria RAM', definicio: 'Memòria de treball molt ràpida i volàtil que s\'esborra en apagar l\'equip' },
+                            { concepte: 'Ports de connexió', definicio: 'Connectors (USB, HDMI, Ethernet, Jack...) per enllaçar cables i dispositius externs' },
+                            { concepte: 'Disc Dur / SSD', definicio: 'Unitat que guarda el sistema operatiu i els teus arxius de forma permanent' }
                         ]
                     },
                     {
-                        tipus: 'classificador_periferics',
-                        titol: 'Classifica els Perifèrics',
-                        instruccions: 'Classifica cada dispositiu segons el sentit de la informació (Entrada, Eixida o Mixt):',
+                        tipus: 'classificador',
+                        titol: '2. Classificador de Perifèrics (Entrada, Eixida o Mixt)',
+                        instruccions: 'Classifica cada perifèric segons el sentit de la informació (1 sol intent per element):',
+                        categories: ['Entrada', 'Eixida', 'Mixt'],
                         elements: [
                             { nom: 'Teclat', categoria: 'Entrada' },
-                            { nom: 'Monitor / Pantalla', categoria: 'Eixida' },
-                            { nom: 'Ratolí', categoria: 'Entrada' },
+                            { nom: 'Monitor / Pantalla convencional', categoria: 'Eixida' },
+                            { nom: 'Pantalla tàctil (mòbil o tauleta)', categoria: 'Mixt' },
+                            { nom: 'Ratolí òptic', categoria: 'Entrada' },
+                            { nom: 'Impressora multifunció (amb escàner)', categoria: 'Mixt' },
                             { nom: 'Altaveus', categoria: 'Eixida' },
                             { nom: 'Micròfon', categoria: 'Entrada' },
-                            { nom: 'Impressora tradicional', categoria: 'Eixida' },
-                            { nom: 'Pantalla tàctil', categoria: 'Mixt' },
-                            { nom: 'Impressora Multifunció (amb escàner)', categoria: 'Mixt' },
+                            { nom: 'Impressora tradicional (només imprimix)', categoria: 'Eixida' },
                             { nom: 'Ulleres de Realitat Virtual amb sensors', categoria: 'Mixt' }
+                        ]
+                    },
+                    {
+                        tipus: 'quiz',
+                        titol: '3. Ports de Connexió a la Pràctica',
+                        pregunta: 'Quina d\'estes combinacions relaciona correctament cada port amb el seu ús principal?',
+                        opcions: [
+                            { text: 'HDMI = vídeo i àudio en alta definició; Ethernet (RJ-45) = xarxa/Internet per cable; USB = perifèrics i memòries externes.', correcta: true, explicacio: 'Molt bé! Són tres dels ports més importants que trobaràs en ordinadors de sobretaula i portàtils.' },
+                            { text: 'HDMI = només corrent elèctric; USB = només internet per fibra; Jack = vídeo 4K.', correcta: false, explicacio: 'Incorrecte: el Jack és per a àudio (auriculars/micròfon), HDMI porta vídeo i àudio, i USB connecta perifèrics i emmagatzematge.' },
+                            { text: 'Tots els ports d\'un ordinador tenen la mateixa forma i serveixen per a endollar qualsevol cable.', correcta: false, explicacio: 'Fals: cada port té una forma i una funció específica per a evitar connexions errònies.' }
+                        ]
+                    },
+                    {
+                        tipus: 'emparellar',
+                        titol: '4. Com Funcionen les Unitats d\'Emmagatzematge?',
+                        instruccions: 'Emparella cada unitat d\'emmagatzematge amb la seua tecnologia de funcionament (1 sol intent per fila):',
+                        parelles: [
+                            { concepte: 'Disc Dur tradicional (HDD)', definicio: 'Grava dades magnèticament sobre plats metàl·lics que giren a gran velocitat' },
+                            { concepte: 'Disc d\'Estat Sòlid (SSD)', definicio: 'Utilitza xips de memòria electrònica molt ràpids i silenciosos sense peces mòbils' },
+                            { concepte: 'Discs Òptics (CD, DVD, Blu-ray)', definicio: 'Lligen i graven la informació mitjançant un raig làser sobre la superfície del disc' },
+                            { concepte: 'Memòria USB (Pendrive)', definicio: 'Dispositiu portàtil de memòria flash de butxaca que es connecta al port USB' }
+                        ]
+                    },
+                    {
+                        tipus: 'quiz',
+                        titol: '5. Actualització de la Taula de Continguts',
+                        pregunta: 'Després d\'afegir l\'apartat «Hardware» (Títol 1) i els seus 3 subapartats (Títol 2) al teu document, què has de fer a la pàgina 2 abans d\'entregar-lo a Aules?',
+                        opcions: [
+                            { text: 'Esborrar la pàgina 2 perquè ja tenim prou text al treball.', correcta: false, explicacio: 'Mai! L\'índex és fonamental a la rúbrica i ha de correspondre sempre amb tot el contingut del treball.' },
+                            { text: 'Escriure a mà els nous títols i inventar els números de pàgina amb puntets.', correcta: false, explicacio: 'No cal fer-ho a mà: precisament per això hem utilitzat els estils Títol 1 i Títol 2!' },
+                            { text: 'Clicar sobre la Taula de Continguts i polsar «Actualitzar taula» ➔ «Actualitzar tota la taula».', correcta: true, explicacio: 'Exacte! En 2 clics Word incorpora automàticament «Hardware», «Unitat Central», «Perifèrics» i «Unitats d\'Emmagatzematge» amb les seues pàgines reals.' }
                         ]
                     }
                 ]
