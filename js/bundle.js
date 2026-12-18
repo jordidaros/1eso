@@ -2613,34 +2613,185 @@ const BLOCS = [
                 id: 'B2_R3',
                 numero: 3,
                 titol: 'Software (Programari)',
-                descripcio: 'L\'ànima de l\'ordinador: Sistemes Operatius, aplicacions i programari lliure.',
+                descripcio: 'Descobrix la part lògica que dona vida al teu dispositiu: definix el Software i crea els subapartats de Sistemes Operatius (amb logos) i Aplicacions (amb exemples, imatges i classificació) al teu document.',
                 punts: 25,
-                teoria: {
-                    resum: 'El Programari (Software) és la part lògica i intangible de l\'ordinador (instruccions, programes, dades). Sense programari, el maquinari és només metall i plàstic inútil.',
-                    tipus: [
-                        { tipus: 'Sistemes Operatius (SO)', funcio: 'Gestionen els recursos de l\'ordinador i serveixen de pont entre l\'usuari i el maquinari (ex: LliureX, Windows, Android, macOS).' },
-                        { tipus: 'Aplicacions', funcio: 'Programes dissenyats per a realitzar tasques concretes (navegar per la web, editar vídeos, ofimàtica, jugar).' }
+                aulesPunts: 50,
+                puntsTotals: 75,
+
+                // 1. Escalfament / Activitat inicial de diagnòstic abans d'obrir el Word
+                activitatInicial: {
+                    titol: '⚡ Escalfament: Què dona vida al maquinari?',
+                    instruccions: 'Abans d\'obrir el teu document a OneDrive, comprova si distingixes bé què fa funcionar un ordinador:',
+                    pregunta: 'Què passaria si tingueres un ordinador amb el millor Hardware del món, però sense cap Software instal·lat?',
+                    opcions: [
+                        { text: 'Funcionaria encara més ràpid perquè no tindria programes ocupant espai.', correcta: false, explicacio: 'Incorrecte: sense instruccions ni sistema operatiu, les peces físiques no poden coordinar-se ni obrir res.' },
+                        { text: 'No podries usar-lo per a fer cap tasca: sense Software (i sobretot un Sistema Operatiu), el Hardware no sap què fer.', correcta: true, explicacio: 'Exacte! El Hardware és el cos físic i el Software és la ment: es necessiten mútuament per a fer funcionar qualsevol dispositiu digital.' },
+                        { text: 'Només podries entrar a Internet i a YouTube, però no obrir Word.', correcta: false, explicacio: 'Fals: fins i tot connectar-te al Wi-Fi i obrir un navegador web requereix un Sistema Operatiu i aplicacions (Software).' }
                     ]
                 },
-                activitats: [
+
+                // 1.5. Explicació Prèvia: mapa visual dels continguts del Repte 3
+                explicacioPrevia: {
+                    icon: '💻',
+                    titol: 'Explicació Prèvia: Els Pilars del Software (Programari)',
+                    subtitol: 'Mapa ràpid dels continguts que desenvoluparàs en este repte dins del teu document',
+                    intro: 'El <strong>Software (o Programari)</strong> és la part lògica i intangible de l\'ordinador: els programes, ordres i dades que indiquen al Hardware com treballar. En este repte l\'organitzarem en <strong>dos grans subapartats</strong> i una classificació pròpia:',
+                    targetes: [
+                        {
+                            icon: '⚙️',
+                            titol: '1. Sistemes Operatius (SO)',
+                            punts: [
+                                '<strong>Què són:</strong> el programa principal que arranca el dispositiu, gestiona el Hardware i fa de pont amb l\'usuari.',
+                                '<strong>En ordinadors:</strong> <em>Windows</em>, <em>macOS</em>, <em>Linux</em> (incloent <strong>LliureX</strong> als centres valencians) i <em>ChromeOS</em>.',
+                                '<strong>En mòbils i tauletes:</strong> <em>Android</em> i <em>iOS / iPadOS</em>.'
+                            ]
+                        },
+                        {
+                            icon: '📱',
+                            titol: '2. Aplicacions (Apps)',
+                            punts: [
+                                '<strong>Què són:</strong> programes concrets que s\'executen damunt del Sistema Operatiu per a resoldre una tasca específica.',
+                                '<strong>Exemples reals:</strong> ofimàtica (<em>Word</em>, <em>LibreOffice</em>), navegadors (<em>Chrome</em>, <em>Firefox</em>), comunicació (<em>Outlook</em>, <em>WhatsApp</em>) i creativitat (<em>Canva</em>, <em>GIMP</em>, <em>Scratch</em>).'
+                            ]
+                        },
+                        {
+                            icon: '🗂️',
+                            titol: '3. Classificar les Aplicacions',
+                            punts: [
+                                '<strong>Per la seua funció:</strong> ofimàtica, navegació web, comunicació, multimèdia, educatives, videojocs...',
+                                '<strong>Per llicència o preu:</strong> <em>programari lliure</em> (<em>LibreOffice</em>, <em>GIMP</em>, <em>VLC</em>) vs <em>propietari</em> (<em>Word</em>, <em>Photoshop</em>).',
+                                '<strong>Per plataforma:</strong> d\'escriptori (PC), mòbils (App) o en el núvol/web (<em>Word Online</em>, <em>Aules</em>).'
+                            ]
+                        }
+                    ],
+                    alerta: 'No confongues mai un <strong>Sistema Operatiu</strong> amb una <strong>Aplicació</strong>: el Sistema Operatiu (<em>Windows</em>, <em>LliureX</em>, <em>Android</em>, <em>iOS</em>...) controla tot el dispositiu i permet obrir programes, mentre que les Aplicacions (<em>Chrome</em>, <em>Word</em>, <em>WhatsApp</em>, <em>Spotify</em>...) serveixen per a una tasca concreta damunt d\'eixe sistema.'
+                },
+
+                // 2. Guia oficial de treball en Word amb caselles integrades (basada en B2 - Repte 3.pdf)
+                guiaWord: {
+                    icon: '📝',
+                    titol: 'Guia Oficial de Treball en Word (OneDrive)',
+                    subtitol: 'Continua el teu document acumulatiu després de Hardware, completa els 7 passos i entrega\'l a Aules',
+                    arxiu: 'Dispositius Digitals.docx (continuació B2R2)',
+                    passos: [
+                        {
+                            num: 1,
+                            titol: 'Crear el nou apartat «Software (o Programari)»',
+                            detall: 'Obri a la carpeta «Informàtica» del teu OneDrive el document que vas entregar al Repte 2. Al final de l\'apartat de Hardware, inserta un Salt de Pàgina (Ctrl + Retorn) i crea un nou punt principal anomenat «Software» (o «Software (Programari)») amb el mateix format i estil «Títol 1» que vas utilitzar en «Introducció» i «Hardware».',
+                            consell: 'Mantindre exactament els mateixos estils (Títol 1 per a apartats grans i Títol 2 per a subapartats) garanteix que la Taula de Continguts s\'actualitze sola i mantinga la coherència de la rúbrica.',
+                            casella: 'He obert el meu document del Repte 2 i he creat l\'apartat «Software» amb estil Títol 1 coherent amb «Introducció» i «Hardware».'
+                        },
+                        {
+                            num: 2,
+                            titol: 'Buscar i escriure la definició de Software',
+                            detall: 'Just davall del títol «Software», busca informació i redacta amb les teues pròpies paraules la definició clara de Software (o Programari), diferenciant-lo del Hardware.',
+                            revelarConceptes: 'al_marcar',
+                            casella: 'He buscat i escrit amb les meues paraules la definició correcta de Software.'
+                        },
+                        {
+                            num: 3,
+                            titol: 'Subapartat: Sistemes Operatius (+ Principals SO i Logos)',
+                            detall: 'Crea un subapartat (estil «Títol 2») anomenat «Sistemes Operatius». Explica què són i per a què serveixen. A continuació, busca informació sobre els principals Sistemes Operatius que existeixen (per exemple: Windows, macOS, Linux / LliureX, Android i iOS) i adjunta el logo oficial de cadascun d\'ells.',
+                            consell: 'Pots posar el nom de cada Sistema Operatiu en negreta o Títol 3, una breu descripció en 2–3 línies i el seu logo ben retallat i amb una mida uniforme per a tots.',
+                            casella: 'He creat «Sistemes Operatius» explicant què són, per a què serveixen, els principals SO actuals i el logo de cadascun.'
+                        },
+                        {
+                            num: 4,
+                            titol: 'Subapartat: Aplicacions (+ Exemples, Imatges i Classificació)',
+                            detall: 'Crea un segon subapartat (estil «Títol 2») anomenat «Aplicacions». Busca i explica què són i per a què serveixen, posa diversos exemples reals adjuntant imatges que les definisquen i, per últim, estableix alguna forma ordenada de classificar les aplicacions (per funció, per llicència/preu o per tipus de dispositiu).',
+                            consell: 'Una forma molt visual de classificar-les és agrupar-les per categories (Ofimàtica, Navegadors, Comunicació, Multimèdia, Educatives...) o crear una xicoteta taula comparativa.',
+                            casella: 'He creat «Aplicacions» explicant què són, amb exemples i imatges, i he inclòs una classificació ordenada de les aplicacions.'
+                        },
+                        {
+                            num: 5,
+                            titol: 'Format coherent i neteja de text copiat d\'Internet',
+                            detall: 'Revisa tot l\'apartat de Software: assegura\'t d\'usar la mateixa font, mida i color que als Reptes 1 i 2. Si has copiat alguna informació d\'Internet, elimina enllaços blaus, subratllats, fons grisos i referències com «[1]» o «[editar]».',
+                            consell: 'En Word, usa «Apegar només text» (Ctrl + Maj + V) o selecciona el text apegat i polsa l\'esborrador de format perquè s\'adapte al teu document.',
+                            casella: 'He revisat l\'ortografia i la coherència del format (mateixa lletra i mida, sense enllaços blaus ni referències d\'Internet).'
+                        },
+                        {
+                            num: 6,
+                            titol: 'Actualitzar la Taula de Continguts (Pàgina 2)',
+                            detall: 'Torna a la pàgina 2 (l\'índex automàtic), fes clic sobre la Taula de Continguts i polsa «Actualitzar taula» ➔ «Actualitzar tota la taula». Comprova que ara apareix «Software» i els dos subapartats («Sistemes Operatius» i «Aplicacions») amb els números de pàgina correctes!',
+                            casella: 'He anat a la pàgina de l\'índex i he actualitzat la Taula de Continguts automàtica.'
+                        },
+                        {
+                            num: 7,
+                            titol: 'Guardar i Entregar el document a Aules',
+                            detall: 'Comprova que tots els canvis estan guardats al teu OneDrive (pots descarregar una còpia .docx) i entrega el document actualitzat a la tasca «Repte 3» d\'Aules.',
+                            casella: 'He guardat el document complet i l\'he entregat a la tasca del Repte 3 d\'Aules.'
+                        }
+                    ]
+                },
+
+                // 3. Conceptes de suport teòric (mostrats en marcar el pas 2 amb revelarConceptes: 'al_marcar')
+                teoria: {
+                    definicions: [
+                        { terme: 'Software (Programari)', desc: 'Conjunt de programes, instruccions i dades lògiques (intangibles) que indiquen al Hardware què ha de fer. Sense programari, un ordinador o mòbil no pot realitzar cap tasca.' },
+                        { terme: 'Sistema Operatiu (SO)', desc: 'El programa base imprescindible que arranca el dispositiu, gestiona la memòria, el processador i els perifèrics, i oferix la interfície per a poder executar aplicacions (Windows, macOS, Linux/LliureX, Android, iOS).' },
+                        { terme: 'Aplicacions (Apps)', desc: 'Programes dissenyats per a ajudar l\'usuari en una tasca concreta (escriure documents, navegar per Internet, editar imatges, comunicar-se o jugar) que sempre funcionen sobre un Sistema Operatiu.' }
+                    ]
+                },
+
+                // 4. Activitats de resum i avaluació final (1 sol intent estricte, desbloquejades en acabar la guia)
+                activitatsAvaluacio: [
                     {
-                        tipus: 'identifica_so',
-                        pregunta: 'Quin és el Sistema Operatiu lliure desenvolupat per la Generalitat Valenciana per als centres educatius?',
-                        opcions: [
-                            { text: 'Ubuntu Server', correcta: false },
-                            { text: 'LliureX (basat en Linux)', correcta: true, explicacio: 'Molt bé! LliureX és el sistema operatiu oficial de la Conselleria d\'Educació, gratuït i en valencià.' },
-                            { text: 'Windows 11 Edu', correcta: false }
+                        tipus: 'classificador',
+                        titol: '1. Classificador: Sistema Operatiu o Aplicació?',
+                        instruccions: 'Classifica cada programa segons si és un Sistema Operatiu o una Aplicació (1 sol intent per element):',
+                        categories: ['Sistema Operatiu', 'Aplicació'],
+                        elements: [
+                            { nom: 'LliureX (basat en Linux)', categoria: 'Sistema Operatiu' },
+                            { nom: 'Microsoft Word', categoria: 'Aplicació' },
+                            { nom: 'Android', categoria: 'Sistema Operatiu' },
+                            { nom: 'Google Chrome', categoria: 'Aplicació' },
+                            { nom: 'macOS (ordinadors Apple)', categoria: 'Sistema Operatiu' },
+                            { nom: 'WhatsApp', categoria: 'Aplicació' },
+                            { nom: 'Windows 11', categoria: 'Sistema Operatiu' },
+                            { nom: 'VLC Media Player', categoria: 'Aplicació' }
                         ]
                     },
                     {
-                        tipus: 'emparella_lliure',
-                        titol: 'Programari Propietari vs Programari Lliure',
-                        instruccions: 'Associa cada programa comercial propietari amb la seua alternativa lliure i gratuïta:',
+                        tipus: 'quiz',
+                        titol: '2. Per a què serveix un Sistema Operatiu?',
+                        pregunta: 'Quina és la funció principal d\'un Sistema Operatiu com Windows, LliureX, Android o iOS?',
+                        opcions: [
+                            { text: 'Únicament servir per a redactar documents de text i crear taules de continguts.', correcta: false, explicacio: 'Això és funció d\'una aplicació ofimàtica com Word o LibreOffice Writer, no del Sistema Operatiu.' },
+                            { text: 'Gestionar els recursos del Hardware, fer de pont amb l\'usuari i permetre que s\'executen les aplicacions.', correcta: true, explicacio: 'Molt bé! El Sistema Operatiu és el director d\'orquestra que coordina el maquinari i fa possible usar qualsevol aplicació.' },
+                            { text: 'Substituir físicament el microprocessador i la memòria RAM quan es fan vells.', correcta: false, explicacio: 'Fals: el Software no pot substituir peces físiques (Hardware), sinó que les gestiona i les fa treballar.' }
+                        ]
+                    },
+                    {
+                        tipus: 'emparellar',
+                        titol: '3. Classificació d\'Aplicacions per la seua Funció',
+                        instruccions: 'Relaciona cada categoria d\'aplicacions amb la tasca principal que realitzen (1 sol intent per fila):',
                         parelles: [
-                            { propietari: 'Microsoft Office (Word, Excel)', lliure: 'LibreOffice (Writer, Calc)' },
-                            { propietari: 'Adobe Photoshop', lliure: 'GIMP' },
-                            { propietari: 'Google Chrome', lliure: 'Mozilla Firefox' },
-                            { propietari: 'Windows Media Player', lliure: 'VLC Media Player' }
+                            { concepte: 'Ofimàtica', definicio: 'Crear textos, fulls de càlcul o presentacions (Word, LibreOffice)' },
+                            { concepte: 'Navegador Web', definicio: 'Visitar pàgines d\'Internet i plataformes com Aules (Chrome, Firefox)' },
+                            { concepte: 'Edició Multimèdia', definicio: 'Retocar fotografies o muntar àudio i vídeo (GIMP, Canva, CapCut)' },
+                            { concepte: 'Comunicació', definicio: 'Enviar correus electrònics o missatges a l\'instant (Outlook, WhatsApp)' },
+                            { concepte: 'Programació i Educació', definicio: 'Aprendre a crear jocs i projectes amb blocs o codi (Scratch, Code.org)' }
+                        ]
+                    },
+                    {
+                        tipus: 'emparellar',
+                        titol: '4. Programari Propietari vs Programari Lliure',
+                        instruccions: 'Associa cada programa propietari amb la seua alternativa lliure i gratuïta (1 sol intent per fila):',
+                        parelles: [
+                            { concepte: 'Microsoft Office (Word, Excel)', definicio: 'LibreOffice (Writer, Calc)' },
+                            { concepte: 'Adobe Photoshop', definicio: 'GIMP' },
+                            { concepte: 'Windows', definicio: 'Linux / LliureX' },
+                            { concepte: 'Windows Media Player', definicio: 'VLC Media Player' }
+                        ]
+                    },
+                    {
+                        tipus: 'quiz',
+                        titol: '5. El Sistema Operatiu dels Centres Educatius Valencians',
+                        pregunta: 'Quin és el Sistema Operatiu lliure desenvolupat per la Generalitat Valenciana per als ordinadors dels instituts i col·legis?',
+                        opcions: [
+                            { text: 'macOS Edu (d\'Apple).', correcta: false, explicacio: 'Incorrecte: macOS és un sistema propietari d\'Apple, no desenvolupat per la Generalitat Valenciana.' },
+                            { text: 'Android Classroom.', correcta: false, explicacio: 'Incorrecte: Android és un sistema orientat principalment a mòbils i tauletes.' },
+                            { text: 'LliureX (basat en Linux, gratuït i adaptat al valencià).', correcta: true, explicacio: 'Exacte! LliureX és el sistema operatiu oficial dels centres educatius públics de la Comunitat Valenciana, lliure, gratuït i amb eines educatives integrades.' }
                         ]
                     }
                 ]
@@ -2649,33 +2800,191 @@ const BLOCS = [
                 id: 'B2_R4',
                 numero: 4,
                 titol: 'Xarxes d\'Ordinadors i Internet',
-                descripcio: 'Com es connecten els dispositius, tipus de xarxes i què és una Adreça IP.',
+                descripcio: 'Descobrix com es comuniquen els dispositius del món: explica què és una xarxa, resumeix els principals tipus de xarxes, què és Internet i com funciona una Adreça IP.',
                 punts: 25,
-                teoria: {
-                    tipusXarxes: [
-                        { nom: 'LAN (Local Area Network)', desc: 'Xarxa d\'àrea local (ex: la xarxa de l\'aula d\'informàtica o la de ta casa).' },
-                        { nom: 'WLAN', desc: 'Xarxa local sense fils (Wi-Fi).' },
-                        { nom: 'WAN (Wide Area Network)', desc: 'Xarxa d\'àrea àmplia que connecta ciutats o països sencers. El millor exemple és INTERNET!' }
-                    ],
-                    adrecaIP: 'L\'Adreça IP és un número únic que identifica cada dispositiu connectat a una xarxa (com el DNI o l\'adreça postal de la teua casa).'
+                aulesPunts: 50,
+                puntsTotals: 75,
+
+                // 1. Escalfament / Activitat inicial de diagnòstic abans d'obrir el Word
+                activitatInicial: {
+                    titol: '⚡ Escalfament: Com es connecten els dispositius?',
+                    instruccions: 'Abans d\'obrir el teu document a OneDrive, pensa en com es comuniquen els ordinadors de l\'aula o de ta casa:',
+                    pregunta: 'Quan dos o més ordinadors estan connectats entre si per a compartir arxius, impressores o connexió a Internet, què formen?',
+                    opcions: [
+                        { text: 'Un perifèric mixt.', correcta: false, explicacio: 'Incorrecte: un perifèric mixt és un dispositiu com una pantalla tàctil o una impressora multifunció, no la connexió entre equips.' },
+                        { text: 'Un Sistema Operatiu col·lectiu.', correcta: false, explicacio: 'Incorrecte: el Sistema Operatiu és el programari intern de cada equip, no la connexió que els enllaça.' },
+                        { text: 'Una xarxa d\'ordinadors.', correcta: true, explicacio: 'Exacte! Quan dos o més dispositius es connecten per cable o sense fils per intercanviar dades i recursos, formen una xarxa d\'ordinadors.' }
+                    ]
                 },
-                activitats: [
+
+                // 1.5. Explicació Prèvia: mapa visual de Xarxes, Internet i Adreça IP
+                explicacioPrevia: {
+                    icon: '🌐',
+                    titol: 'Explicació Prèvia: Xarxes, Internet i Adreça IP',
+                    subtitol: 'Mapa ràpid dels continguts que desenvoluparàs en este repte dins del teu document',
+                    intro: 'Una <strong>xarxa d\'ordinadors</strong> interconnecta dos o més dispositius digitals (per cable o sense fils) per a compartir informació i recursos. En este repte desenvoluparàs <strong>tres blocs essencials</strong>:',
+                    targetes: [
+                        {
+                            icon: '📡',
+                            titol: '1. Tipus de Xarxes (Abast)',
+                            punts: [
+                                '<strong>PAN (Personal):</strong> molt curta distància al voltant d\'una persona (ex: mòbil i auriculars Bluetooth).',
+                                '<strong>LAN / WLAN (Local):</strong> xarxa d\'una casa, aula o institut (per cable Ethernet o Wi-Fi sense fils).',
+                                '<strong>MAN (Metropolitana):</strong> connecta diversos edificis o seus dins d\'una mateixa ciutat.',
+                                '<strong>WAN (Àrea Àmplia):</strong> abasta països i continents sencers.'
+                            ]
+                        },
+                        {
+                            icon: '🌍',
+                            titol: '2. Què és Internet?',
+                            punts: [
+                                'És la <strong>gran xarxa mundial de xarxes</strong> (la WAN més gran del planeta) que connecta milions d\'equips i servidors.',
+                                'Funciona gràcies a regles de comunicació comunes (protocols com <em>TCP/IP</em>).',
+                                'El <strong>Router</strong> (encaminador) enllaça la xarxa local de ta casa o de l\'institut amb Internet.'
+                            ]
+                        },
+                        {
+                            icon: '🆔',
+                            titol: '3. Què és una Adreça IP?',
+                            punts: [
+                                'És el <strong>número únic</strong> que identifica cada dispositiu dins d\'una xarxa (com el seu DNI o adreça postal digital).',
+                                '<strong>Format IPv4:</strong> 4 números de 0 a 255 separats per punts (ex: <em>192.168.1.45</em>). També existix <em>IPv6</em> amb més combinacions.',
+                                'Pot ser <strong>privada</strong> (dins de ta casa/aula) o <strong>pública</strong> (per a identificar-te a Internet).'
+                            ]
+                        }
+                    ],
+                    alerta: 'No confongues mai una <strong>Adreça IP</strong> (numèrica, com <em>192.168.1.45</em>) amb un <strong>Nom de Domini Web</strong> (llegible per persones, com <em>www.iesbenigaslo.es</em>). El sistema <strong>DNS</strong> fa d\'agenda telefònica automàtica per a traduir cada nom web a la seua adreça IP.'
+                },
+
+                // 2. Guia oficial de treball en Word amb caselles integrades (basada en B2 - Repte 4.pdf)
+                guiaWord: {
+                    icon: '📝',
+                    titol: 'Guia Oficial de Treball en Word (OneDrive)',
+                    subtitol: 'Continua el teu document acumulatiu després de Software, completa els 8 passos i entrega\'l a Aules',
+                    arxiu: 'Dispositius Digitals.docx (continuació B2R3)',
+                    passos: [
+                        {
+                            num: 1,
+                            titol: 'Crear el nou apartat «Xarxes»',
+                            detall: 'Obri a la carpeta «Informàtica» del teu OneDrive el document que vas entregar al Repte 3. Al final de l\'apartat de Software, inserta un Salt de Pàgina (Ctrl + Retorn) i crea un nou punt principal anomenat «Xarxes» amb el mateix format i estil «Títol 1» que vas utilitzar en «Introducció», «Hardware» i «Software».',
+                            consell: 'Mantindre sempre l\'estil Títol 1 per als punts principals i Títol 2 per als subapartats assegura que la Taula de Continguts quede perfecta.',
+                            casella: 'He obert el meu document del Repte 3 i he creat l\'apartat «Xarxes» amb estil Títol 1 coherent amb els apartats anteriors.'
+                        },
+                        {
+                            num: 2,
+                            titol: 'Explicar què és una xarxa d\'ordinadors',
+                            detall: 'Just davall del títol «Xarxes», busca informació i explica amb les teues pròpies paraules què és una xarxa d\'ordinadors i per a què serveix connectar equips entre si.',
+                            revelarConceptes: 'al_marcar',
+                            casella: 'He buscat i explicat amb les meues paraules què és una xarxa d\'ordinadors.'
+                        },
+                        {
+                            num: 3,
+                            titol: 'Tipus de xarxes (Breu resum de cadascun)',
+                            detall: 'Crea un subapartat (estil «Títol 2») anomenat «Tipus de xarxes». Busca quins tipus de xarxes existeixen (per abast geogràfic: PAN, LAN, WLAN, MAN i WAN, o també per cable vs sense fils) i escriu un breu resum clar de cadascun amb algun exemple real. Pots afegir un esquema o imatge il·lustrativa!',
+                            consell: 'Si organitzes cada tipus de xarxa amb negreta o en una llista amb pics i un exemple quotidià (ta casa, l\'institut, una ciutat, tot el món), quedarà molt clar i visual.',
+                            casella: 'He creat «Tipus de xarxes» amb un breu resum i exemples de cadascun dels tipus principals.'
+                        },
+                        {
+                            num: 4,
+                            titol: 'Explicar què és Internet',
+                            detall: 'Crea un subapartat (estil «Títol 2») anomenat «Internet». Busca informació i explica amb claredat què és Internet, com interconnecta milions de xarxes de tot el món i quins serveis o usos principals ens oferix cada dia.',
+                            consell: 'Explica també en una frase el paper del Router (encaminador) per a connectar la xarxa de ta casa o de l\'institut amb Internet.',
+                            casella: 'He creat el subapartat «Internet» explicant què és i com funciona a grans trets.'
+                        },
+                        {
+                            num: 5,
+                            titol: 'Explicar què és una Adreça IP',
+                            detall: 'Crea un subapartat (estil «Títol 2») anomenat «Adreça IP». Busca què és una Adreça IP, per a què serveix identificar cada dispositiu a la xarxa i posa un exemple del seu format numèric (com 192.168.1.45 en IPv4).',
+                            consell: 'Pots comparar l\'Adreça IP amb el DNI o amb l\'adreça postal d\'una casa per a explicar-la de forma fàcil d\'entendre.',
+                            casella: 'He creat el subapartat «Adreça IP» explicant què és, per a què serveix i posant un exemple del seu format.'
+                        },
+                        {
+                            num: 6,
+                            titol: 'Format coherent i neteja de text copiat d\'Internet',
+                            detall: 'Revisa tot l\'apartat de Xarxes: assegura\'t d\'usar la mateixa font, mida i color que als Reptes 1, 2 i 3. Si has copiat alguna informació d\'Internet, elimina enllaços blaus, subratllats, fons grisos i referències com «[1]» o «[editar]».',
+                            consell: 'En Word, usa «Apegar només text» (Ctrl + Maj + V) o selecciona el text apegat i polsa l\'esborrador de format.',
+                            casella: 'He revisat l\'ortografia i la coherència del format (mateixa lletra i mida, sense enllaços blaus ni referències d\'Internet).'
+                        },
+                        {
+                            num: 7,
+                            titol: 'Actualitzar la Taula de Continguts (Pàgina 2)',
+                            detall: 'Torna a la pàgina 2 (l\'índex automàtic), fes clic sobre la Taula de Continguts i polsa «Actualitzar taula» ➔ «Actualitzar tota la taula». Comprova que ara apareix «Xarxes» i tots els seus subapartats amb els números de pàgina correctes!',
+                            casella: 'He anat a la pàgina de l\'índex i he actualitzat la Taula de Continguts automàtica.'
+                        },
+                        {
+                            num: 8,
+                            titol: 'Guardar i Entregar el document a Aules',
+                            detall: 'Comprova que tots els canvis estan guardats al teu OneDrive (pots descarregar una còpia .docx) i entrega el document actualitzat a la tasca «Repte 4» d\'Aules.',
+                            casella: 'He guardat el document complet i l\'he entregat a la tasca del Repte 4 d\'Aules.'
+                        }
+                    ]
+                },
+
+                // 3. Conceptes de suport teòric (mostrats en marcar el pas 2 amb revelarConceptes: 'al_marcar')
+                teoria: {
+                    definicions: [
+                        { terme: 'Xarxa d\'Ordinadors', desc: 'Conjunt de dos o més dispositius digitals connectats entre si (per cable o sense fils) per a intercanviar dades i compartir recursos com fitxers, impressores o accés a Internet.' },
+                        { terme: 'Internet', desc: 'La xarxa mundial de xarxes (la gran WAN global) que connecta milions d\'ordinadors, mòbils i servidors de tot el planeta mitjançant protocols comuns (TCP/IP) per a intercanviar informació.' },
+                        { terme: 'Adreça IP', desc: 'Identificador numèric únic assignat a cada dispositiu dins d\'una xarxa (com el seu DNI o adreça postal digital). En format IPv4 consta de 4 blocs entre 0 i 255 separats per punts (ex: 192.168.1.45).' }
+                    ]
+                },
+
+                // 4. Activitats de resum i avaluació final (1 sol intent estricte, desbloquejades en acabar la guia)
+                activitatsAvaluacio: [
                     {
-                        tipus: 'simulador_xarxa',
-                        pregunta: 'Quin equip de xarxa és l\'encarregat d\'enllaçar la xarxa de ta casa o de l\'institut amb la gran xarxa mundial d\'Internet?',
-                        opcions: [
-                            { text: 'Un altaveu intel·ligent', correcta: false },
-                            { text: 'L\'encaminador o Router', correcta: true, explicacio: 'Exacte! El Router encaminarà els paquets de dades entre la teua xarxa local (LAN) i la xarxa exterior (Internet).' },
-                            { text: 'Un cable HDMI', correcta: false }
+                        tipus: 'emparellar',
+                        titol: '1. Tipus de Xarxes segons el seu Abast',
+                        instruccions: 'Relaciona cada tipus de xarxa amb la seua descripció i abast geogràfic (1 sol intent per fila):',
+                        parelles: [
+                            { concepte: 'PAN (Xarxa Personal)', definicio: 'Molt curta distància al voltant d\'una persona (ex: mòbil i auriculars Bluetooth)' },
+                            { concepte: 'LAN (Xarxa Local)', definicio: 'Connecta equips d\'un mateix espai o edifici per cable (ex: aula d\'informàtica)' },
+                            { concepte: 'WLAN (Xarxa Local Sense Fils)', definicio: 'Xarxa local que connecta dispositius mitjançant Wi-Fi sense cables' },
+                            { concepte: 'MAN (Xarxa Metropolitana)', definicio: 'Interconnecta diversos edificis o seus dins d\'una mateixa ciutat' },
+                            { concepte: 'WAN (Xarxa d\'Àrea Àmplia)', definicio: 'Abasta països o continents sencers; el seu màxim exemple és Internet' }
                         ]
                     },
                     {
-                        tipus: 'validacio_ip',
-                        pregunta: 'Quin d\'estos exemples té el format correcte d\'una adreça IPv4 clàssica?',
+                        tipus: 'quiz',
+                        titol: '2. L\'Equip Clau per a Eixir a Internet',
+                        pregunta: 'Quin dispositiu de xarxa s\'encarrega d\'enllaçar la xarxa local de ta casa o de l\'institut amb la gran xarxa mundial d\'Internet?',
                         opcions: [
-                            { text: '192.168.1.45', correcta: true, explicacio: 'Molt bé! Està formada per 4 blocs de números separats per punts, cadascun entre 0 i 255.' },
-                            { text: 'www.iesbenigaslo.es', correcta: false, explicacio: 'Això és un nom de domini web, no una adreça IP numèrica.' },
-                            { text: '350.999.12.1', correcta: false, explicacio: 'Incorrecte: cap bloc d\'una IPv4 pot superar el valor 255.' }
+                            { text: 'Un cable HDMI d\'alta definició.', correcta: false, explicacio: 'Incorrecte: el cable HDMI transmet vídeo i àudio a una pantalla, no gestiona xarxes ni Internet.' },
+                            { text: 'L\'encaminador o Router.', correcta: true, explicacio: 'Exacte! El Router encamina els paquets de dades entre la teua xarxa local (LAN/WLAN) i la xarxa exterior (Internet).' },
+                            { text: 'Un altaveu Bluetooth.', correcta: false, explicacio: 'Incorrecte: un altaveu Bluetooth és un perifèric d\'eixida d\'àudio, no un equip d\'encaminament de xarxa.' }
+                        ]
+                    },
+                    {
+                        tipus: 'quiz',
+                        titol: '3. Identifica una Adreça IPv4 Vàlida',
+                        pregunta: 'Quin d\'estos exemples té el format correcte d\'una Adreça IPv4 clàssica?',
+                        opcions: [
+                            { text: '192.168.1.45', correcta: true, explicacio: 'Molt bé! Una IPv4 vàlida està formada per 4 blocs de números separats per punts, cadascun entre 0 i 255.' },
+                            { text: 'www.iesbenigaslo.es', correcta: false, explicacio: 'Això és un nom de domini web (que el sistema DNS tradueix a IP), no una adreça IP numèrica.' },
+                            { text: '350.999.12.1', correcta: false, explicacio: 'Incorrecte: cap dels 4 blocs d\'una adreça IPv4 pot superar el valor 255.' }
+                        ]
+                    },
+                    {
+                        tipus: 'classificador',
+                        titol: '4. Classificador: Xarxa Local (LAN/WLAN) o Xarxa Mundial (WAN)?',
+                        instruccions: 'Classifica cada situació segons si ocorre dins d\'una xarxa local o necessita la xarxa mundial d\'Internet (1 sol intent per element):',
+                        categories: ['Xarxa Local (LAN/WLAN)', 'Xarxa Mundial (WAN / Internet)'],
+                        elements: [
+                            { nom: 'Els ordinadors de l\'aula d\'informàtica connectats entre si', categoria: 'Xarxa Local (LAN/WLAN)' },
+                            { nom: 'Enviar un missatge des de La Vall d\'Uixó a un amic al Japó', categoria: 'Xarxa Mundial (WAN / Internet)' },
+                            { nom: 'El Wi-Fi de ta casa que connecta el mòbil, la tele i el portàtil', categoria: 'Xarxa Local (LAN/WLAN)' },
+                            { nom: 'Veure un vídeo allotjat en un servidor de YouTube als Estats Units', categoria: 'Xarxa Mundial (WAN / Internet)' },
+                            { nom: 'Imprimir des del portàtil en la impressora compartida del saló', categoria: 'Xarxa Local (LAN/WLAN)' },
+                            { nom: 'Entrar a la plataforma Aules des de ta casa per a entregar el Repte 4', categoria: 'Xarxa Mundial (WAN / Internet)' }
+                        ]
+                    },
+                    {
+                        tipus: 'quiz',
+                        titol: '5. Què és exactament Internet?',
+                        pregunta: 'Quina afirmació definix millor què és Internet?',
+                        opcions: [
+                            { text: 'És el mateix que el navegador Google Chrome o Mozilla Firefox.', correcta: false, explicacio: 'Incorrecte: Chrome i Firefox són aplicacions (navegadors) per a consultar pàgines web, no la xarxa física mundial.' },
+                            { text: 'És un programa que s\'instal·la dins de la memòria RAM d\'un únic ordinador.', correcta: false, explicacio: 'Fals: Internet no és un programa local, sinó la gran infraestructura mundial que uneix xarxes de tot el món.' },
+                            { text: 'És una gran xarxa mundial de xarxes (WAN) que interconnecta milions de dispositius i servidors de tot el planeta.', correcta: true, explicacio: 'Exacte! Internet uneix xarxes domèstiques, educatives i empresarials de tot el món sota protocols comuns.' }
                         ]
                     }
                 ]
@@ -2684,21 +2993,173 @@ const BLOCS = [
                 id: 'B2_R5',
                 numero: 5,
                 titol: 'Societat Digital: Bretxa i Obsolescència',
-                descripcio: 'L\'impacte de la tecnologia en les persones i en el medi ambient.',
+                descripcio: 'Analitza l\'impacte real de la tecnologia en les persones i el planeta: crea l\'apartat Societat Digital amb els subapartats de Bretxa Digital i Obsolescència.',
                 punts: 25,
-                teoria: {
-                    bretxa: 'La BRETXA DIGITAL és la desigualtat entre les persones que tenen accés i habilitats per utilitzar les tecnologies digitals i les que no (per motius econòmics, d\'edat o territorials).',
-                    obsolescencia: 'L\'OBSOLESCÈNCIA PROGRAMADA és la planificació per part dels fabricants perquè un aparell deixe de funcionar o es quede desfasat després d\'un temps, obligant a comprar-ne un de nou. Genera tones de Residus d\'Aparells Elèctrics i Electrònics (RAEE).'
+                aulesPunts: 50,
+                puntsTotals: 75,
+
+                // 1. Escalfament / Activitat inicial de diagnòstic abans d'obrir el Word
+                activitatInicial: {
+                    titol: '⚡ Escalfament: Tothom té les mateixes oportunitats digitals?',
+                    instruccions: 'Abans d\'obrir el teu document a OneDrive, reflexiona sobre este cas quotidià:',
+                    pregunta: 'Si en un poble de muntanya no arriba la fibra òptica i una persona major no sap fer gestions bancàries per Internet, davant de quin fenomen social estem?',
+                    opcions: [
+                        { text: 'Davant d\'una errada de la Memòria RAM.', correcta: false, explicacio: 'Incorrecte: no és un problema d\'un component intern d\'un ordinador, sinó una desigualtat social i tecnològica.' },
+                        { text: 'Davant de la Bretxa Digital (territorial i generacional/d\'ús).', correcta: true, explicacio: 'Exacte! La Bretxa Digital és la desigualtat entre qui pot accedir i aprofitar les tecnologies digitals i qui queda exclòs per motius territorials, econòmics o de formació.' },
+                        { text: 'Davant d\'una xarxa PAN.', correcta: false, explicacio: 'Incorrecte: una xarxa PAN és una xarxa personal de curta distància com el Bluetooth, no un fenomen social.' }
+                    ]
                 },
-                activitats: [
+
+                // 1.5. Explicació Prèvia: mapa visual de Bretxa Digital i Obsolescència
+                explicacioPrevia: {
+                    icon: '🌍',
+                    titol: 'Explicació Prèvia: La Cara Social i Ecològica de la Tecnologia',
+                    subtitol: 'Mapa ràpid dels dos grans temes que desenvoluparàs en este repte dins del teu document',
+                    intro: 'La tecnologia millora la nostra vida, però també genera reptes socials i mediambientals. En l\'apartat <strong>Societat Digital</strong> investigarem <strong>dos grans fenòmens</strong>:',
+                    targetes: [
+                        {
+                            icon: '⚖️',
+                            titol: '1. Bretxa Digital (Què és i Tipus)',
+                            punts: [
+                                '<strong>Definició:</strong> desigualtat entre les persones que tenen accés i habilitats digitals i les que no.',
+                                '<strong>Tipus principals:</strong> d\'<em>accés</em> (sense equip o Internet), d\'<em>ús/habilitats</em> (no saber utilitzar-ho), <em>generacional</em> (edat), <em>econòmica</em>, <em>territorial</em> (zones rurals) i de <em>gènere</em>.'
+                            ]
+                        },
+                        {
+                            icon: '🤝',
+                            titol: '2. Causes i Solucions de la Bretxa',
+                            punts: [
+                                '<strong>Causes:</strong> preu elevat de dispositius i fibra, falta de cobertura rural o falta de formació digital.',
+                                '<strong>Solucions:</strong> punts Wi-Fi i aules públiques, préstec d\'equips escolars, programari lliure (com <em>LliureX</em>) i cursos d\'alfabetització digital per a totes les edats.'
+                            ]
+                        },
+                        {
+                            icon: '♻️',
+                            titol: '3. Obsolescència i Medi Ambient',
+                            punts: [
+                                '<strong>Obsolescència programada:</strong> dissenyar aparells perquè fallen o es queden lents prompte i ens obliguen a comprar-ne un altre.',
+                                '<strong>Impacte ecològic:</strong> milions de tones de fem electrònic (<strong>RAEE</strong>), contaminació per metalls pesants i esgotament de minerals valuosos.',
+                                '<strong>Resposta responsable:</strong> reparar, reutilitzar, comprar només si cal i portar equips vells a l\'<strong>ecoparc / punt net</strong>.'
+                            ]
+                        }
+                    ],
+                    alerta: 'Els mòbils, bateries i ordinadors vells <strong>MAI s\'han de tirar al contenidor normal</strong>: són residus <strong>RAEE</strong> amb substàncies tòxiques (plom, mercuri, liti) i han d\'anar a un punt net o ecoparc perquè es reciclen de forma segura.'
+                },
+
+                // 2. Guia oficial de treball en Word amb caselles integrades (basada en B2 - Repte 5.pdf)
+                guiaWord: {
+                    icon: '📝',
+                    titol: 'Guia Oficial de Treball en Word (OneDrive)',
+                    subtitol: 'Continua el teu document acumulatiu després de Xarxes, completa els 6 passos i entrega\'l a Aules',
+                    arxiu: 'Dispositius Digitals.docx (continuació B2R4)',
+                    passos: [
+                        {
+                            num: 1,
+                            titol: 'Crear el nou apartat «Societat Digital»',
+                            detall: 'Obri a la carpeta «Informàtica» del teu OneDrive el document del Repte 4. Al final de l\'apartat de Xarxes, inserta un Salt de Pàgina (Ctrl + Retorn) i crea un nou punt principal anomenat «Societat Digital» amb el mateix format i estil «Títol 1» que en «Introducció», «Hardware», «Software» i «Xarxes».',
+                            casella: 'He obert el document del Repte 4 i he creat l\'apartat «Societat Digital» amb estil Títol 1 coherent.'
+                        },
+                        {
+                            num: 2,
+                            titol: 'Subapartat: Bretxa Digital (Què és, Causes, Tipus i Solucions)',
+                            detall: 'Crea un subapartat (estil «Títol 2») anomenat «Bretxa Digital». Busca informació i explica amb claredat quatre aspectes obligatoris: què és la bretxa digital, quines causes la provoquen, quins tipus de bretxa digital existeixen i quines solucions hi ha per a reduir-la.',
+                            consell: 'Pots organitzar cada punt (Definició, Causes, Tipus, Solucions) amb un xicotet subtítol en negreta o llista amb pics i afegir alguna imatge representativa.',
+                            revelarConceptes: 'al_marcar',
+                            casella: 'He creat «Bretxa Digital» explicant què és, les causes, els tipus i les solucions per a reduir-la.'
+                        },
+                        {
+                            num: 3,
+                            titol: 'Subapartat: Obsolescència (Què és i Conseqüències Mediambientals)',
+                            detall: 'Crea un segon subapartat (estil «Títol 2») anomenat «Obsolescència». Busca i explica en què consisteix (especialment l\'obsolescència programada i percebuda) i quines conseqüències greus té per al medi ambient (residus electrònics RAEE, contaminació, consum d\'energia i recursos). Afig també bones pràctiques sostenibles i alguna imatge!',
+                            consell: 'Inclou què són els RAEE i la importància de reparar, reutilitzar o portar els dispositius antics a l\'ecoparc.',
+                            casella: 'He creat «Obsolescència» explicant en què consisteix i quines conseqüències té per al medi ambient.'
+                        },
+                        {
+                            num: 4,
+                            titol: 'Format coherent i neteja de text copiat d\'Internet',
+                            detall: 'Revisa tot l\'apartat de Societat Digital: assegura\'t de mantindre la mateixa font, mida i color que als reptes anteriors. Si has copiat alguna informació d\'Internet, elimina enllaços blaus, subratllats, fons grisos i referències com «[1]» o «[editar]».',
+                            consell: 'Usa «Apegar només text» (Ctrl + Maj + V) o l\'esborrador de format de Word per a deixar-ho impecable.',
+                            casella: 'He revisat l\'ortografia i la coherència del format (sense enllaços blaus ni referències d\'Internet).'
+                        },
+                        {
+                            num: 5,
+                            titol: 'Actualitzar la Taula de Continguts (Pàgina 2)',
+                            detall: 'Torna a la pàgina 2 (l\'índex automàtic), fes clic sobre la Taula de Continguts i polsa «Actualitzar taula» ➔ «Actualitzar tota la taula». Comprova que ara apareix «Societat Digital», «Bretxa Digital» i «Obsolescència» amb les pàgines correctes!',
+                            casella: 'He anat a la pàgina de l\'índex i he actualitzat la Taula de Continguts automàtica.'
+                        },
+                        {
+                            num: 6,
+                            titol: 'Guardar i Entregar el document a Aules',
+                            detall: 'Comprova que tots els canvis estan guardats al teu OneDrive i entrega el document actualitzat a la tasca «Repte 5» d\'Aules.',
+                            casella: 'He guardat el document complet i l\'he entregat a la tasca del Repte 5 d\'Aules.'
+                        }
+                    ]
+                },
+
+                // 3. Conceptes de suport teòric (mostrats en marcar el pas 2 amb revelarConceptes: 'al_marcar')
+                teoria: {
+                    definicions: [
+                        { terme: 'Bretxa Digital', desc: 'Desigualtat entre les persones, famílies o territoris que tenen accés i habilitats per a aprofitar les tecnologies digitals i les que queden excloses per motius econòmics, d\'edat, geogràfics o de formació.' },
+                        { terme: 'Obsolescència Programada', desc: 'Pràctica de dissenyar o limitar la vida útil d\'un producte electrònic perquè deixe de funcionar o quede desfasat abans d\'hora, empenyent els consumidors a comprar-ne un de nou.' },
+                        { terme: 'Residus Electrònics (RAEE)', desc: 'Residus d\'Aparells Elèctrics i Electrònics (mòbils, ordinadors, bateries, cables). Contenen metalls pesants contaminants i s\'han de reparar, reutilitzar o portar sempre a un ecoparc/punt net.' }
+                    ]
+                },
+
+                // 4. Activitats de resum i avaluació final (1 sol intent estricte, desbloquejades en acabar la guia)
+                activitatsAvaluacio: [
                     {
-                        tipus: 'cas_practic',
-                        titol: 'El Dilema Sostenible',
-                        situacio: 'El mòbil d\'un familiar té 3 anys, funciona bé per a missatgeria i trucades, però la bateria li dura només mitja jornada. Quina és l\'opció més responsable i ecològica?',
+                        tipus: 'emparellar',
+                        titol: '1. Tipus de Bretxa Digital',
+                        instruccions: 'Relaciona cada tipus de bretxa digital amb l\'exemple que millor la representa (1 sol intent per fila):',
+                        parelles: [
+                            { concepte: 'Bretxa d\'accés (econòmica)', definicio: 'Una família no pot permetre\'s comprar un ordinador ni pagar connexió a casa' },
+                            { concepte: 'Bretxa d\'ús o habilitats', definicio: 'Tindre un mòbil o PC però no saber usar el correu, Aules o tràmits digitals' },
+                            { concepte: 'Bretxa generacional', definicio: 'Dificultats que troben moltes persones majors per adaptar-se als serveis digitals' },
+                            { concepte: 'Bretxa territorial (rural)', definicio: 'Pobles xicotets o zones aïllades on no arriba fibra òptica ni bona cobertura mòbil' }
+                        ]
+                    },
+                    {
+                        tipus: 'quiz',
+                        titol: '2. Com podem reduir la Bretxa Digital?',
+                        pregunta: 'Quina d\'estes mesures ajuda realment a reduir la Bretxa Digital en la societat?',
                         opcions: [
-                            { text: 'Llençar-lo al fem normal del carrer i comprar el model més car anunciat a la tele.', correcta: false, explicacio: 'Molt contaminant! Les bateries contenen metalls pesants molt perillosos.' },
-                            { text: 'Canviar-li la bateria en una botiga de reparació per allargar-li la vida 2 anys més.', correcta: true, explicacio: 'Excel·lent! Reparar redueix el fem electrònic i estalvia recursos minerals valuosos.' },
-                            { text: 'Deixar-lo oblidat en un calaix per sempre.', correcta: false, explicacio: 'És millor reparar-lo o, si ja no s\'usa, portar-lo a un ecoparc/punt net.' }
+                            { text: 'Pujar el preu dels ordinadors i tancar les biblioteques amb connexió pública.', correcta: false, explicacio: 'Això augmentaria encara més la desigualtat!' },
+                            { text: 'Ampliar la cobertura d\'Internet en zones rurals, prestar equips als centres educatius i oferir formació digital gratuïta.', correcta: true, explicacio: 'Molt bé! Combinar accés (infraestructura i equips) amb formació és la clau per a reduir la bretxa digital.' },
+                            { text: 'Eliminar el programari lliure perquè només existisquen programes de pagament.', correcta: false, explicacio: 'Al contrari: el programari lliure i gratuït (com LliureX o LibreOffice) ajuda a reduir la bretxa econòmica.' }
+                        ]
+                    },
+                    {
+                        tipus: 'quiz',
+                        titol: '3. Què és l\'Obsolescència Programada?',
+                        pregunta: 'En què consisteix exactament l\'obsolescència programada?',
+                        opcions: [
+                            { text: 'En la planificació o disseny d\'un aparell perquè la seua vida útil siga limitada i calga substituir-lo prompte per un de nou.', correcta: true, explicacio: 'Exacte! Això augmenta el consum innecessari i multiplica els residus electrònics (RAEE).' },
+                            { text: 'En un programa d\'ordinador que serveix per a programar videojocs en Scratch.', correcta: false, explicacio: 'No té res a veure amb la programació de codi: «programada» fa referència al fet que la caducitat està prevista d\'antuvi.' },
+                            { text: 'En actualitzar un antivirus per a protegir l\'ordinador.', correcta: false, explicacio: 'Incorrecte: protegir i mantindre l\'equip en bon estat precisament allarga la seua vida útil.' }
+                        ]
+                    },
+                    {
+                        tipus: 'classificador',
+                        titol: '4. Classificador: Hàbits Sostenibles vs Fem Electrònic (RAEE)',
+                        instruccions: 'Classifica cada acció segons si ajuda el medi ambient o empitjora el problema dels residus electrònics (1 sol intent per element):',
+                        categories: ['Acció Sostenible ♻️', 'Empitjora el Fem Electrònic ⚠️'],
+                        elements: [
+                            { nom: 'Portar un ordinador avariat i sense reparació a l\'ecoparc (punt net)', categoria: 'Acció Sostenible ♻️' },
+                            { nom: 'Tirar un mòbil vell amb bateria al contenidor de fem normal del carrer', categoria: 'Empitjora el Fem Electrònic ⚠️' },
+                            { nom: 'Canviar de telèfon cada any per moda encara que l\'actual funcione perfecte', categoria: 'Empitjora el Fem Electrònic ⚠️' },
+                            { nom: 'Donar o revendre una tauleta que ja no uses però continua funcionant', categoria: 'Acció Sostenible ♻️' },
+                            { nom: 'Ampliar la memòria RAM o posar un SSD a un portàtil lent per allargar-li la vida', categoria: 'Acció Sostenible ♻️' },
+                            { nom: 'Comprar carregadors barats d\'un sol ús que es trenquen cada mes i tirar-los', categoria: 'Empitjora el Fem Electrònic ⚠️' }
+                        ]
+                    },
+                    {
+                        tipus: 'quiz',
+                        titol: '5. El Dilema Sostenible',
+                        pregunta: 'El mòbil d\'un familiar té 3 anys, funciona bé per a missatgeria i trucades, però la bateria li dura només mitja jornada. Quina és l\'opció més responsable i ecològica?',
+                        opcions: [
+                            { text: 'Tirar-lo al fem normal del carrer i comprar el model més car anunciat a la tele.', correcta: false, explicacio: 'Molt contaminant! Les bateries contenen metalls pesants perillosos i malbaratem un equip funcional.' },
+                            { text: 'Deixar-lo oblidat en un calaix per sempre sense reciclar-lo.', correcta: false, explicacio: 'No és la millor opció: és preferible reparar-lo o, si ja no es pot usar, portar-lo a un ecoparc.' },
+                            { text: 'Canviar-li la bateria en una botiga de reparació per allargar-li la vida 2 anys més.', correcta: true, explicacio: 'Excel·lent! Reparar redueix el fem electrònic (RAEE), estalvia diners i conserva recursos minerals valuosos.' }
                         ]
                     }
                 ]
@@ -2706,41 +3167,178 @@ const BLOCS = [
             {
                 id: 'B2_R6',
                 numero: 6,
-                titol: 'Ergonomia i Unitats de Mesura',
-                descripcio: 'Com protegir la teua esquena i vista, i com es mesura la informació digital.',
+                titol: 'Apartats Addicionals: Ergonomia i Unitats de Mesura',
+                descripcio: 'Aprén a cuidar la teua salut davant l\'ordinador i domina les unitats de mesura digitals: crea l\'apartat Apartats Addicionals amb Mesures d\'ergonomia i Unitats de Mesura.',
                 punts: 25,
-                teoria: {
-                    ergonomia: [
-                        'Distància a la pantalla: entre 40 i 70 cm (a la llargària del teu braç).',
-                        'Altura del monitor: la vora superior de la pantalla ha d\'estar a l\'altura dels teus ulls.',
-                        'Postura de l\'esquena: recta, recolzada al respatller, amb les cuixes horitzontals i els peus plans a terra.'
-                    ],
-                    unitats: [
-                        '1 Bit: la unitat mínima (un 0 o un 1).',
-                        '1 Byte (B) = 8 bits (un caràcter, com la lletra "A").',
-                        '1 Kilobyte (KB) = 1.024 Bytes.',
-                        '1 Megabyte (MB) = 1.024 KB (una foto típica d\'uns 3 a 5 MB).',
-                        '1 Gigabyte (GB) = 1.024 MB (una pel·lícula en bona qualitat).',
-                        '1 Terabyte (TB) = 1.024 GB (capacitat d\'un disc dur gran).'
+                aulesPunts: 50,
+                puntsTotals: 75,
+
+                // 1. Escalfament / Activitat inicial de diagnòstic abans d'obrir el Word
+                activitatInicial: {
+                    titol: '⚡ Escalfament: La peça més xicoteta de la informació',
+                    instruccions: 'Abans d\'obrir el teu document a OneDrive, comprova si recordes com mesuren les dades els ordinadors:',
+                    pregunta: 'Quina és la unitat mínima d\'informació en un sistema digital (que només pot prendre els valors 0 o 1)?',
+                    opcions: [
+                        { text: 'El Gigabyte (GB).', correcta: false, explicacio: 'Incorrecte: un Gigabyte és una unitat enorme (més de mil milions de Bytes) usada per a pel·lícules o videojocs.' },
+                        { text: 'El Byte (B).', correcta: false, explicacio: 'Quasi! Un Byte ja està format per un conjunt de 8 unitats mínimes (8 bits) per a representar una lletra o caràcter.' },
+                        { text: 'El Bit (b).', correcta: true, explicacio: 'Exacte! El Bit (Binary Digit) és la unitat mínima d\'informació (0 o 1). Amb 8 bits formem 1 Byte!' }
                     ]
                 },
-                activitats: [
+
+                // 1.5. Explicació Prèvia: mapa visual d'Ergonomia i Unitats de Mesura
+                explicacioPrevia: {
+                    icon: '🪑',
+                    titol: 'Explicació Prèvia: Ergonomia i Unitats de Mesura Digital',
+                    subtitol: 'Mapa ràpid dels dos subapartats que incorporaràs en este repte dins del teu document',
+                    intro: 'En l\'apartat <strong>Apartats Addicionals</strong> combinarem dos coneixements pràctics imprescindibles: com treballar amb ordinador cuidant el nostre cos (<strong>ergonomia</strong>) i com es mesura el pes dels arxius i memòries (<strong>unitats de mesura</strong>):',
+                    targetes: [
+                        {
+                            icon: '🧘',
+                            titol: '1. Mesures d\'Ergonomia',
+                            punts: [
+                                '<strong>Què és:</strong> adaptar la cadira, la pantalla, el teclat i la llum al cos humà per a evitar lesions i cansament.',
+                                '<strong>Postura correcta:</strong> esquena recta al respatller, peus plans a terra, colzes a 90° i canells relaxats.',
+                                '<strong>Vista saludable:</strong> monitor a <strong>40–70 cm</strong> amb la vora superior a l\'altura dels ulls, sense reflexos, i pauses visuals (regla 20-20-20).'
+                            ]
+                        },
+                        {
+                            icon: '🔢',
+                            titol: '2. Bits i Bytes (La Base)',
+                            punts: [
+                                '<strong>1 Bit (b):</strong> unitat mínima d\'informació digital (un <code>0</code> o un <code>1</code>).',
+                                '<strong>1 Byte (B):</strong> conjunt de <strong>8 bits</strong>; equival aproximadament a 1 caràcter (com la lletra «A»).',
+                                'Compte amb majúscules: <strong>b</strong> minúscula = <em>bit</em>; <strong>B</strong> majúscula = <em>Byte</em>.'
+                            ]
+                        },
+                        {
+                            icon: '📊',
+                            titol: '3. Múltiples (KB, MB, GB, TB)',
+                            punts: [
+                                '<strong>1 KB (Kilobyte)</strong> = 1.024 Bytes (un text curt).',
+                                '<strong>1 MB (Megabyte)</strong> = 1.024 KB (una foto o una cançó MP3).',
+                                '<strong>1 GB (Gigabyte)</strong> = 1.024 MB (una pel·lícula HD o una app gran).',
+                                '<strong>1 TB (Terabyte)</strong> = 1.024 GB (capacitat d\'un disc dur actual).'
+                            ]
+                        }
+                    ],
+                    alerta: 'Fixa\'t en la regla clau de les unitats: de <strong>Bit a Byte</strong> es multiplica per <strong>8</strong> (1 Byte = 8 bits), però a partir del Byte cada salt d\'escala (B ➔ KB ➔ MB ➔ GB ➔ TB) multiplica per <strong>1.024</strong> (aproximadament 1.000).'
+                },
+
+                // 2. Guia oficial de treball en Word amb caselles integrades (basada en B2 - Repte 6.pdf)
+                guiaWord: {
+                    icon: '📝',
+                    titol: 'Guia Oficial de Treball en Word (OneDrive)',
+                    subtitol: 'Continua el teu document acumulatiu després de Societat Digital, completa els 6 passos i entrega\'l a Aules',
+                    arxiu: 'Dispositius Digitals.docx (continuació B2R5)',
+                    passos: [
+                        {
+                            num: 1,
+                            titol: 'Crear el nou apartat «Apartats Addicionals»',
+                            detall: 'Obri a la carpeta «Informàtica» del teu OneDrive el document del Repte 5. Al final de l\'apartat de Societat Digital, inserta un Salt de Pàgina (Ctrl + Retorn) i crea un nou punt principal anomenat «Apartats Addicionals» amb el mateix format i estil «Títol 1» que als apartats anteriors.',
+                            casella: 'He obert el document del Repte 5 i he creat l\'apartat «Apartats Addicionals» amb estil Títol 1 coherent.'
+                        },
+                        {
+                            num: 2,
+                            titol: 'Subapartat: Mesures d\'ergonomia',
+                            detall: 'Crea un subapartat (estil «Títol 2») anomenat «Mesures d\'ergonomia». Busca què és l\'ergonomia, quines mesures concretes hem d\'aplicar quan treballem amb ordinador (esquena, braços, altura i distància del monitor, llum, descansos visuals) i afegeix una imatge o esquema postural clar.',
+                            consell: 'Una il·lustració de la postura correcta davant l\'ordinador ajuda molt a entendre les mesures i millora la presentació a la rúbrica!',
+                            revelarConceptes: 'al_marcar',
+                            casella: 'He creat «Mesures d\'ergonomia» explicant què són, la seua relació amb el treball amb ordinador i una imatge o esquema.'
+                        },
+                        {
+                            num: 3,
+                            titol: 'Subapartat: Unitats de Mesura (bit, byte, kilobyte...)',
+                            detall: 'Crea un segon subapartat (estil «Títol 2») anomenat «Unitats de Mesura». Busca i explica què són les unitats de mesura de la informació (bit, byte, kilobyte, megabyte, gigabyte, terabyte...) i mostra clarament quina relació d\'equivalència hi ha entre elles.',
+                            consell: 'Pots inserir una xicoteta taula en Word (Unitat | Símbol | Equivalència | Exemple d\'arxiu) perquè quede súper ordenada i fàcil d\'estudiar.',
+                            casella: 'He creat «Unitats de Mesura» explicant bit, byte, KB, MB, GB, TB i la relació entre elles.'
+                        },
+                        {
+                            num: 4,
+                            titol: 'Format coherent i neteja de text copiat d\'Internet',
+                            detall: 'Revisa tot l\'apartat d\'Apartats Addicionals: assegura\'t de mantindre la mateixa font, mida i color que a la resta del document. Si has copiat alguna informació d\'Internet, elimina enllaços blaus, subratllats, fons grisos i referències com «[1]» o «[editar]».',
+                            consell: 'Usa «Apegar només text» (Ctrl + Maj + V) o l\'esborrador de format de Word.',
+                            casella: 'He revisat l\'ortografia i la coherència del format (sense enllaços blaus ni referències d\'Internet).'
+                        },
+                        {
+                            num: 5,
+                            titol: 'Actualitzar la Taula de Continguts (Pàgina 2)',
+                            detall: 'Torna a la pàgina 2 (l\'índex automàtic), fes clic sobre la Taula de Continguts i polsa «Actualitzar taula» ➔ «Actualitzar tota la taula». Comprova que ara apareix «Apartats Addicionals», «Mesures d\'ergonomia» i «Unitats de Mesura» amb els números de pàgina correctes!',
+                            casella: 'He anat a la pàgina de l\'índex i he actualitzat la Taula de Continguts automàtica.'
+                        },
+                        {
+                            num: 6,
+                            titol: 'Guardar i Entregar el document a Aules',
+                            detall: 'Comprova que tots els canvis estan guardats al teu OneDrive i entrega el document actualitzat a la tasca «Repte 6» d\'Aules.',
+                            casella: 'He guardat el document complet i l\'he entregat a la tasca del Repte 6 d\'Aules.'
+                        }
+                    ]
+                },
+
+                // 3. Conceptes de suport teòric (mostrats en marcar el pas 2 amb revelarConceptes: 'al_marcar')
+                teoria: {
+                    definicions: [
+                        { terme: 'Ergonomia Informàtica', desc: 'Conjunt de mesures per adaptar el mobiliari i l\'equip al cos: pantalla a 40–70 cm amb la vora superior als ulls, esquena recta al respatller, colzes a 90°, peus plans a terra i descansos visuals periòdics.' },
+                        { terme: 'Bit i Byte', desc: 'El Bit (b) és la unitat mínima d\'informació (0 o 1). Un Byte (B) agrupa exactament 8 bits i permet representar un caràcter de text (una lletra, número o símbol).' },
+                        { terme: 'Relació entre Unitats', desc: 'Cada múltiple equival a 1.024 unitats de l\'anterior (2^10): 1 KB = 1.024 B · 1 MB = 1.024 KB · 1 GB = 1.024 MB · 1 TB = 1.024 GB.' }
+                    ]
+                },
+
+                // 4. Activitats de resum i avaluació final (1 sol intent estricte, desbloquejades en acabar la guia)
+                activitatsAvaluacio: [
                     {
-                        tipus: 'quiz_ergonomia',
-                        pregunta: 'Quan estàs assegut a l\'aula d\'informàtica, quina és la postura recomanada per a l\'esquena i els colzes?',
-                        opcions: [
-                            { text: 'Tirar-se cap avant amb l\'esquena corbada i la cara a 10 cm de la pantalla.', correcta: false },
-                            { text: 'Esquena ben recolzada al respatller i colzes formant un angle aproximat de 90 graus.', correcta: true, explicacio: 'Molt bé! Això evita dolors cervicals, contractures i fatiga muscular.' },
-                            { text: 'Asseure\'s sobre una cama creuada i el monitor situat molt per damunt dels ulls.', correcta: false }
+                        tipus: 'classificador',
+                        titol: '1. Classificador: Hàbits Ergonòmics a l\'Aula',
+                        instruccions: 'Classifica cada costum segons si és un hàbit ergonòmic saludable o perjudicial per a la salut (1 sol intent per element):',
+                        categories: ['Hàbit Saludable ✅', 'Hàbit Perjudicial ⚠️'],
+                        elements: [
+                            { nom: 'Esquena recta i ben recolzada al respatller amb els peus plans a terra', categoria: 'Hàbit Saludable ✅' },
+                            { nom: 'Acostar la cara a 15 cm del monitor amb el coll encorbat cap avant', categoria: 'Hàbit Perjudicial ⚠️' },
+                            { nom: 'Col·locar la vora superior de la pantalla a l\'altura dels ulls (a 40–70 cm)', categoria: 'Hàbit Saludable ✅' },
+                            { nom: 'Treballar amb reflexos forts del sol directament sobre la pantalla', categoria: 'Hàbit Perjudicial ⚠️' },
+                            { nom: 'Fer pauses breus per descansar la vista mirant un punt llunyà (regla 20-20-20)', categoria: 'Hàbit Saludable ✅' },
+                            { nom: 'Asseure\'s de costat amb els colzes penjant i les cames creuades hores seguides', categoria: 'Hàbit Perjudicial ⚠️' }
                         ]
                     },
                     {
-                        tipus: 'calcul_bytes',
-                        pregunta: 'Quants Megabytes (MB) aproximadament té 1 Gigabyte (GB)?',
+                        tipus: 'quiz',
+                        titol: '2. Postura Correcta davant l\'Ordinador',
+                        pregunta: 'Quan treballes assegut a l\'aula d\'informàtica, quina és la postura recomanada per a protegir l\'esquena i els braços?',
                         opcions: [
-                            { text: '100 MB', correcta: false },
-                            { text: '1.024 MB (o al voltant de 1.000 MB)', correcta: true, explicacio: 'Correcte! En sistema binari 2^10 = 1.024 MB fan 1 GB.' },
-                            { text: '8 MB', correcta: false, explicacio: '8 són els bits que formen 1 Byte!' }
+                            { text: 'Tirar-se cap avant amb l\'esquena corbada i el monitor molt per damunt del cap.', correcta: false, explicacio: 'Això provoca dolors cervicals i sobrecàrrega a l\'esquena.' },
+                            { text: 'Esquena recolzada al respatller, peus plans a terra i colzes formant un angle aproximat de 90 graus.', correcta: true, explicacio: 'Molt bé! Esta postura neutra evita dolors cervicals, lumbars i fatiga muscular.' },
+                            { text: 'Treballar d\'esquena a la taula amb el teclat sobre els genolls.', correcta: false, explicacio: 'Incorrecte: els avantbraços han de descansar de manera natural davant del teclat sobre la taula.' }
+                        ]
+                    },
+                    {
+                        tipus: 'emparellar',
+                        titol: '3. Unitats de Mesura i les seues Equivalències',
+                        instruccions: 'Relaciona cada unitat de mesura digital amb la seua definició o equivalència exacta (1 sol intent per fila):',
+                        parelles: [
+                            { concepte: 'Bit (b)', definicio: 'Unitat mínima d\'informació digital: només pot valdre 0 o 1' },
+                            { concepte: 'Byte (B)', definicio: 'Conjunt de 8 bits; representa un caràcter (com la lletra «A»)' },
+                            { concepte: 'Kilobyte (KB)', definicio: '1.024 Bytes (ex: un document curt de text pla)' },
+                            { concepte: 'Megabyte (MB)', definicio: '1.024 KB (ex: una fotografia de mòbil o una cançó MP3)' },
+                            { concepte: 'Terabyte (TB)', definicio: '1.024 GB (ex: capacitat d\'un disc dur gran de sobretaula)' }
+                        ]
+                    },
+                    {
+                        tipus: 'quiz',
+                        titol: '4. Equivalència entre Gigabytes i Megabytes',
+                        pregunta: 'Quants Megabytes (MB) equivalen a 1 Gigabyte (GB) en el sistema binari informàtic?',
+                        opcions: [
+                            { text: '8 MB.', correcta: false, explicacio: '8 són els bits que formen 1 Byte, no els MB d\'un GB!' },
+                            { text: '100 MB.', correcta: false, explicacio: 'Incorrecte: un Gigabyte és molt més gran que 100 MB.' },
+                            { text: '1.024 MB (o aproximadament 1.000 MB).', correcta: true, explicacio: 'Correcte! En sistema binari 2^10 = 1.024 MB formen exactament 1 GB.' }
+                        ]
+                    },
+                    {
+                        tipus: 'quiz',
+                        titol: '5. De Menor a Major Mida',
+                        pregunta: 'Quina d\'estes sèries d\'arxius i memòries està ordenada correctament de MENOR a MAJOR mida?',
+                        opcions: [
+                            { text: 'Text breu (25 KB) ➔ Foto (4 MB) ➔ Pel·lícula HD (2 GB) ➔ Disc dur (1 TB).', correcta: true, explicacio: 'Exacte! L\'ordre creixent correcte és sempre: b < B < KB < MB < GB < TB.' },
+                            { text: 'Disc dur (1 TB) ➔ Foto (4 MB) ➔ Pel·lícula HD (2 GB) ➔ Text breu (25 KB).', correcta: false, explicacio: 'Incorrecte: el Terabyte (TB) és la unitat més gran de les quatre, no la més xicoteta.' },
+                            { text: 'Foto (4 MB) ➔ Text breu (25 KB) ➔ Disc dur (1 TB) ➔ Pel·lícula HD (2 GB).', correcta: false, explicacio: 'Incorrecte: els KB són més xicotets que els MB, i els GB són més xicotets que els TB.' }
                         ]
                     }
                 ]
@@ -2748,21 +3346,190 @@ const BLOCS = [
             {
                 id: 'B2_R7',
                 numero: 7,
-                titol: 'Comentari Personal i l\'Ordinador del Futur',
-                descripcio: 'Expressa la teua opinió del treball i imagina com seran els ordinadors del demà.',
+                titol: 'Comentari Personal i Entrega Final',
+                descripcio: 'Tanca el teu treball complet de Dispositius Digitals amb la teua valoració personal, l\'ordinador ideal, la visió del futur, un apartat de tema lliure (100% redacció pròpia) i la revisió final de la rúbrica.',
                 punts: 25,
-                teoria: {
-                    instruccions: 'En este repte final del Bloc 2, compartiràs les teues conclusions. La teua reflexió quedarà registrada perquè el teu professor puga valorar el teu esforç i la teua creativitat.'
+                aulesPunts: 50,
+                puntsTotals: 75,
+
+                // 1. Escalfament / Activitat inicial abans de tancar el treball complet
+                activitatInicial: {
+                    titol: '⚡ Escalfament: La Regla d\'Or del Repte Final',
+                    instruccions: 'Abans d\'escriure l\'últim apartat del teu document a OneDrive, confirma que tens clara la norma principal del Repte 7:',
+                    pregunta: 'A diferència d\'altres apartats tècnics on podies buscar definicions, com has de redactar tota la informació del Repte 7 (Comentari Personal)?',
+                    opcions: [
+                        { text: 'Copiant i apegant opinions d\'altres persones d\'Internet o d\'una IA sense canviar res.', correcta: false, explicacio: 'Incorrecte! El Repte 7 exigeix expressament opinió pròpia i redacció 100% personal sense copiar d\'Internet.' },
+                        { text: 'Escrivint-la íntegrament per part teua amb les teues pròpies paraules, sense copiar-la d\'Internet.', correcta: true, explicacio: 'Exacte! En este repte es valora la teua opinió personal, la creativitat i la capacitat d\'expressar-te bé amb paraules pròpies (val 2 punts directes a la rúbrica!).' },
+                        { text: 'Deixant l\'apartat en blanc o escrivint només dos paraules com «m\'ha agradat».', correcta: false, explicacio: 'No! Segons la rúbrica oficial, escriure el mínim o res suposa 0 punts en l\'apartat de Comentari Personal.' }
+                    ]
                 },
-                activitats: [
+
+                // 1.5. Explicació Prèvia: estructura del Repte 7 i Rúbrica Oficial de 0 a 10 (+1 extra)
+                explicacioPrevia: {
+                    icon: '🏆',
+                    titol: 'Explicació Prèvia: El Tancament del Treball i la Rúbrica Oficial',
+                    subtitol: 'Guia clara del que ha de contindre el Repte 7 i com s\'avaluarà el document complet de 0 a 10 punts',
+                    intro: 'L\'entrega del <strong>Repte 7</strong> és també l\'<strong>entrega final del treball complet «Dispositius Digitals»</strong>. Ací tens el mapa de les parts del Repte 7 i els criteris oficials de la rúbrica:',
+                    targetes: [
+                        {
+                            icon: '💬',
+                            titol: '1. Valoració del Treball',
+                            punts: [
+                                '<strong>El que més t\'ha agradat</strong> del treball.',
+                                '<strong>El que menys t\'ha agradat</strong> o t\'ha costat més.',
+                                '<strong>Alguna cosa nova</strong> que has aprés i que abans no sabies.',
+                                '<strong>Què canviaries</strong> de la forma de fer el treball.'
+                            ]
+                        },
+                        {
+                            icon: '🚀',
+                            titol: '2. Subapartats Creatius (100% Propis)',
+                            punts: [
+                                '<strong>L\'ordinador que t\'agradaria tindre:</strong> com seria (peces, mida, ús, disseny...).',
+                                '<strong>Els ordinadors en el futur:</strong> com imagines la tecnologia d\'ací uns anys.',
+                                '<strong>Tema lliure:</strong> un subapartat sobre allò que tu decidisques (d\'informàtica o no) de <strong>com a mínim mitja pàgina</strong>.'
+                            ]
+                        },
+                        {
+                            icon: '📋',
+                            titol: '3. Rúbrica Final (0–10 + 1 Extra)',
+                            punts: [
+                                '<strong>Presentació i acabat</strong> (2 pts) · <strong>Apartats i Índex</strong> (2 pts).',
+                                '<strong>Continguts complets i correctes</strong> (2 pts) · <strong>Ortografia i format</strong> (2 pts).',
+                                '<strong>Comentari personal ben expressat</strong> (2 pts).',
+                                '<strong>⭐ Voluntari (+1 punt extra):</strong> contingut ampliat o investigació pròpia.'
+                            ]
+                        }
+                    ],
+                    alerta: 'Importantíssim: <strong>tota la informació del Repte 7 ha d\'estar escrita per tu sense copiar-la d\'Internet</strong>, i abans d\'entregar a Aules comprova que la <strong>Taula de Continguts (Pàgina 2)</strong> inclou tots els 7 reptes amb les seues pàgines reals!'
+                },
+
+                // 2. Guia oficial de treball en Word amb caselles integrades (basada en B2 - Repte 7.pdf)
+                guiaWord: {
+                    icon: '📝',
+                    titol: 'Guia Oficial de Treball en Word (OneDrive) — Entrega Final',
+                    subtitol: 'Completa els 8 passos del Repte 7, revisa el document sencer amb la rúbrica i entrega\'l a Aules',
+                    arxiu: 'Dispositius Digitals.docx (ENTREGA FINAL B2)',
+                    passos: [
+                        {
+                            num: 1,
+                            titol: 'Crear el punt final «Comentari Personal»',
+                            detall: 'Obri a la carpeta «Informàtica» del teu OneDrive el document del Repte 6. Al final d\'Apartats Addicionals, inserta un Salt de Pàgina (Ctrl + Retorn) i crea el punt principal anomenat «Comentari Personal» amb el mateix format i estil «Títol 1» que als apartats anteriors.',
+                            casella: 'He obert el document del Repte 6 i he creat l\'apartat «Comentari Personal» amb estil Títol 1 coherent.'
+                        },
+                        {
+                            num: 2,
+                            titol: 'Valoració personal del treball (4 punts mínims)',
+                            detall: 'Dins de «Comentari Personal», escriu què t\'ha paregut fer este treball al llarg del bloc, indicant com a mínim: 1) El que més t\'ha agradat, 2) El que menys t\'ha agradat, 3) Alguna cosa que has aprés i que abans no sabies, i 4) Què canviaries de la forma de fer el treball.',
+                            consell: 'Justifica breument cada punt en 2–3 línies: a la rúbrica es premia expressar una opinió pròpia clara i raonada.',
+                            casella: 'He escrit la meua valoració personal incloent els 4 punts mínims (més agradat, menys agradat, cosa nova apresa i què canviaria).'
+                        },
+                        {
+                            num: 3,
+                            titol: 'Subapartat: Com seria l\'ordinador que t\'agradaria tindre?',
+                            detall: 'Crea un subapartat (estil «Títol 2») amb la pregunta «Com seria l\'ordinador que t\'agradaria tindre?» i descriu-lo amb detall aplicant el que has aprés al bloc (tipus d\'equip, processador, memòria RAM, disc SSD, pantalla, perifèrics, sistema operatiu i ús principal).',
+                            casella: 'He creat el subapartat explicant com seria l\'ordinador que m\'agradaria tindre.'
+                        },
+                        {
+                            num: 4,
+                            titol: 'Subapartat: Com creus que seran els ordinadors en el futur?',
+                            detall: 'Crea un segon subapartat (estil «Títol 2») amb la pregunta «Com creus que seran els ordinadors en el futur?» i redacta la teua visió imaginant com evolucionaran la forma, la velocitat, les pantalles, la intel·ligència artificial o la sostenibilitat.',
+                            casella: 'He creat el subapartat explicant com crec que seran els ordinadors en el futur.'
+                        },
+                        {
+                            num: 5,
+                            titol: 'Subapartat de tema lliure (mínim mitja pàgina)',
+                            detall: 'Afegeix un tercer subapartat (estil «Títol 2») amb el títol que tu tries per parlar sobre alguna cosa que tu decidisques. Pot estar relacionat amb la informàtica (videojocs, robòtica, esports electrònics, IA...) o amb qualsevol altra afició teua, i ha d\'ocupar com a mínim mitja pàgina!',
+                            consell: 'Pots acompanyar el teu tema lliure amb alguna imatge ben situada (sense que la foto faça trampa per omplir la mitja pàgina de text!).',
+                            casella: 'He creat el subapartat de tema lliure ocupant com a mínim mitja pàgina.'
+                        },
+                        {
+                            num: 6,
+                            titol: 'Comprovació d\'autoria 100% pròpia i revisió d\'ortografia/format',
+                            detall: 'Revisa que tota la informació del Repte 7 està escrita completament per tu sense copiar-la d\'Internet. Aprofita per fer una revisió general de tot el document (Portada + 7 reptes): mateixa font i mida, ortografia repassada, imatges nítides i cap enllaç blau ni fons gris.',
+                            revelarConceptes: 'al_marcar',
+                            casella: 'He comprovat que tot el Repte 7 és 100% redacció pròpia i he revisat l\'ortografia i el format de tot el treball.'
+                        },
+                        {
+                            num: 7,
+                            titol: 'Actualitzar la Taula de Continguts definitiva (Pàgina 2)',
+                            detall: 'Torna a la pàgina 2 (l\'índex automàtic), fes clic sobre la Taula de Continguts i polsa «Actualitzar taula» ➔ «Actualitzar tota la taula». Comprova que apareixen tots els apartats del treball complet des d\'«Introducció» fins a «Comentari Personal» i els seus subapartats!',
+                            casella: 'He actualitzat la Taula de Continguts definitiva i correspon amb tots els apartats del document.'
+                        },
+                        {
+                            num: 8,
+                            titol: 'Guardar i Entregar el Treball Complet a Aules',
+                            detall: 'Comprova que la versió definitiva està guardada al teu OneDrive i entrega el document complet (.docx) a la tasca final del «Repte 7» d\'Aules. Enhorabona per completar tot el Bloc 2!',
+                            casella: 'He guardat el document complet i l\'he entregat a la tasca del Repte 7 d\'Aules.'
+                        }
+                    ]
+                },
+
+                // 3. Targetes de verificació final de la rúbrica (mostrades en marcar el pas 6 amb revelarConceptes: 'al_marcar')
+                teoria: {
+                    definicions: [
+                        { terme: 'Presentació, Apartats i Índex (4 pts)', desc: 'Portada completa amb dades, tots els 7 reptes inclosos i ben estructurats, imatges sense deformar i Taula de Continguts automàtica actualitzada que coincideix exactament amb les pàgines.' },
+                        { terme: 'Continguts, Ortografia i Format (4 pts)', desc: 'Informació completa i correcta sense errors evidents, escriptura ordenada sense faltes ni mescla de llengües, i format coherent (mateixa lletra/mida, títols homogenis, sense enllaços blaus).' },
+                        { terme: 'Comentari Personal + Ampliació (2 + 1 pts)', desc: 'Opinió pròpia ben expressada en tots els subapartats del Repte 7 sense copiar d\'Internet (2 pts), més fins a +1 punt voluntari si has ampliat continguts o investigat pel teu compte.' }
+                    ]
+                },
+
+                // 4. Gran Repàs Final del Bloc 2 i Comprovació de Rúbrica (5 activitats d'1 sol intent estricte)
+                activitatsAvaluacio: [
                     {
-                        tipus: 'formulari_reflexio',
-                        camps: [
-                            { id: 'mes_agradat', etiqueta: 'El que més m\'ha agradat d\'este bloc de Dispositius Digitals:', placeholder: 'Ex: Conéixer les parts internes del PC i com funcionen les xarxes...' },
-                            { id: 'menys_agradat', etiqueta: 'El que menys m\'ha agradat o el que m\'ha resultat més difícil:', placeholder: 'Ex: Recordar la diferència entre les unitats de mesura...' },
-                            { id: 'cosa_nova', etiqueta: 'Una cosa que he aprés en este bloc i que abans no sabia:', placeholder: 'Ex: Que LliureX és el programari lliure de la Comunitat Valenciana...' },
-                            { id: 'ordinador_ideal', etiqueta: 'Com seria l\'ordinador que t\'agradaria tindre? (prestacions, disseny, ús):', placeholder: 'Ex: Un portàtil lleuger amb molta bateria, disc SSD ràpid i pantalla antireflexos per a poder estudiar i dibuixar...' },
-                            { id: 'ordinador_futur', etiqueta: 'Com creus que seran els ordinadors de l\'any 2050?', placeholder: 'Ex: Crec que estaran integrats en la roba o en lents de contacte, funcionaran amb computació quàntica...' }
+                        tipus: 'quiz',
+                        titol: '1. Requisits Obligatoris del Repte 7',
+                        pregunta: 'Quina combinació complix al 100% les indicacions oficials del Repte 7 (Comentari Personal)?',
+                        opcions: [
+                            { text: 'Copiar un article sobre el futur dels ordinadors d\'Internet i escriure dos línies de tema lliure.', correcta: false, explicacio: 'Incorrecte: no es pot copiar d\'Internet al Repte 7 i el tema lliure ha d\'ocupar com a mínim mitja pàgina.' },
+                            { text: 'Redacció 100% pròpia sense copiar d\'Internet, valoració amb els 4 punts mínims, ordinador ideal, ordinadors del futur i tema lliure d\'almenys mitja pàgina.', correcta: true, explicacio: 'Exacte! Això complix tots els punts del Repte 7 i et garantix la màxima puntuació en Comentari Personal.' },
+                            { text: 'Fer només la valoració del treball i esborrar els reptes anteriors perquè el fitxer pese menys.', correcta: false, explicacio: 'Mai! El Repte 7 és l\'entrega final del document complet i acumulatiu amb tots els reptes del Bloc 2.' }
+                        ]
+                    },
+                    {
+                        tipus: 'emparellar',
+                        titol: '2. Gran Repàs dels Continguts del Bloc 2',
+                        instruccions: 'Relaciona cada gran apartat del teu treball «Dispositius Digitals» amb el seu concepte clau (1 sol intent per fila):',
+                        parelles: [
+                            { concepte: 'Hardware (Repte 2)', definicio: 'Components físics i tangibles: Unitat Central, Perifèrics i Emmagatzematge' },
+                            { concepte: 'Software (Repte 3)', definicio: 'Part lògica i intangible: Sistemes Operatius (Windows, LliureX...) i Aplicacions' },
+                            { concepte: 'Xarxes (Repte 4)', definicio: 'Interconnexió d\'equips (PAN, LAN, WAN), Internet, Router i Adreça IP' },
+                            { concepte: 'Societat Digital (Repte 5)', definicio: 'Bretxa Digital (causes i solucions) i Obsolescència Programada / RAEE' },
+                            { concepte: 'Apartats Addicionals (Repte 6)', definicio: 'Mesures d\'ergonomia postural/visual i Unitats de Mesura (bit, Byte, KB... TB)' }
+                        ]
+                    },
+                    {
+                        tipus: 'classificador',
+                        titol: '3. Classificador de la Rúbrica Final: Suma Punts o Resta Punts?',
+                        instruccions: 'Segons la rúbrica oficial d\'avaluació del treball, classifica cada detall segons si suma màxima nota o resta punts (1 sol intent per element):',
+                        categories: ['Suma Màxima Nota 🌟', 'Resta Punts a la Rúbrica ⚠️'],
+                        elements: [
+                            { nom: 'Taula de Continguts actualitzada que coincideix amb tots els 7 reptes', categoria: 'Suma Màxima Nota 🌟' },
+                            { nom: 'Text apegat d\'Internet amb enllaços blaus, referències [1] i lletres diferents', categoria: 'Resta Punts a la Rúbrica ⚠️' },
+                            { nom: 'Ortografia revisada, sense faltes ni mescla de llengües', categoria: 'Suma Màxima Nota 🌟' },
+                            { nom: 'Falten subapartats o l\'índex no s\'ha actualitzat des del Repte 1', categoria: 'Resta Punts a la Rúbrica ⚠️' },
+                            { nom: 'Opinió pròpia ben expressada al Comentari Personal + contingut ampliat voluntari', categoria: 'Suma Màxima Nota 🌟' },
+                            { nom: 'Imatges deformades i apartats escrits amb el mínim indispensable', categoria: 'Resta Punts a la Rúbrica ⚠️' }
+                        ]
+                    },
+                    {
+                        tipus: 'quiz',
+                        titol: '4. Aplicant el Bloc 2 per a Triar el Teu «Ordinador Ideal»',
+                        pregunta: 'Si al teu subapartat de l\'ordinador ideal vols un equip molt ràpid en arrancar, capaç d\'obrir molts programes alhora i còmode per a la vista, en què t\'has de fixar?',
+                        opcions: [
+                            { text: 'En un disc d\'estat sòlid (SSD), prou memòria RAM, un bon processador (CPU) i una pantalla nítida i ergonòmica.', correcta: true, explicacio: 'Molt bé! Així demostres que saps aplicar en la vida real tot el que has estudiat sobre Hardware i Ergonomia.' },
+                            { text: 'Només en què la caixa tinga llums de colors, encara que no porte disc ni memòria RAM.', correcta: false, explicacio: 'Sense RAM ni emmagatzematge l\'ordinador ni tan sols funcionaria!' },
+                            { text: 'En què tinga un disc de 10 Kilobytes (KB) perquè així hi caben milers de pel·lícules.', correcta: false, explicacio: 'Incorrecte: 10 KB és un text molt breu; per a pel·lícules i jocs necessitem centenars de GB o 1 TB!' }
+                        ]
+                    },
+                    {
+                        tipus: 'quiz',
+                        titol: '5. Pas Imprescindible Abans de l\'Entrega Final a Aules',
+                        pregunta: 'Ja has acabat d\'escriure el Repte 7 i has repassat tot el document. Quin és l\'últim detall d\'estructura que has de fer abans de guardar i penjar el treball definitiu a Aules?',
+                        opcions: [
+                            { text: 'Esborrar la portada per a estalviar una pàgina.', correcta: false, explicacio: 'Mai! La portada forma part de la presentació i identificació del treball.' },
+                            { text: 'Canviar el tipus de lletra del Repte 7 perquè siga diferent de la resta.', correcta: false, explicacio: 'Al contrari: tot el document ha de mantindre un format coherent de principi a fi.' },
+                            { text: 'Tornar a la pàgina 2 i actualitzar tota la Taula de Continguts perquè incloga els 7 reptes i comprovar que les pàgines quadren.', correcta: true, explicacio: 'Perfecte! Amb la Taula de Continguts actualitzada i tot el format polit, el teu treball de Dispositius Digitals està llest per al 10!' }
                         ]
                     }
                 ]
